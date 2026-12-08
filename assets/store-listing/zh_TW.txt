@@ -83,4 +83,4 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 ⚠️ 免責聲明
 本擴充功能與 Sony Interactive Entertainment、PlayStation 及其子公司無關聯，亦未獲其認可或授權。PlayStation 為 Sony Interactive Entertainment 的註冊商標。所有產品名稱、標誌與品牌均歸各自所有者所有。
 
-🤖 本擴充功能在 AI 協助下開發，並經開發者測試。
+🤖 本擴充功能在 AI 協助下開發，並經開發者審閱。

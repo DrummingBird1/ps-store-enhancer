@@ -6,29 +6,29 @@ language in the store dashboard. The files are named like the folders in `extens
 
 | File | Store language | Characters |
 |------|----------------|-----------:|
-| `en.txt` | English | 5,710 |
+| `en.txt` | English | 5,712 |
 | `he.txt` | Hebrew | 4,984 |
-| `ar.txt` | Arabic | 5,292 |
-| `de.txt` | German | 6,673 |
-| `es.txt` | Spanish | 6,730 |
-| `fr.txt` | French | 7,037 |
-| `it.txt` | Italian | 6,770 |
-| `ja.txt` | Japanese | 3,250 |
-| `ko.txt` | Korean | 3,352 |
-| `nl.txt` | Dutch | 6,488 |
-| `pl.txt` | Polish | 6,600 |
-| `pt_BR.txt` | Portuguese (Brazil) | 6,663 |
-| `ru.txt` | Russian | 6,604 |
-| `tr.txt` | Turkish | 6,302 |
+| `ar.txt` | Arabic | 5,291 |
+| `de.txt` | German | 6,672 |
+| `es.txt` | Spanish | 6,731 |
+| `fr.txt` | French | 7,036 |
+| `it.txt` | Italian | 6,774 |
+| `ja.txt` | Japanese | 3,251 |
+| `ko.txt` | Korean | 3,351 |
+| `nl.txt` | Dutch | 6,491 |
+| `pl.txt` | Polish | 6,597 |
+| `pt_BR.txt` | Portuguese (Brazil) | 6,664 |
+| `ru.txt` | Russian | 6,599 |
+| `tr.txt` | Turkish | 6,307 |
 | `zh_CN.txt` | Chinese (Simplified) | 2,520 |
 | `zh_TW.txt` | Chinese (Traditional) | 2,549 |
 
 Characters are counted the way the dashboards count them (an emoji is two). Chrome Web Store allows
 up to 16,000 characters and Microsoft Edge Add-ons up to 10,000; the longest file here is
-7,037. Check the dashboards if those limits change.
+7,036. Check the dashboards if those limits change.
 
 Every file ends with one line, marked 🤖, that discloses that the extension was built with the help of
-AI and tested by the developer. Keep it when a description changes.
+AI and reviewed by the developer. Keep it when a description changes.
 
 ## Where the other listing fields come from
 

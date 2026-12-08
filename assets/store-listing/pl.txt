@@ -83,4 +83,4 @@ Wbudowany wybór języka — zmień język przeglądarki w ustawieniach.
 ⚠️ ZASTRZEŻENIE
 To rozszerzenie nie jest powiązane z firmą Sony Interactive Entertainment, marką PlayStation ani ich spółkami zależnymi, nie jest przez nie zatwierdzone ani z nimi połączone. PlayStation jest zastrzeżonym znakiem towarowym Sony Interactive Entertainment. Wszystkie nazwy produktów, logo i marki są własnością ich odpowiednich właścicieli.
 
-🤖 To rozszerzenie powstało z pomocą AI i zostało przetestowane przez programistę.
+🤖 To rozszerzenie powstało z pomocą AI i zostało sprawdzone przez programistę.

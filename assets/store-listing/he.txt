@@ -83,4 +83,4 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 ⚠️ הצהרה
 התוסף אינו קשור ל-Sony Interactive Entertainment, ל-PlayStation או לחברות הבנות שלהן, ואינו מאושר או נתמך על ידן. PlayStation הוא סימן מסחרי רשום של Sony Interactive Entertainment. כל שמות המוצרים, הלוגואים והמותגים הם רכוש בעליהם.
 
-🤖 התוסף נבנה בעזרת AI ונבדק על ידי המפתח.
+🤖 התוסף נבנה בעזרת AI ונסקר על ידי המפתח.

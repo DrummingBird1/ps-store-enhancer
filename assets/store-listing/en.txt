@@ -83,4 +83,4 @@ Built-in language selector — override your browser language in Settings.
 ⚠️ DISCLAIMER
 This extension is not affiliated with, endorsed by, or connected to Sony Interactive Entertainment, PlayStation, or any of their subsidiaries. PlayStation is a registered trademark of Sony Interactive Entertainment. All product names, logos, and brands are property of their respective owners.
 
-🤖 This extension was built with the help of AI and tested by the developer.
+🤖 This extension was built with the help of AI and reviewed by the developer.
