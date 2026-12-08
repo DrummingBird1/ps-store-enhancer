@@ -65,8 +65,17 @@ def firefox_manifest(manifest: dict) -> dict:
     """Same extension, Firefox flavoured: event-page background + a gecko id. No code changes."""
     m = json.loads(json.dumps(manifest))
     m["background"] = {"scripts": BACKGROUND_SCRIPTS}
+    # data_collection_permissions needs Firefox 140. CheapShark gets a game name or the search text
+    # (browsingActivity, searchTerms); Sony gets the PSN token only on a user-started action (optional).
     m["browser_specific_settings"] = {
-        "gecko": {"id": "ps-store-enhancer@drummingbird1.github.io", "strict_min_version": "128.0"}
+        "gecko": {
+            "id": "ps-store-enhancer@drummingbird1.github.io",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {
+                "required": ["browsingActivity", "searchTerms"],
+                "optional": ["authenticationInfo"],
+            },
+        }
     }
     return m
 
