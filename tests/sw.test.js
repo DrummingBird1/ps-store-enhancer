@@ -331,6 +331,30 @@ describe("wishlist", () => {
 });
 
 describe("PSN", () => {
+  /** The worker as Firefox runs it: a moz-extension base URL and the granted data-collection list. */
+  function firefoxEnv(dataCollection) {
+    const env = createEnv();
+    env.chrome.runtime.getURL = (p) => `moz-extension://test/${p}`;
+    env.chrome.permissions = { getAll: async () => ({ data_collection: dataCollection }) };
+    return env.loadServiceWorker();
+  }
+
+  test("Firefox without the data consent: nothing is sent to Sony", async () => {
+    const env = firefoxEnv([]);
+    fakeSony(env);
+    expect(await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD })).toEqual({ success: false, error: "psnAccessDenied" });
+    env.stores.local.psn_access_token = "acc-1";
+    env.stores.local.psn_token_expiry = Date.now() + 3600000;
+    expect(await env.send({ type: "PSN_FETCH_LIBRARY" })).toEqual({ success: false, error: "psnAccessDenied" });
+    expect(env.fetchLog.filter((u) => /sony\.com|playstation\.com\/api/.test(u))).toEqual([]);
+  });
+
+  test("Firefox with the data consent connects as usual", async () => {
+    const env = firefoxEnv(["authenticationInfo"]);
+    fakeSony(env);
+    expect((await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD })).success).toBe(true);
+  });
+
   test("connect: cookie jar is restored, tokens stored, profile fetched", async () => {
     const env = createEnv().loadServiceWorker();
     fakeSony(env);

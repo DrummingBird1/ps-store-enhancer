@@ -1112,7 +1112,7 @@
   function maybeRateNudge() {
     PSEExtras.maybeRateNudge({
       t, dir: activeDir, theme: resolvedTheme,
-      reviewUrl: `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews`,
+      reviewUrl: PSEHelpers.reviewUrl(chrome.runtime.getURL(""), chrome.runtime.id),
       storage: chrome.storage.local
     });
   }

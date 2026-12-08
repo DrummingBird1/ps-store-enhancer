@@ -17,6 +17,18 @@
       .replace(/'/g, "&#39;");
   }
 
+  /** True for the Firefox build; takes the extension's own base URL (runtime.getURL("")). */
+  function isFirefox(extensionUrl) {
+    return String(extensionUrl || "").startsWith("moz-extension:");
+  }
+
+  /** Where "leave a review" goes: Firefox Add-ons in Firefox, the Chrome Web Store otherwise. */
+  function reviewUrl(extensionUrl, id) {
+    return isFirefox(extensionUrl)
+      ? "https://addons.mozilla.org/firefox/addon/ps-store-enhancer/reviews/"
+      : `https://chromewebstore.google.com/detail/${id}/reviews`;
+  }
+
   /** Only http(s) URLs survive; anything else becomes "#". */
   function sanitizeUrl(url) {
     if (!url) return "#";
@@ -456,6 +468,8 @@
     decodeShareList,
     currencyFromStorePath,
     parsePsPrice,
+    isFirefox,
+    reviewUrl,
     DAY
   };
 

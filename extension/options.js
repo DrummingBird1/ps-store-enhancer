@@ -286,6 +286,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     return false;
   }
 
+  // Firefox also needs the user's consent to send the PSN token. It only grants a request made straight
+  // from a click (before any await), so the click handlers call this first and read the answer later.
+  const FIREFOX = PSEHelpers.isFirefox(chrome.runtime.getURL(""));
+  function askFirefoxAccess() {
+    if (!FIREFOX) return null;
+    return chrome.permissions
+      .request({ permissions: ["webRequest"], data_collection: ["authenticationInfo"] })
+      .catch(() => false);
+  }
+  async function refused(asked) {
+    if (!asked || (await asked)) return false;
+    psnMsg(t("psnAccessDenied"), "error");
+    return true;
+  }
+
   // Chrome hides Sony's sign-in redirect from extensions unless the optional "webRequest" permission
   // is granted, so it is requested up front, inside the click, and connecting stays one step.
   async function ensureRedirectAccess() {
@@ -298,12 +313,14 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   el.autoBtn.addEventListener("click", async () => {
+    const asked = askFirefoxAccess();
+    if (await refused(asked)) return;
     el.autoBtn.disabled = true; el.autoBtn.innerHTML = `<svg class="i"><use href="#i-scan"/></svg> ${esc(t("psnSearching"))} <span class="spinner"></span>`;
     try {
       const r = await send({ type: "PSN_AUTO_DETECT" });
       if (r?.found) {
         psnMsg(t("psnTokenFound"), "info");
-        await ensureRedirectAccess();
+        if (!FIREFOX) await ensureRedirectAccess();
         await connectWith(r.npsso);
       } else psnMsg(t("psnTokenNotFound"), "error");
     } catch (e) { psnMsg(errMsg(e.message), "error"); }
@@ -313,15 +330,17 @@ document.addEventListener("DOMContentLoaded", async () => {
   el.connBtn.addEventListener("click", async () => {
     const npsso = el.npssoIn.value.trim();
     if (!npsso) { psnMsg(t("psnEmptyToken"), "error"); return; }
+    const asked = askFirefoxAccess();
+    if (await refused(asked)) return;
     el.connBtn.disabled = true; el.connBtn.innerHTML = `<span class="spinner"></span>`;
-    try { await ensureRedirectAccess(); await connectWith(npsso); } catch (e) { psnMsg(errMsg(e.message), "error"); }
+    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith(npsso); } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.connBtn.disabled = false; el.connBtn.textContent = t("psnConnect");
   });
 
   // chrome.permissions.request needs a user gesture, so it lives directly in this click handler.
   el.grantBtn.addEventListener("click", async () => {
     try {
-      const granted = await chrome.permissions.request({ permissions: ["webRequest"] });
+      const granted = await (askFirefoxAccess() || chrome.permissions.request({ permissions: ["webRequest"] }));
       if (granted && pendingNpsso) {
         psnMsg(t("psnAccessGranted"), "info");
         el.grantBtn.style.display = "none";
@@ -333,6 +352,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   el.syncBtn.addEventListener("click", async () => {
+    const asked = askFirefoxAccess();
+    if (await refused(asked)) return;
     el.syncBtn.disabled = true; el.syncBtn.innerHTML = `<svg class="i"><use href="#i-refresh"/></svg> ${esc(t("psnSyncing"))} <span class="spinner"></span>`;
     try {
       const r = await send({ type: "PSN_FETCH_LIBRARY" });
