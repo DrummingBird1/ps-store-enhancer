@@ -7,6 +7,14 @@ the popup/options pages.
 
 ---
 
+## Unreleased — Firefox
+
+**Fixed**
+- In Firefox, the review prompt linked to a Chrome Web Store page that does not exist. It now opens the
+  reviews on Firefox Add-ons.
+- In Firefox, connecting PSN now asks for permission to send your sign-in token to Sony, and nothing is
+  sent to Sony without it.
+
 <a id="v3-0-0"></a>
 <img src="assets/badges/v3-0-0.png" width="120" align="right" alt="v3.0.0 — checked against the real store">
 

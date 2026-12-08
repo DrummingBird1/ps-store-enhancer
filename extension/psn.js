@@ -45,6 +45,20 @@ const PSN = (() => {
   let lastSyncTime = 0;
   const log = (event, details) => PSEDiag.log("psn", event, details);
 
+  /**
+   * Firefox only: the PSN token is declared there as optional data collection ("authenticationInfo"),
+   * so nothing is sent to Sony until the user has granted it (the settings page asks on Connect).
+   */
+  async function consentMissing() {
+    if (!PSEHelpers.isFirefox(chrome.runtime.getURL(""))) return false;
+    try {
+      const granted = await chrome.permissions.getAll();
+      return !(granted.data_collection || []).includes("authenticationInfo");
+    } catch {
+      return true;
+    }
+  }
+
   /** Sony's short JSON error code (e.g. "invalid_client") — never a token — or null. */
   async function sonyErrorCode(resp) {
     try {
@@ -105,6 +119,10 @@ const PSN = (() => {
     if (!NPSSO_OK.test(npsso)) {
       log("auth-rejected", { reason: "bad-format" });
       return { success: false, error: "psnErrInvalidFormat" };
+    }
+    if (await consentMissing()) {
+      log("auth-rejected", { reason: "no-data-consent" });
+      return { success: false, error: "psnAccessDenied" };
     }
 
     const previous = await readSonyCookie();
@@ -355,7 +373,7 @@ const PSN = (() => {
     const d = await chrome.storage.local.get([
       "psn_access_token", "psn_refresh_token", "psn_token_expiry", "psn_npsso"
     ]);
-    if (!d.psn_access_token) return null;
+    if (!d.psn_access_token || (await consentMissing())) return null;
     if (d.psn_token_expiry && Date.now() < d.psn_token_expiry - 60000) return d.psn_access_token;
 
     if (d.psn_refresh_token) {
@@ -420,6 +438,7 @@ const PSN = (() => {
    * ════════════════════════════════════════════ */
 
   async function fetchLibrary() {
+    if (await consentMissing()) return { success: false, error: "psnAccessDenied" };
     if (Date.now() - lastSyncTime < SYNC_COOLDOWN) {
       return { success: false, error: "psnWait30" };
     }

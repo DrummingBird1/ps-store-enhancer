@@ -24,6 +24,16 @@ describe("escapeHtml / sanitizeUrl / buildStoreSearchUrl", () => {
   });
 });
 
+describe("review link per browser", () => {
+  const AMO = "https://addons.mozilla.org/firefox/addon/ps-store-enhancer/reviews/";
+  test("Firefox goes to Firefox Add-ons, never to a Chrome Web Store page named after the gecko id", () => {
+    expect(H.reviewUrl("moz-extension://1234/", "ps-store-enhancer@drummingbird1.github.io")).toBe(AMO);
+  });
+  test("Chromium keeps the Chrome Web Store link", () => {
+    expect(H.reviewUrl("chrome-extension://abc/", "abc")).toBe("https://chromewebstore.google.com/detail/abc/reviews");
+  });
+});
+
 describe("formatMoney", () => {
   test("converts with the rate and formats in the currency", () => {
     expect(H.formatMoney(10, "USD", 1, "en-US")).toBe("$10.00");
