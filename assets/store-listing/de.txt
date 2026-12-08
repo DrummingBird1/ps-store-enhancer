@@ -82,3 +82,5 @@ Integrierte Sprachauswahl – überschreibe die Browsersprache in den Einstellun
 
 ⚠️ HAFTUNGSAUSSCHLUSS
 Diese Erweiterung steht in keiner Verbindung zu Sony Interactive Entertainment, PlayStation oder deren Tochterunternehmen und wird von diesen weder unterstützt noch gebilligt. PlayStation ist eine eingetragene Marke von Sony Interactive Entertainment. Alle Produktnamen, Logos und Marken sind Eigentum ihrer jeweiligen Inhaber.
+
+🤖 Diese Erweiterung wurde mit Hilfe von KI entwickelt und vom Entwickler geprüft.

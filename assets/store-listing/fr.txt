@@ -82,3 +82,5 @@ Sélecteur de langue intégré — remplacez la langue du navigateur dans les R�
 
 ⚠️ AVERTISSEMENT
 Cette extension n’est ni affiliée à Sony Interactive Entertainment, PlayStation ou leurs filiales, ni approuvée ou liée par celles-ci. PlayStation est une marque déposée de Sony Interactive Entertainment. Tous les noms de produits, logos et marques appartiennent à leurs propriétaires respectifs.
+
+🤖 Cette extension a été créée avec l’aide de l’IA et relue par le développeur.

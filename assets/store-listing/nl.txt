@@ -82,3 +82,5 @@ Ingebouwde taalkeuze — overschrijf de browsertaal in de instellingen.
 
 ⚠️ DISCLAIMER
 Deze extensie is niet verbonden met, goedgekeurd door of gelieerd aan Sony Interactive Entertainment, PlayStation of hun dochterondernemingen. PlayStation is een gedeponeerd handelsmerk van Sony Interactive Entertainment. Alle productnamen, logo's en merken zijn eigendom van hun respectieve eigenaren.
+
+🤖 Deze extensie is met hulp van AI gebouwd en door de ontwikkelaar nagekeken.

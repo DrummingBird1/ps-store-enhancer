@@ -6,6 +6,8 @@ differences are needed. This is a manual, parallel store submission.
 1. Build: `python scripts/build.py` → `dist/ps-store-enhancer-vX.Y.Z.zip` (the same zip as Chrome).
 2. Sign in to the [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview)
    (free developer account) → **Edge Add-ons** → **Create new extension** → upload the zip.
+   The publisher display name is **Solvaris** (the same in every store); check it in the account
+   settings before submitting.
 3. **Availability**: all markets, public.
 4. **Properties**: category *Shopping*; the privacy policy URL is
    `https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html`; website

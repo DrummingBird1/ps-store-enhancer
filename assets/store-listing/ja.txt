@@ -82,3 +82,5 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 
 ⚠️ 免責事項
 この拡張機能は、Sony Interactive Entertainment、PlayStation、およびそれらの関連会社とは無関係であり、承認や提携を受けたものではありません。PlayStation は Sony Interactive Entertainment の登録商標です。すべての製品名、ロゴ、ブランドはそれぞれの所有者に帰属します。
+
+🤖 この拡張機能は AI の支援を受けて作成し、開発者がレビューしています。

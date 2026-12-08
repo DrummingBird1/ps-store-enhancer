@@ -21,6 +21,8 @@
 
 <p align="center">🗺️ <a href="ROADMAP.md">Roadmap</a> — what shipped and what is planned</p>
 
+<p align="center">🤖 This extension was built with the help of AI and reviewed by the developer.</p>
+
 <p align="center">
 ❤️ Support this project — <a href="https://ko-fi.com/idanlights">Ko-fi</a> · <a href="https://buymeacoffee.com/solvaris">Buy Me a Coffee</a> · <a href="https://www.patreon.com/c/Solvaris">Patreon</a>
 </p>

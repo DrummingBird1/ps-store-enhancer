@@ -82,3 +82,5 @@ Selector de idioma integrado: cambia el idioma del navegador desde Ajustes.
 
 ⚠️ AVISO LEGAL
 Esta extensión no está afiliada a Sony Interactive Entertainment, PlayStation ni a ninguna de sus filiales, ni cuenta con su respaldo ni conexión con ellas. PlayStation es una marca registrada de Sony Interactive Entertainment. Todos los nombres de productos, logotipos y marcas pertenecen a sus respectivos propietarios.
+
+🤖 Esta extensión se ha creado con ayuda de IA y ha sido revisada por el desarrollador.
