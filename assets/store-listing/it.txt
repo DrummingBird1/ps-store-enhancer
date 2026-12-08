@@ -82,3 +82,5 @@ Selettore di lingua integrato: cambia la lingua del browser dalle Impostazioni.
 
 ⚠️ DISCLAIMER
 Questa estensione non è affiliata a Sony Interactive Entertainment, PlayStation o alle loro società controllate, né da esse approvata o collegata. PlayStation è un marchio registrato di Sony Interactive Entertainment. Tutti i nomi di prodotti, loghi e marchi appartengono ai rispettivi proprietari.
+
+🤖 Questa estensione è stata realizzata con l’aiuto dell’IA e testata dallo sviluppatore.

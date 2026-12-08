@@ -82,3 +82,5 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 
 ⚠️ 免责声明
 本扩展与 Sony Interactive Entertainment、PlayStation 及其子公司无关联，也未获其认可或授权。PlayStation 是 Sony Interactive Entertainment 的注册商标。所有产品名称、徽标和品牌均归各自所有者所有。
+
+🤖 本扩展在 AI 协助下开发，并经开发者测试。

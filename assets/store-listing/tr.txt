@@ -82,3 +82,5 @@ Yerleşik dil seçici — tarayıcı dilini Ayarlar'dan değiştirebilirsiniz.
 
 ⚠️ SORUMLULUK REDDİ
 Bu eklenti Sony Interactive Entertainment, PlayStation veya bağlı kuruluşlarıyla ilişkili değildir, onlar tarafından onaylanmamıştır ve onlarla bağlı değildir. PlayStation, Sony Interactive Entertainment'ın tescilli ticari markasıdır. Tüm ürün adları, logolar ve markalar ilgili sahiplerine aittir.
+
+🤖 Bu eklenti yapay zekâ yardımıyla geliştirildi ve geliştirici tarafından test edildi.

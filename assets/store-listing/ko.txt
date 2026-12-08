@@ -82,3 +82,5 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 
 ⚠️ 면책 조항
 이 확장 프로그램은 Sony Interactive Entertainment, PlayStation 또는 그 계열사와 제휴, 승인, 연결 관계가 없습니다. PlayStation은 Sony Interactive Entertainment의 등록 상표입니다. 모든 제품명, 로고, 브랜드는 각 소유자의 자산입니다.
+
+🤖 이 확장 프로그램은 AI의 도움을 받아 제작되었으며 개발자가 테스트했습니다.
