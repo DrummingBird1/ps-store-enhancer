@@ -248,3 +248,5 @@ This extension is **not affiliated with, endorsed by, or connected to Sony Inter
 ## 📄 License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+Made by Solvaris · [More games, extensions and tools](https://solvaris-website.vercel.app)
