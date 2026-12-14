@@ -7,7 +7,7 @@ the popup/options pages.
 
 ---
 
-## Unreleased — Firefox
+## v3.0.1 — More from Solvaris, and Firefox fixes
 
 **Added**
 - A "More from Solvaris" link at the bottom of the popup and in the support section of Settings.

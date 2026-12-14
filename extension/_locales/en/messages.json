@@ -1161,6 +1161,9 @@
   "navLibrary": {
     "message": "Library & wishlist"
   },
+  "chl_301_1": {
+    "message": "A new \"More from Solvaris\" link in the popup and in Settings"
+  },
   "chl_3_0_4": {
     "message": "A new look for everything: the cards on store pages, the popup and the settings page, in dark, light and high contrast"
   },

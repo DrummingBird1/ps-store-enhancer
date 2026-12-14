@@ -1161,6 +1161,9 @@
   "navLibrary": {
     "message": "Biblioteca y lista de deseos"
   },
+  "chl_301_1": {
+    "message": "Un nuevo enlace «Más de Solvaris» en la ventana emergente y en los ajustes"
+  },
   "chl_3_0_4": {
     "message": "Un nuevo aspecto para todo: las tarjetas de la tienda, la ventana emergente y los ajustes, en oscuro, claro y alto contraste"
   },
