@@ -122,6 +122,12 @@ const PSEi18n = (() => {
       if (msg && msg !== key) el.setAttribute("aria-label", msg);
     });
 
+    document.querySelectorAll("[data-i18n-href]").forEach(el => {
+      const key = el.getAttribute("data-i18n-href");
+      const msg = getMessage(key);
+      if (msg && msg !== key) el.href = msg;
+    });
+
     // Set document direction
     applyDirection();
   }

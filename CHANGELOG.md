@@ -9,6 +9,9 @@ the popup/options pages.
 
 ## Unreleased — Firefox
 
+**Added**
+- A "More from Solvaris" link at the bottom of the popup and in the support section of Settings.
+
 **Fixed**
 - In Firefox, the review prompt linked to a Chrome Web Store page that does not exist. It now opens the
   reviews on Firefox Add-ons.

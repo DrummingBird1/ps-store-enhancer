@@ -113,6 +113,7 @@ body:not(.theme-light):not(.theme-contrast) .btn-p{color:#04122a}
 .btn-d{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}.btn-d:hover{background:color-mix(in srgb,var(--bad) 22%,transparent)}
 .btn-g{background:var(--panel);color:var(--dim);border-color:var(--line)}.btn-g:hover{background:var(--panel2);color:var(--text)}
 .btn-support{background:color-mix(in srgb,var(--pink) 10%,transparent);color:var(--pink);border-color:color-mix(in srgb,var(--pink) 30%,transparent)}.btn-support:hover{background:color-mix(in srgb,var(--pink) 20%,transparent)}
+.more-link{color:var(--accent)}
 .btn:disabled{opacity:.5;cursor:wait}
 .btn-row{display:flex;gap:8px;flex-wrap:wrap}
 .btn-block{width:100%;margin-bottom:10px}
