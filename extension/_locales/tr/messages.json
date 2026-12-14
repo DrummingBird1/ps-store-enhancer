@@ -1161,6 +1161,9 @@
   "navLibrary": {
     "message": "Kütüphane ve istek listesi"
   },
+  "chl_301_1": {
+    "message": "Açılır pencereye ve ayarlara \"Solvaris'ten daha fazlası\" bağlantısı eklendi"
+  },
   "chl_3_0_4": {
     "message": "Her şey için yeni bir görünüm: mağaza sayfalarındaki kartlar, açılır pencere ve ayarlar; koyu, açık ve yüksek kontrastlı"
   },

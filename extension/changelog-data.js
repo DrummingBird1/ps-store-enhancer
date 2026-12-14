@@ -5,6 +5,13 @@
  */
 const PSE_CHANGELOG = [
   {
+    version: "3.0.1",
+    keys: ["chl_301_1"],
+    highlights: [
+      "A new \"More from Solvaris\" link in the popup and in Settings"
+    ]
+  },
+  {
     version: "3.0.0",
     keys: ["chl_3_0_4", "chl_3_0_1", "chl_3_0_2", "chl_3_0_3"],
     highlights: [

@@ -1161,6 +1161,9 @@
   "navLibrary": {
     "message": "Biblioteca e lista de desejos"
   },
+  "chl_301_1": {
+    "message": "Um novo link \"Mais da Solvaris\" no popup e nas configurações"
+  },
   "chl_3_0_4": {
     "message": "Visual novo para tudo: os cartões da loja, o popup e as configurações, em escuro, claro e alto contraste"
   },
