@@ -159,6 +159,6 @@ python tests/harness/server.py
 
 MIT License — ראה [LICENSE](LICENSE).
 
-נוצר על ידי Solvaris · [עוד משחקים, תוספים וכלים](https://solvaris-website.vercel.app/he/)
+נוצר על ידי Solvaris · [עוד משחקים, תוספים וכלים](https://solvaris-website.pages.dev/he/)
 
 </div>
