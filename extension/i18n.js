@@ -21,6 +21,8 @@ const PSEi18n = (() => {
 
   const SUPPORTED = ["en","he","ar","es","fr","de","it","pt_BR","nl","pl","tr","ru","ja","ko","zh_CN","zh_TW"];
   const RTL_LANGS = ["he","ar"];
+  const SITE_URL = "https://solvaris-website.vercel.app/projects/ps-store-enhancer/";
+  const SITE_URL_HE = "https://solvaris-website.vercel.app/he/projects/ps-store-enhancer/";
 
   /**
    * Initialize i18n. Must be called (and awaited) before using t().
@@ -121,6 +123,10 @@ const PSEi18n = (() => {
       const msg = getMessage(key);
       if (msg && msg !== key) el.setAttribute("aria-label", msg);
     });
+
+    // The locale only picks between these two fixed addresses; no text ever becomes a URL.
+    const site = getMessage("moreFromSolvarisUrl").includes("/he/") ? SITE_URL_HE : SITE_URL;
+    document.querySelectorAll("[data-solvaris-link]").forEach(el => { el.href = site; });
 
     // Set document direction
     applyDirection();

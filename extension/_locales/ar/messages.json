@@ -1175,5 +1175,11 @@
   },
   "reportProblemNotCopied": {
     "message": "فُتح نموذج البلاغ، لكن تعذّر النسخ. استخدم «نسخ» ضمن «التشخيص» ثم الصقه في النموذج."
+  },
+  "moreFromSolvaris": {
+    "message": "المزيد من Solvaris"
+  },
+  "moreFromSolvarisUrl": {
+    "message": "https://solvaris-website.vercel.app/projects/ps-store-enhancer/"
   }
 }

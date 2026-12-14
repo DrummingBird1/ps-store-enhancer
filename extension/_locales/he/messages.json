@@ -1175,5 +1175,11 @@
   },
   "reportProblemNotCopied": {
     "message": "טופס הדיווח נפתח, אבל ההעתקה נכשלה. לחץ על „העתק” תחת „אבחון” והדבק בטופס."
+  },
+  "moreFromSolvaris": {
+    "message": "עוד מ־Solvaris"
+  },
+  "moreFromSolvarisUrl": {
+    "message": "https://solvaris-website.vercel.app/he/projects/ps-store-enhancer/"
   }
 }
