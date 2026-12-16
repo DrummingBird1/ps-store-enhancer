@@ -263,6 +263,19 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     expect(r.games).toEqual([expect.objectContaining({ name: expect.stringMatching(/Grand Theft Auto/), region: "US", storeUrl: `https://store.playstation.com${PATH}` })]);
   });
 
+  test("buttons and scores the store removes while a card is still loading come back too", async () => {
+    let finish;
+    const page = loadPage("gta6-concept-en-us.html", PATH, { respond: {
+      FETCH_REVIEW_SCORES: () => REVIEW_FOUND,
+      FETCH_CROSS_PLATFORM: () => (finish ? { success: false } : new Promise((r) => { finish = r; }))
+    } });
+    await until(() => finish && page.doc.querySelector(".pse-mc-link") && blocksBack(page), "everything but the slow card");
+    storeRemoves(page, ".pse-injected:not(.pse-price-insight)"); // a card that arrives late puts itself back; the store draws its page again before the pass has ended
+    finish({ success: false });
+    await until(() => reinjections(page) === 1 && page.doc.querySelector(".pse-mc-link"), "blocks built again");
+    for (const sel of [".pse-wishlist-btn-wrap", ".pse-owned-btn-wrap", ".pse-mc-link"]) expect(page.doc.querySelectorAll(sel)).toHaveLength(1);
+  });
+
   test("when the store swaps the container for a new one, the blocks are built again in the new one", async () => {
     const page = loadPage("gta6-concept-en-us.html", PATH);
     await settled(page);

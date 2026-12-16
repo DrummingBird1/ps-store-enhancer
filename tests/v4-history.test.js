@@ -82,7 +82,7 @@ describe("history", () => {
 
   test("a write that fails half-way leaves nothing behind", async () => {
     idb.control.failPutAfter = 1;
-    await expect(db.record([row("IL|A", 20000, 1), row("IL|A", 20001, 2)])).rejects.toThrow("Quota");
+    await expect(db.record([row("IL|A", 20000, 1), row("IL|B", 20001, 2)])).rejects.toThrow("Quota");
     idb.control.failPutAfter = Infinity;
     expect(await db.rowsOf("IL|A")).toEqual([]);
   });

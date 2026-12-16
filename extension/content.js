@@ -345,6 +345,7 @@
   let reinjectsLeft = REINJECT_BUDGET;
   let reinjectUrl = "";
   let injectedWatcher = null;
+  let placed = []; // the buttons and scores of this pass: unlike a card, they do not put themselves back
 
   function stopWatchingInjected() {
     if (injectedWatcher) { injectedWatcher.stop(); injectedWatcher = null; }
@@ -360,7 +361,8 @@
       diagLog("store-removed-injected", { left: reinjectsLeft });
       setTimeout(() => reinjectPage(token), REINJECT_DELAY_MS);
     };
-    if (!blocks.length) { gone(); return; }
+    // The store may also have drawn its page again while the cards were loading
+    if (!blocks.length || placed.some((el) => !el.isConnected)) { gone(); return; }
     // Page-wide, but the callback only arms a timer; the check itself is `isConnected` on a handful of nodes.
     let timer = null;
     const mo = new MutationObserver(() => {
@@ -418,6 +420,7 @@
       if (!gameName) return;
       if (!again) psRecorded = isolate("recordPsPrice", () => recordPsPrice(gameName));
       const jobs = [];
+      placed = [];
       const anyCard = settings.cardOrder.some((key) => !settings.cardsHidden.includes(key) && CARD_DEFS[key] && CARD_DEFS[key].enabled());
       document.documentElement.classList.toggle("pse-plain", !anyCard);
       if (settings.enableMetacritic) jobs.push(isolate("reviewScores", () => injectReviewScores(gameName)));
@@ -612,8 +615,9 @@
         title: t("steamRatingTitle", String(p), steam.count.toLocaleString(uiLocale()))
       }));
     }
-    if (!badges.length) row.remove();
+    if (!badges.length) { row.remove(); return; }
     row.append(...badges);
+    placed.push(row);
   }
 
   /* ═══════════════════════════════════════════════
@@ -1089,6 +1093,7 @@
     btn.textContent = "…";
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
+    placed.push(wrap);
 
     if (PSEStore.OWNED_FROM_PAGE && (pageData() || {}).ownedTitles === "some") await ask("PAGE_SAYS_OWNED", { gameName });
     const resp = await ask("IS_GAME_OWNED", { gameName });
@@ -1123,6 +1128,7 @@
     btn.textContent = "…";
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
+    placed.push(wrap);
 
     const r = await ask("IS_IN_WISHLIST", { gameName, game: pageGame() });
     if (token !== pageToken) return;

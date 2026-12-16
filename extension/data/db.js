@@ -3,7 +3,9 @@
  *
  *  games   { id, conceptId, names: {locale: name}, englishName, titleKey, productIds: [], seen }
  *          id is "c:<conceptId>", or "n:<titleKey>" for a game whose store id is not known yet
- *  points  one row per series and day: { series, day, gameId, price, orig, pct, ends, plus, currency, source, uncertain }
+ *  series  { series, gameId, rows: [{ day, price, orig, pct, ends, plus, currency, source, uncertain }] }, one per price
+ *          series. A record per day was ten times slower to fill and to read. Outside this file a row also carries its
+ *          `series` and `gameId`.
  *  events  { gameId, type, at, … }  alerts that were sent
  *
  * A series is one thing that has a price: "IL|EP0700-…" (an edition in a country), "pc|<titleKey>" (the cheapest PC
@@ -33,11 +35,7 @@
       request.onupgradeneeded = () => {
         const db = request.result;
         if (!db.objectStoreNames.contains("games")) db.createObjectStore("games", { keyPath: "id" });
-        if (!db.objectStoreNames.contains("points")) {
-          const points = db.createObjectStore("points", { keyPath: ["series", "day"] });
-          points.createIndex("series", "series");
-          points.createIndex("gameId", "gameId");
-        }
+        if (!db.objectStoreNames.contains("series")) db.createObjectStore("series", { keyPath: "series" }).createIndex("gameId", "gameId");
         if (!db.objectStoreNames.contains("events")) {
           db.createObjectStore("events", { keyPath: "seq", autoIncrement: true }).createIndex("gameId", "gameId");
         }
@@ -95,11 +93,29 @@
     return pt;
   }
 
+  const rowsIn = (doc) => (doc ? doc.rows.map((row) => ({ ...row, series: doc.series, gameId: doc.gameId })) : []);
+
+  /** The document of one series with `rows` put into it; `merge(old, next)` decides a day both have. */
+  function withRows(doc, series, gameId, rows, merge) {
+    const byDay = new Map((doc ? doc.rows : []).map((row) => [row.day, row]));
+    for (const { series: _s, gameId: _g, ...row } of rows) byDay.set(row.day, merge(byDay.get(row.day), row));
+    return { series, gameId, rows: [...byDay.values()].sort((a, b) => a.day - b.day) };
+  }
+
+  function bySeries(rows) {
+    const out = new Map();
+    for (const row of rows) {
+      if (!out.has(row.series)) out.set(row.series, []);
+      out.get(row.series).push(row);
+    }
+    return out;
+  }
+
   /** @param {Array<{series:string, day:number, gameId:string, price:number, currency:string}>} rows */
   function record(rows) {
     if (!rows.length) return Promise.resolve(0);
-    return transaction(["points"], "readwrite", async ({ points }) => {
-      for (const row of rows) points.put(mergeDay(await wait(points.get([row.series, row.day])), row));
+    return transaction(["series"], "readwrite", async (s) => {
+      for (const [series, own] of bySeries(rows)) s.series.put(withRows(await wait(s.series.get(series)), series, own[0].gameId, own, mergeDay));
       return rows.length;
     });
   }
@@ -109,20 +125,21 @@
    * it twice changes nothing. Answers how many of the given rows are in the database afterwards.
    */
   function load({ games = [], points = [] }) {
-    return transaction(["games", "points"], "readwrite", async (s) => {
+    return transaction(["games", "series"], "readwrite", async (s) => {
       const haveGames = new Set(await wait(s.games.getAllKeys()));
       for (const g of games) if (!haveGames.has(g.id)) s.games.put(g);
-      const have = new Set((await wait(s.points.getAllKeys())).map((k) => k.join("\n")));
-      for (const row of points) if (!have.has(`${row.series}\n${row.day}`)) s.points.put(row);
-      const after = new Set((await wait(s.points.getAllKeys())).map((k) => k.join("\n")));
-      return points.filter((row) => after.has(`${row.series}\n${row.day}`)).length;
+      let there = 0;
+      for (const [series, own] of bySeries(points)) {
+        const doc = await wait(s.series.get(series));
+        s.series.put(withRows(doc, series, doc ? doc.gameId : own[0].gameId, own, (old, next) => old || next));
+        const days = new Set((await wait(s.series.get(series))).rows.map((row) => row.day));
+        there += own.filter((row) => days.has(row.day)).length;
+      }
+      return there;
     });
   }
 
-  async function rowsOf(series) {
-    const rows = await transaction(["points"], "readonly", ({ points }) => wait(points.index("series").getAll(series)));
-    return rows.sort((a, b) => a.day - b.day);
-  }
+  const rowsOf = async (series) => rowsIn(await transaction(["series"], "readonly", (s) => wait(s.series.get(series))));
 
   /* ───────────── games ───────────── */
 
@@ -152,13 +169,12 @@
    * series already has are kept as they are. Returns how many days moved.
    */
   function adoptSeries(from, to, gameId) {
-    return transaction(["points"], "readwrite", async ({ points }) => {
-      const rows = await wait(points.index("series").getAll(from));
-      for (const row of rows) {
-        if (!(await wait(points.get([to, row.day])))) points.put({ ...row, series: to, gameId });
-        points.delete([from, row.day]);
-      }
-      return rows.length;
+    return transaction(["series"], "readwrite", async (s) => {
+      const old = await wait(s.series.get(from));
+      if (!old) return 0;
+      s.series.put(withRows(await wait(s.series.get(to)), to, gameId, old.rows, (have, next) => have || next));
+      s.series.delete(from);
+      return old.rows.length;
     });
   }
 
@@ -168,9 +184,9 @@
     const over = games.length - max;
     if (over <= 0) return 0;
     const drop = games.filter((g) => !keep.has(g.id)).sort((a, b) => (a.seen || 0) - (b.seen || 0)).slice(0, over);
-    await transaction(["games", "points"], "readwrite", async (s) => {
+    await transaction(["games", "series"], "readwrite", async (s) => {
       for (const g of drop) {
-        for (const key of await wait(s.points.index("gameId").getAllKeys(g.id))) s.points.delete(key);
+        for (const key of await wait(s.series.index("gameId").getAllKeys(g.id))) s.series.delete(key);
         s.games.delete(g.id);
       }
     });
@@ -183,23 +199,21 @@
   const eventsOf = (gameId) => transaction(["events"], "readonly", ({ events }) => wait(events.index("gameId").getAll(gameId)));
 
   const exportAll = () =>
-    transaction(["games", "points"], "readonly", async ({ games, points }) => {
-      const g = wait(games.getAll());
-      const p = wait(points.getAll());
-      return { games: await g, points: await p };
+    transaction(["games", "series"], "readonly", async (s) => {
+      const games = wait(s.games.getAll());
+      const docs = wait(s.series.getAll());
+      return { games: await games, points: (await docs).flatMap(rowsIn) };
     });
 
-  const counts = () =>
-    transaction(["games", "points"], "readonly", async ({ games, points }) => {
-      const g = wait(games.count());
-      const p = wait(points.count());
-      return { games: await g, points: await p };
-    });
+  const counts = async () => {
+    const { games, points } = await exportAll();
+    return { games: games.length, points: points.length };
+  };
 
   const clear = () =>
-    transaction(["games", "points", "events"], "readwrite", (s) => {
+    transaction(["games", "series", "events"], "readwrite", (s) => {
       s.games.clear();
-      s.points.clear();
+      s.series.clear();
       s.events.clear();
     });
 
