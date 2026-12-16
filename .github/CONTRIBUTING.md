@@ -52,7 +52,7 @@ ps-store-enhancer/
 │                           .github/workflows/pages.yml, self-contained (own assets/ inside)
 ├── dist/                   Latest build output — git-ignored, made by scripts/build.py
 ├── archive/                Superseded assets kept for reference, not deleted
-├── scripts/                build.py (Chrome; Firefox target is experimental), check-apis.py, check-csp.py, generate-assets/
+├── scripts/                build.py (Chrome, Firefox and Edge packages), check-apis.py, check-csp.py, generate-assets/
 ├── tests/                  Jest suites + fixtures; harness/ = browser harness with mocked chrome.*
 ├── .github/
 │   ├── workflows/          CI (lint+tests on PR) + Release (build + publish on tag)
@@ -127,10 +127,8 @@ git push origin v2.6.0
 ```
 
 The workflow (`.github/workflows/release.yml`) builds the three `dist/ps-store-enhancer-vX.Y.Z-<target>.zip` packages from
-`extension/` (same logic as `scripts/build.py`, run it locally to preview) — the Chrome build, which
-Edge accepts unchanged (see `assets/EDGE-LISTING.md`). The Firefox target
-(`python scripts/build.py --target firefox`) is experimental and untested, so it is **not** part of
-releases. The workflow creates a GitHub
+`extension/` (same logic as `scripts/build.py`, run it locally to preview) — one
+for each store: Chrome, Firefox and Edge (see `assets/EDGE-LISTING.md`). The workflow creates a GitHub
 Release with:
 - **Title** using the current product name (`PS Store Enhancer vX.Y.Z`) — pulled from
   `extension/_locales/en/messages.json`'s `extName` key at build time, so it can't go stale on a

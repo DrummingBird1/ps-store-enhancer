@@ -5,6 +5,16 @@
  */
 const PSE_CHANGELOG = [
   {
+    version: "4.0.0",
+    keys: ["chl_4_0_1", "chl_4_0_2", "chl_4_0_3", "chl_4_0_4"],
+    highlights: [
+      "Price targets now follow the PlayStation Store price, in your store's currency",
+      "Buy now or wait: a clear answer with its reasons, from the prices your browser recorded",
+      "A full page for your wishlist, owned games and price history, and adding many games at once",
+      "Price history is no longer trimmed after 400 days, and games with the same name are kept apart"
+    ]
+  },
+  {
     version: "3.0.1",
     keys: ["chl_301_1"],
     highlights: [

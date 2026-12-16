@@ -8,7 +8,7 @@ assets**:
 |--------|-----------------------------------|----------|
 | `gen_promo.py` | `promo/promo-small-440x280.png`, `promo/promo-marquee-1400x560.png` | `assets/promo/small-tile-440x280.png` and `marquee-tile-1400x560.png`; the website's `assets/docs/assets/og-image.png` is a copy of the marquee tile |
 | `gen_badges.py` | `badges/vX-Y-Z.png`, one per version | `assets/badges/` |
-| `gen_icon.py` | `icons/icon-master-512.png`, `icon128.png`, `icon48.png`, `icon16.png` | `extension/icons/` (and `assets/icon.png`, `assets/store-icon-128.png`) |
+| `gen_icon.py` | `icons/icon-master-512.png`, `icon128.png`, `icon48.png`, `icon16.png` | `extension/icons/` (and `assets/icon.png`, `assets/store-icon-128.png`); `assets/edge-logo-300.png` is the master scaled to 300×300 |
 
 Run any of them from the **repo root**:
 
@@ -28,7 +28,7 @@ that's a separate copy). Move whatever you're replacing into `archive/` instead 
 
 ## The store screenshots are real captures, not generator output
 
-The four screenshots per language in `assets/screenshots/<lang>/` (and the website's copies of the
+The five screenshots per language in `assets/screenshots/<lang>/` (and the website's copies of the
 English set in `assets/docs/assets/screenshot-*.png`) are **real 1280×800 captures** of the extension
 running in Chrome on the real PlayStation Store, with sample data. The scripts below are **legacy
 mockup tools** from before that: they draw the old, pre-"Midnight Glass" look with `mockkit.py`
@@ -52,16 +52,14 @@ reordering; `rtl_visual()` needs `python-bidi`.)
    and set the extension language in Settings (one language per set). Do not connect a real PSN account.
 2. Put sample data in the extension's storage: a wishlist, a few owned games and a short PlayStation
    price history.
-3. Open, one by one, a store product page, the store's search box with a query typed in (live search),
-   the Settings page and the popup page. Capture each at 1.5× and scale to exactly 1280×800.
+3. Open, one by one, the pages listed in `assets/README.md`. Capture each at 1.5× and scale to exactly 1280×800.
 4. Hide the store header's signed-in account avatar/menu before capturing.
-5. Save them as `assets/screenshots/<lang>/1-product-page.png`, `2-live-search.png`,
-   `3-stats-dashboard.png` and `4-popup.png`, and copy the English four over the website's
-   `assets/docs/assets/screenshot-product.png`, `-search.png`, `-stats.png` and `-popup.png`.
+5. Save them under the names listed in `assets/README.md`, and copy the website's set over
+   `assets/docs/assets/screenshot-*.png`.
 6. For the promo tiles retake `assets/promo/src/card-en.png` (the Price Insight card on a store page)
    and `popup-en.png` (the popup) the same way, then run `gen_promo.py`.
 
-To add a screenshot language, take the four captures in that language (steps 1 to 5) into a new
+To add a screenshot language, take the five captures in that language (steps 1 to 5) into a new
 `assets/screenshots/<lang>/`.
 
 To add a new version's badge: add a row to `gen_badges.py`'s `VERSIONS` list (version, a short

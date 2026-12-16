@@ -35,7 +35,7 @@ in seconds; it does **not** replace layer 3.
 
 Visit a few product pages, e.g. https://store.playstation.com/en-us/concept/10000091.
 
-- [ ] **Review badges** next to the title: Metacritic (PC) and Steam %, both linking out; nothing is
+- [ ] **Review badges** in their own row under the buy button: Metacritic (PC) and Steam %, both linking out; nothing is
       shown (rather than a wrong score) when CheapShark has no rating
 - [ ] **Price Insight** card: *lowest PC price ever* with a date, *cheapest now*, an "at / near the
       all-time low" chip when applicable — and **no estimated/invented chart**. A sparkline only
@@ -70,14 +70,13 @@ Visit a few product pages, e.g. https://store.playstation.com/en-us/concept/1000
 
 ### Wishlist
 
-- [ ] Add a game → options show it with **price / % off** target, a note field, the PC price and the
-      PS Store price seen on the page
+- [ ] Add a game → the list page shows it with its target, note, PlayStation price and PC price
 - [ ] Sort and filter work; **Check prices now** updates prices; a target hit fires exactly one
       notification (clicking it opens the game's store page) and re-arms when the price rises
 - [ ] **Weekly digest** mode sends no instant notification, then one summary
 - [ ] **Copy share link** → opening it shows a read-only list; targets and notes are not in the link
 - [ ] Stats card: owned / wishlisted / value / deals ready; the toolbar badge counts ready deals
-- [ ] Export → Import round-trips (also a pre-rename backup: `"GameDeals+ for PS Store"`)
+- [ ] Export → Import round-trips, recorded prices included (also a pre-rename backup: `"GameDeals+ for PS Store"`)
 
 ### Search and filters
 
@@ -171,6 +170,26 @@ injected cards *look*, and they cannot load the extension itself, so look at the
 
 ---
 
+## 4.0 checks (Chrome, Firefox 140+ and Edge, with the built packages)
+
+- [ ] **PlayStation target**: on a game's page set each kind (amount in the store's currency, % off, lowest
+      recorded, any sale). When the price on the page meets it, one notification appears, and a reload does not
+      repeat it
+- [ ] **Targets from 3.x** are still there after an update, marked as PC targets; "Set a PlayStation target
+      instead" works
+- [ ] **Daily check** is off after an install and after an update until you press "Yes, once a day"; until then
+      the network log has no `store.playstation.com` request
+- [ ] **Buy now or wait**: with little history it says "Not enough data yet"; "Why?" lists only prices you can
+      find in the price graph
+- [ ] **List page**: sort, filter, select, remove and undo in the three tabs; paste ten store links; import a
+      CSV; everything works from the keyboard, in dark, light and high contrast, and right to left
+- [ ] **Compare with PC prices** off: no `cheapshark.com` request in the network log
+- [ ] **Keep me connected** off: after closing and reopening the browser PSN is disconnected; on: it is not
+- [ ] **Upgrade from the version in the store** with a real wishlist, owned games and prices: nothing is lost
+- [ ] The page does not move when the cards arrive
+
+---
+
 ## Regression checks (things that were once broken)
 
 - [ ] RTL cards for Hebrew/Arabic only (was hardcoded RTL for everyone in v2.1)
@@ -198,5 +217,5 @@ injected cards *look*, and they cannot load the extension itself, so look at the
 - [ ] Update `assets/STORE-LISTING.txt` if the description or feature list changed
 - [ ] Update `assets/REVIEWER-NOTES.md` if permissions changed (a new `optional_permissions` entry
       is documented there)
-- [ ] Submit to the Chrome Web Store (and Edge Add-ons — see `assets/EDGE-LISTING.md`)
+- [ ] Submit to the Chrome Web Store and Firefox Add-ons (and Edge Add-ons — see `assets/EDGE-LISTING.md`)
 - [ ] Move the shipped items to **✅ Shipped** on the Trello roadmap board

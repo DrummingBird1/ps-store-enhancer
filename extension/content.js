@@ -586,6 +586,12 @@
     return link;
   }
 
+  /** "▼ 20% vs 30 days ago"; the unchanged text has no percentage, only the days. */
+  function trendText({ direction, pct, spanDays }) {
+    if (direction === "flat") return t("insightTrendFlat", String(spanDays));
+    return t(direction === "down" ? "insightTrendDown" : "insightTrendUp", Math.abs(pct).toFixed(1), String(spanDays));
+  }
+
   async function injectReviewScores(gameName) {
     if (document.querySelector(".pse-scores")) return;
     const token = pageToken;
@@ -730,9 +736,7 @@
     }
     for (const n of notes) parts.push(`<p class="pse-card-note">${escapeHtml(n)}</p>`);
     if (stats.trend) {
-      const pct = Math.abs(stats.trend.pct).toFixed(1);
-      const key = stats.trend.direction === "down" ? "insightTrendDown" : stats.trend.direction === "up" ? "insightTrendUp" : "insightTrendFlat";
-      parts.push(`<div class="pse-trend pse-trend-${stats.trend.direction}">${escapeHtml(t(key, pct, String(stats.trend.spanDays)))}</div>`);
+      parts.push(`<div class="pse-trend pse-trend-${stats.trend.direction}">${escapeHtml(trendText(stats.trend))}</div>`);
     }
     if (points.length >= 4 && stats.spanDays >= 7) {
       // At most 60 dots: with up to 400 recorded days the dots would overlap. Keep the first, the last and the lowest.
@@ -795,9 +799,7 @@
         </div>${chips ? `<div class="pse-chip-row">${chips}</div>` : ""}`);
       }
       if (d.trend) {
-        const pct = Math.abs(d.trend.pct).toFixed(1);
-        const key = d.trend.direction === "down" ? "insightTrendDown" : d.trend.direction === "up" ? "insightTrendUp" : "insightTrendFlat";
-        parts.push(`<div class="pse-trend pse-trend-${d.trend.direction}">${escapeHtml(t(key, pct, String(d.trend.spanDays)))}</div>`);
+        parts.push(`<div class="pse-trend pse-trend-${d.trend.direction}">${escapeHtml(trendText(d.trend))}</div>`);
       }
       const pts = d.points || [];
       if (pts.length >= 4 && pts[pts.length - 1][0] - pts[0][0] >= 7) {
@@ -849,7 +851,7 @@
 
     const pathD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
     const areaD = pathD + ` L ${coords[coords.length - 1].x.toFixed(1)} ${H} L ${coords[0].x.toFixed(1)} ${H} Z`;
-    const lowest = coords.reduce((m, c) => (c.price < m.price ? c : m), coords[0]);
+    const lowest = coords.reduce((m, c) => (c.price <= m.price ? c : m), coords[0]);
     const labels = [points[0], points[Math.floor(points.length / 2)], points[points.length - 1]];
     const lCoords = [coords[0], coords[Math.floor(coords.length / 2)], coords[coords.length - 1]];
 

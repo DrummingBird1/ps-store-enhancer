@@ -1,6 +1,6 @@
 # Assets
 
-Everything used for the Chrome Web Store listing and social/community posts. The four screenshots per
+Everything used for the Chrome Web Store listing and social/community posts. The five screenshots per
 language (and the website's copies) are real captures of the extension running in Chrome on the real
 PlayStation Store (taken from the "Midnight Glass" build, scaled to 1280×800; the wishlist and the price
 history in them are sample data). The promo tiles are composed by `scripts/generate-assets/gen_promo.py` around
@@ -13,6 +13,7 @@ two more real captures kept in `promo/src/`; the icon and the version badges are
 icon.png, store-icon-128.png    Logo (128×128) — identical files, two names for two purposes:
                                  icon.png is referenced from the READMEs, store-icon-128.png is
                                  what the Chrome Web Store dashboard's "Store icon" field expects
+edge-logo-300.png               The same logo at 300×300, the size Edge Add-ons asks for
 badges/                         One small graphic per released version — version number + a
                                  category label (RENAMED/SECURITY/MAJOR/…) + a color, used in
                                  CHANGELOG.md and the GitHub Release body
@@ -33,16 +34,15 @@ store-listing/                  The detailed description in all 16 languages, on
 REVIEWER-NOTES.md               Notes for the Chrome Web Store review team
 ```
 
-Each screenshot language folder has the same four shots, same order:
+Each screenshot language folder has the same five shots, same order:
 
-1. `1-product-page.png` (1280×800) — a product page with the review-score badges next to the title and the Price
-   Insight card below the buy box (lowest price seen, the sale and its countdown, the store's 30-day low, the gap
-   to the cheapest PC price, the price chart)
-2. `2-live-search.png` (1280×800) — the live search-suggestions dropdown
-3. `3-stats-dashboard.png` (1280×800) — the Library & Wishlist stats card in settings
-4. `4-popup.png` (1280×800) — the toolbar popup on the extension's own backdrop
+1. `1-buy-or-wait.png` — a product page with the "buy now or wait" answer and its "Why?" open
+2. `2-price-target.png` — setting a target on the PlayStation price, in the store's currency
+3. `3-full-list.png` — the full list page with the wishlist
+4. `4-search-badges.png` — a store search page with the badges on the games
+5. `5-pc-comparison.png` — the PC price comparison on a product page
 
-Chrome Web Store accepts 1280×800 or 640×400 for screenshots; all eight here are 1280×800.
+Chrome Web Store accepts 1280×800 or 640×400 for screenshots; all ten here are 1280×800.
 
 To retake them: load `extension/` unpacked in Chrome (the `chrome-devtools` tooling can do it), set the
 language in Settings, sample data in storage (a wishlist, a few owned games and a short PlayStation price
@@ -73,5 +73,5 @@ outdated drawings. Retake the screenshots as described above.
 
 ## Adding more screenshot languages
 
-Take the four captures in the new language the way "To retake them" describes (set the language in
-Settings first), and save them in a new `screenshots/<lang>/` folder using the same four filenames.
+Take the five captures in the new language the way "To retake them" describes (set the language in
+Settings first), and save them in a new `screenshots/<lang>/` folder using the same five filenames.

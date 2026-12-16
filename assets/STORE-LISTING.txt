@@ -1,7 +1,7 @@
 CHROME WEB STORE LISTING — COPY-PASTE GUIDE
 ==============================================
 
-Updated for v3.0.0. The detailed description exists in 16 languages: one plain-text file per
+Updated for v4.0.0. The detailed description exists in 16 languages: one plain-text file per
 language in assets/store-listing/ (named like the folders in extension/_locales), each meant to be
 pasted as is. The English text below is identical to assets/store-listing/en.txt.
 
@@ -9,7 +9,7 @@ EXTENSION NAME:
 PS Store Enhancer
 
 SHORT DESCRIPTION (132 chars max):
-Lowest-ever prices, cross-platform comparison, review scores, trophies & smart filters for the PlayStation Store. Optional PSN sync.
+Price targets on the PlayStation Store price, your own price history, buy-or-wait advice, PC comparison, scores and filters.
 (Name and short description in every other language: "extName" / "extDesc" in
 extension/_locales/<lang>/messages.json — the store reads them from the extension.)
 
@@ -20,11 +20,12 @@ Shopping
 DETAILED DESCRIPTION:
 ──────────────────────────────────────
 
-PS Store Enhancer (formerly GameDeals+) adds real price insight, review scores and smart filters to the PlayStation™ Store, so you can decide what to buy based on facts. Every core feature works out of the box — no sign-in, no account.
+PS Store Enhancer (formerly GameDeals+) tells you when a game reaches your price on the PlayStation™ Store: set a target in your store's currency, see the prices your browser has recorded, and compare with PC. Every core feature works out of the box — no sign-in, no account.
 
 🔍 PRICE INTELLIGENCE
 • Real lowest-ever PC price (with its date), today's cheapest price and a “near the all-time low” flag — real data only, no estimated charts
 • A PC and PlayStation price trend (lowest price you've seen, sale details) drawn from the prices your own browser recorded
+• Buy now or wait: one short answer, with a “Why?” that lists the recorded prices and sales behind it — and “Not enough data yet” when that is the truth
 • Cross-platform comparison for the exact game (never a DLC, map or sequel): Steam, Epic Games Store, GOG, Humble Store and more — powered by CheapShark and converted to your currency
 • Edition transparency: a price from a different edition or bundle (Deluxe, Ultimate, GOTY…) is clearly flagged, never blended in silently
 • Hints about when the big sales usually start
@@ -32,7 +33,7 @@ PS Store Enhancer (formerly GameDeals+) adds real price insight, review scores a
 • One-click link to PSPrices for the full PlayStation price history
 
 📊 REVIEW SCORES
-• Metacritic (PC) and Steam user-rating badges next to the game title (via CheapShark)
+• Metacritic (PC) and Steam user-rating badges on the game's page (via CheapShark)
 • Color-coded green, yellow or red — shown only when a real score exists
 • Click a badge to open the full reviews
 
@@ -52,13 +53,13 @@ PS Store Enhancer (formerly GameDeals+) adds real price insight, review scores a
 
 ⭐ WISHLIST WITH PRICE ALERTS
 • Add a game with one click on its product page
-• Set a price or “% off” target, add notes, sort and filter
-• Get a desktop notification — or one weekly digest — when the cheapest PC price reaches your target
+• Set a target on the PlayStation price: an amount, a “% off”, the lowest price recorded, or any sale. PC price targets work too. Add notes, sort and filter
+• Get a desktop notification — or one weekly digest — when a price your browser reads reaches your target
 • Records the PS Store price you see on each game's page, and keeps its history on your device
 • Share your list as a read-only link: the list lives inside the link, nothing is uploaded
-• Daily background checks, no constant polling
+• Optional daily check: up to 20 PlayStation Store pages from your wishlist a day, while the browser is open. Off until you say yes
 • Toolbar badge counts the wishlist deals at or below your target
-• Library & Wishlist dashboard: games owned, wishlist size, total value, deals ready to buy — all computed from data on your device
+• A full page for your wishlist, owned games and price history; paste store links or names, or choose a CSV or JSON file, to add many games at once
 
 💱 CURRENCY CONVERSION
 • Cross-platform prices convert from USD to your local currency automatically
@@ -70,7 +71,7 @@ PS Store Enhancer (formerly GameDeals+) adds real price insight, review scores a
 • Collapse, reorder or hide the product-page cards; share a deal as an image
 • Right-click any text on the PS Store and choose “Find on PS Store Enhancer price compare” for an instant CheapShark lookup
 • Detects your PS Store region from the URL on first visit
-• Back up and restore your owned-games list and wishlist as JSON
+• Back up and restore your wishlist, owned games, settings and recorded prices as one file
 
 ♿ ACCESSIBILITY
 • Respects your reduced-motion setting
@@ -82,7 +83,7 @@ PS Store Enhancer (formerly GameDeals+) adds real price insight, review scores a
 • Click Connect and paste your NPSSO token (step-by-step guide inside the extension), or let the extension detect it if you are signed in to PlayStation in this browser
 • Games from your PSN played-games list count as owned: they are hidden from search results and re-synced every 2 hours
 • Chrome may ask for one optional permission, only when you click Connect — it is used solely to read Sony's sign-in redirect
-• Your own Sony cookie is restored afterwards and the token stays on your device
+• Your own Sony cookie is restored afterwards. The connection ends when the browser closes, unless you choose to keep it. It is unofficial, and Sony's terms may not allow it
 • Disconnect anytime; your manual entries are kept
 
 ⚡ PERFORMANCE
@@ -96,8 +97,8 @@ Built-in language selector — override your browser language in Settings.
 
 🔒 PRIVACY FIRST
 • All your data stays on your device
-• No analytics, no tracking, no data sharing
-• No servers of our own: the extension only sends requests to CheapShark (prices, scores), Frankfurter (exchange rates), the PlayStation Store itself (the saved page of each wishlisted game, once a day) and — only if you connect — Sony. Your browser also loads pictures from the servers that host them: the small thumbnails in live search (mostly Steam's image server) and your PSN avatar in Settings
+• No analytics, no tracking, no ads, nothing sold
+• No servers of our own. To find PC prices and scores, the name of each game you open and the text you type in the store's search box are sent to CheapShark; one switch turns that off. Other requests go to Frankfurter (exchange rates), the PlayStation Store itself (the saved page of each wishlisted game, once a day, only if you agreed) and — only if you connect — Sony. Your browser also loads the thumbnails in live search (mostly from Steam's image server) and your PSN avatar
 • “Erase all my data” button in the popup and in Settings
 • A local diagnostics log and network log (host and path only) that never record tokens or passwords
 • Open source (MIT) on GitHub; full privacy policy available
@@ -111,22 +112,22 @@ This extension is not affiliated with, endorsed by, or connected to Sony Interac
 PRIVACY PRACTICES JUSTIFICATIONS:
 ──────────────────────────────────────
 
-alarms: Periodic PSN library sync (every 2 hours), expired cache cleanup (every 6 hours), and daily wishlist price-drop checks. No data sent externally.
+alarms: Periodic PSN library sync (every 2 hours, only when connected), expired cache cleanup (every 6 hours), the weekly digest, and a daily wishlist check: CheapShark prices for games with a PC target, and, only after the user agrees, up to 20 saved PlayStation Store pages a day.
 
-cookies: Detects existing PSN session cookie (npsso) for optional PlayStation Network authentication. This is the standard authentication method used by Sony's official PlayStation App since their public OAuth flow requires the NPSSO token. Only PlayStation/Sony domain cookies are accessed.
+cookies: Only for the optional PlayStation Network connection, and only after the user presses a connect button. One cookie (npsso, Sony's sign-in cookie) is read, set for the moment of the sign-in request, and then put back as it was. No other cookie is read or changed.
 
-notifications: Sends a desktop notification when a wishlisted game's cross-platform price drops below the user's target price. Notifications are local — no server, no push API.
+notifications: Sends a desktop notification when a price the browser reads reaches the target the user set for a wishlisted game (the PlayStation Store price, or the PC price if the user chose that). Notifications are local — no server, no push API.
 
 contextMenus: Adds a right-click "Find on PS Store Enhancer" entry on store.playstation.com so users can search highlighted text on CheapShark.
 
-storage: Saves user preferences, cached API responses, owned-games list, wishlist, locally recorded prices (the latest 400 days per game), a small diagnostics log and a network log (host and path only) on the device.
+storage: Saves user preferences, cached API responses, owned-games list, wishlist, a small diagnostics log and a network log (host and path only) on the device. Recorded prices are kept in the extension's own IndexedDB database on the device.
 
 webRequest (OPTIONAL permission, requested at runtime when a user clicks Connect for PSN): Used only to observe Sony's single sign-in redirect (restricted to ca.account.sony.com) and read the authorization code, because Chrome hides that redirect from extensions. Never requested at install; nothing else uses it.
 
 declarativeNetRequestWithHostAccess: Used for one rule that removes the extension's Origin header from its own sign-in request to Sony's token address (https://ca.account.sony.com/api/authz/v3/oauth/token), which Sony rejects with 403 otherwise. It blocks, redirects or modifies nothing else and applies to no other site or request.
 
 Host permissions:
-- store.playstation.com — content script injection; once a day the service worker also reads the saved page (no cookies) of each wishlisted game to record its price
+- store.playstation.com — content script injection; reading the page of a game the user adds by link; and, only if the user agreed, a daily read of the saved page (no cookies) of each wishlisted game, at most 20 a day
 - ca.account.sony.com, m.np.playstation.com — optional PSN authentication & library sync
 - cheapshark.com — cross-platform prices, all-time low, Metacritic and Steam ratings
 - api.frankfurter.dev — daily currency exchange rates for display
@@ -134,4 +135,4 @@ Host permissions:
 
 Remote code: This extension does not use any remotely hosted code.
 
-Single purpose: Enhances the PlayStation Store website with real price insight, cross-platform comparison, review scores, trophy information, and search filters to help users make informed purchasing decisions.
+Single purpose: Enhances the PlayStation Store website with price targets, real price insight, cross-platform comparison, review scores, trophy information, and search filters to help users make informed purchasing decisions.

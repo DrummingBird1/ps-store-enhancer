@@ -402,7 +402,7 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
       last: { day, price: 95.2, orig: 119, pct: 20, ends, plus: null },
       trend: { direction: "down", pct: -20, spanDays: 30, from: 119, to: 95.2 }
     };
-    return loadPage("valheim-product-en-il.html", PATH, { now: NOW, ...opts, respond: { PS_PRICE_HISTORY: () => ({ ok: true, points, stats }) } });
+    return loadPage("valheim-product-en-il.html", PATH, { now: NOW, ...opts, respond: { PS_PRICE_HISTORY: () => ({ ok: true, points, stats }), ...opts.respond } });
   }
   const insightText = async (page) => {
     await until(() => page.doc.querySelector(".pse-price-insight.pse-card"), "price insight card");
@@ -421,6 +421,16 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
     expect(text).toContain("₪95.20"); // formatted in the store's own currency (Intl), not converted to USD
     expect(page.of("PS_PRICE_HISTORY")[0].currency).toBe("ILS");
     expect(page.of("GET_RATES").some((m) => m.target === "ILS")).toBe(true); // used for the PS-vs-PC gap
+  });
+
+  test("an unchanged price says how many days ago, not the percentage", async () => {
+    const day = localDayOf(NOW);
+    const stats = {
+      count: 2, enough: true, firstDay: day - 30, spanDays: 30, atLow: true, low: { price: 119, day }, last: { day, price: 119, orig: null, pct: null, ends: null, plus: null },
+      trend: { direction: "flat", pct: 0, spanDays: 30, from: 119, to: 119 }
+    };
+    const text = await insightText(saleEndingIn(14, { respond: { PS_PRICE_HISTORY: () => ({ ok: true, points: [[day - 30, 119], [day, 119]], stats }) } }));
+    expect(text).toMatch(/insightTrendFlat:\s*30(?!\d)/);
   });
 
   test.each([

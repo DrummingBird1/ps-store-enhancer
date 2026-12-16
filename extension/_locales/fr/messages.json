@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Prix planchers, comparaison multiplateforme, notes, trophées et filtres pour le PlayStation Store. Synchro PSN facultative."
+    "message": "Objectifs sur le prix du PlayStation Store, votre historique des prix, conseil d'achat, comparaison PC, notes et filtres."
   },
   "psnAccount": {
     "message": "Compte PSN"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Liens dont le nom du jeu n'a pas pu être lu : $1. Au plus 20 liens sans nom sont lus à la fois."
+  },
+  "chl_4_0_1": {
+    "message": "Les objectifs de prix suivent désormais le prix du PlayStation Store, dans la devise de votre boutique"
+  },
+  "chl_4_0_2": {
+    "message": "Acheter maintenant ou attendre : une réponse claire et ses raisons, d'après les prix relevés par votre navigateur"
+  },
+  "chl_4_0_3": {
+    "message": "Une page complète pour votre liste de souhaits, vos jeux et l'historique des prix, et l'ajout de plusieurs jeux à la fois"
+  },
+  "chl_4_0_4": {
+    "message": "L'historique des prix n'est plus coupé après 400 jours, et les jeux de même nom restent séparés"
   }
 }

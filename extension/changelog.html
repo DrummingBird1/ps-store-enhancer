@@ -50,7 +50,37 @@ body.theme-light .release{box-shadow:0 10px 34px rgba(30,50,110,.10)}
   <p class="subtitle">PS Store Enhancer (formerly GameDeals+, then PS Store Insight) — what's changed in each version</p>
 
   <div class="release">
-    <h2>What's new <span class="ver">v3.0.1</span></h2>
+    <h2>What's new <span class="ver">v4.0.0</span></h2>
+    <p class="date">2026 · "Bullseye"</p>
+    <p>Price targets now follow the price on the PlayStation Store, in your store's own currency.</p>
+    <h3>Changed</h3>
+    <ul>
+      <li>A target can be an amount, a "% off", the lowest price recorded here, or any sale. Targets you set before stay, marked as PC targets; one click turns a game over to a PlayStation target.</li>
+      <li>Every price your browser reads is checked against your targets, with one alert per sale.</li>
+      <li>The daily check of wishlist pages is off until you say yes; you are asked once, when you set a PlayStation target. Then it reads up to 20 store pages a day, without cookies.</li>
+      <li>PC prices are looked up in the background only for games with a PC target.</li>
+      <li>The PlayStation connection ends when the browser closes, unless you turn on "Keep me connected after the browser closes".</li>
+      <li>The review scores have their own row under the buy button, and the page no longer moves when the cards arrive.</li>
+    </ul>
+    <h3>Added</h3>
+    <ul>
+      <li>Buy now or wait: one short answer on the game's page, with a "Why?" that lists the recorded prices and sales behind it. It says "Not enough data yet" when that is the case.</li>
+      <li>A full page for your wishlist, owned games and price history, with sorting, filters, totals and a price graph.</li>
+      <li>Add many games at once: paste store links or names, choose a CSV or JSON file, or use the store page that is open.</li>
+      <li>A price history for every edition, and one small badge per game in the store's lists.</li>
+      <li>First-run choices, and a "Compare with PC prices" switch: when it is off, nothing is sent to CheapShark.</li>
+    </ul>
+    <h3>Fixed</h3>
+    <ul>
+      <li>The price history is no longer trimmed after 400 days, and games with the same name, editions and countries are kept apart.</li>
+      <li>Prices are read in the currency of the store's country, and the filters know the labels of every store language.</li>
+      <li>Buttons that the store removed while the page was loading come back.</li>
+      <li>The update banner's link opens this page, and an update no longer opens a tab.</li>
+    </ul>
+  </div>
+
+  <div class="release">
+    <h2>Earlier <span class="ver">v3.0.1</span></h2>
     <p class="date">2026 · "More from Solvaris"</p>
     <ul>
       <li>A "More from Solvaris" link at the bottom of the popup and in the support section of Settings. A plain link: no new permissions.</li>

@@ -1,8 +1,9 @@
-PS Store Enhancer (antes GameDeals+) añade a PlayStation™ Store información de precios real, valoraciones y filtros inteligentes para que decidas qué comprar con datos, no con suposiciones. Todas las funciones básicas funcionan desde el primer momento: sin iniciar sesión y sin cuenta.
+PS Store Enhancer (antes GameDeals+) te avisa cuando un juego llega a tu precio en PlayStation™ Store: fija un objetivo en la moneda de tu tienda, mira los precios que ha registrado tu navegador y compara con PC. Todas las funciones principales funcionan desde el primer momento — sin iniciar sesión, sin cuenta.
 
 🔍 INTELIGENCIA DE PRECIOS
 • Mínimo histórico real en PC (con su fecha), el precio más bajo de hoy y un aviso de «cerca del mínimo histórico»: solo datos reales, sin gráficos estimados
 • Una tendencia de precios de PC y PlayStation (el precio más bajo que has visto y detalles de las ofertas) dibujada con los precios que registró tu propio navegador
+• Comprar ahora o esperar: una respuesta corta, con un “¿Por qué?” que muestra los precios y ofertas registrados — y “Aún no hay datos suficientes” cuando esa es la verdad
 • Comparación multiplataforma del juego exacto (nunca un DLC, un mapa o una secuela): Steam, Epic Games Store, GOG, Humble Store y más, con datos de CheapShark y convertidos a tu moneda
 • Transparencia de ediciones: un precio de otra edición o paquete (Deluxe, Ultimate, GOTY…) se marca claramente y nunca se mezcla en silencio
 • Pistas sobre cuándo suelen empezar las grandes rebajas
@@ -10,7 +11,7 @@ PS Store Enhancer (antes GameDeals+) añade a PlayStation™ Store información 
 • Enlace con un clic a PSPrices para ver el historial completo de precios de PlayStation
 
 📊 VALORACIONES
-• Insignias de Metacritic (PC) y de valoración de usuarios de Steam junto al título del juego (vía CheapShark)
+• Insignias de Metacritic (PC) y de valoración de usuarios de Steam en la página del juego (a través de CheapShark)
 • Códigos de color verde, amarillo o rojo: solo aparecen si existe una puntuación real
 • Haz clic en una insignia para abrir las reseñas completas
 
@@ -30,13 +31,13 @@ PS Store Enhancer (antes GameDeals+) añade a PlayStation™ Store información 
 
 ⭐ LISTA DE DESEOS CON ALERTAS DE PRECIO
 • Añade un juego con un clic desde su página de producto
-• Fija un precio objetivo o un «% de descuento», añade notas, ordena y filtra
-• Recibe una notificación de escritorio —o un único resumen semanal— cuando el precio más bajo en PC alcance tu objetivo
+• Fija un objetivo sobre el precio de PlayStation: un importe, un “% de descuento”, el precio más bajo registrado o cualquier oferta. También funcionan los objetivos de precio en PC. Añade notas, ordena y filtra
+• Recibe una notificación de escritorio — o un resumen semanal — cuando un precio que lee tu navegador llega a tu objetivo
 • Registra el precio de PS Store que ves en la página de cada juego y conserva su historial en tu dispositivo
 • Comparte tu lista como enlace de solo lectura: la lista va dentro del enlace y no se sube nada
-• Comprobaciones diarias en segundo plano, sin consultas constantes
+• Comprobación diaria opcional: hasta 20 páginas de PlayStation Store de tu lista de deseos al día, con el navegador abierto. Desactivada hasta que aceptes
 • La insignia de la barra de herramientas cuenta las ofertas de tu lista que han llegado a tu objetivo o lo han mejorado
-• Panel de biblioteca y lista de deseos: juegos que tienes, tamaño de la lista, valor total y ofertas listas para comprar, todo calculado con datos de tu dispositivo
+• Una página completa para tu lista de deseos, tus juegos y el historial de precios; pega enlaces o nombres, o elige un archivo CSV o JSON, para añadir muchos juegos a la vez
 
 💱 CONVERSIÓN DE MONEDA
 • Los precios entre plataformas se convierten automáticamente de USD a tu moneda local
@@ -48,7 +49,7 @@ PS Store Enhancer (antes GameDeals+) añade a PlayStation™ Store información 
 • Contrae, reordena u oculta las tarjetas de la página de producto; comparte una oferta como imagen
 • Clic derecho sobre cualquier texto en PS Store y elige «Buscar en PS Store Enhancer comparador de precios» para una búsqueda instantánea en CheapShark
 • Detecta tu región de PS Store por la URL en la primera visita
-• Copia de seguridad y restauración de tu lista de juegos y tu lista de deseos en JSON
+• Copia de seguridad y restauración de la lista de deseos, tus juegos, los ajustes y los precios registrados en un solo archivo
 
 ♿ ACCESIBILIDAD
 • Respeta tu ajuste de «reducir movimiento»
@@ -60,7 +61,7 @@ PS Store Enhancer (antes GameDeals+) añade a PlayStation™ Store información 
 • Haz clic en «Conectar» y pega tu token NPSSO (guía paso a paso dentro de la extensión), o deja que la extensión lo detecte si has iniciado sesión en PlayStation en este navegador
 • Los juegos de tu lista de «juegos jugados» de PSN cuentan como tuyos: se ocultan en los resultados de búsqueda y se resincronizan cada 2 horas
 • Chrome puede pedirte un permiso opcional, solo cuando haces clic en «Conectar»: se usa únicamente para leer la redirección de Sony durante el inicio de sesión
-• Después se restaura tu propia cookie de Sony y el token se queda en tu dispositivo
+• Tu propia cookie de Sony se restaura después. La conexión termina al cerrar el navegador, salvo que elijas conservarla. No es oficial, y puede que las condiciones de Sony no la permitan
 • Desconecta cuando quieras; tus entradas manuales se conservan
 
 ⚡ RENDIMIENTO
@@ -74,8 +75,8 @@ Selector de idioma integrado: cambia el idioma del navegador desde Ajustes.
 
 🔒 PRIVACIDAD ANTE TODO
 • Todos tus datos se quedan en tu dispositivo
-• Sin analíticas, sin seguimiento, sin compartir datos
-• Sin servidores propios: la extensión solo envía peticiones a CheapShark (precios y valoraciones), Frankfurter (tipos de cambio), la propia PlayStation Store (la página guardada de cada juego de tu lista de deseos, una vez al día) y, solo si te conectas, a Sony. Tu navegador también carga imágenes de los servidores que las alojan: las miniaturas de la búsqueda en vivo (sobre todo del servidor de imágenes de Steam) y tu avatar de PSN en Ajustes
+• Sin analíticas, sin rastreo, sin anuncios, no se vende nada
+• Sin servidores propios. Para encontrar precios de PC y notas, se envían a CheapShark el nombre de cada juego que abres y el texto que escribes en el buscador de la tienda; un interruptor lo desactiva. Las demás solicitudes van a Frankfurter (tipos de cambio), a la propia PlayStation Store (la página guardada de cada juego de la lista de deseos, una vez al día, solo si aceptaste) y — solo si te conectas — a Sony. Tu navegador también carga las miniaturas de la búsqueda en vivo (casi siempre del servidor de imágenes de Steam) y tu avatar de PSN
 • Botón «Borrar todos mis datos» en la ventana emergente y en Ajustes
 • Registros de diagnóstico y de red locales (solo host y ruta) que nunca guardan tokens ni contraseñas
 • Código abierto (MIT) en GitHub; política de privacidad completa disponible

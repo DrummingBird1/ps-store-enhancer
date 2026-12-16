@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Tiefstpreise, Plattformvergleich, Bewertungen, Trophäen & smarte Filter für den PlayStation Store. Optionale PSN-Synchronisierung."
+    "message": "Preisziele auf den PlayStation-Store-Preis, eigener Preisverlauf, Kaufen-oder-warten-Rat, PC-Vergleich, Wertungen und Filter."
   },
   "psnAccount": {
     "message": "PSN-Konto"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Links, deren Spielname nicht gelesen werden konnte: $1. Pro Durchgang werden höchstens 20 Links ohne Namen gelesen."
+  },
+  "chl_4_0_1": {
+    "message": "Preisziele richten sich jetzt nach dem Preis im PlayStation Store, in der Währung deines Stores"
+  },
+  "chl_4_0_2": {
+    "message": "Jetzt kaufen oder warten: eine klare Antwort mit Gründen, aus den Preisen, die dein Browser aufgezeichnet hat"
+  },
+  "chl_4_0_3": {
+    "message": "Eine eigene Seite für Wunschliste, Besitz und Preisverlauf, und viele Spiele auf einmal hinzufügen"
+  },
+  "chl_4_0_4": {
+    "message": "Der Preisverlauf wird nicht mehr nach 400 Tagen gekürzt, und Spiele mit gleichem Namen bleiben getrennt"
   }
 }

@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "為 PlayStation Store 提供歷史最低價、跨平台比價、評分、獎盃與智慧篩選。可選用 PSN 同步。"
+    "message": "為 PlayStation Store 價格設定目標，查看自己的價格歷史，取得購買或等待建議，並提供 PC 比價、評分與篩選。"
   },
   "psnAccount": {
     "message": "PSN 帳號"
@@ -449,7 +449,7 @@
     "message": "備份與還原"
   },
   "exportImportDesc": {
-    "message": "檔案包含你的設定、願望清單、已擁有的遊戲和記錄的價格，絕不包含 PlayStation 登入資訊。"
+    "message": "檔案包含您的設定、願望清單、已擁有的遊戲和記錄的價格，絕不包含 PlayStation 登入資訊。"
   },
   "exportBtn": {
     "message": "匯出 JSON"
@@ -1100,7 +1100,7 @@
     "message": "網路記錄"
   },
   "netLogDesc": {
-    "message": "擴充功能發出的每個請求，只儲存在此裝置上：主機、路徑、狀態與時間。絕不儲存查詢參數、標頭或任何資料。擴充功能只會連線至：$HOSTS$。瀏覽器自行載入的圖片（搜尋縮圖、你的 PSN 頭像）不會列出。",
+    "message": "擴充功能發出的每個請求，只儲存在此裝置上：主機、路徑、狀態與時間。絕不儲存查詢參數、標頭或任何資料。擴充功能只會連線至：$HOSTS$。瀏覽器自行載入的圖片（搜尋縮圖、您的 PSN 頭像）不會列出。",
     "placeholders": {
       "hosts": {
         "content": "$1"
@@ -1216,13 +1216,13 @@
     "message": "含 Plus 價格"
   },
   "targetAlreadyMet": {
-    "message": "已達到：現在 $1。若繼續降價會通知你。"
+    "message": "已達到：現在 $1。若繼續降價會通知您。"
   },
   "dailyAskTitle": {
     "message": "每天檢查一次願望清單中的頁面？"
   },
   "dailyAskBody": {
-    "message": "瀏覽器開啟時，擴充功能每天最多讀取願望清單中的 20 個 PlayStation Store 頁面，不使用你的 Cookie 或帳號。否則，只有在你瀏覽時看到價格才會通知。可在設定中變更。"
+    "message": "瀏覽器開啟時，擴充功能每天最多讀取願望清單中的 20 個 PlayStation Store 頁面，不使用您的 Cookie 或帳號。否則，只有在您瀏覽時看到價格才會通知。可在設定中變更。"
   },
   "dailyAskYes": {
     "message": "好，每天一次"
@@ -1237,7 +1237,7 @@
     "message": "已達到目標價格"
   },
   "alertPrice": {
-    "message": "$1 在 PlayStation Store 現售 $2。你的目標：$3。"
+    "message": "$1 在 PlayStation Store 現售 $2。您的目標：$3。"
   },
   "alertLow": {
     "message": "$1 在 PlayStation Store 現售 $2，是這裡記錄的最低價。"
@@ -1258,10 +1258,10 @@
     "message": "上次檢查時無法讀取商店頁面"
   },
   "alertPcPrice": {
-    "message": "$1 的 PC 價格現為 $2。你的目標：$3。"
+    "message": "$1 的 PC 價格現為 $2。您的目標：$3。"
   },
   "verdictTarget": {
-    "message": "已達到你的目標"
+    "message": "已達到您的目標"
   },
   "verdictLow": {
     "message": "這裡記錄的最低價"
@@ -1360,7 +1360,7 @@
     "message": "顯示價格圖表"
   },
   "dashPcTarget": {
-    "message": "你之前設定的目標針對 PC 價格。"
+    "message": "您之前設定的目標針對 PC 價格。"
   },
   "dashMakePs": {
     "message": "改為設定 PlayStation 目標"
@@ -1411,13 +1411,13 @@
     "message": "三項快速設定"
   },
   "setupRegion": {
-    "message": "依你開啟的商店頁面決定。如有錯誤可在此變更。"
+    "message": "依您開啟的商店頁面決定。如有錯誤可在此變更。"
   },
   "setupPrivacyTitle": {
     "message": "哪些資訊會離開此裝置"
   },
   "setupPrivacyBody": {
-    "message": "你開啟的每款遊戲的名稱，以及你在商店搜尋框中輸入的內容，會傳送到 CheapShark.com 以尋找 PC 價格和評分。沒有任何分析統計。如不需要，可在下方關閉。"
+    "message": "您開啟的每款遊戲的名稱，以及您在商店搜尋框中輸入的內容，會傳送到 CheapShark.com 以尋找 PC 價格和評分。沒有任何分析統計。如不需要，可在下方關閉。"
   },
   "pcToggle": {
     "message": "與 PC 價格比較"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "無法讀取遊戲名稱的連結：$1。每次最多讀取 20 個沒有名稱的連結。"
+  },
+  "chl_4_0_1": {
+    "message": "價格目標現在會追蹤 PlayStation Store 的價格，並使用您所在商店的貨幣"
+  },
+  "chl_4_0_2": {
+    "message": "現在買還是再等等：根據瀏覽器記錄的價格，提供明確答案與理由"
+  },
+  "chl_4_0_3": {
+    "message": "願望清單、已擁有遊戲和價格歷史的完整頁面，並可一次新增多款遊戲"
+  },
+  "chl_4_0_4": {
+    "message": "價格歷史不再於 400 天後被截斷，同名遊戲也會分開保存"
   }
 }

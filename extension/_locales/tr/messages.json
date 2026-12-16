@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "PlayStation Store için en düşük fiyatlar, platform karşılaştırması, puanlar, kupalar ve filtreler. İsteğe bağlı PSN eşitleme."
+    "message": "PlayStation Store fiyatına hedef koyun, kendi fiyat geçmişiniz, al ya da bekle önerisi, PC karşılaştırması, puanlar, filtreler."
   },
   "psnAccount": {
     "message": "PSN Hesabı"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Oyun adı okunamayan bağlantı: $1. Adı olmayan en fazla 20 bağlantı bir seferde okunur."
+  },
+  "chl_4_0_1": {
+    "message": "Fiyat hedefleri artık mağazanızın para biriminde PlayStation Store fiyatını izliyor"
+  },
+  "chl_4_0_2": {
+    "message": "Şimdi al ya da bekle: tarayıcınızın kaydettiği fiyatlardan, nedenleriyle net bir yanıt"
+  },
+  "chl_4_0_3": {
+    "message": "İstek listeniz, sahip olduğunuz oyunlar ve fiyat geçmişi için tam sayfa ve tek seferde çok sayıda oyun ekleme"
+  },
+  "chl_4_0_4": {
+    "message": "Fiyat geçmişi artık 400 günden sonra kesilmiyor ve aynı adlı oyunlar ayrı tutuluyor"
   }
 }

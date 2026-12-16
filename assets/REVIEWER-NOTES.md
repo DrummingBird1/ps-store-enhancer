@@ -1,4 +1,4 @@
-# Notes for Chrome Web Store Reviewer
+# Notes for store reviewers (Chrome Web Store, Firefox Add-ons, Edge Add-ons)
 
 Copy/paste the block below into the **"Notes for reviewer"** field in the Chrome Web Store Developer Dashboard (Privacy practices tab → Permissions justification → there's a "Notes" field at the bottom of the page, or under "Account → Notes for review").
 
@@ -12,13 +12,18 @@ Copy/paste the block below into the **"Notes for reviewer"** field in the Chrome
 2. Open https://store.playstation.com (any region).
 3. Navigate to any game page, e.g. https://store.playstation.com/en-us/concept/10000091 (God of War Ragnarök).
 4. Verify on the product page:
-   - **Metacritic (PC) and Steam rating badges** appear next to the game title (colored: green/yellow/red) when CheapShark has scores for the game.
-   - **Price Insight card** is injected below the title: the lowest PC price ever (with its date) and today's cheapest, both from CheapShark. It contains no estimated or generated data.
+   - **Metacritic (PC) and Steam rating badges** appear in a row under the buy button (colored: green/yellow/red) when CheapShark has scores for the game.
+   - **Price Insight card** is injected below the buy button: a "buy now or wait" line (on a first visit: "Not enough data yet"), the PlayStation price of this page, and the lowest PC price ever (with its date) and today's cheapest, both from CheapShark. It contains no estimated or generated data.
    - **Cross-platform comparison** table appears showing Steam/Epic/GOG prices for the exact game (USD, fetched from the CheapShark API, converted to the chosen currency).
    - **Trophy / completionist info** card appears for known titles (difficulty, hours, playthroughs).
    - **"Mark as owned" button** is visible.
-5. Open the extension popup → toggle "Hide DLC & Expansions" → reload the page → DLC items in search are hidden.
-6. Open the extension options page → verify the settings panel loads in your browser language.
+5. Press **Add to Wishlist**, then **Set a price target** and choose "it goes on sale, at any price" or an amount
+   above the current price. The target is saved and the extension says it is already met. With a lower amount, the
+   local notification appears when a later reading of the price reaches it.
+6. Open the extension popup → **Open the full list**: the wishlist, owned games and price history page. Paste a few
+   store links under "add games" to add several at once.
+7. Open the extension popup → toggle "Hide DLC & Expansions" → reload the page → DLC items in search are hidden.
+8. Open the extension options page → verify the settings panel loads in your browser language.
 
 All of the above works **without any account or sign-in**.
 
@@ -44,7 +49,7 @@ The optional PlayStation connection needs three cookie operations, all on one co
 2. **Set** it on `ca.account.sony.com` for the moment of the sign-in request, because Sony's authorization endpoint reads it from there.
 3. **Put the user's own cookie back** (or remove ours when there was none) as soon as the request ends. If the browser stops the worker in between, the next start does it.
 
-The token is never written to disk, never shown to a page and never logged. What remains afterwards is Sony's refresh token, in `storage.local`, which is closed to content scripts (`setAccessLevel`). Where a browser cannot close it, the refresh token stays in memory until the browser closes. "Disconnect" deletes all of it. No other cookie is read or changed.
+The token is never written to disk, never shown to a page and never logged. What remains afterwards is Sony's access and refresh tokens, in `storage.session` (memory), so the connection ends when the browser closes. Only if the user turns on "Keep me connected after the browser closes" is the refresh token kept in `storage.local`, which is closed to content scripts (`setAccessLevel`); where a browser cannot close it, it stays in memory. "Disconnect" deletes all of it. No other cookie is read or changed.
 
 **App identity (v2.7.1):** Sony offers no client registration for third-party extensions, so the sign-in and token requests are made with the same public OAuth client identifiers that Sony's own PlayStation mobile app uses — the identifiers published by the open-source [psn-api](https://github.com/achievements-app/psn-api) project (MIT). They identify the app, not the user, and no user credential is embedded in the extension. Versions up to 2.7.0 used a wrong client id and could never complete the sign-in; v2.7.1 fixes that.
 
@@ -52,7 +57,7 @@ The token is never written to disk, never shown to a page and never logged. What
 
 | Host | Use |
 |------|-----|
-| `store.playstation.com` | Content-script injection (UI enhancements on product pages). Also, once a day, the service worker fetches the saved page URL of each wishlisted game (no cookies, at most 20 pages, `credentials: omit`) and reads the price from its JSON-LD to record it locally. Turned off with the *Price insight* setting. |
+| `store.playstation.com` | Content-script injection (UI enhancements on product pages). Also, only after the user says yes to "Check your wishlist pages once a day?" (off by default), the service worker fetches once a day the saved page of each wishlisted game (no cookies, `credentials: omit`, at most 20 pages a day) and reads its price. "Check prices now" reads the same pages once, on the user's click. When the user adds games by link without a name, the same request reads the game's name. |
 | `ca.account.sony.com` | Optional PSN OAuth authorization (only when user opts in) |
 | `m.np.playstation.com` | Optional PSN library/trophy API (only when user opts in) |
 | `cheapshark.com` | Public REST API for cross-platform game prices, the all-time low and Metacritic/Steam ratings (no auth) |
@@ -77,12 +82,12 @@ Also new in v2.7: the PSN sign-in now **restores the user's previous `npsso` coo
 
 ### Why we use `storage` and `alarms`
 
-- **`storage`** — everything the extension remembers stays on the device: settings, the owned-games list, the wishlist, cached API answers, locally recorded prices, and the diagnostics and network logs (host and path only). Nothing is synced to a server of ours.
-- **`alarms`** — three background timers: the PSN library sync (every 2 hours, only when PSN is connected), expired-cache cleanup (every 6 hours) and the daily wishlist price check. No data leaves the device because of them.
+- **`storage`** — everything the extension remembers stays on the device: settings, the owned-games list, the wishlist, cached API answers, and the diagnostics and network logs (host and path only). Recorded prices are in the extension's own IndexedDB database. Nothing is synced to a server of ours.
+- **`alarms`** — four background timers: the PSN library sync (every 2 hours, only when PSN is connected), expired-cache cleanup (every 6 hours), the weekly digest (only if chosen) and the daily wishlist check. The daily check asks CheapShark only about games with a PC target, and reads PlayStation Store pages only after the user agreed.
 
 ### Why we added `notifications` and `contextMenus` (new in v2.3)
 
-- **`notifications`** — used solely by the Wishlist feature: when a user adds a game to their wishlist with a target price, a once-daily background alarm checks the cross-platform cheapest price via CheapShark. If it has dropped below the target, a single local desktop notification is fired. No remote push, no analytics, no third-party services.
+- **`notifications`** — used solely by the Wishlist feature: when a price the browser reads (on a store page, or in the optional daily check) reaches the target the user set, a single local desktop notification is shown. No remote push, no analytics, no third-party services.
 - **`contextMenus`** — adds a single right-click menu item ("Find on PS Store Enhancer price compare") that only appears on `store.playstation.com` and only when text is selected. Selecting it opens CheapShark with the selected text as a search query.
 
 ### Bundled font, `web_accessible_resources`, "Report a problem" (v3.0.0)
@@ -102,12 +107,20 @@ Also new in v2.7: the PSN sign-in now **restores the user's previous `npsso` coo
 
 The extension's single purpose is enhancing the PlayStation Store website with price intelligence, review scores, trophy information, and search filters to help users make informed purchasing decisions. (Wishlist alerts, the share link, collapsible cards and the diagnostics log all serve that same purpose; none sends user data anywhere.)
 
+### Firefox Add-ons (AMO)
+
+- The code in the package is the source: plain JavaScript, no bundler, no minified files, no libraries.
+- `python scripts/build.py --target firefox` makes the package from `extension/`. It only changes the manifest (event page
+  instead of a service worker, the Gecko id, the data collection permissions); the script lists every change.
+- The data collection permissions match what is described above: the names of opened games and store search text for
+  CheapShark, and the optional Sony sign-in, which is asked for when the user connects.
+
 ### Compliance summary
 
 - ✅ Manifest V3
 - ✅ No remote code execution (no `eval`, no `Function()`, no external script injection)
-- ✅ No analytics, no tracking, no user data sent to third parties
-- ✅ All user data stored locally via `chrome.storage`
+- ✅ No analytics, no tracking, no ads. Game names and store search text go to CheapShark to find prices; one setting ("Compare with PC prices") turns that off
+- ✅ All user data stored locally (`chrome.storage` and IndexedDB)
 - ✅ Privacy policy hosted at: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
 - ✅ All declared permissions are actually used in the code
 - ✅ Source code available on request

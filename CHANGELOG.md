@@ -7,6 +7,55 @@ the popup/options pages.
 
 ---
 
+<a id="v4-0-0"></a>
+<img src="assets/badges/v4-0-0.png" width="120" align="right" alt="v4.0.0 — Bullseye">
+
+## v4.0.0 — Bullseye
+
+Price targets now follow the price you actually pay: the one on the PlayStation Store, in your store's
+own currency.
+
+**Changed**
+- **Targets are on the PlayStation price.** A target can be an amount, a "% off", the lowest price
+  recorded here, or any sale. If you say you have PlayStation Plus, Plus prices count too. Until now the
+  alerts followed the cheapest PC price. The targets you already set stay as they are, marked as PC targets,
+  and one click turns a game over to a PlayStation target.
+- **Every price your browser reads is checked against your targets**: on a game's page, in lists and in the
+  daily check. You get one alert per sale, not one per visit.
+- **The daily check of wishlist pages is off until you say yes.** Then it reads up to 20 PlayStation Store
+  pages a day while the browser is open, without cookies, and stops after three refusals. You
+  are asked once, when you set a PlayStation target, and can change it in Settings.
+- PC prices are looked up in the background only for games with a PC target. "Check prices now" still checks
+  the whole list.
+- The PlayStation connection ends when the browser closes, unless you turn on "Keep me connected after the
+  browser closes".
+- The review scores have their own row under the buy button, and the page no longer moves when the cards
+  arrive.
+
+**Added**
+- **Buy now or wait**: one short answer on the game's page, with a "Why?" that lists the recorded prices and
+  sales behind it. It never predicts a sale, and says "Not enough data yet" when that is the case.
+- **A full page for your lists**: wishlist, owned games and price history, with sorting, filters, totals per
+  currency, a price graph, and bulk removal with undo.
+- **Add many games at once** from pasted store links or names, a CSV or JSON file, or the store page that is
+  open.
+- A price history for every edition on a game's page, and one small badge per game in the store's lists.
+- The popup shows which wishlist games reached their target or are on sale, and has a search.
+- First-run choices: store region, PlayStation Plus, the daily check, and what is sent to CheapShark.
+- A "Compare with PC prices" switch. When it is off, nothing is sent to CheapShark.
+
+**Fixed**
+- The price history is no longer trimmed after 400 days, and two games with the same name, two editions or
+  two countries are no longer mixed. What 3.0 recorded is moved over and checked before the old copy goes.
+- Prices are read in the currency of the store's country, and PC prices are looked up by the game's English
+  name on stores in other languages.
+- The add-on and DLC filters know the labels of every store language. A label they do not know hides nothing.
+- Buttons that the store removed while the page was still loading come back.
+- Installing on a second computer no longer overwrites settings that were already synced.
+- The update banner's link opens the changelog, and an update no longer opens a tab.
+- The backup file holds the settings, wishlist, owned games and recorded prices, shows what is inside before
+  anything is added, and never holds your PlayStation sign-in.
+
 ## v3.0.1 — More from Solvaris, and Firefox fixes
 
 **Added**

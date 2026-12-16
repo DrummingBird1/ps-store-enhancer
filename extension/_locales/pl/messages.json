@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Najniższe ceny w historii, porównanie platform, oceny, trofea i filtry dla PlayStation Store. Opcjonalna synchronizacja PSN."
+    "message": "Cele dla ceny w PlayStation Store, własna historia cen, porada: kupić czy czekać, porównanie z PC, oceny i filtry."
   },
   "psnAccount": {
     "message": "Konto PSN"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Linki, z których nie udało się odczytać nazwy gry: $1. Jednorazowo odczytywanych jest najwyżej 20 linków bez nazwy."
+  },
+  "chl_4_0_1": {
+    "message": "Cele cenowe śledzą teraz cenę w PlayStation Store, w walucie Twojego sklepu"
+  },
+  "chl_4_0_2": {
+    "message": "Kupić teraz czy czekać: jasna odpowiedź z powodami, na podstawie cen zapisanych przez Twoją przeglądarkę"
+  },
+  "chl_4_0_3": {
+    "message": "Pełna strona listy życzeń, posiadanych gier i historii cen oraz dodawanie wielu gier naraz"
+  },
+  "chl_4_0_4": {
+    "message": "Historia cen nie jest już ucinana po 400 dniach, a gry o tej samej nazwie są przechowywane osobno"
   }
 }

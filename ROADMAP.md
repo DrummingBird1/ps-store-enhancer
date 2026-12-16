@@ -6,6 +6,17 @@ What has shipped in **PS Store Enhancer**, what is partly done, and what is only
 
 ## Shipped
 
+**v4.0.0 — Bullseye**
+- Price targets on the PlayStation Store price, in the store's own currency: an amount, a "% off", the lowest price recorded, or any sale.
+- A "buy now or wait" answer with visible rules and an honest "Not enough data yet".
+- A full page for the wishlist, owned games and price history, adding many games at once, and first-run choices.
+- A price history that is not trimmed, kept apart per game, edition and country.
+- Background checks of wishlist pages only after you agree.
+- Checked packages for Chrome, Firefox and Edge.
+
+**v3.0.1 — More from Solvaris, and Firefox fixes**
+- The first version on Firefox Add-ons was 3.0.0; 3.0.1 fixed its review link and asks for consent before connecting PSN.
+
 **v3.0.0 — Checked against the real store**
 - Four bugs found on real store pages are fixed: a wrongly recorded PlayStation price, the add-on / DLC / owned-games filters, cards placed below the editions list, and blank gaps where results were hidden.
 - PlayStation price history in Price Insight: lowest price you have seen, sale details, PlayStation Plus price, the store's own 30-day low, trend and the gap to the cheapest PC price. Real recorded prices only, the latest 400 days with a price, included in the backup.
@@ -36,17 +47,14 @@ What has shipped in **PS Store Enhancer**, what is partly done, and what is only
 - **PSN connection** — implemented against the reference flow and a strict test double of Sony's servers; more verification with real accounts is welcome (see Diagnostics in Settings when reporting a problem).
 - **Per-trophy rarity** — available as an experimental setting.
 - **Store of the all-time low** — the lowest PC price ever and its date are shown; which store held it is not.
-- **Firefox** — an experimental build target exists in `scripts/build.py`; it has not been tested in a real Firefox profile.
+- **Edge** — the package is built and was tested in Edge; it is not in the Edge store yet.
 - **Accessibility** — focus and screen-reader support are in; a full tab-order audit is still to do.
 - **Translations** — the newest languages have not yet been reviewed by native speakers.
 
 ## Planned
 
-- **3.1 (idea):** a "buy or wait" verdict with visible rules and an honest "not enough data" state, and a library screen from the PSN played-games list. Both depend on a verified PSN connection.
-- **3.2 (idea):** a full-tab dashboard and a first-run wizard.
 - Native-speaker review of translations, and a visual check of right-to-left layouts (Hebrew, Arabic) on the newest features.
 - Refresh the PSN access token shortly before it expires instead of only after a 401.
-- Edge support (same code base as Chrome).
 - Visual regression snapshots for the injected cards.
 
 ## Ideas (need a reliable data source first)
@@ -55,8 +63,6 @@ What has shipped in **PS Store Enhancer**, what is partly done, and what is only
 - PS Plus catalog badge.
 - Active bundle detection (needs a bundle feed).
 - "Similar games" recommendations (needs genre data).
-- Flag discounts that are unusually deep for a title's own history.
-- Keep PSN tokens in session storage.
 - Opt-in supporters list on the website.
 
 Contributions are welcome: see [CONTRIBUTING](.github/CONTRIBUTING.md).

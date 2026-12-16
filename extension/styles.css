@@ -113,6 +113,8 @@
    when the blocks arrive. `pse-plain` is set when every block is switched off. */
 @media (min-width: 1024px) {
   html:not(.pse-plain) .psw-l-grid:has(> .psw-pdp-card-anchor) { min-height: 100vh; }
+  /* The store caps this column's height: without this, our cards would lie over the content below the header. */
+  html:not(.pse-plain) .psw-pdp-card-anchor.psw-pdp-card-anchor { max-height: none; }
   html:not(.pse-plain) .psw-pdp-card-anchor.psw-l-stack-bottom,
   html:not(.pse-plain) .psw-pdp-card-anchor .psw-l-stack-bottom { justify-content: flex-start; }
 }

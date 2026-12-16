@@ -1,8 +1,9 @@
-PS Store Enhancer (eski adıyla GameDeals+), PlayStation™ Store'a gerçek fiyat bilgileri, puanlar ve akıllı filtreler ekler; böylece ne satın alacağınıza gerçeklere bakarak karar verirsiniz. Tüm temel özellikler hemen çalışır: oturum açmadan, hesap gerekmeden.
+PS Store Enhancer (eski adıyla GameDeals+), bir oyun PlayStation™ Store'da istediğiniz fiyata geldiğinde size haber verir: mağazanızın para biriminde bir hedef koyun, tarayıcınızın kaydettiği fiyatları görün ve PC ile karşılaştırın. Tüm temel özellikler hemen çalışır — giriş yok, hesap yok.
 
 🔍 FİYAT ZEKÂSI
 • PC'de gerçek tüm zamanların en düşük fiyatı (tarihiyle), bugünün en ucuz fiyatı ve "tüm zamanların en düşüğüne yakın" işareti — yalnızca gerçek veriler, tahmini grafik yok
 • Kendi tarayıcınızın kaydettiği fiyatlardan çizilen PC ve PlayStation fiyat eğilimi (gördüğünüz en düşük fiyat, indirim ayrıntıları)
+• Şimdi al ya da bekle: arkasındaki kayıtlı fiyatları ve indirimleri gösteren bir “Neden?” ile tek kısa yanıt — ve gerçek buysa “Henüz yeterli veri yok”
 • Tam olarak o oyun için platformlar arası karşılaştırma (asla DLC, harita veya devam oyunu değil): Steam, Epic Games Store, GOG, Humble Store ve daha fazlası — CheapShark verileriyle, para biriminize çevrilmiş olarak
 • Sürüm şeffaflığı: farklı bir sürüm veya paketin (Deluxe, Ultimate, GOTY…) fiyatı açıkça işaretlenir, sessizce karıştırılmaz
 • Büyük indirimlerin genellikle ne zaman başladığına dair ipuçları
@@ -10,7 +11,7 @@ PS Store Enhancer (eski adıyla GameDeals+), PlayStation™ Store'a gerçek fiya
 • Tüm PlayStation fiyat geçmişi için tek tıkla PSPrices bağlantısı
 
 📊 PUANLAR
-• Oyun adının yanında Metacritic (PC) ve Steam kullanıcı puanı rozetleri (CheapShark üzerinden)
+• Oyun sayfasında Metacritic (PC) ve Steam kullanıcı puanı rozetleri (CheapShark üzerinden)
 • Yeşil, sarı veya kırmızı renk kodlu — yalnızca gerçek bir puan varsa gösterilir
 • Tüm incelemeleri açmak için rozete tıklayın
 
@@ -30,13 +31,13 @@ PS Store Enhancer (eski adıyla GameDeals+), PlayStation™ Store'a gerçek fiya
 
 ⭐ FİYAT UYARILI İSTEK LİSTESİ
 • Ürün sayfasında tek tıkla oyun ekleyin
-• Hedef fiyat veya "% indirim" belirleyin, not ekleyin, sıralayın ve filtreleyin
-• En düşük PC fiyatı hedefinize ulaştığında masaüstü bildirimi — ya da haftalık tek bir özet — alın
+• PlayStation fiyatı için hedef koyun: bir tutar, “% indirim”, kaydedilen en düşük fiyat veya herhangi bir indirim. PC fiyatı hedefleri de çalışır. Not ekleyin, sıralayın ve filtreleyin
+• Tarayıcınızın okuduğu bir fiyat hedefinize ulaştığında masaüstü bildirimi — ya da haftalık tek bir özet — alın
 • Her oyunun sayfasında gördüğünüz PS Store fiyatını kaydeder ve geçmişini cihazınızda saklar
 • Listenizi salt okunur bağlantı olarak paylaşın: liste bağlantının içindedir, hiçbir şey yüklenmez
-• Arka planda günlük kontroller, sürekli sorgulama yok
+• İsteğe bağlı günlük denetim: tarayıcı açıkken istek listenizden günde en fazla 20 PlayStation Store sayfası. Siz onaylayana kadar kapalı
 • Araç çubuğundaki rozet, hedefinize ulaşan veya altına düşen istek listesi fırsatlarını sayar
-• Kitaplık ve istek listesi panosu: sahip olunan oyunlar, liste boyutu, toplam değer ve satın almaya hazır fırsatlar — hepsi cihazınızdaki verilerden hesaplanır
+• İstek listeniz, sahip olduğunuz oyunlar ve fiyat geçmişi için tam sayfa; çok sayıda oyunu birden eklemek için mağaza bağlantılarını veya adları yapıştırın ya da CSV veya JSON dosyası seçin
 
 💱 PARA BİRİMİ DÖNÜŞTÜRME
 • Platformlar arası fiyatlar USD'den yerel para biriminize otomatik çevrilir
@@ -48,7 +49,7 @@ PS Store Enhancer (eski adıyla GameDeals+), PlayStation™ Store'a gerçek fiya
 • Ürün sayfası kartlarını daraltın, yeniden sıralayın veya gizleyin; bir fırsatı görsel olarak paylaşın
 • PS Store'da herhangi bir metne sağ tıklayıp "PS Store Enhancer fiyat karşılaştırmasında bul" seçeneğini seçerek CheapShark'ta anında arama yapın
 • İlk ziyarette PS Store bölgenizi URL'den algılar
-• Sahip olunan oyun listenizi ve istek listenizi JSON olarak yedekleyin ve geri yükleyin
+• İstek listesini, sahip olunan oyunları, ayarları ve kaydedilen fiyatları tek dosyada yedekleyin ve geri yükleyin
 
 ♿ ERİŞİLEBİLİRLİK
 • Sistemdeki "hareketi azalt" ayarına uyar
@@ -60,7 +61,7 @@ PS Store Enhancer (eski adıyla GameDeals+), PlayStation™ Store'a gerçek fiya
 • "Bağlan"a tıklayıp NPSSO belirtecinizi yapıştırın (adım adım kılavuz eklentinin içinde) ya da bu tarayıcıda PlayStation'a giriş yaptıysanız eklentinin bulmasına izin verin
 • PSN "oynanan oyunlar" listenizdeki oyunlar sahip olunmuş sayılır: arama sonuçlarında gizlenir ve her 2 saatte bir yeniden eşitlenir
 • Chrome, yalnızca "Bağlan"a tıkladığınızda isteğe bağlı bir izin isteyebilir — bu izin yalnızca oturum açma sırasında Sony'nin yönlendirmesini okumak için kullanılır
-• Kendi Sony çereziniz işlem sonunda eski haline getirilir ve belirteç cihazınızda kalır
+• Kendi Sony çereziniz sonrasında geri yüklenir. Bağlantı, korumayı seçmediğiniz sürece tarayıcı kapanınca biter. Resmî değildir ve Sony'nin koşulları buna izin vermeyebilir
 • İstediğiniz zaman bağlantıyı kesebilirsiniz; elle eklediğiniz kayıtlar korunur
 
 ⚡ PERFORMANS
@@ -74,8 +75,8 @@ Yerleşik dil seçici — tarayıcı dilini Ayarlar'dan değiştirebilirsiniz.
 
 🔒 ÖNCE GİZLİLİK
 • Tüm verileriniz cihazınızda kalır
-• Analiz yok, izleme yok, veri paylaşımı yok
-• Kendi sunucumuz yok: eklenti yalnızca CheapShark (fiyatlar, puanlar), Frankfurter (döviz kurları), PlayStation Store'un kendisi (istek listesindeki her oyunun kayıtlı sayfası, günde bir kez) ve — yalnızca bağlanırsanız — Sony'ye istek gönderir. Tarayıcınız ayrıca görselleri barındıran sunuculardan yükler: canlı aramadaki küçük önizleme görselleri (çoğunlukla Steam'in görsel sunucusundan) ve Ayarlar'daki PSN avatarınız
+• Analiz yok, izleme yok, reklam yok, hiçbir şey satılmaz
+• Kendi sunucumuz yok. PC fiyatlarını ve puanları bulmak için açtığınız her oyunun adı ve mağazanın arama kutusuna yazdığınız metin CheapShark'a gönderilir; tek bir anahtar bunu kapatır. Diğer istekler Frankfurter'a (döviz kurları), PlayStation Store'un kendisine (istek listenizdeki her oyunun kayıtlı sayfası, günde bir kez, yalnızca onayladıysanız) ve — yalnızca bağlanırsanız — Sony'ye gider. Tarayıcınız ayrıca canlı aramadaki küçük resimleri (çoğunlukla Steam'in görsel sunucusundan) ve PSN avatarınızı yükler
 • Açılır pencerede ve Ayarlar'da "Tüm verilerimi sil" düğmesi
 • Belirteçleri veya parolaları asla kaydetmeyen yerel tanılama günlüğü ve ağ günlüğü (yalnızca ana makine adı ve yol)
 • GitHub'da açık kaynak (MIT); tam gizlilik politikası mevcut

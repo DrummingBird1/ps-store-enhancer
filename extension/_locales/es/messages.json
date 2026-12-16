@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Mínimos históricos, comparación multiplataforma, valoraciones, trofeos y filtros para PlayStation Store. PSN opcional."
+    "message": "Objetivos sobre el precio de PlayStation Store, tu historial de precios, consejo de compra, comparación con PC, notas y filtros."
   },
   "psnAccount": {
     "message": "Cuenta PSN"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Enlaces cuyo nombre de juego no se pudo leer: $1. Se leen como máximo 20 enlaces sin nombre cada vez."
+  },
+  "chl_4_0_1": {
+    "message": "Los objetivos de precio siguen ahora el precio de PlayStation Store, en la moneda de tu tienda"
+  },
+  "chl_4_0_2": {
+    "message": "Comprar ahora o esperar: una respuesta clara con sus motivos, según los precios que registró tu navegador"
+  },
+  "chl_4_0_3": {
+    "message": "Una página completa para tu lista de deseos, tus juegos y el historial de precios, y añadir muchos juegos a la vez"
+  },
+  "chl_4_0_4": {
+    "message": "El historial de precios ya no se recorta a los 400 días, y los juegos con el mismo nombre se guardan por separado"
   }
 }

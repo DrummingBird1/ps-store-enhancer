@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Menores preços, comparação multiplataforma, notas, troféus e filtros para a PlayStation Store. Sincronização PSN opcional."
+    "message": "Metas sobre o preço da PlayStation Store, seu histórico de preços, dica de comprar ou esperar, comparação com PC e filtros."
   },
   "psnAccount": {
     "message": "Conta PSN"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Links cujo nome do jogo não pôde ser lido: $1. No máximo 20 links sem nome são lidos por vez."
+  },
+  "chl_4_0_1": {
+    "message": "As metas de preço agora seguem o preço da PlayStation Store, na moeda da sua loja"
+  },
+  "chl_4_0_2": {
+    "message": "Comprar agora ou esperar: uma resposta clara com os motivos, a partir dos preços que seu navegador registrou"
+  },
+  "chl_4_0_3": {
+    "message": "Uma página completa para lista de desejos, jogos que você tem e histórico de preços, e adição de muitos jogos de uma vez"
+  },
+  "chl_4_0_4": {
+    "message": "O histórico de preços não é mais cortado após 400 dias, e jogos com o mesmo nome ficam separados"
   }
 }

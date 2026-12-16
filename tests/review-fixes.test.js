@@ -204,7 +204,7 @@ describe("network layer: redirects", () => {
     expect(policy).toMatch(/store\.playstation\.com\)[\s\S]{0,400}wishlist/i);
     expect(policy).toMatch(/once a day[\s\S]{0,200}saved page of each wishlisted game|saved page of each wishlisted game[\s\S]{0,200}once a day/i);
     expect(notes).toMatch(/`store\.playstation\.com`[^\n]*once a day[^\n]*wishlist/i);
-    expect(listing).toMatch(/the PlayStation Store itself \(the saved page of each wishlisted game, once a day\)/);
+    expect(listing).toMatch(/the PlayStation Store itself \(the saved page of each wishlisted game, once a day, only if [^)]*\)/);
   });
 });
 

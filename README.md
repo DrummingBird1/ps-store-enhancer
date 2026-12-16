@@ -2,10 +2,10 @@
 
 <h1 align="center">🎮 PS Store Enhancer</h1>
 
-<p align="center">Formerly GameDeals+, then PS Store Insight. Enhance your PlayStation™ Store experience with real lowest-ever prices, exact cross-platform comparison, Metacritic and Steam scores, trophy info, wishlist alerts, currency conversion, and smart filters — no invented data.</p>
+<p align="center">Formerly GameDeals+, then PS Store Insight. Price targets on the PlayStation™ Store price, your own price history, a buy-or-wait answer with its reasons, PC price comparison, scores, trophy info and smart filters — no invented data.</p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-3.0.0-blue" alt="Version">
+<img src="https://img.shields.io/badge/version-4.0.0-blue" alt="Version">
 <img src="https://img.shields.io/badge/manifest-v3-green" alt="Manifest V3">
 <img src="https://img.shields.io/badge/languages-16-orange" alt="16 languages">
 <img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License">
@@ -34,17 +34,19 @@
 | Feature | Description |
 |---------|-------------|
 | 🔎 **Live Search Suggestions** | Enriched dropdown (thumbnail + PC price) as you type in the store search box |
-| 📉 **Price Insight** | Real lowest-ever PC price (with date), today's cheapest, "near the all-time low" flag, and a trend from prices your own browser recorded — never an invented chart. New in 3.0: a **PlayStation Store** part with the lowest PS price you have seen, the sale (was / % off / ends), PlayStation Plus price, the store's own 30-day low, the trend and the gap to the cheapest PC price — built only from real recorded prices (the latest 400 days with a recorded price) |
+| 📉 **Price Insight** | Real lowest-ever PC price (with date), today's cheapest, "near the all-time low" flag, and a trend from prices your own browser recorded — never an invented chart. The **PlayStation Store** part shows the lowest PS price recorded, the sale (was / % off / ends), PlayStation Plus price, the store's own 30-day low, the trend and the gap to the cheapest PC price, for each edition |
+| 🎯 **Buy now or wait** | One short answer with a "Why?" that lists the recorded prices and sales behind it. Never a prediction, and "Not enough data yet" when that is the case |
 | 🔀 **Cross-Platform** | Price comparison for the **exact game** — Steam, Epic, GOG, Humble (CheapShark) — never a DLC, map or sequel; plus usual-sale hints |
 | 🎁 **Edition Transparency** | Flags cross-platform prices that are for a different bundle/edition (Deluxe, GOTY, etc.) than the page you're on |
-| 📊 **Review Scores** | Metacritic (PC) and Steam rating badges next to the game title, via CheapShark |
+| 📊 **Review Scores** | Metacritic (PC) and Steam rating badges on the game's page, via CheapShark |
 | 🏆 **Trophy Info** | Platinum, difficulty, time, completionist effort score, price per hour, "similar difficulty" picks + live PSN progress |
 | 🧩 **Your page, your cards** | Collapse, reorder or hide the cards; share a deal as an image; high-contrast theme; first-run tour |
 | 🔗 **PSN Sync** | Connect PSN account to auto-sync game library & DLCs |
 | ✓ **Mark as Owned** | One-click button on product pages |
 | 📈 **Library & Wishlist Stats** | Dashboard: games owned, wishlist size, total wishlist value, deals ready to buy |
 | 🔔 **Toolbar Badge** | Live count of wishlist deals at/below target price on the extension icon |
-| ⭐ **Wishlist** | Price or % targets, notes, sort/filter, weekly digest, read-only share link, PS Store price seen on the page |
+| ⭐ **Wishlist** | Targets on the PlayStation price in your store's currency (an amount, % off, lowest recorded, any sale) or on the PC price; notes, weekly digest, read-only share link, and an optional daily check (off until you agree) |
+| 🗂️ **Full list page** | Wishlist, owned games and price history in one page: sort, filter, totals, price graph, and adding many games at once from links, names, CSV or JSON |
 | 🛠 **Diagnostics & privacy** | Local diagnostics log (no secrets), a local **network log** of every request the extension sends (host and path only), a **Check this page** button in the popup that tests every lookup on the current store page, and a one-click "Erase all my data" |
 | 🧹 **Smart Filters** | Hide add-ons, DLC, currency packs, and owned games |
 | 🗣️ **16 Languages** | EN, HE, AR, ES, FR, DE, IT, PT-BR, NL, PL, TR, RU, JA, KO, ZH-CN, ZH-TW + manual selector |
@@ -56,7 +58,7 @@
 
 ```
 gamedeals-plus/
-├── extension/                  ← Chrome extension (load this in developer mode — the source of truth)
+├── extension/                  ← The extension (load this in developer mode — the source of truth)
 │   ├── manifest.json           Manifest V3
 │   ├── background.js           Service worker — message router, wishlist, alarms
 │   ├── cheapshark.js           Exact-game lookup: deals, all-time low, Metacritic/Steam ratings
@@ -71,7 +73,12 @@ gamedeals-plus/
 │   ├── psn.js                  PSN authentication & library API
 │   ├── cache.js, diag.js       Smart cache with TTL; local diagnostics log
 │   ├── match.js, helpers.js    Pure helpers (title matching, snapshots, scores, …), unit-tested
-│   ├── data/trophies.json      Community-maintained trophy / completionist data
+│   ├── alerts/engine.js        Price targets: which one is met, and when to tell
+│   ├── data/                   Price database (IndexedDB), history, migrations, backup, verdict rules, list import,
+│   │                           product types, and trophies.json (community-maintained)
+│   ├── store/page-data.js      Reads the store page's own data: ids, editions, prices
+│   ├── ui/                     Price graph and target editor, shared by the pages and the cards
+│   ├── dashboard.html / .js    Full page: wishlist, owned games, price history, adding many games
 │   ├── i18n.js                 Multi-language support with manual override
 │   ├── popup.html / .js        Quick controls popup (Auto / Dark / Light switch, Report a problem)
 │   ├── options.html / .js      Full settings page + Library & Wishlist stats
@@ -90,7 +97,7 @@ gamedeals-plus/
 │   ├── icon.png, store-icon-128.png   Logo / store listing icon
 │   ├── badges/                 One graphic per released version, used in CHANGELOG.md
 │   ├── promo/                  Promotional tiles (440×280 small, 1400×560 marquee); promo/src = the two real captures they are built from
-│   ├── screenshots/en, /he     Store screenshots (real 1280×800 captures), per language
+│   ├── screenshots/en, /he     Five store screenshots (real 1280×800 captures), per language
 │   └── docs/                   GitHub Pages site — self-contained (own assets/ subfolder)
 │       ├── index.html          Landing page (feature tour + screenshots)
 │       ├── wishlist.html       Read-only viewer for shared wishlist links (list lives in the URL #fragment)
@@ -134,9 +141,10 @@ gamedeals-plus/
 4. Click **Load unpacked** → select the `extension/` folder
 5. Navigate to [store.playstation.com](https://store.playstation.com)
 
-### From Chrome Web Store
+### From a store
 
-*(Link will be added after publishing)*
+- Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/ps-store-enhancer/ndlfmepkjifjbhdchbmhcifjnanhgfjk)
+- Firefox 140 or later: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ps-store-enhancer/)
 
 ---
 

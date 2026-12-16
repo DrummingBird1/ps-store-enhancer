@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Laagste prijzen ooit, platformvergelijking, beoordelingen, trofeeën en slimme filters voor de PlayStation Store. Optionele PSN-sync."
+    "message": "Prijsdoelen op de PlayStation Store-prijs, je eigen prijsgeschiedenis, koopadvies, vergelijking met pc, scores en filters."
   },
   "psnAccount": {
     "message": "PSN-account"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Links waarvan de gamenaam niet kon worden gelezen: $1. Per keer worden hoogstens 20 links zonder naam gelezen."
+  },
+  "chl_4_0_1": {
+    "message": "Prijsdoelen volgen nu de prijs in de PlayStation Store, in de valuta van jouw winkel"
+  },
+  "chl_4_0_2": {
+    "message": "Nu kopen of wachten: een duidelijk antwoord met redenen, op basis van de prijzen die je browser heeft vastgelegd"
+  },
+  "chl_4_0_3": {
+    "message": "Een volledige pagina voor je verlanglijst, je games en de prijsgeschiedenis, en veel games tegelijk toevoegen"
+  },
+  "chl_4_0_4": {
+    "message": "De prijsgeschiedenis wordt niet meer ingekort na 400 dagen, en games met dezelfde naam blijven gescheiden"
   }
 }

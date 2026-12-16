@@ -207,7 +207,7 @@
     if (!Array.isArray(points) || !points.length) return null;
     const days = new Set(points.map((pt) => pt[0]));
     let low = points[0];
-    for (const pt of points) if (pt[1] < low[1]) low = pt;
+    for (const pt of points) if (pt[1] <= low[1]) low = pt; // the latest day at that price, as the buy-or-wait reasons say
     const last = points[points.length - 1];
     return {
       count: points.length,

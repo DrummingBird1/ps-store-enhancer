@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Lowest-ever prices, cross-platform comparison, review scores, trophies & smart filters for the PlayStation Store. Optional PSN sync."
+    "message": "Price targets on the PlayStation Store price, your own price history, buy-or-wait advice, PC comparison, scores and filters."
   },
   "psnAccount": {
     "message": "PSN Account"
@@ -1436,5 +1436,17 @@
   },
   "addUnnamed": {
     "message": "Links whose game name could not be read: $1. At most 20 links without a name are read at a time."
+  },
+  "chl_4_0_1": {
+    "message": "Price targets now follow the PlayStation Store price, in your store's currency"
+  },
+  "chl_4_0_2": {
+    "message": "Buy now or wait: a clear answer with its reasons, from the prices your browser recorded"
+  },
+  "chl_4_0_3": {
+    "message": "A full page for your wishlist, owned games and price history, and adding many games at once"
+  },
+  "chl_4_0_4": {
+    "message": "Price history is no longer trimmed after 400 days, and games with the same name are kept apart"
   }
 }

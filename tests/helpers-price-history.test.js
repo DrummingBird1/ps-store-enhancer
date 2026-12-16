@@ -45,7 +45,7 @@ describe("psHistoryStats", () => {
   test("lowest, latest sale details, span and trend", () => {
     const pts = [[100, 30], [110, 20, 30, 33, 120], [120, 25, 30, 17, null, 22], [130, 20, 30, 33]];
     const s = H.psHistoryStats(pts, 130 * DAY);
-    expect(s.low).toEqual({ price: 20, day: 110 });
+    expect(s.low).toEqual({ price: 20, day: 130 }); // the latest day at the lowest price, as the buy-or-wait reasons say
     expect(s.last).toEqual({ day: 130, price: 20, orig: 30, pct: 33, ends: null, plus: null });
     expect(s).toMatchObject({ count: 4, firstDay: 100, spanDays: 30, atLow: true });
     expect(s.trend).toMatchObject({ direction: "down", spanDays: 30 });
