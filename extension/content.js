@@ -565,7 +565,7 @@
     const titleEl = findElement(SEL.titleFallbacks);
     if (!titleEl || titleEl.querySelector(".pse-mc-link")) return;
     const token = pageToken;
-    const resp = await ask("FETCH_REVIEW_SCORES", { gameName }, 60000);
+    const resp = await ask("FETCH_REVIEW_SCORES", { gameName, game: pageGame() }, 60000);
     if (token !== pageToken || !resp?.success || !resp.data?.found) return;
     const { metacritic, steam } = resp.data;
     const badges = [];
@@ -603,8 +603,8 @@
     const live = readPsPrice(); // what the page really charges; the address decides only when no price is shown
     const currency = (live && live.currency) || PSEHelpers.currencyFromStorePath(location.pathname);
     if (!currency) return null;
-    const r = await ask("PS_PRICE_HISTORY", { gameName, currency });
-    return r && r.ok ? { currency, stats: r.stats, points: r.points || [] } : null;
+    const r = await ask("PS_PRICE_HISTORY", { gameName, currency, game: pageGame() });
+    return r && r.ok ? { currency, stats: r.stats, points: r.points || [], offline: !!r.offline } : null;
   }
 
   async function psToUsd(amount, currency) {
@@ -619,6 +619,9 @@
     if (!ps) return { html: "", summary: "" };
     const heading = `<div class="pse-ph-heading">${escapeHtml(t("psHistLabel"))}</div>`;
     const { currency, stats, points } = ps;
+    if (ps.offline) {
+      return { html: `<div class="pse-ps-hist">${heading}<p class="pse-card-note">${escapeHtml(t("historyOffline"))}</p></div>`, summary: "" };
+    }
     if (!stats || !stats.enough) {
       return { html: `<div class="pse-ps-hist">${heading}<p class="pse-card-note">${escapeHtml(t("psNotEnough"))}</p></div>`, summary: "" };
     }
@@ -681,7 +684,7 @@
     const token = pageToken;
     const slot = placeSkeleton("pse-price-insight");
     await ensureRates();
-    const [resp, ps] = await Promise.all([ask("FETCH_PRICE_INSIGHT", { gameName }, 60000), loadPsHistory(gameName)]);
+    const [resp, ps] = await Promise.all([ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000), loadPsHistory(gameName)]);
     if (token !== pageToken) return;
     const pcOk = !!(resp && resp.success);
     if (!pcOk && !(ps && ps.stats && ps.stats.enough)) {
@@ -801,7 +804,7 @@
     const token = pageToken;
     const slot = placeSkeleton("pse-xplatform");
     await ensureRates();
-    const resp = await ask("FETCH_CROSS_PLATFORM", { gameName }, 60000);
+    const resp = await ask("FETCH_CROSS_PLATFORM", { gameName, game: pageGame() }, 60000);
     if (token !== pageToken) return;
     if (!resp?.success) {
       slot.remove();
@@ -858,7 +861,7 @@
       const btn = ev.currentTarget;
       btn.disabled = true;
       try {
-        const insight = (await ask("FETCH_PRICE_INSIGHT", { gameName }, 60000))?.data;
+        const insight = (await ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000))?.data;
         const blob = await PSEExtras.drawDealImage({
           title: d.title || gameName,
           deals: d.deals,
@@ -920,7 +923,7 @@
     // Extras that need other data (all best-effort, all cached by the worker)
     const [ownedResp, insightResp, rarityResp] = await Promise.all([
       local ? ask("GET_MERGED_OWNED", {}, 30000) : null,
-      local && hours ? ask("FETCH_PRICE_INSIGHT", { gameName }, 60000) : null,
+      local && hours ? ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000) : null,
       settings.enableTrophyRarity && psnTrophy ? ask("FETCH_TROPHY_RARITY", { gameName }, 60000) : null
     ]);
     if (token !== pageToken) return;
@@ -1053,7 +1056,7 @@
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
 
-    const r = await ask("IS_IN_WISHLIST", { gameName });
+    const r = await ask("IS_IN_WISHLIST", { gameName, game: pageGame() });
     if (token !== pageToken) return;
     let inList = r?.inWishlist || false;
     const paint = () => {
@@ -1064,10 +1067,10 @@
     paint();
     btn.addEventListener("click", async () => {
       btn.disabled = true;
-      if (inList) await ask("REMOVE_WISHLIST", { gameName });
+      if (inList) await ask("REMOVE_WISHLIST", { gameName, game: pageGame() });
       else {
         const seen = readPsPrice();
-        await ask("ADD_WISHLIST", { gameName, storeUrl: location.origin + location.pathname, psPrice: seen ? { amount: seen.amount, currency: seen.currency } : undefined });
+        await ask("ADD_WISHLIST", { gameName, game: pageGame(), storeUrl: location.origin + location.pathname, psPrice: seen ? { amount: seen.amount, currency: seen.currency } : undefined });
       }
       inList = !inList;
       msgCache.clear();
@@ -1079,12 +1082,47 @@
    * PS Store price shown on the page (best effort — recorded locally as a snapshot)
    * ═══════════════════════════════════════════════ */
   /** What this page itself costs (see PSEStore.readPrice): amount, currency, original, % off, sale end… */
+  /** The page's own data (ids, English name, editions), parsed once per address; null when it has none. */
+  let pageDataFor = { path: null, data: null };
+  function pageData() {
+    const path = location.pathname;
+    if (pageDataFor.path !== path) {
+      const r = PSEPageData.fromDocument(document, { path });
+      pageDataFor = { path, data: r.data };
+      if (r.reason && r.reason !== "missing") diagLog("page-data", { reason: r.reason, damaged: r.damaged });
+    }
+    return pageDataFor.data;
+  }
+
+  /** Which game and edition this page is about, for the worker. After an in-page navigation only the address is left. */
+  function pageGame() {
+    const path = location.pathname;
+    const id = (path.match(/\/(?:concept|product)\/([^/?#]+)/i) || [])[1] || "";
+    const d = pageData();
+    const fromConcept = /\/concept\//i.test(path);
+    return {
+      region: PSEHelpers.regionFromStorePath(path),
+      locale: (path.match(/^\/([a-z-]+)\//i) || [])[1] || null,
+      conceptId: d ? d.conceptId : fromConcept ? id : null,
+      productId: d ? d.productId : fromConcept ? null : id,
+      englishName: d ? d.englishName : null,
+      productIds: d ? d.editions.map((e) => e.productId) : [],
+      fromConcept
+    };
+  }
+
   function readPsPrice() {
-    return PSEStore.readPrice(document, {
+    const seen = PSEStore.readPrice(document, {
       hint: PSEHelpers.currencyFromStorePath(location.pathname),
       region: PSEStore.regionFromPath(location.pathname),
       title: getGameTitle()
     });
+    const own = (pageData() || {}).main;
+    if (!own || own.price == null) return seen;
+    if (!seen) return { amount: own.price, currency: own.currency, original: own.orig, pct: own.orig ? Math.round((1 - own.price / own.orig) * 100) : null, ends: own.ends, endsText: "", lowest30: null, plusAmount: own.plus, source: "page-json", mismatch: false };
+    // What the user sees wins; the page's data only fills in details of that same price
+    if (seen.amount !== own.price || seen.currency !== own.currency) return seen;
+    return { ...seen, original: seen.original ?? own.orig, ends: seen.ends ?? own.ends, plusAmount: seen.plusAmount ?? own.plus };
   }
 
   async function recordPsPrice(gameName) {
@@ -1102,7 +1140,7 @@
     }
     if (p.mismatch) diagLog("price-differs-from-json-ld", { amount: p.amount, currency: p.currency });
     await ask("RECORD_PS_PRICE", {
-      gameName, amount: p.amount, currency: p.currency,
+      gameName, game: pageGame(), amount: p.amount, currency: p.currency, source: p.source,
       orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount
     });
   }
@@ -1149,8 +1187,20 @@
       ownedKeys, baseKey: PSEMatch.baseKey
     };
     // Hide the grid cell (li), not the tile inside it, so the next tiles move up instead of leaving a gap.
+    logUnknownTypes(tiles);
     for (const tile of tiles) tile.unit.classList.toggle("pse-hidden-addon", !!PSEStore.shouldHideTile(tile, opts));
     recordGridPrices(tiles);
+  }
+
+  /** A type label we have no meaning for is left visible; the log says which, once per page load. */
+  const unknownTypes = new Set();
+  function logUnknownTypes(tiles) {
+    for (const tile of tiles) {
+      const label = PSEStore.classifyTile(tile).unknown;
+      if (!label || unknownTypes.has(label) || unknownTypes.size >= 5) continue;
+      unknownTypes.add(label);
+      diagLog("unknown-product-type", { label: label.slice(0, 40), region: PSEStore.regionFromPath(location.pathname) });
+    }
   }
 
   /** Prices already sent for this page view, so infinite scroll does not re-send the same tiles. */
@@ -1165,10 +1215,12 @@
       const mark = `${t.id || t.name}|${t.price}`;
       if (sentGridPrices.has(mark)) continue;
       sentGridPrices.add(mark);
-      items.push({ gameName: t.name, amount: t.price, currency: t.currency, orig: t.original, pct: t.pct });
+      items.push({ gameName: t.name, id: t.id, amount: t.price, currency: t.currency, orig: t.original, pct: t.pct });
     }
     // The worker only adds points to games whose history already exists or that are on the wishlist.
-    for (let i = 0; i < items.length; i += 50) ask("RECORD_PS_PRICES", { items: items.slice(i, i + 50) });
+    for (let i = 0; i < items.length; i += 50) {
+      ask("RECORD_PS_PRICES", { items: items.slice(i, i + 50), region: PSEStore.regionFromPath(location.pathname), locale: (location.pathname.match(/^\/([a-z-]+)\//i) || [])[1] || null });
+    }
   }
 
   // Debounce grid observer (500ms + idle callback to reduce CPU)

@@ -466,7 +466,7 @@
     "message": "備份與還原"
   },
   "exportImportDesc": {
-    "message": "將手動標記的已擁有遊戲匯出為 JSON 檔，或從先前的備份還原。"
+    "message": "檔案包含你的設定、願望清單、已擁有的遊戲和記錄的價格，絕不包含 PlayStation 登入資訊。"
   },
   "exportBtn": {
     "message": "匯出 JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "此瀏覽器無法鎖定登入資訊的儲存位置，因此登入資訊只保留到關閉瀏覽器為止。"
+  },
+  "backupPreview": {
+    "message": "此檔案將加入：願望清單 $1、已擁有的遊戲 $2、記錄的價格 $3。現有內容不會被刪除。"
+  },
+  "backupSettings": {
+    "message": "同時以檔案中的設定取代我的設定"
+  },
+  "backupMerge": {
+    "message": "加入我的資料"
+  },
+  "backupCancel": {
+    "message": "取消"
+  },
+  "historyOffline": {
+    "message": "瀏覽器無法開啟價格歷史，因此今天的價格沒有被記錄。重新啟動瀏覽器通常可以解決。"
   }
 }

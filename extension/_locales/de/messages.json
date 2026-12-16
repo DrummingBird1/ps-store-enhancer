@@ -466,7 +466,7 @@
     "message": "Sicherung & Wiederherstellung"
   },
   "exportImportDesc": {
-    "message": "Exportiere deine manuell markierten Spiele als JSON oder stelle aus einer früheren Sicherung wieder her."
+    "message": "Die Datei enthält Einstellungen, Wunschliste, eigene Spiele und aufgezeichnete Preise. Deine PlayStation-Anmeldung ist nie enthalten."
   },
   "exportBtn": {
     "message": "JSON exportieren"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Dieser Browser kann den Speicherort der Anmeldung nicht sperren. Sie bleibt deshalb nur erhalten, bis du den Browser schließt."
+  },
+  "backupPreview": {
+    "message": "Diese Datei ergänzt: Wunschliste $1, eigene Spiele $2, aufgezeichnete Preise $3. Nichts Vorhandenes wird entfernt."
+  },
+  "backupSettings": {
+    "message": "Auch meine Einstellungen durch die aus der Datei ersetzen"
+  },
+  "backupMerge": {
+    "message": "Zu meinen Daten hinzufügen"
+  },
+  "backupCancel": {
+    "message": "Abbrechen"
+  },
+  "historyOffline": {
+    "message": "Der Browser konnte den Preisverlauf nicht öffnen, daher wird der heutige Preis nicht aufgezeichnet. Ein Neustart des Browsers hilft meistens."
   }
 }

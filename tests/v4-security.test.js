@@ -46,7 +46,7 @@ describe("only the right sender gets an answer", () => {
   const PRIVATE = [
     { type: "PSN_AUTHENTICATE", npsso: NPSSO }, { type: "PSN_AUTO_DETECT" }, { type: "PSN_CONNECT_DETECTED" }, { type: "PSN_STATUS" },
     { type: "PSN_FETCH_LIBRARY" }, { type: "PSN_DISCONNECT" }, { type: "WIPE_ALL_DATA" }, { type: "DIAG_GET" },
-    { type: "MERGE_SNAPSHOTS", snapshots: {} }, { type: "CLEAR_CACHE" }
+    { type: "EXPORT_BACKUP" }, { type: "IMPORT_BACKUP", backup: {} }, { type: "CLEAR_CACHE" }
   ];
 
   test("a store page cannot use the sign-in, erase or diagnostics messages", async () => {

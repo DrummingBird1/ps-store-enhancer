@@ -466,7 +466,7 @@
     "message": "Back-up en herstel"
   },
   "exportImportDesc": {
-    "message": "Exporteer je handmatig gemarkeerde games naar een JSON-bestand of herstel vanaf een eerdere back-up."
+    "message": "Het bestand bevat je instellingen, verlanglijst, games in je bezit en vastgelegde prijzen. Nooit je PlayStation-aanmelding."
   },
   "exportBtn": {
     "message": "JSON exporteren"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Deze browser kan de plek waar de aanmelding wordt bewaard niet vergrendelen. Die blijft daarom alleen bewaard tot je de browser sluit."
+  },
+  "backupPreview": {
+    "message": "Dit bestand voegt toe: verlanglijst $1, games in bezit $2, vastgelegde prijzen $3. Niets wat je nu hebt wordt verwijderd."
+  },
+  "backupSettings": {
+    "message": "Ook mijn instellingen vervangen door die in het bestand"
+  },
+  "backupMerge": {
+    "message": "Aan mijn gegevens toevoegen"
+  },
+  "backupCancel": {
+    "message": "Annuleren"
+  },
+  "historyOffline": {
+    "message": "De browser kon de prijsgeschiedenis niet openen, dus de prijs van vandaag wordt niet vastgelegd. De browser herstarten helpt meestal."
   }
 }

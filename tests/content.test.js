@@ -468,7 +468,7 @@ describe("search page: the filters on the real grid", () => {
     for (const never of ["God of War - Digital Comic Book Bundle", "LittleBigPlanet™ 3 God of War™ Kratos Costume", "God of War Ragnarök: Valhalla PS4", "God of War Laufey™ Digital Deluxe Upgrade"]) {
       expect(names).not.toContain(never);
     }
-    expect(items.find((i) => i.gameName === "God of War")).toEqual({ gameName: "God of War", amount: 9.99, currency: "USD", orig: 19.99, pct: 50 });
+    expect(items.find((i) => i.gameName === "God of War")).toEqual({ gameName: "God of War", id: "UP9000-CUSA07408_00-00000000GODOFWAR", amount: 9.99, currency: "USD", orig: 19.99, pct: 50 });
     expect(items.every((i) => i.amount > 0)).toBe(true);
   });
 

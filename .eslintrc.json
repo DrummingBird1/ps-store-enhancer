@@ -23,6 +23,12 @@
     "PSEDiag": "readonly",
     "PSEExtras": "readonly",
     "PSEStore": "readonly",
+    "PSEPageData": "readonly",
+    "PSEDb": "readonly",
+    "PSEMigrations": "readonly",
+    "PSEHistory": "readonly",
+    "PSETypes": "readonly",
+    "PSEBackup": "readonly",
     "PSENet": "readonly",
     "CheapShark": "readonly",
     "importScripts": "readonly"
@@ -42,7 +48,7 @@
       "env": { "node": true, "jest": true }
     },
     {
-      "files": ["extension/match.js", "extension/helpers.js", "extension/store-adapter.js", "extension/changelog-data.js"],
+      "files": ["extension/match.js", "extension/helpers.js", "extension/store-adapter.js", "extension/changelog-data.js", "extension/store/*.js", "extension/data/*.js"],
       "env": { "node": true, "browser": true, "serviceworker": true }
     },
     {

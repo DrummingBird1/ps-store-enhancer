@@ -466,7 +466,7 @@
     "message": "Copia de seguridad"
   },
   "exportImportDesc": {
-    "message": "Exporta tus juegos marcados manualmente a JSON, o restaura desde una copia anterior."
+    "message": "El archivo incluye tus ajustes, lista de deseos, juegos que tienes y precios registrados. Nunca incluye tu inicio de sesión de PlayStation."
   },
   "exportBtn": {
     "message": "Exportar JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Este navegador no puede bloquear el lugar donde se guarda el inicio de sesión, así que solo se conserva hasta que cierres el navegador."
+  },
+  "backupPreview": {
+    "message": "Este archivo añade: lista de deseos $1, juegos que tienes $2, precios registrados $3. No se elimina nada de lo que tienes ahora."
+  },
+  "backupSettings": {
+    "message": "Reemplazar también mis ajustes por los del archivo"
+  },
+  "backupMerge": {
+    "message": "Añadir a mis datos"
+  },
+  "backupCancel": {
+    "message": "Cancelar"
+  },
+  "historyOffline": {
+    "message": "El navegador no pudo abrir el historial de precios, así que el precio de hoy no se registra. Reiniciar el navegador suele solucionarlo."
   }
 }

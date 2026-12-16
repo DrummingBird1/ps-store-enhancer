@@ -46,7 +46,9 @@
         "i18n.js",
         "match.js",
         "helpers.js",
+        "data/product-types.js",
         "store-adapter.js",
+        "store/page-data.js",
         "content-extras.js",
         "content.js"
       ],

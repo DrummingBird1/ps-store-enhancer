@@ -7,7 +7,7 @@
 // that use them.
 // (Chrome service worker. A Firefox-style event page lists the same files in its manifest instead.)
 if (typeof importScripts === "function") {
-  importScripts("match.js", "helpers.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js");
+  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "data/backup.js");
 }
 
 // webRequest listeners only work for the worker's own requests when they exist from the moment the
@@ -16,7 +16,19 @@ PSN.installRedirectObserver();
 PSN.installNoOriginRule();
 
 // Finished before any message or alarm is handled: storage locked, old tokens moved, an interrupted connect undone.
-const started = PSN.start().catch((e) => console.error("[PSE/bg] start-up failed:", e));
+const started = PSN.start()
+  .catch((e) => console.error("[PSE/bg] start-up failed:", e))
+  .then(moveHistory);
+
+/** Prices recorded before 4.0 go into the database. If that fails they stay where they are, and the next start tries again. */
+async function moveHistory() {
+  try {
+    const r = await PSEMigrations.run({ storage: chrome.storage.local, sync: chrome.storage.sync, db: PSEDb });
+    if (r.ran && (r.points || r.skipped)) PSEDiag.log("history", "moved", { games: r.games, points: r.points, skipped: r.skipped });
+  } catch (e) {
+    PSEDiag.log("history", "move-failed", { message: e && e.message });
+  }
+}
 
 const PSE_DEFAULTS_SYNC = {
   hideAddons: false, hideDlc: false, hideOwned: false,
@@ -139,7 +151,10 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
   await started;
-  if (alarm.name === "pse-cache-purge") await PSECache.purgeExpired();
+  if (alarm.name === "pse-cache-purge") {
+    await PSECache.purgeExpired();
+    await pruneHistory();
+  }
   if (alarm.name === "pse-psn-sync") {
     const s = await PSN.getStatus();
     if (s.connected && s.needsSync) await PSN.fetchLibrary();
@@ -147,6 +162,17 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === "pse-wishlist-check") await checkWishlistPrices();
   if (alarm.name === "pse-wishlist-digest") await sendWishlistDigest();
 });
+
+/** Above the database's limit, forget games nobody follows. The wishlist and owned games are never touched. */
+async function pruneHistory() {
+  try {
+    const { wishlist = [] } = await chrome.storage.local.get(["wishlist"]);
+    const owned = await PSN.getMergedOwned();
+    await withSnapshotLock(() => PSEHistory.prune([...wishlist.map((w) => w.name), ...owned], wishlist.map((w) => w.conceptId)));
+  } catch (e) {
+    PSEDiag.log("history", "prune-failed", { message: e && e.message });
+  }
+}
 
 /* ──── context menu click ──── */
 chrome.contextMenus.onClicked.addListener((info, _tab) => {
@@ -230,26 +256,29 @@ chrome.runtime.onMessage.addListener((msg, sender, respond) => {
   return true;
 });
 
+/**
+ * The name to look a game up by on the PC side. The page's own English name when it has one; a name in another
+ * alphabet without one is not looked up at all ("no match"), because a guess would show another game's price.
+ */
+async function pcName(gameName, game) {
+  const ref = PSEHistory.cleanRef(game);
+  if (ref && /^en-/.test(ref.locale || "")) return gameName;
+  if (ref && ref.englishName) return ref.englishName;
+  if (/\p{Script=Latin}/u.test(gameName)) return gameName;
+  const key = PSEMatch.titleKey(gameName);
+  const known = (await PSEDb.allGames().catch(() => [])).find((g) => g.englishName && Object.values(g.names).some((n) => PSEMatch.titleKey(n) === key));
+  return known ? known.englishName : null;
+}
+
 /** Look a game up on CheapShark and record today's real price for the local price trend. */
-async function bundleFor(gameName) {
+async function bundleFor(pageName, game) {
+  const gameName = await pcName(pageName, game);
+  if (!gameName) return { found: false, query: pageName };
   const b = await CheapShark.lookup(gameName);
   if (b.found && b.cheapest != null) {
-    recordSnapshot(`pc_${PSEMatch.titleKey(gameName)}`, b.cheapest).catch(() => {});
+    withSnapshotLock(() => PSEHistory.recordPc(gameName, b.cheapest)).catch((e) => PSEDiag.log("history", "write-failed", { message: e && e.message }));
   }
   return b;
-}
-
-function recordSnapshot(key, price, extra) {
-  return withSnapshotLock(async () => {
-    const d = await chrome.storage.local.get(["pse_snapshots"]);
-    const next = PSEHelpers.addSnapshot(d.pse_snapshots || {}, key, price, Date.now(), undefined, extra);
-    await chrome.storage.local.set({ pse_snapshots: next });
-  });
-}
-
-async function readSnapshots(key) {
-  const d = await chrome.storage.local.get(["pse_snapshots"]);
-  return (d.pse_snapshots && d.pse_snapshots[key] && d.pse_snapshots[key].p) || [];
 }
 
 /** A PS Store price reported by the page, or undefined when it isn't a sane { amount, currency }. */
@@ -271,26 +300,33 @@ function cleanStoreUrl(url) {
   }
 }
 
+/** The store ids kept on a wishlist entry. */
+const idsOf = (ref) => (ref ? { conceptId: ref.conceptId, productId: ref.productId, region: ref.region } : {});
+
+/** The wishlist entry for a page: by product id (whatever the language), else by name. */
+function findWish(list, name, ref) {
+  return (ref && ref.productId && list.find((g) => g.productId === ref.productId)) || list.find((g) => PSEMatch.sameGame(g.name, name || ""));
+}
+
 const HANDLERS = {
   FETCH_CROSS_PLATFORM: async (m) => {
     if (!m.gameName) return { success: false, error: "No game name" };
-    const b = await bundleFor(m.gameName);
+    const b = await bundleFor(m.gameName, m.game);
     if (!b.found) return { success: true, data: { found: false } };
     return { success: true, fromCache: !!b.fromCache, data: { found: true, title: b.title, edition: b.edition, deals: b.deals } };
   },
   FETCH_REVIEW_SCORES: async (m) => {
     if (!m.gameName) return { success: false };
-    const b = await bundleFor(m.gameName);
+    const b = await bundleFor(m.gameName, m.game);
     if (!b.found) return { success: true, data: { found: false } };
     return { success: true, fromCache: !!b.fromCache, data: { found: true, title: b.title, ...b.ratings } };
   },
   FETCH_PRICE_INSIGHT: async (m) => {
     if (!m.gameName) return { success: false };
-    const b = await bundleFor(m.gameName);
+    const b = await bundleFor(m.gameName, m.game);
     if (!b.found) return { success: true, data: { found: false } };
-    const key = `pc_${PSEMatch.titleKey(m.gameName)}`;
-    await withSnapshotLock(async () => {}); // let the snapshot write from bundleFor land first
-    const points = await readSnapshots(key);
+    await withSnapshotLock(async () => {}); // let the price bundleFor just recorded land first
+    const points = await PSEHistory.pcPoints(b.query || m.gameName).catch(() => []);
     return {
       success: true,
       fromCache: !!b.fromCache,
@@ -372,16 +408,19 @@ const HANDLERS = {
       if (!name) return { ok: false };
       const d = await chrome.storage.local.get(["wishlist"]);
       const list = d.wishlist || [];
-      if (list.some((g) => PSEMatch.sameGame(g.name, name))) {
+      const ref = PSEHistory.cleanRef(m.game);
+      if (findWish(list, name, ref)) {
         return { ok: false, error: "wishlistAlreadyAdded", list };
       }
       let current = null;
       try {
-        const b = await bundleFor(name);
+        const b = await bundleFor(name, m.game);
         if (b.found) current = { price: b.cheapest, savings: b.deals[0] ? b.deals[0].savings : null, store: b.cheapestStore };
       } catch {}
       list.push({
         name,
+        ...idsOf(ref),
+        ...(ref && ref.englishName ? { englishName: ref.englishName } : {}),
         storeUrl: cleanStoreUrl(m.storeUrl),
         addedAt: Date.now(),
         targetPrice: m.targetPrice != null ? Number(m.targetPrice) : null,
@@ -401,7 +440,8 @@ const HANDLERS = {
   REMOVE_WISHLIST: (m) =>
     withWishlistLock(async () => {
       const d = await chrome.storage.local.get(["wishlist"]);
-      const list = (d.wishlist || []).filter((g) => !PSEMatch.sameGame(g.name, m.gameName || ""));
+      const gone = findWish(d.wishlist || [], m.gameName, PSEHistory.cleanRef(m.game));
+      const list = (d.wishlist || []).filter((g) => g !== gone);
       await chrome.storage.local.set({ wishlist: list });
       updateBadge();
       return { ok: true, list };
@@ -427,28 +467,56 @@ const HANDLERS = {
     }),
   IS_IN_WISHLIST: async (m) => {
     const d = await chrome.storage.local.get(["wishlist"]);
-    return { inWishlist: (d.wishlist || []).some((g) => PSEMatch.sameGame(g.name, m.gameName || "")) };
+    return { inWishlist: !!findWish(d.wishlist || [], m.gameName, PSEHistory.cleanRef(m.game)) };
   },
   CHECK_WISHLIST_NOW: async () => { await checkWishlistPrices(); return { ok: true }; },
   RECORD_PS_PRICE: (m) => handleRecordPsPrice(m),
   RECORD_PS_PRICES: (m) => handleRecordPsPrices(m),
-  MERGE_SNAPSHOTS: async (m) => {
-    // A backup's recorded prices, validated and merged without ever pushing local games out
-    let games = 0;
-    await withSnapshotLock(async () => {
-      const d = await chrome.storage.local.get(["pse_snapshots"]);
-      const next = PSEHelpers.mergeSnapshots(d.pse_snapshots || {}, m.snapshots);
-      games = Object.keys(next).length;
-      await chrome.storage.local.set({ pse_snapshots: next });
+  /* ──── Backup file ──── */
+  EXPORT_BACKUP: async () => {
+    const d = await chrome.storage.local.get(["wishlist", "manual_owned"]);
+    const settings = await chrome.storage.sync.get([...Object.keys(PSE_DEFAULTS_SYNC), "userLanguage"]);
+    const { games, points } = await withSnapshotLock(() => PSEDb.exportAll());
+    return {
+      ok: true,
+      backup: PSEBackup.build({
+        version: chrome.runtime.getManifest().version, settings, wishlist: d.wishlist || [], owned: d.manual_owned || [], games, points
+      })
+    };
+  },
+  /** Without `apply` only says what the file would add. */
+  IMPORT_BACKUP: async (m) => {
+    const data = PSEBackup.read(m.backup, { defaults: PSE_DEFAULTS_SYNC, cleanRef: PSEHistory.cleanRef, idsOf, cleanStoreUrl, validPsPrice });
+    if (!data) return { ok: false };
+    const plan = await withWishlistLock(async () => {
+      const d = await chrome.storage.local.get(["wishlist", "manual_owned"]);
+      const pointKeys = new Set((await PSEDb.exportAll()).points.map((p) => `${p.series}\n${p.day}`));
+      const next = PSEBackup.plan(data, { wishlist: d.wishlist || [], owned: d.manual_owned || [], pointKeys });
+      if (m.apply) {
+        await withSnapshotLock(() => PSEDb.load({ games: next.games, points: next.points }));
+        await chrome.storage.local.set({ wishlist: next.wishlist, manual_owned: next.owned });
+        if (m.settings) await chrome.storage.sync.set(data.settings);
+      }
+      return next;
     });
-    return { ok: true, games };
+    if (m.apply) updateBadge();
+    return { ok: true, counts: plan.counts };
   },
   PS_PRICE_HISTORY: async (m) => {
     const currency = String(m.currency || "").toUpperCase();
     if (!m.gameName || !/^[A-Z]{3}$/.test(currency)) return { ok: false };
     await withSnapshotLock(async () => {}); // let a price recorded just now land first
-    const points = await readSnapshots(`ps_${currency}_${PSEMatch.titleKey(m.gameName)}`);
-    return { ok: true, currency, points, stats: PSEHelpers.psHistoryStats(points, Date.now()) };
+    try {
+      const points = await PSEHistory.psPoints({ name: m.gameName, ref: PSEHistory.cleanRef(m.game), currency });
+      return { ok: true, currency, points, stats: PSEHelpers.psHistoryStats(points, Date.now()) };
+    } catch (e) {
+      // The database does not open. What was recorded before 4.0 is still there to read; say that nothing is recorded now.
+      PSEDiag.log("history", "read-failed", { message: e && e.message });
+      const d = await chrome.storage.local.get(["pse_snapshots", PSEMigrations.BACKUP]);
+      const old = d.pse_snapshots || (d[PSEMigrations.BACKUP] || {}).snapshots || {};
+      const entry = old[`ps_${currency}_${PSEMatch.titleKey(m.gameName)}`];
+      return { ok: true, offline: true, currency, points: (entry && entry.p) || [], stats: null };
+    }
   },
 
   /* ──── Currency conversion (Frankfurter) ──── */
@@ -473,6 +541,9 @@ const HANDLERS = {
     await PSEDiag.flush(); // pending log writes must not resurrect data after the clear
     await PSENet.flush();
     await chrome.storage.local.clear();
+    // After any price that is being written right now, so nothing lands in the empty database
+    await withSnapshotLock(() => PSEDb.clear()).catch((e) => console.error("[PSE/bg] history not erased:", e));
+    await chrome.storage.local.set({ pse_schema: PSEMigrations.SCHEMA });
     try { await chrome.storage.session.clear(); } catch {}
     await chrome.storage.local.set({ manual_owned: [], psn_owned: [], wishlist: [] });
     updateBadge();
@@ -512,7 +583,7 @@ async function checkWishlistPrices() {
   const found = new Map();
   for (const item of snapshot) {
     try {
-      const b = await bundleFor(item.name);
+      const b = await bundleFor(item.englishName || item.name);
       if (b.found && b.cheapest != null) {
         found.set(PSEMatch.titleKey(item.name), {
           price: b.cheapest,
@@ -651,9 +722,8 @@ function psExtras(m, amount, currency) {
 }
 
 /**
- * Prices read from a listing page (search, category). Only games whose history already exists or that
- * are on the wishlist get a point, so browsing search results never pushes the games you track out of
- * the capped store.
+ * Prices read from a listing page (search, category). Only games whose history already exists or that are on the
+ * wishlist get a point, so browsing search results does not fill the database with games nobody follows.
  */
 async function handleRecordPsPrices(m) {
   const items = Array.isArray(m.items) ? m.items.slice(0, 60) : [];
@@ -662,20 +732,17 @@ async function handleRecordPsPrices(m) {
   const wished = new Set(wishlist.map((g) => PSEMatch.titleKey(g.name)));
   let recorded = 0;
   await withSnapshotLock(async () => {
-    const d = await chrome.storage.local.get(["pse_snapshots"]);
-    let snaps = d.pse_snapshots || {};
-    const ts = Date.now();
+    const known = await PSEHistory.followed();
     for (const it of items) {
       const amount = Number(it && it.amount);
       const currency = String((it && it.currency) || "").toUpperCase();
       if (!it || !it.gameName || !/^[A-Z]{3}$/.test(currency) || !PSEHelpers.isPlausiblePrice(amount, currency)) continue;
+      const ref = PSEHistory.cleanRef({ productId: it.id, region: m.region, locale: m.locale });
       const tk = PSEMatch.titleKey(it.gameName);
-      const key = `ps_${currency}_${tk}`;
-      if (!snaps[key] && !wished.has(tk)) continue;
-      snaps = PSEHelpers.addSnapshot(snaps, key, amount, ts, undefined, psExtras(it, amount, currency));
+      if (!known.titles.has(tk) && !wished.has(tk) && !(ref && known.products.has(ref.productId))) continue;
+      await PSEHistory.recordPs({ name: it.gameName, ref, amount, currency, extras: psExtras(it, amount, currency), source: "listing" });
       recorded++;
     }
-    if (recorded) await chrome.storage.local.set({ pse_snapshots: snaps });
   });
   return { ok: true, recorded };
 }
@@ -684,14 +751,17 @@ async function handleRecordPsPrice(m) {
   const amount = Number(m.amount);
   const currency = String(m.currency || "").toUpperCase();
   if (!/^[A-Z]{3}$/.test(currency) || !PSEHelpers.isPlausiblePrice(amount, currency) || !m.gameName) return { ok: false };
-  const key = `ps_${currency}_${PSEMatch.titleKey(m.gameName)}`;
-  await recordSnapshot(key, amount, psExtras(m, amount, currency));
+  const ref = PSEHistory.cleanRef(m.game);
+  if (ref) ref.fromConcept = !!(m.game && m.game.fromConcept);
+  await withSnapshotLock(() => PSEHistory.recordPs({ name: m.gameName, ref, amount, currency, extras: psExtras(m, amount, currency), source: String(m.source || "page").slice(0, 20) }))
+    .catch((e) => PSEDiag.log("history", "write-failed", { message: e && e.message })); // the wishlist price below is still worth keeping
   await withWishlistLock(async () => {
     const d = await chrome.storage.local.get(["wishlist"]);
     const list = d.wishlist || [];
-    const item = list.find((g) => PSEMatch.sameGame(g.name, m.gameName));
+    const item = findWish(list, m.gameName, ref);
     if (!item) return;
     item.psPrice = { amount, currency, seenAt: Date.now() };
+    if (ref && !item.productId) Object.assign(item, idsOf(ref), ref.englishName ? { englishName: ref.englishName } : {});
     await chrome.storage.local.set({ wishlist: list });
   });
   return { ok: true };

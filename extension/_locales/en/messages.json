@@ -466,7 +466,7 @@
     "message": "Backup & Restore"
   },
   "exportImportDesc": {
-    "message": "Export your manually-marked owned games to a JSON file, or restore from a previous backup."
+    "message": "The file holds your settings, wishlist, owned games and recorded prices. It never holds your PlayStation sign-in."
   },
   "exportBtn": {
     "message": "Export JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "This browser cannot lock the place where the sign-in is saved, so it is kept only until you close the browser."
+  },
+  "backupPreview": {
+    "message": "This file adds: wishlist $1, owned games $2, recorded prices $3. Nothing you have now is removed."
+  },
+  "backupSettings": {
+    "message": "Also replace my settings with the ones in the file"
+  },
+  "backupMerge": {
+    "message": "Add to my data"
+  },
+  "backupCancel": {
+    "message": "Cancel"
+  },
+  "historyOffline": {
+    "message": "The browser could not open the price history, so today's price is not being recorded. Restarting the browser usually fixes this."
   }
 }

@@ -4,6 +4,7 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { createIndexedDB } = require("./fake-idb.js");
 
 const EXT = path.join(__dirname, "..", "..", "extension");
 const FIX = path.join(__dirname, "..", "fixtures");
@@ -153,6 +154,13 @@ function createEnv(opts = {}) {
     chrome, stores, calls, cookies, webRequestListeners,
     setNow: (t) => { now = t; },
     advanceDays: (d) => { now += d * 86400000; },
+    idb: createIndexedDB(),
+    /** Every recorded price: { series: [[day, price], …] }. */
+    async history() {
+      const out = {};
+      for (const row of (await self.PSEDb.exportAll()).points.sort((a, b) => a.day - b.day)) (out[row.series] = out[row.series] || []).push([row.day, row.price]);
+      return out;
+    },
     fetchLog: [],
     routes: [],
     /** Register a fetch route: fn(url, init) → response | undefined (first match wins). */
@@ -215,6 +223,7 @@ function createEnv(opts = {}) {
       global.self = global;
       global.chrome = chrome;
       global.importScripts = () => {};
+      global.indexedDB = env.idb;
       global.fetch = jest.fn(async (url, init) => {
         env.fetchLog.push(String(url));
         for (const r of env.routes) {
@@ -225,7 +234,7 @@ function createEnv(opts = {}) {
         if (cs) return cs;
         return jsonResponse({ error: `unrouted ${url}` }, 599);
       });
-      for (const f of ["match.js", "helpers.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "background.js"]) {
+      for (const f of ["match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "data/backup.js", "background.js"]) {
         require(path.join(EXT, f));
       }
       return env;

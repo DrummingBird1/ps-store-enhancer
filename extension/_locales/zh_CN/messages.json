@@ -466,7 +466,7 @@
     "message": "备份与恢复"
   },
   "exportImportDesc": {
-    "message": "将手动标记的已拥有游戏导出为 JSON 文件，或从之前的备份恢复。"
+    "message": "文件包含你的设置、愿望单、已拥有的游戏和记录的价格，绝不包含 PlayStation 登录信息。"
   },
   "exportBtn": {
     "message": "导出 JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "此浏览器无法锁定登录信息的保存位置，因此登录信息只保留到关闭浏览器为止。"
+  },
+  "backupPreview": {
+    "message": "此文件将添加：愿望单 $1、已拥有的游戏 $2、记录的价格 $3。现有内容不会被删除。"
+  },
+  "backupSettings": {
+    "message": "同时用文件中的设置替换我的设置"
+  },
+  "backupMerge": {
+    "message": "添加到我的数据"
+  },
+  "backupCancel": {
+    "message": "取消"
+  },
+  "historyOffline": {
+    "message": "浏览器无法打开价格历史，因此今天的价格没有被记录。重启浏览器通常可以解决。"
   }
 }

@@ -466,7 +466,7 @@
     "message": "Backup e ripristino"
   },
   "exportImportDesc": {
-    "message": "Esporta in un file JSON i giochi posseduti segnati a mano, oppure ripristina da un backup precedente."
+    "message": "Il file contiene impostazioni, lista dei desideri, giochi posseduti e prezzi registrati. Non contiene mai il tuo accesso PlayStation."
   },
   "exportBtn": {
     "message": "Esporta JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Questo browser non può bloccare il punto in cui viene salvato l'accesso, quindi resta solo finché non chiudi il browser."
+  },
+  "backupPreview": {
+    "message": "Questo file aggiunge: lista dei desideri $1, giochi posseduti $2, prezzi registrati $3. Nulla di ciò che hai viene rimosso."
+  },
+  "backupSettings": {
+    "message": "Sostituisci anche le mie impostazioni con quelle del file"
+  },
+  "backupMerge": {
+    "message": "Aggiungi ai miei dati"
+  },
+  "backupCancel": {
+    "message": "Annulla"
+  },
+  "historyOffline": {
+    "message": "Il browser non è riuscito ad aprire lo storico dei prezzi, quindi il prezzo di oggi non viene registrato. Di solito basta riavviare il browser."
   }
 }

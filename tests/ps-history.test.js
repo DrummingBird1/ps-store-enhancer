@@ -49,9 +49,8 @@ describe("PlayStation price history (3.0): recording", () => {
       { gameName: "Broken", amount: 79991, currency: "USD" }
     ];
     expect(await env.send({ type: "RECORD_PS_PRICES", items })).toEqual({ ok: true, recorded: 2 });
-    const snaps = env.stores.local.pse_snapshots;
-    expect(Object.keys(snaps).filter((k) => k.startsWith("ps_")).sort()).toEqual(["ps_USD_god-of-war", "ps_USD_valheim"]);
-    expect(snaps["ps_USD_god-of-war"].p[0].slice(1)).toEqual([9.99, 19.99, 50]);
+    expect(Object.keys(await env.history()).sort()).toEqual(["old|ps_USD_god-of-war", "old|ps_USD_valheim"]);
+    expect((await env.send({ type: "PS_PRICE_HISTORY", gameName: "God of War", currency: "USD" })).points[0].slice(1)).toEqual([9.99, 19.99, 50]);
     expect(await env.send({ type: "RECORD_PS_PRICES", items: [] })).toEqual({ ok: true, recorded: 0 });
   });
 });
@@ -69,21 +68,21 @@ describe("PlayStation price history (3.0): statistics", () => {
     expect(stats.trend).toMatchObject({ direction: "down", spanDays: 3 });
   });
 
-  test("keeps up to 400 days", async () => {
+  test("keeps every day, also after more than a year", async () => {
     const env = createEnv().loadServiceWorker();
     for (let i = 0; i < 410; i++) {
       await point(env, "Valheim", 20 + (i % 7));
       env.advanceDays(1);
     }
     const { points } = await env.send({ type: "PS_PRICE_HISTORY", gameName: "Valheim", currency: "USD" });
-    expect(points).toHaveLength(400);
-    expect(points[0][0]).toBe(points[399][0] - 399);
+    expect(points).toHaveLength(410);
+    expect(points[0][0]).toBe(points[409][0] - 409);
   });
 });
 
 describe("PlayStation price history (3.0): the daily wishlist refresh", () => {
   const url = "https://store.playstation.com/en-il/product/EP4837-PPSA28824_00-0VALHEIMBASEGAME";
-  const noPsPoints = (env) => !Object.keys(env.stores.local.pse_snapshots || {}).some((k) => k.startsWith("ps_"));
+  const noPsPoints = async (env) => !Object.keys(await env.history()).some((k) => !k.startsWith("pc|"));
 
   test("reads the saved store page's JSON-LD and records its PS price", async () => {
     const env = createEnv().loadServiceWorker();
@@ -104,7 +103,7 @@ describe("PlayStation price history (3.0): the daily wishlist refresh", () => {
     env.route((u) => (u === url ? jsonResponse(html("valheim-product-en-il.html")) : undefined));
     await env.send({ type: "ADD_WISHLIST", gameName: "Elden Ring", storeUrl: url });
     await env.send({ type: "CHECK_WISHLIST_NOW" });
-    expect(noPsPoints(env)).toBe(true);
+    expect(await noPsPoints(env)).toBe(true);
   });
 
   test("an HTTP error records nothing", async () => {
@@ -112,7 +111,7 @@ describe("PlayStation price history (3.0): the daily wishlist refresh", () => {
     env.route((u) => (u === url ? jsonResponse({}, 503) : undefined));
     await env.send({ type: "ADD_WISHLIST", gameName: "Valheim", storeUrl: url });
     await env.send({ type: "CHECK_WISHLIST_NOW" });
-    expect(noPsPoints(env)).toBe(true);
+    expect(await noPsPoints(env)).toBe(true);
   });
 
   test("turning price history off in Settings stops the page requests", async () => {

@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     userLanguage: $("userLanguage"), digestMode: $("digestMode"),
     newGame: $("newGame"), addGameBtn: $("addGameBtn"), ownList: $("ownList"), ownCount: $("ownCount"),
     exportBtn: $("exportBtn"), importBtn: $("importBtn"), importFile: $("importFile"),
+    importPreview: $("importPreview"), importSummary: $("importSummary"), importSettings: $("importSettings"),
+    importSettingsRow: $("importSettingsRow"), importApply: $("importApply"), importCancel: $("importCancel"),
     wlList: $("wlList"), wlCount: $("wlCount"), wlCheckBtn: $("wlCheckBtn"), wlShareBtn: $("wlShareBtn"),
     wlFilter: $("wlFilter"), wlSort: $("wlSort"),
     statOwned: $("statOwned"), statWishlist: $("statWishlist"), statWishlistValue: $("statWishlistValue"), statReady: $("statReady"),
@@ -479,15 +481,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   /* ═══ Export / Import ═══ */
   el.exportBtn.addEventListener("click", async () => {
-    const data = await chrome.storage.local.get(["manual_owned", "wishlist", "pse_snapshots"]);
-    const payload = {
-      app: "PS Store Enhancer",
-      version: chrome.runtime.getManifest().version,
-      exportedAt: new Date().toISOString(),
-      manual_owned: data.manual_owned || [],
-      wishlist: data.wishlist || [],
-      pse_snapshots: data.pse_snapshots || {} // prices recorded by this browser (PC and PlayStation)
-    };
+    const r = await send({ type: "EXPORT_BACKUP" });
+    if (!r?.ok) { toast(t("historyOffline")); return; }
+    const payload = r.backup;
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -500,66 +496,48 @@ document.addEventListener("DOMContentLoaded", async () => {
     toast(t("exportSuccess"));
   });
 
+  /* A chosen file is first shown as "this is what it adds"; nothing changes until the user agrees. */
+  let pendingBackup = null;
+  function closeImport() {
+    pendingBackup = null;
+    el.importPreview.hidden = true;
+    el.importSettings.checked = false;
+    el.importFile.value = ""; // the same file can be chosen again
+  }
+
   el.importBtn.addEventListener("click", () => el.importFile.click());
-  el.importFile.addEventListener("change", async (ev) => {
-    const file = ev.target.files?.[0];
+  el.importFile.addEventListener("change", async () => {
+    const file = el.importFile.files?.[0];
     if (!file) return;
-    const origLabel = el.importBtn.innerHTML;
-    el.importBtn.disabled = true;
-    el.importBtn.innerHTML = `<span class="spinner"></span>`;
     try {
-      const data = JSON.parse(await file.text());
-      // Accept backups from every past app name (the project has been renamed twice).
-      const validApp = ["PS Store Enhancer", "PS Store Insight", "GameDeals+ for PS Store"].includes(data?.app);
-      if (!data || typeof data !== "object" || !validApp) throw new Error("invalid format");
-      const cur = await chrome.storage.local.get(["manual_owned", "wishlist"]);
-      let count = 0;
-      if (Array.isArray(data.manual_owned)) {
-        const merged = [...(cur.manual_owned || [])];
-        for (const name of data.manual_owned) {
-          const s = String(name || "");
-          if (s.trim() && !merged.some((g) => PSEMatch.sameGame(g, s))) { merged.push(s); count++; }
-        }
-        merged.sort((a, b) => a.localeCompare(b));
-        await chrome.storage.local.set({ manual_owned: merged });
-      }
-      if (Array.isArray(data.wishlist)) {
-        const merged = [...(cur.wishlist || [])];
-        for (const item of data.wishlist) {
-          const nm = String(item?.name || "");
-          if (nm.trim() && !merged.some((g) => PSEMatch.sameGame(g.name, nm))) {
-            merged.push({
-              name: nm,
-              storeUrl: item.storeUrl || null,
-              addedAt: item.addedAt || Date.now(),
-              targetPrice: item.targetPrice != null ? Number(item.targetPrice) : null,
-              targetPercent: item.targetPercent != null ? Number(item.targetPercent) : null,
-              note: String(item.note || "").slice(0, 200),
-              lastCheckedPrice: item.lastCheckedPrice != null ? Number(item.lastCheckedPrice) : null,
-              lastSavings: item.lastSavings != null ? Number(item.lastSavings) : null,
-              lastCheckedAt: item.lastCheckedAt || null,
-              notified: false
-            });
-            count++;
-          }
-        }
-        await chrome.storage.local.set({ wishlist: merged });
-      }
-      if (data.pse_snapshots && typeof data.pse_snapshots === "object") {
-        await send({ type: "MERGE_SNAPSHOTS", snapshots: data.pse_snapshots }); // validated and merged by the worker
-      }
-      const after = await chrome.storage.local.get(["manual_owned"]);
-      manualOwned = after.manual_owned || [];
-      renderOwnedList();
-      await renderWishlist();
-      toast(t("importSuccess", String(count)));
+      const backup = JSON.parse(await file.text());
+      const r = await send({ type: "IMPORT_BACKUP", backup });
+      if (!r?.ok) throw new Error("not a backup");
+      pendingBackup = backup;
+      el.importSummary.textContent = t("backupPreview", String(r.counts.wishlist), String(r.counts.owned), String(r.counts.prices));
+      el.importSettingsRow.hidden = !r.counts.settings;
+      el.importPreview.hidden = false;
+      el.importPreview.focus();
     } catch {
+      closeImport();
       toast(t("importFailed"));
-    } finally {
-      ev.target.value = ""; // allow re-import of the same file
-      el.importBtn.disabled = false;
-      el.importBtn.innerHTML = origLabel;
     }
+  });
+  el.importCancel.addEventListener("click", () => { closeImport(); el.importBtn.focus(); });
+  el.importApply.addEventListener("click", async () => {
+    if (!pendingBackup) return;
+    el.importApply.disabled = true;
+    const withSettings = el.importSettings.checked;
+    const r = await send({ type: "IMPORT_BACKUP", backup: pendingBackup, apply: true, settings: withSettings });
+    el.importApply.disabled = false;
+    if (!r?.ok) { toast(t("importFailed")); return; }
+    closeImport();
+    if (withSettings) { location.reload(); return; }
+    manualOwned = (await chrome.storage.local.get(["manual_owned"])).manual_owned || [];
+    renderOwnedList();
+    await renderWishlist();
+    toast(t("importSuccess", String(r.counts.wishlist + r.counts.owned + r.counts.prices)));
+    el.importBtn.focus();
   });
 
   /* ═══ Cache ═══ */

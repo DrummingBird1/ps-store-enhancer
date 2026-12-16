@@ -466,7 +466,7 @@
     "message": "Yedekleme ve Geri Yükleme"
   },
   "exportImportDesc": {
-    "message": "Elle işaretlediğiniz sahip olunan oyunları bir JSON dosyasına aktarın veya önceki bir yedekten geri yükleyin."
+    "message": "Dosyada ayarların, istek listen, sahip olduğun oyunlar ve kaydedilen fiyatlar bulunur. PlayStation oturum bilgilerin asla yer almaz."
   },
   "exportBtn": {
     "message": "JSON olarak dışa aktar"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Bu tarayıcı, oturumun kaydedildiği yeri kilitleyemiyor. Bu yüzden oturum yalnızca tarayıcı kapanana kadar saklanır."
+  },
+  "backupPreview": {
+    "message": "Bu dosyanın ekledikleri: istek listesi $1, sahip olunan oyunlar $2, kaydedilen fiyatlar $3. Şu an sahip olduğun hiçbir şey silinmez."
+  },
+  "backupSettings": {
+    "message": "Ayarlarımı da dosyadakilerle değiştir"
+  },
+  "backupMerge": {
+    "message": "Verilerime ekle"
+  },
+  "backupCancel": {
+    "message": "İptal"
+  },
+  "historyOffline": {
+    "message": "Tarayıcı fiyat geçmişini açamadı, bu yüzden bugünün fiyatı kaydedilmiyor. Tarayıcıyı yeniden başlatmak genellikle sorunu çözer."
   }
 }

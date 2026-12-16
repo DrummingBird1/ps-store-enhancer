@@ -466,7 +466,7 @@
     "message": "Kopia zapasowa i przywracanie"
   },
   "exportImportDesc": {
-    "message": "Wyeksportuj ręcznie oznaczone posiadane gry do pliku JSON lub przywróć je z wcześniejszej kopii."
+    "message": "Plik zawiera ustawienia, listę życzeń, posiadane gry i zapisane ceny. Nigdy nie zawiera danych logowania do PlayStation."
   },
   "exportBtn": {
     "message": "Eksportuj JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Ta przeglądarka nie może zablokować miejsca, w którym zapisane jest logowanie, więc jest ono przechowywane tylko do jej zamknięcia."
+  },
+  "backupPreview": {
+    "message": "Ten plik dodaje: lista życzeń $1, posiadane gry $2, zapisane ceny $3. Nic z obecnych danych nie zostanie usunięte."
+  },
+  "backupSettings": {
+    "message": "Zastąp też moje ustawienia tymi z pliku"
+  },
+  "backupMerge": {
+    "message": "Dodaj do moich danych"
+  },
+  "backupCancel": {
+    "message": "Anuluj"
+  },
+  "historyOffline": {
+    "message": "Przeglądarka nie mogła otworzyć historii cen, więc dzisiejsza cena nie jest zapisywana. Zwykle pomaga ponowne uruchomienie przeglądarki."
   }
 }

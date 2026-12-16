@@ -17,6 +17,7 @@
   "use strict";
 
   const H = root.PSEHelpers || (typeof require === "function" ? require("./helpers.js") : null);
+  const Types = root.PSETypes || (typeof require === "function" ? require("./data/product-types.js") : null);
   const DAY = 86400000;
 
   const text = (el) => (el && el.textContent ? el.textContent.replace(/\s+/g, " ").trim() : "");
@@ -309,8 +310,6 @@
 
   // The store's own label first, then the wording of the name. Matching is done on the clean name and
   // label, never on a tile's concatenated textContent ("…PS4Add-On Pack$6.99" has no word boundaries).
-  const ADDON_LABELS = /^(add-?on(?: pack)?|virtual currency|avatar|theme)$/i;
-  const DLC_LABELS = /^(level|episode|season pass|expansion|dlc)$/i;
   const MICRO_NAME = [
     /\bcurrency\b/i, /\bcoins?\b/i, /\btokens?\b/i, /\bcredits?\b/i, /\bpoints?\s*pack/i, /\bv[\s-]?bucks\b/i,
     /\bgold\s*(bars?|pack)/i, /\bstarter\s*pack\b/i, /\bboost(er)?\s*pack\b/i,
@@ -323,16 +322,17 @@
 
   /**
    * What a listing tile is, for the "hide add-ons" and "hide DLC" filters.
-   * addon: store label Add-on / Add-On Pack / Virtual Currency, or currency/starter/booster wording.
-   * dlc: store label Level / Episode / Season Pass, or DLC / expansion / season pass / upgrade wording.
-   * A "Game Bundle" (a full game) is neither.
+   * The store's own label decides when it is a known one (data/product-types.js, every store language); the wording of
+   * the name is only read besides it. `unknown` carries a label nobody has listed: it hides nothing.
    */
   function classifyTile(tile) {
     const type = String((tile && tile.type) || "").trim();
     const name = String((tile && tile.name) || "");
+    const kind = type ? Types.kindOf(type) : null;
     return {
-      addon: ADDON_LABELS.test(type) || MICRO_NAME.some((re) => re.test(name)),
-      dlc: DLC_LABELS.test(type) || DLC_NAME.some((re) => re.test(name))
+      addon: kind === "addon" || MICRO_NAME.some((re) => re.test(name)),
+      dlc: kind === "dlc" || DLC_NAME.some((re) => re.test(name)),
+      unknown: type && !kind ? type : null
     };
   }
 

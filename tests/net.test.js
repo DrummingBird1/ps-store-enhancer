@@ -134,7 +134,7 @@ describe("network layer: the local request log", () => {
     expect(await self.PSENet.get()).toEqual([]);
     await self.PSENet.fetch("https://api.frankfurter.dev/v1/latest");
     await env.send({ type: "WIPE_ALL_DATA" });
-    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [] });
+    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [], pse_schema: 4 });
   });
 
   test("the existing lookups are logged through the layer (CheapShark, Frankfurter)", async () => {

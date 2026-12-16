@@ -155,15 +155,15 @@ describe("search page tiles", () => {
     // Level x3 (Valhalla PS4/PS5, RTK13EP scenario), Digital Deluxe Upgrade, Episode
     expect(dlc).toEqual([7, 8, 11, 13, 16]);
     // A full game that is sold as a "Game Bundle" and editions are never add-ons or DLC
-    expect(kinds[15]).toEqual({ addon: false, dlc: false });
-    expect(kinds[10]).toEqual({ addon: false, dlc: false });
-    expect(kinds[4]).toEqual({ addon: false, dlc: false });
+    expect(kinds[15]).toMatchObject({ addon: false, dlc: false });
+    expect(kinds[10]).toMatchObject({ addon: false, dlc: false });
+    expect(kinds[4]).toMatchObject({ addon: false, dlc: false });
   });
 
   test("currency / starter pack wording is an add-on even without a store label", () => {
     expect(Store.classifyTile({ name: "5,000 Gold Coins", type: "" }).addon).toBe(true);
     expect(Store.classifyTile({ name: "Starter Pack", type: "" }).addon).toBe(true);
-    expect(Store.classifyTile({ name: "Elden Ring", type: "" })).toEqual({ addon: false, dlc: false });
+    expect(Store.classifyTile({ name: "Elden Ring", type: "" })).toMatchObject({ addon: false, dlc: false });
   });
 
   test("hide add-ons / hide DLC hide what the store labels as such (v2.7.1 hid none / one of them)", () => {

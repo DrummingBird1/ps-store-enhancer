@@ -199,11 +199,8 @@ describe("message handlers: scores, cross-platform, price insight", () => {
     const env = createEnv().loadServiceWorker();
     await env.send({ type: "FETCH_PRICE_INSIGHT", gameName: "Elden Ring" });
     // pretend 10 days ago the price was higher
-    const snaps = env.stores.local.pse_snapshots;
-    const key = Object.keys(snaps)[0];
-    const today = snaps[key].p[0][0];
-    snaps[key].p.unshift([today - 10, 70]);
-    await env.chrome.storage.local.set({ pse_snapshots: snaps });
+    const [row] = await self.PSEDb.rowsOf("pc|elden-ring");
+    await self.PSEDb.record([{ ...row, day: row.day - 10, price: 70 }]);
     const pi = await env.send({ type: "FETCH_PRICE_INSIGHT", gameName: "Elden Ring" });
     expect(pi.data.trend.direction).toBe("down");
     expect(pi.data.trend.spanDays).toBe(10);
@@ -704,7 +701,8 @@ describe("privacy: erase everything", () => {
     await env.send({ type: "ADD_MANUAL_OWNED", gameName: "Something" });
     await self.PSEDiag.log("t", "e", {});
     expect(await env.send({ type: "WIPE_ALL_DATA" })).toEqual({ ok: true });
-    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [] });
+    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [], pse_schema: 4 });
+    expect(await self.PSEDb.counts()).toEqual({ games: 0, points: 0 });
     expect(env.calls.badge.at(-1)).toBe("");
   });
 });

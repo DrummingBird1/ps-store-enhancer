@@ -466,7 +466,7 @@
     "message": "백업 및 복원"
   },
   "exportImportDesc": {
-    "message": "수동으로 표시한 게임을 JSON으로 내보내거나 이전 백업에서 복원하세요."
+    "message": "파일에는 설정, 위시리스트, 보유 게임, 기록된 가격이 들어 있습니다. PlayStation 로그인 정보는 절대 포함되지 않습니다."
   },
   "exportBtn": {
     "message": "JSON 내보내기"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "이 브라우저는 로그인 정보가 저장되는 위치를 잠글 수 없어서 브라우저를 닫을 때까지만 유지됩니다."
+  },
+  "backupPreview": {
+    "message": "이 파일로 추가되는 항목: 위시리스트 $1, 보유 게임 $2, 기록된 가격 $3. 현재 데이터는 삭제되지 않습니다."
+  },
+  "backupSettings": {
+    "message": "내 설정도 파일의 설정으로 바꾸기"
+  },
+  "backupMerge": {
+    "message": "내 데이터에 추가"
+  },
+  "backupCancel": {
+    "message": "취소"
+  },
+  "historyOffline": {
+    "message": "브라우저가 가격 기록을 열지 못해 오늘 가격이 기록되지 않습니다. 보통 브라우저를 다시 시작하면 해결됩니다."
   }
 }

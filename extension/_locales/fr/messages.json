@@ -466,7 +466,7 @@
     "message": "Sauvegarde et restauration"
   },
   "exportImportDesc": {
-    "message": "Exportez vos jeux marqués manuellement en JSON, ou restaurez depuis une sauvegarde précédente."
+    "message": "Le fichier contient vos réglages, votre liste de souhaits, vos jeux et les prix enregistrés. Il ne contient jamais votre connexion PlayStation."
   },
   "exportBtn": {
     "message": "Exporter JSON"
@@ -1190,5 +1190,20 @@
   },
   "psnSessionOnly": {
     "message": "Ce navigateur ne peut pas verrouiller l'endroit où la connexion est enregistrée ; elle n'est donc conservée que jusqu'à la fermeture du navigateur."
+  },
+  "backupPreview": {
+    "message": "Ce fichier ajoute : liste de souhaits $1, jeux possédés $2, prix enregistrés $3. Rien de ce que vous avez n'est supprimé."
+  },
+  "backupSettings": {
+    "message": "Remplacer aussi mes réglages par ceux du fichier"
+  },
+  "backupMerge": {
+    "message": "Ajouter à mes données"
+  },
+  "backupCancel": {
+    "message": "Annuler"
+  },
+  "historyOffline": {
+    "message": "Le navigateur n'a pas pu ouvrir l'historique des prix, le prix du jour n'est donc pas enregistré. Redémarrer le navigateur règle souvent le problème."
   }
 }

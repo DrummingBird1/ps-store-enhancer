@@ -198,11 +198,19 @@
     <div class="own-count" id="ownCount"></div>
     <div class="sub-block">
       <div class="sub-title"><span data-i18n="exportImportTitle">Backup & Restore</span></div>
-      <p class="card-desc" style="margin-bottom:10px" data-i18n="exportImportDesc">Export your manually-marked owned games to a JSON file, or restore from a previous backup.</p>
+      <p class="card-desc" style="margin-bottom:10px" data-i18n="exportImportDesc">The file holds your settings, wishlist, owned games and recorded prices. It never holds your PlayStation sign-in.</p>
       <div class="btn-row">
         <button class="btn btn-g" id="exportBtn"><svg class="i"><use href="#i-download"/></svg><span data-i18n="exportBtn">Export JSON</span></button>
         <button class="btn btn-g" id="importBtn"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="importBtn">Import JSON</span></button>
         <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      </div>
+      <div id="importPreview" role="status" aria-live="polite" tabindex="-1" hidden>
+        <p class="card-desc" id="importSummary" style="margin:12px 0 10px"></p>
+        <label class="card-desc" id="importSettingsRow" style="display:block;margin-bottom:10px"><input type="checkbox" id="importSettings"> <span data-i18n="backupSettings">Also replace my settings with the ones in the file</span></label>
+        <div class="btn-row">
+          <button class="btn btn-p" id="importApply" data-i18n="backupMerge">Add to my data</button>
+          <button class="btn btn-g" id="importCancel" data-i18n="backupCancel">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
