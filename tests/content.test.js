@@ -372,7 +372,7 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
     const page = saleEndingIn(14);
     const text = await insightText(page);
     // ILS 95.20 is about $25.7 at the faked rate, below the fake cheapest PC price of $49.99
-    for (const expected of ["psLowest", "psNow", "psAtLow", "psSaleLine:", "psSaleEnds:", "psStoreLow30:", "psGapBelow:", "insightTrendDown:"]) {
+    for (const expected of ["psLowest", "psNow", "psSaleLine:", "psSaleEnds:", "psStoreLow30:", "psGapBelow:", "insightTrendDown:"]) {
       expect(text).toContain(expected);
     }
     expect(text).not.toContain("psGapAbove");
@@ -611,4 +611,43 @@ describe("a price target on the product page", () => {
     expect(page.doc.querySelector(".pse-target-note").textContent).toMatch(/^targetAlreadyMet/);
     expect(page.doc.querySelector(".pse-target-ask")).toBe(null);
   });
+});
+
+describe("verdict on the product page", () => {
+  const T = Math.floor(Date.now() / 86400000);
+  const history = (verdict) => ({ ok: true, currency: "USD", points: [[T, 99.99]], stats: null, editionLows: {}, verdict });
+
+  test("one line at the top of the card; the numbers are behind a keyboard-operable Why", async () => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", {
+      respond: { PS_PRICE_HISTORY: () => history({ code: "wait", confidence: "low", reasons: [{ code: "now", value: 99.99 }, { code: "low", value: 49.99, day: T - 30 }, { code: "sales", value: 1 }, { code: "days", days: 12, span: 60 }] }) }
+    });
+    await until(() => page.doc.querySelector(".pse-verdict"), "the verdict");
+    const v = page.doc.querySelector(".pse-price-insight .pse-card-body").firstElementChild;
+    expect(v.className).toContain("pse-verdict-warn");
+    expect(v.querySelector(".pse-verdict-text").textContent).toBe("verdictWait");
+    expect(v.querySelector("details > summary").textContent).toBe("verdictWhy");
+    expect([...v.querySelectorAll("li")].map((l) => l.textContent.split(":")[0])).toEqual(["whyNow", "whyLow", "whySales", "whyDays"]);
+    expect(v.querySelector("details").open).toBe(false);
+  });
+
+  test("a verdict this version does not know is left out", async () => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", { respond: { PS_PRICE_HISTORY: () => history({ code: "buy!", reasons: [] }) } });
+    await until(() => page.doc.querySelector(".pse-price-insight.pse-card"), "the card");
+    expect(page.doc.querySelector(".pse-verdict")).toBe(null);
+  });
+});
+
+test("list badges sit inside the tile, one each, and are not added twice", async () => {
+  const codes = ["owned", "wish", "target", null];
+  const page = loadPage("search-god-of-war-en-us.html", "/en-us/search/god%20of%20war", {
+    respond: { TILE_BADGES: (m) => ({ ok: true, badges: m.items.map((_, i) => codes[i % 4]) }) }
+  });
+  await until(() => page.doc.querySelector(".pse-tile-badge"), "the badges");
+  const tiles = page.win.PSEStore.readTiles(page.doc, { hint: "USD" });
+  expect(page.doc.querySelectorAll(".pse-tile-badge")).toHaveLength(tiles.filter((_, i) => codes[i % 4]).length);
+  expect(tiles[0].el.querySelector(".pse-tile-badge").textContent).toBe("acOwnedBadge");
+  const before = page.doc.querySelectorAll(".pse-tile-badge").length;
+  tiles[0].el.parentElement.appendChild(page.doc.createElement("i")); // the grid changes: everything is looked at again
+  await wait(900);
+  expect(page.doc.querySelectorAll(".pse-tile-badge")).toHaveLength(before);
 });

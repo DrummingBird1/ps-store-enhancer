@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 가격 인하 알림!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ PC 가격이 $NEW$(으)로 내려갔습니다 (이전 $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "마지막 확인:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ 은(는) 보통 이 시기에 열립니다",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "지난 몇 년간 $1은(는) 이맘때 열렸습니다"
   },
   "saleSoon": {
-    "message": "$SALE$ 은(는) 보통 $DATE$ 무렵 시작 ($DAYS$일 후)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "지난 몇 년간 $1은(는) $2쯤 시작했습니다"
   },
   "shareDealBtn": {
     "message": "이 할인 정보를 이미지로 공유"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "현재 스토어 가격"
   },
-  "psAtLow": {
-    "message": "지금까지 본 최저가와 동일"
-  },
   "psSaleLine": {
     "message": "이전 $ORIGINAL$ · $PCT$% 할인",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "마지막 확인에서 스토어 페이지를 읽지 못했습니다"
+  },
+  "alertPcPrice": {
+    "message": "$1의 PC 가격이 $2입니다. 목표: $3."
+  },
+  "verdictTarget": {
+    "message": "목표에 도달했습니다"
+  },
+  "verdictLow": {
+    "message": "여기에 기록된 최저가입니다"
+  },
+  "verdictNear": {
+    "message": "여기에 기록된 최저가에 가깝습니다"
+  },
+  "verdictSale": {
+    "message": "할인 중이지만 더 저렴했던 적이 있습니다"
+  },
+  "verdictWait": {
+    "message": "정가입니다. 할인한 적이 있으니 기다려도 됩니다"
+  },
+  "verdictUnknown": {
+    "message": "아직 데이터가 부족합니다"
+  },
+  "verdictNoSale": {
+    "message": "정가입니다. 아직 여기에 기록된 할인이 없습니다"
+  },
+  "verdictWhy": {
+    "message": "이유"
+  },
+  "whyNow": {
+    "message": "현재 가격: $1"
+  },
+  "whyLow": {
+    "message": "여기에 기록된 최저가: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "가격이 기록된 날: $1일($2일 동안). 최저가라고 하려면 90일 동안 최소 30일의 기록이 필요합니다."
+  },
+  "whySales": {
+    "message": "최근 12개월간 기록된 할인: $1"
+  },
+  "whyNote": {
+    "message": "이 브라우저가 기록한 가격만을 근거로 합니다. 다음 할인을 예측하지 않습니다."
+  },
+  "editionsTitle": {
+    "message": "이 페이지의 에디션"
+  },
+  "editionLow": {
+    "message": "기록된 최저가 $1"
+  },
+  "badgeTarget": {
+    "message": "목표 도달"
+  },
+  "badgeLow": {
+    "message": "기록된 최저가"
+  },
+  "badgesToggle": {
+    "message": "게임 목록의 배지"
+  },
+  "badgesDesc": {
+    "message": "게임당 작은 배지 하나: 목표 도달, 보유 중, 기록된 최저가, 위시리스트"
   }
 }

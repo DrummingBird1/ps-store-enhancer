@@ -29,6 +29,7 @@
     "PSEHistory": "readonly",
     "PSETypes": "readonly",
     "PSEAlerts": "readonly",
+    "PSEVerdict": "readonly",
     "PSETargetEditor": "readonly",
     "PSEBackup": "readonly",
     "PSENet": "readonly",

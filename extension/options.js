@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     enableMetacritic: true, enablePriceHistory: true, enableCrossPlatform: true,
     enableTrophies: true, enableTrophyRarity: false, enableSearchAutocomplete: true,
     enableSearchShortcut: true, hideAddons: false, hideDlc: false, hideOwned: false,
-    cardsCollapsed: false, dailyCheck: false
+    cardsCollapsed: false, dailyCheck: false, tileBadges: true
   };
   const CARD_KEYS = ["priceInsight", "crossPlatform", "trophies"];
   const CARD_LABELS = { priceInsight: "cardPriceInsight", crossPlatform: "cardCrossPlatform", trophies: "cardTrophies" };

@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 ¡Alerta de bajada de precio!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ ahora cuesta $NEW$ en PC (antes $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "Última verificación:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ suele celebrarse por estas fechas",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "En años anteriores, $1 fue más o menos por estas fechas"
   },
   "saleSoon": {
-    "message": "$SALE$ suele empezar hacia el $DATE$ (en $DAYS$ días)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "En años anteriores, $1 empezó alrededor del $2"
   },
   "shareDealBtn": {
     "message": "Compartir esta oferta como imagen"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "En la tienda ahora"
   },
-  "psAtLow": {
-    "message": "Al precio más bajo que has visto"
-  },
   "psSaleLine": {
     "message": "Antes $ORIGINAL$ · $PCT$% de descuento",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "No se pudo leer la página de la tienda en la última revisión"
+  },
+  "alertPcPrice": {
+    "message": "$1 cuesta ahora $2 en PC. Tu objetivo: $3."
+  },
+  "verdictTarget": {
+    "message": "Se alcanzó tu objetivo"
+  },
+  "verdictLow": {
+    "message": "El precio más bajo registrado aquí"
+  },
+  "verdictNear": {
+    "message": "Cerca del precio más bajo registrado aquí"
+  },
+  "verdictSale": {
+    "message": "En oferta, pero ha estado más barato"
+  },
+  "verdictWait": {
+    "message": "Precio completo. Puede esperar: ya ha estado en oferta"
+  },
+  "verdictUnknown": {
+    "message": "Aún no hay datos suficientes"
+  },
+  "verdictNoSale": {
+    "message": "Precio completo. Aún no se ha registrado ninguna oferta aquí"
+  },
+  "verdictWhy": {
+    "message": "¿Por qué?"
+  },
+  "whyNow": {
+    "message": "Precio ahora: $1"
+  },
+  "whyLow": {
+    "message": "Más bajo registrado aquí: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Días con precio registrado: $1, a lo largo de $2 días. Hacen falta al menos 30 días en 90 para decir que un precio es el más bajo."
+  },
+  "whySales": {
+    "message": "Ofertas registradas en los últimos 12 meses: $1"
+  },
+  "whyNote": {
+    "message": "Se basa solo en precios que registró este navegador. No predice la próxima oferta."
+  },
+  "editionsTitle": {
+    "message": "Ediciones en esta página"
+  },
+  "editionLow": {
+    "message": "mínimo registrado $1"
+  },
+  "badgeTarget": {
+    "message": "Objetivo alcanzado"
+  },
+  "badgeLow": {
+    "message": "Mínimo registrado"
+  },
+  "badgesToggle": {
+    "message": "Etiquetas en las listas de juegos"
+  },
+  "badgesDesc": {
+    "message": "Una etiqueta pequeña por juego: objetivo alcanzado, en tu biblioteca, mínimo registrado, en tu lista"
   }
 }

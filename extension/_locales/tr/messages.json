@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 Fiyat düştü!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ artık PC'de $NEW$ (önceden $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "Son kontrol:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ genellikle bu sıralarda yapılır",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "Önceki yıllarda $1 bu sıralarda yapılıyordu"
   },
   "saleSoon": {
-    "message": "$SALE$ genellikle $DATE$ civarında başlar ($DAYS$ gün sonra)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "Önceki yıllarda $1 $2 civarında başladı"
   },
   "shareDealBtn": {
     "message": "Bu fırsatı görsel olarak paylaş"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "Şu an mağazada"
   },
-  "psAtLow": {
-    "message": "Gördüğünüz en düşük fiyatta"
-  },
   "psSaleLine": {
     "message": "Önceden $ORIGINAL$ · %$PCT$ indirim",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "Son kontrolde mağaza sayfası okunamadı"
+  },
+  "alertPcPrice": {
+    "message": "$1 şu anda PC'de $2. Hedefin: $3."
+  },
+  "verdictTarget": {
+    "message": "Hedefine ulaşıldı"
+  },
+  "verdictLow": {
+    "message": "Burada kaydedilen en düşük fiyat"
+  },
+  "verdictNear": {
+    "message": "Burada kaydedilen en düşük fiyata yakın"
+  },
+  "verdictSale": {
+    "message": "İndirimde, ama daha ucuz olmuştu"
+  },
+  "verdictWait": {
+    "message": "Tam fiyat. Bekleyebilir: daha önce indirime girdi"
+  },
+  "verdictUnknown": {
+    "message": "Henüz yeterli veri yok"
+  },
+  "verdictNoSale": {
+    "message": "Tam fiyat. Burada şimdiye kadar indirim kaydedilmedi"
+  },
+  "verdictWhy": {
+    "message": "Neden?"
+  },
+  "whyNow": {
+    "message": "Şimdiki fiyat: $1"
+  },
+  "whyLow": {
+    "message": "Burada kaydedilen en düşük: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Fiyat kaydedilen gün: $1, toplam $2 günlük sürede. Bir fiyata en düşük demek için 90 günde en az 30 gün gerekir."
+  },
+  "whySales": {
+    "message": "Son 12 ayda kaydedilen indirim: $1"
+  },
+  "whyNote": {
+    "message": "Yalnızca bu tarayıcının kaydettiği fiyatlara dayanır. Sonraki indirimi tahmin etmez."
+  },
+  "editionsTitle": {
+    "message": "Bu sayfadaki sürümler"
+  },
+  "editionLow": {
+    "message": "kaydedilen en düşük $1"
+  },
+  "badgeTarget": {
+    "message": "Hedefe ulaştı"
+  },
+  "badgeLow": {
+    "message": "Kaydedilen en düşük"
+  },
+  "badgesToggle": {
+    "message": "Oyun listelerinde rozetler"
+  },
+  "badgesDesc": {
+    "message": "Oyun başına tek küçük rozet: hedefe ulaştı, sahipsin, kaydedilen en düşük, istek listende"
   }
 }

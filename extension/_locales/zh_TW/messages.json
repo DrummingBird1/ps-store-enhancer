@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 降價提醒！"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ 現在 PC 售價 $NEW$（原價 $OLD$）",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "上次檢查："
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ 通常在這段時間舉行",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "往年 $1 大約在這個時候舉行"
   },
   "saleSoon": {
-    "message": "$SALE$ 通常在 $DATE$ 前後開始（$DAYS$ 天後）",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "往年 $1 大約在 $2 開始"
   },
   "shareDealBtn": {
     "message": "將此優惠分享為圖片"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "商店現價"
   },
-  "psAtLow": {
-    "message": "處於您見過的最低價"
-  },
   "psSaleLine": {
     "message": "原價 $ORIGINAL$ · 優惠 $PCT$%",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "上次檢查時無法讀取商店頁面"
+  },
+  "alertPcPrice": {
+    "message": "$1 的 PC 價格現為 $2。你的目標：$3。"
+  },
+  "verdictTarget": {
+    "message": "已達到你的目標"
+  },
+  "verdictLow": {
+    "message": "這裡記錄的最低價"
+  },
+  "verdictNear": {
+    "message": "接近這裡記錄的最低價"
+  },
+  "verdictSale": {
+    "message": "正在特價，但曾經更便宜"
+  },
+  "verdictWait": {
+    "message": "原價。可以等等：以前有過特價"
+  },
+  "verdictUnknown": {
+    "message": "資料還不夠"
+  },
+  "verdictNoSale": {
+    "message": "原價。目前這裡沒有記錄到特價"
+  },
+  "verdictWhy": {
+    "message": "為什麼？"
+  },
+  "whyNow": {
+    "message": "目前價格：$1"
+  },
+  "whyLow": {
+    "message": "這裡記錄的最低價：$1（$2）"
+  },
+  "whyDays": {
+    "message": "有價格記錄的天數：$1 天，跨度 $2 天。至少需要 90 天內 30 天的記錄，才會稱為最低價。"
+  },
+  "whySales": {
+    "message": "過去 12 個月記錄的特價次數：$1"
+  },
+  "whyNote": {
+    "message": "僅依據此瀏覽器記錄的價格，不預測下一次特價。"
+  },
+  "editionsTitle": {
+    "message": "此頁面上的版本"
+  },
+  "editionLow": {
+    "message": "記錄最低價 $1"
+  },
+  "badgeTarget": {
+    "message": "達到目標"
+  },
+  "badgeLow": {
+    "message": "記錄最低價"
+  },
+  "badgesToggle": {
+    "message": "遊戲列表上的標記"
+  },
+  "badgesDesc": {
+    "message": "每款遊戲一個小標記：達到目標、已擁有、記錄最低價、在願望清單中"
   }
 }

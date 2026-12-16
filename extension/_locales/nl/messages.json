@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 Prijsdaling!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ kost nu $NEW$ op pc (was $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "Laatst gecontroleerd:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ vindt meestal rond deze tijd plaats",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "In eerdere jaren was $1 rond deze tijd"
   },
   "saleSoon": {
-    "message": "$SALE$ begint meestal rond $DATE$ (over $DAYS$ dagen)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "In eerdere jaren begon $1 rond $2"
   },
   "shareDealBtn": {
     "message": "Deel deze deal als afbeelding"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "Nu in de store"
   },
-  "psAtLow": {
-    "message": "Op de laagste prijs die je hebt gezien"
-  },
   "psSaleLine": {
     "message": "Was $ORIGINAL$ · $PCT$% korting",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "De storepagina kon bij de laatste controle niet worden gelezen"
+  },
+  "alertPcPrice": {
+    "message": "$1 kost nu $2 op pc. Je doel: $3."
+  },
+  "verdictTarget": {
+    "message": "Je doel is bereikt"
+  },
+  "verdictLow": {
+    "message": "De laagste hier vastgelegde prijs"
+  },
+  "verdictNear": {
+    "message": "Dicht bij de laagste hier vastgelegde prijs"
+  },
+  "verdictSale": {
+    "message": "In de aanbieding, maar is goedkoper geweest"
+  },
+  "verdictWait": {
+    "message": "Volle prijs. Kan wachten: het is eerder in de aanbieding geweest"
+  },
+  "verdictUnknown": {
+    "message": "Nog niet genoeg gegevens"
+  },
+  "verdictNoSale": {
+    "message": "Volle prijs. Hier is nog geen aanbieding vastgelegd"
+  },
+  "verdictWhy": {
+    "message": "Waarom?"
+  },
+  "whyNow": {
+    "message": "Prijs nu: $1"
+  },
+  "whyLow": {
+    "message": "Laagste hier vastgelegd: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Dagen met een vastgelegde prijs: $1, over $2 dagen. Er zijn minstens 30 dagen over 90 dagen nodig om een prijs de laagste te noemen."
+  },
+  "whySales": {
+    "message": "Vastgelegde aanbiedingen in de afgelopen 12 maanden: $1"
+  },
+  "whyNote": {
+    "message": "Alleen gebaseerd op prijzen die deze browser heeft vastgelegd. Voorspelt de volgende aanbieding niet."
+  },
+  "editionsTitle": {
+    "message": "Edities op deze pagina"
+  },
+  "editionLow": {
+    "message": "laagst vastgelegd $1"
+  },
+  "badgeTarget": {
+    "message": "Doel bereikt"
+  },
+  "badgeLow": {
+    "message": "Laagst vastgelegd"
+  },
+  "badgesToggle": {
+    "message": "Labels in gamelijsten"
+  },
+  "badgesDesc": {
+    "message": "Eén klein label per game: doel bereikt, in bezit, laagst vastgelegd, op je verlanglijst"
   }
 }

@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 値下げアラート!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ がPCで $NEW$ になりました (以前は $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "最終チェック:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ は例年このころ開催されます",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "例年、$1は今ごろ開催されていました"
   },
   "saleSoon": {
-    "message": "$SALE$ は例年 $DATE$ ごろ開始 ($DAYS$日後)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "例年、$1は$2ごろに始まっていました"
   },
   "shareDealBtn": {
     "message": "このお得情報を画像で共有"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "現在のストア価格"
   },
-  "psAtLow": {
-    "message": "これまでに見た最安値と同額"
-  },
   "psSaleLine": {
     "message": "以前は $ORIGINAL$ · $PCT$% オフ",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "前回の確認でストアのページを読み取れませんでした"
+  },
+  "alertPcPrice": {
+    "message": "$1のPC価格が$2になりました。目標：$3。"
+  },
+  "verdictTarget": {
+    "message": "目標に到達しました"
+  },
+  "verdictLow": {
+    "message": "ここで記録した最安値です"
+  },
+  "verdictNear": {
+    "message": "ここで記録した最安値に近い価格です"
+  },
+  "verdictSale": {
+    "message": "セール中ですが、もっと安いときがありました"
+  },
+  "verdictWait": {
+    "message": "通常価格です。過去にセールがあったので、待つ手もあります"
+  },
+  "verdictUnknown": {
+    "message": "まだ十分なデータがありません"
+  },
+  "verdictNoSale": {
+    "message": "通常価格です。ここではまだセールを記録していません"
+  },
+  "verdictWhy": {
+    "message": "理由"
+  },
+  "whyNow": {
+    "message": "現在の価格：$1"
+  },
+  "whyLow": {
+    "message": "ここで記録した最安値：$1（$2）"
+  },
+  "whyDays": {
+    "message": "価格を記録した日数：$1日（$2日間）。最安値と判断するには、90日間で30日以上の記録が必要です。"
+  },
+  "whySales": {
+    "message": "過去12か月に記録したセール：$1回"
+  },
+  "whyNote": {
+    "message": "このブラウザーが記録した価格だけに基づきます。次のセールの予測ではありません。"
+  },
+  "editionsTitle": {
+    "message": "このページのエディション"
+  },
+  "editionLow": {
+    "message": "記録した最安値 $1"
+  },
+  "badgeTarget": {
+    "message": "目標到達"
+  },
+  "badgeLow": {
+    "message": "記録した最安値"
+  },
+  "badgesToggle": {
+    "message": "ゲーム一覧のバッジ"
+  },
+  "badgesDesc": {
+    "message": "ゲームごとに1つ：目標到達、所有済み、記録した最安値、ウィッシュリスト"
   }
 }

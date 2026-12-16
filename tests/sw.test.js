@@ -246,7 +246,7 @@ describe("wishlist", () => {
     await env.send({ type: "ADD_WISHLIST", gameName: "Elden Ring", storeUrl: "https://store.playstation.com/en-us/concept/1", targetPrice: 999 });
     await env.send({ type: "CHECK_WISHLIST_NOW" });
     expect(env.calls.notifications.length).toBe(1);
-    expect(env.calls.notifications[0].message).toContain("wishlistPriceDropBody");
+    expect(env.calls.notifications[0].message).toContain("alertPcPrice");
     expect(env.calls.badge.at(-1)).toBe("1");
     await env.send({ type: "CHECK_WISHLIST_NOW" });
     expect(env.calls.notifications.length).toBe(1); // not re-notified

@@ -294,6 +294,29 @@
 .pse-injected .pse-wishlist-btn.pse-wishlist-active:hover { background:linear-gradient(var(--pse-danger-soft), var(--pse-danger-soft)), var(--pse-solid); border-color:rgba(255,64,64,0.3); color:var(--pse-danger); }
 .pse-injected .pse-wishlist-btn:disabled { opacity:0.5; cursor:wait; }
 
+/* ─── Verdict and editions, in the price card ─── */
+.pse-injected .pse-verdict { margin:0 0 14px; padding:12px 14px; border-radius:12px; border-inline-start:4px solid var(--pse-text-secondary); background:var(--pse-panel); font-size:13px; line-height:1.5; }
+.pse-injected .pse-verdict-good { border-inline-start-color:var(--pse-success); }
+.pse-injected .pse-verdict-warn { border-inline-start-color:var(--pse-warning); }
+.pse-injected .pse-verdict-text { display:block; font-size:15px; color:var(--pse-text-primary); }
+.pse-injected .pse-verdict-why summary { display:inline-block; padding:4px 0; color:var(--pse-accent-light); font-weight:600; cursor:pointer; }
+.pse-injected .pse-verdict-why ul { margin:4px 0; padding-inline-start:18px; list-style:disc; color:var(--pse-text-secondary); }
+.pse-injected .pse-verdict-why p { margin:6px 0 0; color:var(--pse-text-secondary); font-size:12px; }
+.pse-injected .pse-editions { margin:0 0 14px; padding:0; list-style:none; }
+.pse-injected .pse-editions li { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid var(--pse-border); font-size:13px; color:var(--pse-text-primary); }
+.pse-injected .pse-editions li:last-child { border-bottom:0; }
+.pse-injected .pse-ed-price { text-align:end; font-weight:600; white-space:nowrap; }
+.pse-injected .pse-ed-price small { display:block; font-weight:400; color:var(--pse-text-secondary); }
+
+/* ─── One badge on a list tile. Positioned over the picture: it takes no space, so the page does not move ─── */
+.pse-tile-host { position:relative; }
+.pse-tile-badge.pse-injected {
+  position:absolute; inset-block-start:8px; inset-inline-start:8px; z-index:2; max-width:calc(100% - 16px); margin:0; padding:4px 9px; border-radius:999px;
+  overflow:hidden; text-overflow:ellipsis; white-space:nowrap; pointer-events:none;
+  background:#0b1020; color:#fff; border:1px solid rgba(255,255,255,.35); font:600 12px/1.3 var(--pse-font);
+}
+.pse-tile-badge.pse-tile-target, .pse-tile-badge.pse-tile-low { background:#0c5a34; }
+
 /* ─── Price target, under the wishlist button ─── */
 .pse-injected .pse-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 .pse-injected .pse-target-open {
@@ -303,7 +326,7 @@
 .pse-injected .pse-target-form, .pse-injected .pse-target-ask {
   margin-top:8px; padding:14px 16px; border:1px solid var(--pse-border-accent); border-radius:14px;
   background:linear-gradient(var(--pse-panel), var(--pse-panel)), var(--pse-solid);
-  color:var(--pse-text); font-family:var(--pse-font); font-size:13px; line-height:1.5;
+  color:var(--pse-text-primary); font-family:var(--pse-font); font-size:13px; line-height:1.5;
 }
 .pse-injected .pse-target-form fieldset { margin:0; padding:0; border:0; }
 .pse-injected .pse-target-form legend { padding:0 0 6px; font-weight:700; }
@@ -314,12 +337,12 @@
 .pse-injected .pse-target-valuerow[hidden], .pse-injected .pse-target-error[hidden] { display:none; }
 .pse-injected .pse-target-value {
   width:140px; padding:8px 10px; border:1px solid var(--pse-text-secondary); border-radius:8px;
-  background:var(--pse-solid); color:var(--pse-text); font-family:var(--pse-font); font-size:15px;
+  background:var(--pse-solid); color:var(--pse-text-primary); font-family:var(--pse-font); font-size:15px;
 }
 .pse-injected .pse-target-error { margin:6px 0; color:var(--pse-danger); }
 .pse-injected .pse-target-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
 .pse-injected .pse-target-buttons button {
-  padding:8px 14px; border:1px solid var(--pse-border-accent); border-radius:999px; background:none; color:var(--pse-text);
+  padding:8px 14px; border:1px solid var(--pse-border-accent); border-radius:999px; background:none; color:var(--pse-text-primary);
   font-family:var(--pse-font); font-size:13px; font-weight:600; cursor:pointer;
 }
 .pse-injected .pse-target-buttons .pse-target-save { border-color:var(--pse-accent-light); color:var(--pse-accent-light); }

@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 Падение цены!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ теперь стоит $NEW$ на ПК (было $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "Последняя проверка:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ обычно проходит примерно в это время",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "В прошлые годы $1 проходила примерно в это время"
   },
   "saleSoon": {
-    "message": "$SALE$ обычно начинается около $DATE$ (через $DAYS$ дн.)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "В прошлые годы $1 начиналась примерно $2"
   },
   "shareDealBtn": {
     "message": "Поделиться предложением как картинкой"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "Сейчас в магазине"
   },
-  "psAtLow": {
-    "message": "По самой низкой цене, которую вы видели"
-  },
   "psSaleLine": {
     "message": "Было $ORIGINAL$ · скидка $PCT$%",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "При последней проверке не удалось прочитать страницу магазина"
+  },
+  "alertPcPrice": {
+    "message": "$1 сейчас стоит $2 на ПК. Ваша цель: $3."
+  },
+  "verdictTarget": {
+    "message": "Ваша цель достигнута"
+  },
+  "verdictLow": {
+    "message": "Самая низкая записанная здесь цена"
+  },
+  "verdictNear": {
+    "message": "Близко к самой низкой записанной здесь цене"
+  },
+  "verdictSale": {
+    "message": "Со скидкой, но бывало и дешевле"
+  },
+  "verdictWait": {
+    "message": "Полная цена. Можно подождать: скидки уже были"
+  },
+  "verdictUnknown": {
+    "message": "Пока недостаточно данных"
+  },
+  "verdictNoSale": {
+    "message": "Полная цена. Скидок здесь пока не записано"
+  },
+  "verdictWhy": {
+    "message": "Почему?"
+  },
+  "whyNow": {
+    "message": "Цена сейчас: $1"
+  },
+  "whyLow": {
+    "message": "Самая низкая записанная здесь: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Дней с записанной ценой: $1 за период $2 дн. Чтобы назвать цену самой низкой, нужно не менее 30 дней за 90."
+  },
+  "whySales": {
+    "message": "Скидок записано за последние 12 месяцев: $1"
+  },
+  "whyNote": {
+    "message": "Только по ценам, записанным этим браузером. Это не прогноз следующей скидки."
+  },
+  "editionsTitle": {
+    "message": "Издания на этой странице"
+  },
+  "editionLow": {
+    "message": "минимум в записях $1"
+  },
+  "badgeTarget": {
+    "message": "Цель достигнута"
+  },
+  "badgeLow": {
+    "message": "Минимум в записях"
+  },
+  "badgesToggle": {
+    "message": "Метки в списках игр"
+  },
+  "badgesDesc": {
+    "message": "Одна метка на игру: цель достигнута, уже есть, минимум в записях, в списке желаемого"
   }
 }

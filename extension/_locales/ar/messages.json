@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 تنبيه انخفاض السعر!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ أصبحت بسعر $NEW$ على PC (كانت $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "آخر فحص:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "عادةً ما يُقام $SALE$ في هذه الفترة تقريبًا",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "في السنوات السابقة، كان $1 في مثل هذا الوقت تقريبًا"
   },
   "saleSoon": {
-    "message": "عادةً يبدأ $SALE$ في حوالي $DATE$ (بعد $DAYS$ يومًا)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "في السنوات السابقة، بدأ $1 حوالي $2"
   },
   "shareDealBtn": {
     "message": "شارك هذا العرض كصورة"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "في المتجر الآن"
   },
-  "psAtLow": {
-    "message": "بأقل سعر شاهدته"
-  },
   "psSaleLine": {
     "message": "كان $ORIGINAL$ · خصم $PCT$%",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "تعذرت قراءة صفحة المتجر في آخر فحص"
+  },
+  "alertPcPrice": {
+    "message": "$1 الآن بسعر $2 على PC. هدفك: $3."
+  },
+  "verdictTarget": {
+    "message": "تم بلوغ هدفك"
+  },
+  "verdictLow": {
+    "message": "أدنى سعر مسجل هنا"
+  },
+  "verdictNear": {
+    "message": "قريب من أدنى سعر مسجل هنا"
+  },
+  "verdictSale": {
+    "message": "عليه تخفيض، لكنه كان أرخص من قبل"
+  },
+  "verdictWait": {
+    "message": "السعر كامل. يمكن الانتظار: سبق أن كان عليه تخفيض"
+  },
+  "verdictUnknown": {
+    "message": "لا توجد بيانات كافية بعد"
+  },
+  "verdictNoSale": {
+    "message": "السعر كامل. لم يُسجل هنا أي تخفيض حتى الآن"
+  },
+  "verdictWhy": {
+    "message": "لماذا؟"
+  },
+  "whyNow": {
+    "message": "السعر الآن: $1"
+  },
+  "whyLow": {
+    "message": "أدنى سعر مسجل هنا: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "الأيام التي سُجل فيها سعر: $1، على مدى $2 يومًا. يلزم 30 يومًا على الأقل خلال 90 يومًا قبل اعتبار السعر هو الأدنى."
+  },
+  "whySales": {
+    "message": "التخفيضات المسجلة خلال آخر 12 شهرًا: $1"
+  },
+  "whyNote": {
+    "message": "يعتمد فقط على الأسعار التي سجلها هذا المتصفح. لا يتنبأ بالتخفيض القادم."
+  },
+  "editionsTitle": {
+    "message": "الإصدارات في هذه الصفحة"
+  },
+  "editionLow": {
+    "message": "أدنى سعر مسجل $1"
+  },
+  "badgeTarget": {
+    "message": "بلغ الهدف"
+  },
+  "badgeLow": {
+    "message": "أدنى سعر مسجل"
+  },
+  "badgesToggle": {
+    "message": "شارات على قوائم الألعاب"
+  },
+  "badgesDesc": {
+    "message": "شارة صغيرة واحدة لكل لعبة: بلغ الهدف، مملوكة، أدنى سعر مسجل، في قائمة رغباتك"
   }
 }

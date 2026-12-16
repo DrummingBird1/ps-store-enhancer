@@ -64,7 +64,7 @@
   const DEFAULTS = {
     hideAddons: false, hideDlc: false, hideOwned: false,
     pspricesRegion: "", displayCurrency: "USD", theme: "auto",
-    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true,
+    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true, tileBadges: true,
     enableCrossPlatform: true, enableWishlist: true, enableSearchAutocomplete: true,
     enableSearchShortcut: true, enableTrophyRarity: false,
     cardsCollapsed: false, cardOrder: DEFAULT_ORDER, cardsHidden: [], regionAutoSet: false,
@@ -604,7 +604,7 @@
     const currency = (live && live.currency) || PSEHelpers.currencyFromStorePath(location.pathname);
     if (!currency) return null;
     const r = await ask("PS_PRICE_HISTORY", { gameName, currency, game: pageGame() });
-    return r && r.ok ? { currency, stats: r.stats, points: r.points || [], offline: !!r.offline } : null;
+    return r && r.ok ? { currency, stats: r.stats, points: r.points || [], offline: !!r.offline, verdict: r.verdict || null, editionLows: r.editionLows || {} } : null;
   }
 
   async function psToUsd(amount, currency) {
@@ -612,6 +612,50 @@
     const r = await ask("GET_RATES", { target: currency }, 60000);
     const rate = r && r.ok && r.rates ? r.rates[currency] : null;
     return rate ? amount / rate : null;
+  }
+
+  const VERDICTS = {
+    owned: ["acOwnedBadge", ""], target: ["verdictTarget", "good"], low: ["verdictLow", "good"], near: ["verdictNear", "good"],
+    sale: ["verdictSale", "warn"], wait: ["verdictWait", "warn"], nosale: ["verdictNoSale", ""], unknown: ["verdictUnknown", ""]
+  };
+
+  /** One line at the top of the card, and a "Why?" that opens the numbers behind it. */
+  function renderVerdict(ps) {
+    const v = ps && ps.verdict;
+    if (!v || !VERDICTS[v.code]) return { html: "", summary: "" };
+    const fmt = (n, cur = ps.currency) => PSEHelpers.formatMoney(n, cur, 1, uiLocale());
+    const dayText = (day) => new Date(day * 86400000).toLocaleDateString(uiLocale(), { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+    const line = {
+      now: (r) => t("whyNow", fmt(r.value)),
+      target: (r) => PSETargetEditor.describe({ t, money: fmt }, r.target),
+      low: (r) => t("whyLow", fmt(r.value), dayText(r.day)),
+      sales: (r) => t("whySales", String(r.value)),
+      days: (r) => t("whyDays", String(r.days), String(r.span))
+    };
+    const [key, tone] = VERDICTS[v.code];
+    const text = t(key);
+    return {
+      summary: text,
+      html: `<div class="pse-verdict${tone ? ` pse-verdict-${tone}` : ""}" data-verdict="${v.code}">
+        <strong class="pse-verdict-text">${escapeHtml(text)}</strong>
+        <details class="pse-verdict-why"><summary>${escapeHtml(t("verdictWhy"))}</summary>
+          <ul>${v.reasons.filter((r) => line[r.code]).map((r) => `<li>${escapeHtml(line[r.code](r))}</li>`).join("")}</ul>
+          <p>${escapeHtml(t("whyNote"))}</p>
+        </details>
+      </div>`
+    };
+  }
+
+  /** What each edition on the page costs, and the lowest price recorded for it. */
+  function renderEditions(ps) {
+    const list = ps ? pageEditions(ps.currency) : [];
+    if (list.length < 2) return "";
+    const fmt = (n) => PSEHelpers.formatMoney(n, ps.currency, 1, uiLocale());
+    const rows = list.slice().sort((a, b) => a.price - b.price).map((e) => {
+      const low = ps.editionLows[e.productId];
+      return `<li><span class="pse-ed-name">${escapeHtml(e.edition || e.name)}</span><span class="pse-ed-price">${escapeHtml(fmt(e.price))}${low ? `<small>${escapeHtml(t("editionLow", fmt(low)))}</small>` : ""}</span></li>`;
+    });
+    return `<div class="pse-ph-heading">${escapeHtml(t("editionsTitle"))}</div><ul class="pse-editions">${rows.join("")}</ul>`;
   }
 
   /** The PlayStation part of the Price Insight card: only real recorded prices, and it says when there are too few. */
@@ -635,11 +679,10 @@
           <span class="pse-ph-cheapest-label">${escapeHtml(t("psLowest"))} <small>(${escapeHtml(dayText(low.day))})</small></span>
           <span class="pse-ph-cheapest-value">${escapeHtml(fmt(low.price))}</span>
         </div>`);
-    const chip = stats.atLow ? `<div class="pse-chip-row"><span class="pse-chip pse-chip-good">${escapeHtml(t("psAtLow"))}</span></div>` : "";
     parts.push(`<div class="pse-insight-row">
           <span class="pse-insight-label">${escapeHtml(t("psNow"))}</span>
           <span class="pse-insight-value">${escapeHtml(fmt(last.price))}</span>
-        </div>${chip}`);
+        </div>`);
     const notes = [];
     if (last.orig && last.pct) notes.push(t("psSaleLine", fmt(last.orig), String(last.pct)));
     if (last.ends && last.ends >= localToday) {
@@ -687,7 +730,7 @@
     const [resp, ps] = await Promise.all([ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000), loadPsHistory(gameName)]);
     if (token !== pageToken) return;
     const pcOk = !!(resp && resp.success);
-    if (!pcOk && !(ps && ps.stats && ps.stats.enough)) {
+    if (!pcOk && !(ps && (ps.verdict || (ps.stats && ps.stats.enough)))) {
       slot.remove();
       showInlineNotice("pse-price-insight", t("errorApiDown"));
       return;
@@ -748,9 +791,10 @@
       ].filter(Boolean).join(" · ");
     }
 
+    const verdict = renderVerdict(ps);
     if (psSection.html) {
-      body = psSection.html + `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>` + body;
-      summary = [psSection.summary, summary].filter(Boolean).join(" · ");
+      body = verdict.html + psSection.html + renderEditions(ps) + `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>` + body;
+      summary = [verdict.summary, psSection.summary, summary].filter(Boolean).join(" · ");
     }
     const card = buildCard({
       key: "priceInsight", cls: "pse-price-insight",
@@ -836,12 +880,12 @@
       </a>`;
     }).join("");
 
-    // Informational only: sales usually happen around these dates; this is not a prediction.
+    // When the sale was held in previous years. Not part of the verdict and not a prediction.
     let saleHTML = "";
     const sale = PSEHelpers.upcomingSales(new Date(), 1)[0];
     if (sale && (sale.underway || sale.daysUntil <= 90)) {
       const dateText = new Date(2000, sale.month - 1, sale.day).toLocaleDateString(uiLocale(), { month: "short", day: "numeric" });
-      const text = sale.underway ? t("saleNow", sale.name) : t("saleSoon", sale.name, dateText, String(sale.daysUntil));
+      const text = sale.underway ? t("saleNow", sale.name) : t("saleSoon", sale.name, dateText);
       saleHTML = `<p class="pse-card-note pse-sale-note">${ic("calendar")}<span>${escapeHtml(text)}</span></p>`;
     }
 
@@ -1185,6 +1229,9 @@
     return { ...seen, original: seen.original ?? own.orig, ends: seen.ends ?? own.ends, plusAmount: seen.plusAmount ?? own.plus };
   }
 
+  /** The page's editions of the game itself (not add-ons), with a price in the page's currency. */
+  const pageEditions = (currency) => ((pageData() || {}).editions || []).filter((e) => e.price != null && e.price > 0 && e.currency === currency && (!e.kind || e.kind === "game"));
+
   async function recordPsPrice(gameName) {
     const token = pageToken;
     let p = readPsPrice();
@@ -1201,7 +1248,8 @@
     if (p.mismatch) diagLog("price-differs-from-json-ld", { amount: p.amount, currency: p.currency });
     await ask("RECORD_PS_PRICE", {
       gameName, game: pageGame(), storeUrl: location.origin + location.pathname, amount: p.amount, currency: p.currency, source: p.source,
-      orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount
+      orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount,
+      editions: pageEditions(p.currency).map((e) => ({ productId: e.productId, name: e.name, englishName: e.englishName, amount: e.price, orig: e.orig, ends: e.ends, plus: e.plus }))
     });
   }
 
@@ -1250,6 +1298,33 @@
     logUnknownTypes(tiles);
     for (const tile of tiles) tile.unit.classList.toggle("pse-hidden-addon", !!PSEStore.shouldHideTile(tile, opts));
     recordGridPrices(tiles);
+    if (settings.tileBadges) await paintTileBadges(tiles, token);
+  }
+
+  const BADGES = { target: "badgeTarget", owned: "acOwnedBadge", low: "badgeLow", wish: "acWishlistBadge" };
+  /** At most one badge per tile, over its picture, so nothing on the page moves. */
+  async function paintTileBadges(tiles, token) {
+    const items = tiles.map((x) => ({ gameName: x.name, id: x.id, amount: x.price, currency: x.currency, orig: x.original, pct: x.pct }));
+    const codes = [];
+    for (let i = 0; i < items.length; i += 100) {
+      const r = await ask("TILE_BADGES", { items: items.slice(i, i + 100), region: PSEStore.regionFromPath(location.pathname), locale: (location.pathname.match(/^\/([a-z-]+)\//i) || [])[1] || null }, 5000);
+      if (token !== pageToken || !r || !r.ok) return;
+      codes.push(...r.badges);
+    }
+    tiles.forEach((tile, i) => {
+      const old = tile.el.querySelector(":scope > .pse-tile-badge");
+      if ((old ? old.dataset.code : undefined) === (codes[i] || undefined)) return;
+      if (old) old.remove();
+      if (!codes[i]) return;
+      const b = document.createElement("span");
+      b.className = `pse-injected pse-tile-badge pse-tile-${codes[i]}`;
+      b.dataset.code = codes[i];
+      b.dataset.pseTheme = resolvedTheme();
+      b.dir = activeDir();
+      b.textContent = t(BADGES[codes[i]]);
+      tile.el.classList.add("pse-tile-host");
+      tile.el.appendChild(b);
+    });
   }
 
   /** A type label we have no meaning for is left visible; the log says which, once per page load. */

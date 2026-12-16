@@ -7,7 +7,7 @@
 // that use them.
 // (Chrome service worker. A Firefox-style event page lists the same files in its manifest instead.)
 if (typeof importScripts === "function") {
-  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/backup.js");
+  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/backup.js");
 }
 
 // webRequest listeners only work for the worker's own requests when they exist from the moment the
@@ -39,7 +39,7 @@ const PSE_DEFAULTS_SYNC = {
   enableWishlist: true, enableSearchAutocomplete: true,
   enableSearchShortcut: true, enableTrophyRarity: false,
   digestMode: "instant", cardsCollapsed: false,
-  dailyCheck: false, hasPlus: false, // both are the user's to say
+  tileBadges: true, dailyCheck: false, hasPlus: false, // both are the user's to say
   cardOrder: ["priceInsight", "crossPlatform", "trophies"], cardsHidden: []
 };
 
@@ -218,7 +218,7 @@ chrome.notifications.onClicked.addListener(async (notifId) => {
 /** What the content script may ask for. Everything else is for the extension's own pages (see MESSAGING.md). */
 const STORE_PAGE_MESSAGES = new Set([
   "FETCH_CROSS_PLATFORM", "FETCH_REVIEW_SCORES", "FETCH_PRICE_INSIGHT", "FETCH_PSN_TROPHY", "FETCH_TROPHY_RARITY",
-  "FETCH_SEARCH_SUGGESTIONS", "GET_RATES", "PS_PRICE_HISTORY", "RECORD_PS_PRICE", "RECORD_PS_PRICES", "SET_WISHLIST_TARGET", "SET_DAILY_CHECK",
+  "FETCH_SEARCH_SUGGESTIONS", "GET_RATES", "PS_PRICE_HISTORY", "RECORD_PS_PRICE", "RECORD_PS_PRICES", "TILE_BADGES", "SET_WISHLIST_TARGET", "SET_DAILY_CHECK",
   "GET_MERGED_OWNED", "IS_GAME_OWNED", "ADD_MANUAL_OWNED", "REMOVE_MANUAL_OWNED",
   "ADD_WISHLIST", "REMOVE_WISHLIST", "GET_WISHLIST", "IS_IN_WISHLIST",
   "GET_PAGE_STATE", "SET_PAGE_STATE", "CHANGELOG_SEEN", "OPEN_CHANGELOG", "DIAG_LOG"
@@ -569,7 +569,7 @@ const HANDLERS = {
     await withSnapshotLock(async () => {}); // let a price recorded just now land first
     try {
       const points = await PSEHistory.psPoints({ name: m.gameName, ref: PSEHistory.cleanRef(m.game), currency });
-      return { ok: true, currency, points, stats: PSEHelpers.psHistoryStats(points, Date.now()) };
+      return { ok: true, currency, points, stats: PSEHelpers.psHistoryStats(points, Date.now()), ...(await judge(m, points, currency)) };
     } catch (e) {
       // The database does not open. What was recorded before 4.0 is still there to read; say that nothing is recorded now.
       PSEDiag.log("history", "read-failed", { message: e && e.message });
@@ -578,6 +578,35 @@ const HANDLERS = {
       const entry = old[`ps_${currency}_${PSEMatch.titleKey(m.gameName)}`];
       return { ok: true, offline: true, currency, points: (entry && entry.p) || [], stats: null };
     }
+  },
+
+  /** One short badge per tile of a list, from what is stored here; nothing is fetched. */
+  TILE_BADGES: async (m) => {
+    const items = (Array.isArray(m.items) ? m.items : []).slice(0, 100);
+    const [list, owned, known] = await Promise.all([readWishlist(), PSN.getMergedOwned(), PSEHistory.followed()]);
+    const ownedKeys = new Set(owned.map((g) => PSEMatch.baseKey(g)).filter(Boolean));
+    const today = PSEHelpers.dayNumber(Date.now());
+    const badges = [];
+    for (const it of items) {
+      const name = String((it && it.gameName) || "");
+      const ref = PSEHistory.cleanRef({ productId: it && it.id, region: m.region, locale: m.locale });
+      const amount = Number(it && it.amount);
+      const currency = String((it && it.currency) || "").toUpperCase();
+      const item = name ? wishForPrice(list, name, ref) : null;
+      if (item && amount > 0) {
+        const reading = { platform: "ps", price: amount, orig: Number(it.orig) || null, pct: Number(it.pct) || null, plus: null, currency, region: ref && ref.region };
+        const seen = await seenPrices({ ...item, psPrice: { currency } });
+        if (item.targets.some((t) => t.platform === "ps" && PSEAlerts.meets(t, reading, seen) != null)) { badges.push("target"); continue; }
+      }
+      if (name && ownedKeys.has(PSEMatch.baseKey(name))) { badges.push("owned"); continue; }
+      if (amount > 0 && ref && known.products.has(ref.productId)) {
+        const points = await PSEHistory.psPoints({ name, ref, currency });
+        const v = PSEVerdict.decide({ points, price: amount, orig: it.orig, today });
+        if (v && v.code === "low") { badges.push("low"); continue; }
+      }
+      badges.push(item ? "wish" : null);
+    }
+    return { ok: true, badges };
   },
 
   /* ──── Currency conversion (Frankfurter) ──── */
@@ -625,7 +654,7 @@ async function notifyDeal(item, hit) {
     if (target.platform === "pc") {
       message = target.kind === "percent"
         ? chrome.i18n.getMessage("wishlistPercentDropBody", [item.name, String(Math.round(item.lastSavings)), now])
-        : chrome.i18n.getMessage("wishlistPriceDropBody", [item.name, now, money(target.value, "USD")]);
+        : chrome.i18n.getMessage("alertPcPrice", [item.name, now, money(target.value, "USD")]);
     } else if (target.kind === "price") {
       message = chrome.i18n.getMessage("alertPrice", [item.name, now, money(target.value, target.currency)]);
     } else {
@@ -671,6 +700,30 @@ async function seenPrices(item) {
   } catch {
     return {};
   }
+}
+
+/** The verdict on the page's price, and the lowest recorded price of each edition on the page. */
+async function judge(m, points, currency) {
+  const name = m.gameName;
+  const ref = PSEHistory.cleanRef(m.game);
+  const last = points[points.length - 1];
+  const today = PSEHelpers.dayNumber(Date.now());
+  let verdict = null;
+  if (last && last[0] >= today - 1) {
+    const owned = (await PSN.getMergedOwned()).some((g) => PSEMatch.sameGame(g, name));
+    const item = wishForPrice(await readWishlist(), name, ref);
+    const reading = { platform: "ps", price: last[1], orig: last[2], pct: last[3], plus: last[5], currency, region: ref && ref.region };
+    const before = points.slice(0, -1).map((p) => p[1]);
+    const seen = before.length ? { low: Math.min(...before), high: Math.max(...before) } : {};
+    const hit = item ? PSEAlerts.evaluate({ targets: item.targets.filter((t) => t.platform === "ps"), reading, seen, armed: null }).hit : null;
+    verdict = PSEVerdict.decide({ points, price: last[1], orig: last[2], owned, target: hit, today });
+  }
+  const editionLows = {};
+  for (const productId of ref ? ref.productIds : []) {
+    const own = await PSEHistory.psPoints({ name: "", ref: { ...ref, productId }, currency });
+    if (own.length >= 2) editionLows[productId] = Math.min(...own.map((p) => p[1]));
+  }
+  return { verdict, editionLows };
 }
 
 /**
@@ -894,7 +947,15 @@ async function handleRecordPsPrice(m) {
   if (!/^[A-Z]{3}$/.test(currency) || !PSEHelpers.isPlausiblePrice(amount, currency) || !m.gameName) return { ok: false };
   const ref = PSEHistory.cleanRef(m.game);
   if (ref) ref.fromConcept = !!(m.game && m.game.fromConcept);
-  await observePsPrices([{ name: m.gameName, ref, amount, currency, extras: psExtras(m, amount, currency), source: String(m.source || "page").slice(0, 20), storeUrl: m.storeUrl }]);
+  const readings = [{ name: m.gameName, ref, amount, currency, extras: psExtras(m, amount, currency), source: String(m.source || "page").slice(0, 20), storeUrl: m.storeUrl }];
+  // The other editions on the page, each with its own product id, so each gets its own history
+  for (const e of ref && Array.isArray(m.editions) ? m.editions.slice(0, 20) : []) {
+    const price = Number(e && e.amount);
+    const own = PSEHistory.cleanRef({ ...ref, productId: e && e.productId, englishName: e && e.englishName });
+    if (!own || !own.productId || own.productId === ref.productId || !e.name || !PSEHelpers.isPlausiblePrice(price, currency)) continue;
+    readings.push({ name: String(e.name).slice(0, 200), ref: own, amount: price, currency, extras: psExtras(e, price, currency), source: "edition" });
+  }
+  await observePsPrices(readings);
   return { ok: true };
 }
 

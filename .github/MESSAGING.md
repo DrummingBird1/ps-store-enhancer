@@ -62,11 +62,12 @@ All writes are serialized, so a running price check never overwrites an edit.
 | `SET_DAILY_CHECK` **P** | `on` | `{ ok }`. The answer to the daily-check question; it is asked once |
 | `IS_IN_WISHLIST` **P** | `gameName`, `game?` | `{ inWishlist, targets?, region?, hasPlus? }` |
 | `CHECK_WISHLIST_NOW` | – | `{ ok }`. PC prices for the whole list, plus PlayStation pages within the 20-a-day limit |
-| `RECORD_PS_PRICE` **P** | `gameName`, `game`, `amount`, `currency` (ISO), optional `orig`, `pct`, `ends` (UTC day number), `plus` | `{ ok }` — the price shown on the PS Store page (and its sale details), stored in the price history and on the wishlist item |
+| `RECORD_PS_PRICE` **P** | `gameName`, `game`, `amount`, `currency` (ISO), optional `orig`, `pct`, `ends` (UTC day number), `plus`, `editions` (the other editions on the page) | `{ ok }` — the price shown on the PS Store page (and its sale details), stored in the price history and on the wishlist item |
 | `RECORD_PS_PRICES` **P** | `items: [{ gameName, id?, amount, currency, orig?, pct? }]` (max 60), `region`, `locale` | `{ ok, recorded }` — prices read from a search/category grid; only games whose history already exists or that are on the wishlist get a point |
+| `TILE_BADGES` **P** | `items` (≤ 100: `gameName`, `id`, `amount`, `currency`, `orig?`, `pct?`), `region`, `locale` | `{ ok, badges }`: per item `"target"`, `"owned"`, `"low"`, `"wish"` or `null`. Local data only |
 | `EXPORT_BACKUP` | — | `{ ok, backup }` — the backup file's content (format 2): settings, wishlist, owned games and price history; nothing about the PlayStation sign-in |
 | `IMPORT_BACKUP` | `backup` (the parsed file), optional `apply`, `settings` | `{ ok, counts: { wishlist, owned, prices, settings, skipped } }` — checks every field; without `apply` it only says what the file would add. Nothing that is here now is changed, except the settings when `settings` is true. `ok: false` when it is not a backup of ours |
-| `PS_PRICE_HISTORY` **P** | `gameName`, `game`, `currency` (ISO) | `{ ok, currency, points, stats, offline? }` — recorded PS prices for that edition in that country; `offline` means the history database did not open; `stats` is `PSEHelpers.psHistoryStats` (`enough` is false below two days) |
+| `PS_PRICE_HISTORY` **P** | `gameName`, `game`, `currency` (ISO) | `{ ok, currency, points, stats, verdict, editionLows, offline? }` — `verdict` is `PSEVerdict.decide` on today's price (or `null`), `editionLows` the lowest recorded price per product id; recorded PS prices for that edition in that country; `offline` means the history database did not open; `stats` is `PSEHelpers.psHistoryStats` (`enough` is false below two days) |
 
 ## Housekeeping
 

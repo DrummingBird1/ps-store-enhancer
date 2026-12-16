@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 התראת ירידת מחיר!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ עכשיו ב-$NEW$ ב-PC (היה $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "נבדק לאחרונה:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ בדרך כלל מתקיים בערך בתקופה הזו",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "בשנים קודמות $1 התקיים בערך עכשיו"
   },
   "saleSoon": {
-    "message": "$SALE$ מתחיל בדרך כלל בסביבות $DATE$ (בעוד $DAYS$ ימים)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "בשנים קודמות $1 התחיל בערך ב-$2"
   },
   "shareDealBtn": {
     "message": "שתפו את העסקה כתמונה"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "בחנות עכשיו"
   },
-  "psAtLow": {
-    "message": "במחיר הנמוך ביותר שראיתם"
-  },
   "psSaleLine": {
     "message": "היה $ORIGINAL$ · $PCT$% הנחה",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "בבדיקה האחרונה לא ניתן היה לקרוא את דף החנות"
+  },
+  "alertPcPrice": {
+    "message": "$1 עולה עכשיו $2 ב-PC. היעד שלך: $3."
+  },
+  "verdictTarget": {
+    "message": "הגיע ליעד שלך"
+  },
+  "verdictLow": {
+    "message": "המחיר הנמוך ביותר שנרשם כאן"
+  },
+  "verdictNear": {
+    "message": "קרוב למחיר הנמוך ביותר שנרשם כאן"
+  },
+  "verdictSale": {
+    "message": "במבצע, אבל כבר היה זול יותר"
+  },
+  "verdictWait": {
+    "message": "מחיר מלא. אפשר לחכות: כבר היה במבצע"
+  },
+  "verdictUnknown": {
+    "message": "עוד אין מספיק נתונים"
+  },
+  "verdictNoSale": {
+    "message": "מחיר מלא. עד עכשיו לא נרשם כאן מבצע"
+  },
+  "verdictWhy": {
+    "message": "למה?"
+  },
+  "whyNow": {
+    "message": "המחיר עכשיו: $1"
+  },
+  "whyLow": {
+    "message": "הנמוך ביותר שנרשם כאן: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "ימים שבהם נרשם מחיר: $1, על פני $2 ימים. צריך לפחות 30 ימים על פני 90 כדי לקבוע שמחיר הוא הנמוך ביותר."
+  },
+  "whySales": {
+    "message": "מבצעים שנרשמו ב-12 החודשים האחרונים: $1"
+  },
+  "whyNote": {
+    "message": "מבוסס רק על מחירים שהדפדפן הזה רשם. זה לא ניבוי של המבצע הבא."
+  },
+  "editionsTitle": {
+    "message": "מהדורות בדף הזה"
+  },
+  "editionLow": {
+    "message": "הנמוך שנרשם $1"
+  },
+  "badgeTarget": {
+    "message": "הגיע ליעד"
+  },
+  "badgeLow": {
+    "message": "הנמוך שנרשם"
+  },
+  "badgesToggle": {
+    "message": "תגים ברשימות משחקים"
+  },
+  "badgesDesc": {
+    "message": "תג קטן אחד לכל משחק: הגיע ליעד, בבעלותך, הנמוך שנרשם, ברשימת המשאלות"
   }
 }

@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 降价提醒！"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ 现在 PC 售价 $NEW$（原价 $OLD$）",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "上次检查："
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ 通常在这段时间举行",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "往年 $1 大约在这个时候举行"
   },
   "saleSoon": {
-    "message": "$SALE$ 通常在 $DATE$ 前后开始（$DAYS$ 天后）",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "往年 $1 大约在 $2 开始"
   },
   "shareDealBtn": {
     "message": "将此优惠分享为图片"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "商店现价"
   },
-  "psAtLow": {
-    "message": "处于您见过的最低价"
-  },
   "psSaleLine": {
     "message": "原价 $ORIGINAL$ · 优惠 $PCT$%",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "上次检查时无法读取商店页面"
+  },
+  "alertPcPrice": {
+    "message": "$1 的 PC 价格现为 $2。你的目标：$3。"
+  },
+  "verdictTarget": {
+    "message": "已达到你的目标"
+  },
+  "verdictLow": {
+    "message": "这里记录的最低价"
+  },
+  "verdictNear": {
+    "message": "接近这里记录的最低价"
+  },
+  "verdictSale": {
+    "message": "正在促销，但曾经更便宜"
+  },
+  "verdictWait": {
+    "message": "原价。可以等等：以前有过促销"
+  },
+  "verdictUnknown": {
+    "message": "数据还不够"
+  },
+  "verdictNoSale": {
+    "message": "原价。目前这里没有记录到促销"
+  },
+  "verdictWhy": {
+    "message": "为什么？"
+  },
+  "whyNow": {
+    "message": "当前价格：$1"
+  },
+  "whyLow": {
+    "message": "这里记录的最低价：$1（$2）"
+  },
+  "whyDays": {
+    "message": "有价格记录的天数：$1 天，跨度 $2 天。至少需要 90 天内 30 天的记录，才会称为最低价。"
+  },
+  "whySales": {
+    "message": "过去 12 个月记录的促销次数：$1"
+  },
+  "whyNote": {
+    "message": "仅依据此浏览器记录的价格，不预测下一次促销。"
+  },
+  "editionsTitle": {
+    "message": "此页面上的版本"
+  },
+  "editionLow": {
+    "message": "记录最低价 $1"
+  },
+  "badgeTarget": {
+    "message": "达到目标"
+  },
+  "badgeLow": {
+    "message": "记录最低价"
+  },
+  "badgesToggle": {
+    "message": "游戏列表上的标记"
+  },
+  "badgesDesc": {
+    "message": "每款游戏一个小标记：达到目标、已拥有、记录最低价、在愿望单中"
   }
 }

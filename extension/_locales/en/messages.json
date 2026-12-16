@@ -394,20 +394,6 @@
   "wishlistPriceDropTitle": {
     "message": "🎯 Price drop alert!"
   },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ is now $NEW$ on PC (was $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
-  },
   "wishlistLastChecked": {
     "message": "Last checked:"
   },
@@ -675,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ is usually on around now",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "In previous years, $1 was on around now"
   },
   "saleSoon": {
-    "message": "$SALE$ usually starts around $DATE$ (in $DAYS$ days)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "In previous years, $1 started around $2"
   },
   "shareDealBtn": {
     "message": "Share this deal as an image"
@@ -1014,9 +984,6 @@
   "psNow": {
     "message": "On the store now"
   },
-  "psAtLow": {
-    "message": "At the lowest price you've seen"
-  },
   "psSaleLine": {
     "message": "Was $ORIGINAL$ · $PCT$% off",
     "placeholders": {
@@ -1289,5 +1256,65 @@
   },
   "checkFailed": {
     "message": "The store page could not be read on the last check"
+  },
+  "alertPcPrice": {
+    "message": "$1 is now $2 on PC. Your target: $3."
+  },
+  "verdictTarget": {
+    "message": "Your target is reached"
+  },
+  "verdictLow": {
+    "message": "The lowest price recorded here"
+  },
+  "verdictNear": {
+    "message": "Close to the lowest price recorded here"
+  },
+  "verdictSale": {
+    "message": "On sale, but it has been cheaper"
+  },
+  "verdictWait": {
+    "message": "Full price. It can wait: it has been on sale before"
+  },
+  "verdictUnknown": {
+    "message": "Not enough data yet"
+  },
+  "verdictNoSale": {
+    "message": "Full price. No sale recorded here so far"
+  },
+  "verdictWhy": {
+    "message": "Why?"
+  },
+  "whyNow": {
+    "message": "Price now: $1"
+  },
+  "whyLow": {
+    "message": "Lowest recorded here: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Days with a recorded price: $1, over $2 days. At least 30 days over 90 are needed before a price is called the lowest."
+  },
+  "whySales": {
+    "message": "Sales recorded in the last 12 months: $1"
+  },
+  "whyNote": {
+    "message": "Based only on prices this browser recorded. It does not predict the next sale."
+  },
+  "editionsTitle": {
+    "message": "Editions on this page"
+  },
+  "editionLow": {
+    "message": "lowest recorded $1"
+  },
+  "badgeTarget": {
+    "message": "Target reached"
+  },
+  "badgeLow": {
+    "message": "Lowest recorded"
+  },
+  "badgesToggle": {
+    "message": "Badges on game lists"
+  },
+  "badgesDesc": {
+    "message": "One small badge per game: target reached, owned, lowest recorded, on your wishlist"
   }
 }
