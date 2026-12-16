@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     enableMetacritic: true, enablePriceHistory: true, enableCrossPlatform: true,
     enableTrophies: true, enableTrophyRarity: false, enableSearchAutocomplete: true,
     enableSearchShortcut: true, hideAddons: false, hideDlc: false, hideOwned: false,
-    cardsCollapsed: false, dailyCheck: false, tileBadges: true
+    cardsCollapsed: false, dailyCheck: false, tileBadges: true, pcPrices: true
   };
   const CARD_KEYS = ["priceInsight", "crossPlatform", "trophies"];
   const CARD_LABELS = { priceInsight: "cardPriceInsight", crossPlatform: "cardCrossPlatform", trophies: "cardTrophies" };
@@ -328,7 +328,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (r?.found) {
         psnMsg(t("psnTokenFound"), "info");
         if (!FIREFOX) await ensureRedirectAccess();
-        await connectWith({ type: "PSN_CONNECT_DETECTED" }); // the worker uses the token itself; this page never sees it
+        await connectWith({ type: "PSN_CONNECT_DETECTED", stay: $("psnStay").checked }); // the worker uses the token itself; this page never sees it
       } else psnMsg(t("psnTokenNotFound"), "error");
     } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.autoBtn.disabled = false; el.autoBtn.innerHTML = `<svg class="i"><use href="#i-scan"/></svg> ${esc(t("psnAutoDetect"))}`;
@@ -340,7 +340,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const asked = askFirefoxAccess();
     if (await refused(asked)) return;
     el.connBtn.disabled = true; el.connBtn.innerHTML = `<span class="spinner"></span>`;
-    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith({ type: "PSN_AUTHENTICATE", npsso }); } catch (e) { psnMsg(errMsg(e.message), "error"); }
+    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith({ type: "PSN_AUTHENTICATE", npsso, stay: $("psnStay").checked }); } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.connBtn.disabled = false; el.connBtn.textContent = t("psnConnect");
   });
 

@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "Eén klein label per game: doel bereikt, in bezit, laagst vastgelegd, op je verlanglijst"
+  },
+  "chk_owned": {
+    "message": "Bezit-aanduiding van de store"
+  },
+  "psnRemember": {
+    "message": "Verbonden blijven nadat de browser is gesloten"
+  },
+  "psnRememberDesc": {
+    "message": "De vernieuwingssleutel wordt dan op dit apparaat bewaard. Anders eindigt de verbinding als de browser sluit. Deze verbinding is onofficieel en is volgens de voorwaarden van Sony misschien niet toegestaan."
+  },
+  "dashTitle": {
+    "message": "Mijn games en prijzen"
+  },
+  "dashOpen": {
+    "message": "Volledige lijst openen"
+  },
+  "dashTabOwned": {
+    "message": "In bezit"
+  },
+  "dashTabHistory": {
+    "message": "Prijsgeschiedenis"
+  },
+  "dashTotal": {
+    "message": "Totaal van de lijst: $1"
+  },
+  "dashNoPrice": {
+    "message": "Games nog zonder PlayStation-prijs: $1"
+  },
+  "dashSelected": {
+    "message": "Geselecteerd: $1"
+  },
+  "dashSelectAll": {
+    "message": "Alles wat getoond wordt selecteren"
+  },
+  "dashRemoved": {
+    "message": "Verwijderd: $1"
+  },
+  "dashUndo": {
+    "message": "Ongedaan maken"
+  },
+  "dashGraph": {
+    "message": "Prijsgrafiek tonen"
+  },
+  "dashPcTarget": {
+    "message": "Je eerder ingestelde doel geldt voor de pc-prijs."
+  },
+  "dashMakePs": {
+    "message": "In plaats daarvan een PlayStation-doel instellen"
+  },
+  "dashFilterAll": {
+    "message": "Alle"
+  },
+  "dashFilterSale": {
+    "message": "In de aanbieding"
+  },
+  "dashEmptyHistory": {
+    "message": "Nog geen prijzen vastgelegd. Elke dag dat je een gamepagina opent, wordt een prijs vastgelegd."
+  },
+  "addTitle": {
+    "message": "Games toevoegen"
+  },
+  "addHelp": {
+    "message": "Plak links van de PlayStation Store of gamenamen, één per regel, of kies een CSV- of JSON-bestand."
+  },
+  "addFile": {
+    "message": "Bestand kiezen"
+  },
+  "addRead": {
+    "message": "Gevonden games tonen"
+  },
+  "addFound": {
+    "message": "Gevonden games: $1. Kies welke je toevoegt."
+  },
+  "addNone": {
+    "message": "Geen games gevonden"
+  },
+  "addToWishlist": {
+    "message": "Aan verlanglijst toevoegen"
+  },
+  "addToOwned": {
+    "message": "Als in bezit toevoegen"
+  },
+  "addDone": {
+    "message": "Toegevoegd: $1. Stond er al: $2."
+  },
+  "addFromPage": {
+    "message": "Games van deze pagina toevoegen"
+  },
+  "popNothing": {
+    "message": "Volgens de laatste controle is niets op je lijst in de aanbieding of op zijn doel."
+  },
+  "setupTitle": {
+    "message": "Drie snelle keuzes"
+  },
+  "setupRegion": {
+    "message": "Volgt de storepagina die je opent. Klopt het niet, wijzig het dan hier."
+  },
+  "setupPrivacyTitle": {
+    "message": "Wat dit apparaat verlaat"
+  },
+  "setupPrivacyBody": {
+    "message": "De naam van elke game die je opent en wat je in het zoekvak van de store typt, gaan naar CheapShark.com om pc-prijzen en scores te vinden. Er zijn geen statistieken. Hieronder kun je dit uitzetten."
+  },
+  "pcToggle": {
+    "message": "Vergelijken met pc-prijzen"
+  },
+  "pcToggleDesc": {
+    "message": "Uit: er gaat niets naar CheapShark. Pc-prijzen, scores en zoeksuggesties worden niet getoond."
+  },
+  "setupStart": {
+    "message": "PlayStation Store openen"
+  },
+  "noAccess": {
+    "message": "De browser heeft deze extensie geen toegang tot de PlayStation Store gegeven. Daarom verschijnt daar niets."
+  },
+  "allowAccess": {
+    "message": "Toegang geven"
+  },
+  "addUnnamed": {
+    "message": "Links waarvan de gamenaam niet kon worden gelezen: $1. Per keer worden hoogstens 20 links zonder naam gelezen."
   }
 }

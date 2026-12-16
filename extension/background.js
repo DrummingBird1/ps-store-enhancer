@@ -7,7 +7,7 @@
 // that use them.
 // (Chrome service worker. A Firefox-style event page lists the same files in its manifest instead.)
 if (typeof importScripts === "function") {
-  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/backup.js");
+  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/backup.js");
 }
 
 // webRequest listeners only work for the worker's own requests when they exist from the moment the
@@ -39,7 +39,7 @@ const PSE_DEFAULTS_SYNC = {
   enableWishlist: true, enableSearchAutocomplete: true,
   enableSearchShortcut: true, enableTrophyRarity: false,
   digestMode: "instant", cardsCollapsed: false,
-  tileBadges: true, dailyCheck: false, hasPlus: false, // both are the user's to say
+  tileBadges: true, pcPrices: true, dailyCheck: false, hasPlus: false, // both are the user's to say
   cardOrder: ["priceInsight", "crossPlatform", "trophies"], cardsHidden: []
 };
 
@@ -56,6 +56,7 @@ function makeLock() {
 }
 const withWishlistLock = makeLock();
 const withSnapshotLock = makeLock();
+const withOwnedLock = makeLock();
 
 /* ──── Action icon badge ────
  * Precedence: wishlist deals ready to buy (green count) > unseen changelog (red dot) > clear.
@@ -94,7 +95,7 @@ async function ensureAlarms() {
 ensureAlarms().catch((e) => console.warn("[PSE/bg] alarms:", e));
 
 /* ──── tell open store pages when what they show has changed (they cannot see storage.local themselves) ──── */
-const PAGE_KEYS = ["manual_owned", "psn_owned", "wishlist"];
+const PAGE_KEYS = ["manual_owned", "psn_owned", "page_owned", "not_owned", "wishlist"];
 const changedKeys = new Set();
 let changedTimer = null;
 chrome.storage.onChanged.addListener((changes, area) => {
@@ -219,7 +220,7 @@ chrome.notifications.onClicked.addListener(async (notifId) => {
 const STORE_PAGE_MESSAGES = new Set([
   "FETCH_CROSS_PLATFORM", "FETCH_REVIEW_SCORES", "FETCH_PRICE_INSIGHT", "FETCH_PSN_TROPHY", "FETCH_TROPHY_RARITY",
   "FETCH_SEARCH_SUGGESTIONS", "GET_RATES", "PS_PRICE_HISTORY", "RECORD_PS_PRICE", "RECORD_PS_PRICES", "TILE_BADGES", "SET_WISHLIST_TARGET", "SET_DAILY_CHECK",
-  "GET_MERGED_OWNED", "IS_GAME_OWNED", "ADD_MANUAL_OWNED", "REMOVE_MANUAL_OWNED",
+  "GET_MERGED_OWNED", "IS_GAME_OWNED", "ADD_MANUAL_OWNED", "REMOVE_MANUAL_OWNED", "PAGE_SAYS_OWNED",
   "ADD_WISHLIST", "REMOVE_WISHLIST", "GET_WISHLIST", "IS_IN_WISHLIST",
   "GET_PAGE_STATE", "SET_PAGE_STATE", "CHANGELOG_SEEN", "OPEN_CHANGELOG", "DIAG_LOG"
 ]);
@@ -268,6 +269,7 @@ async function pcName(gameName, game) {
 
 /** Look a game up on CheapShark and record today's real price for the local price trend. */
 async function bundleFor(pageName, game) {
+  if (!(await pcAllowed())) return { found: false, query: pageName };
   const gameName = await pcName(pageName, game);
   if (!gameName) return { found: false, query: pageName };
   const b = await CheapShark.lookup(gameName);
@@ -278,12 +280,28 @@ async function bundleFor(pageName, game) {
 }
 
 /** A PS Store price reported by the page, or undefined when it isn't a sane { amount, currency }. */
+function cleanImport(g) {
+  if (!g || typeof g !== "object") return null;
+  const name = typeof g.name === "string" ? g.name.trim().slice(0, 200) : "";
+  const link = PSELibrary.readLink(g.storeUrl);
+  if (!name && !link) return null;
+  const ids = link ? PSEHistory.cleanRef({ ...g, region: link.region, locale: link.locale, productId: g.productId || link.productId, conceptId: g.conceptId || link.conceptId }) : null;
+  return {
+    name, ...(link ? { storeUrl: link.storeUrl } : {}), ...(ids ? { conceptId: ids.conceptId, productId: ids.productId, region: ids.region, locale: ids.locale } : {}),
+    ...(ids && ids.englishName ? { englishName: ids.englishName } : {}),
+    ...(Number(g.amount) > 0 && g.currency ? { amount: Number(g.amount), currency: String(g.currency), orig: Number(g.orig) || null } : {})
+  };
+}
+
 function validPsPrice(p) {
   const amount = Number(p && p.amount);
   const currency = String((p && p.currency) || "").toUpperCase();
   if (!(amount > 0) || !/^[A-Z]{3}$/.test(currency) || !PSEHelpers.isPlausiblePrice(amount, currency)) return undefined;
   return { amount, currency, seenAt: Date.now() };
 }
+
+/** The "Compare with PC prices" switch. When it is off, nothing is sent to CheapShark. */
+const pcAllowed = async () => (await chrome.storage.sync.get(["pcPrices"])).pcPrices !== false;
 
 /** A game's store page address without query string or fragment, or null when it is not a store.playstation.com page. */
 function cleanStoreUrl(url) {
@@ -407,30 +425,50 @@ const HANDLERS = {
   PURGE_CACHE: () => PSECache.purgeExpired().then(() => ({ ok: true })),
   CLEAR_CACHE: () => PSECache.clearAll().then((n) => ({ ok: true, removed: n })),
   CACHE_STATS: () => PSECache.getStats(),
-  PSN_AUTHENTICATE: (m) => PSN.authenticate(m.npsso),
+  PSN_AUTHENTICATE: (m) => PSN.authenticate(m.npsso, { stay: m.stay === true }),
   PSN_AUTO_DETECT: () => PSN.detect(),
-  PSN_CONNECT_DETECTED: () => PSN.connectDetected(),
+  PSN_CONNECT_DETECTED: (m) => PSN.connectDetected({ stay: m.stay === true }),
   PSN_FETCH_LIBRARY: () => PSN.fetchLibrary(),
   PSN_STATUS: () => PSN.getStatus(),
   PSN_DISCONNECT: () => PSN.disconnect(),
-  ADD_MANUAL_OWNED: async (m) => {
-    const d = await chrome.storage.local.get(["manual_owned"]);
-    const list = d.manual_owned || [];
-    const name = (m.gameName || "").trim();
-    if (!name) return { ok: false };
-    if (!list.some((g) => PSEMatch.sameGame(g, name))) {
-      list.push(name);
+  ADD_MANUAL_OWNED: (m) =>
+    withOwnedLock(async () => {
+      const d = await chrome.storage.local.get(["manual_owned", "not_owned"]);
+      const list = d.manual_owned || [];
+      const names = (Array.isArray(m.gameNames) ? m.gameNames : [m.gameName]).map((n) => String(n || "").trim().slice(0, 200)).filter(Boolean).slice(0, 2000);
+      if (!names.length) return { ok: false };
+      const have = new Set(list.map((g) => PSEMatch.titleKey(g)));
+      const added = names.filter((n) => { const k = PSEMatch.titleKey(n); return k && !have.has(k) && have.add(k); });
+      list.push(...added);
       list.sort((a, b) => a.localeCompare(b));
-      await chrome.storage.local.set({ manual_owned: list });
-    }
-    return { ok: true, list };
-  },
-  REMOVE_MANUAL_OWNED: async (m) => {
-    const d = await chrome.storage.local.get(["manual_owned"]);
-    const list = (d.manual_owned || []).filter((g) => !PSEMatch.sameGame(g, m.gameName || ""));
-    await chrome.storage.local.set({ manual_owned: list });
-    return { ok: true, list };
-  },
+      const notOwned = (d.not_owned || []).filter((g) => !names.some((n) => PSEMatch.sameGame(g, n)));
+      await chrome.storage.local.set({ manual_owned: list, ...(notOwned.length !== (d.not_owned || []).length ? { not_owned: notOwned } : {}) });
+      return { ok: true, list, added };
+    }),
+  /** Also works for a game that a sync or the store reported: it stays off the list when that repeats. */
+  REMOVE_MANUAL_OWNED: (m) =>
+    withOwnedLock(async () => {
+      const d = await chrome.storage.local.get(["manual_owned", "psn_owned", "page_owned", "not_owned"]);
+      const name = String(m.gameName || "");
+      const same = (g) => PSEMatch.sameGame(g, name);
+      const list = (d.manual_owned || []).filter((g) => !same(g));
+      const set = { manual_owned: list };
+      const reported = [...(d.psn_owned || []), ...(d.page_owned || [])].filter(same);
+      if (reported.length) set.not_owned = [...new Set([...(d.not_owned || []), ...reported])];
+      await chrome.storage.local.set(set);
+      return { ok: true, list };
+    }),
+  /** The store's own page says this signed-in visitor has the game. See OWNED_FROM_PAGE in store-adapter.js. */
+  PAGE_SAYS_OWNED: (m) =>
+    withOwnedLock(async () => {
+      const name = String(m.gameName || "").trim().slice(0, 200);
+      if (!name) return { ok: false };
+      const list = (await chrome.storage.local.get(["page_owned"])).page_owned || [];
+      if (!list.some((g) => PSEMatch.titleKey(g) === PSEMatch.titleKey(name))) {
+        await chrome.storage.local.set({ page_owned: [...list, name].slice(-5000) });
+      }
+      return { ok: true };
+    }),
   IS_GAME_OWNED: async (m) => {
     const merged = await PSN.getMergedOwned();
     return { owned: merged.some((g) => PSEMatch.sameGame(g, m.gameName || "")) };
@@ -479,6 +517,153 @@ const HANDLERS = {
       updateBadge();
       return { ok: true, list };
     }),
+
+  /* ──── The full list (dashboard.html) ──── */
+  OPEN_DASHBOARD: async (m) => {
+    if (Array.isArray(m.games)) await chrome.storage.session.set({ pse_import: m.games.slice(0, PSELibrary.MAX_ITEMS).map(cleanImport).filter(Boolean) });
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`dashboard.html${m.games ? "#add" : ""}`) });
+    return { ok: true };
+  },
+  GET_LIBRARY: async () => {
+    const [wishlist, local, sync] = await Promise.all([
+      readWishlist(), chrome.storage.local.get(["psn_owned", "page_owned", "manual_owned"]), chrome.storage.sync.get(["hasPlus", "dailyCheck"])
+    ]);
+    const { games, points } = await PSEDb.exportAll().catch(() => ({ games: [], points: [] }));
+    const series = PSELibrary.summarise(points);
+    const now = Date.now();
+    const gameOf = new Map(games.map((g) => [g.id, g]));
+    const nameOf = new Map(wishlist.map((w) => [PSEMatch.titleKey(w.name), w.name]));
+    const history = [...series.values()].map((x) => {
+      const g = gameOf.get(x.gameId) || {};
+      const names = Object.values(g.names || {});
+      return { ...x, name: nameOf.get(g.titleKey) || names[names.length - 1] || g.englishName || g.titleKey || x.gameId.replace(/^[cn]:/, ""), region: /^[A-Z]{2}\|/.test(x.series) ? x.series.slice(0, 2) : null };
+    });
+    const wishes = wishlist.map((w) => {
+      const currency = w.psPrice ? w.psPrice.currency : null;
+      const ids = [w.region && w.productId && `${w.region}|${w.productId}`, w.region && w.conceptId && `${w.region}|concept-${w.conceptId}`, currency && `old|ps_${currency}_${PSEMatch.titleKey(w.name)}`];
+      const own = ids.map((id) => series.get(id)).find((x) => x && (!currency || x.currency === currency));
+      return { ...w, series: own ? own.series : null, low: own && own.days > 1 ? own.low : null, ready: PSEAlerts.isReady(w), check: PSEAlerts.checkStatus(w, now) };
+    });
+    const merged = new Set(await PSN.getMergedOwned());
+    const manual = new Set((local.manual_owned || []).map((n) => PSEMatch.titleKey(n)));
+    return { ok: true, wishlist: wishes, history, owned: [...merged].map((name) => ({ name, manual: manual.has(PSEMatch.titleKey(name)) })), hasPlus: !!sync.hasPlus, dailyCheck: !!sync.dailyCheck };
+  },
+  GET_SERIES: async (m) => ({ ok: true, points: (await PSEDb.rowsOf(String(m.series || ""))).filter((x) => !x.uncertain).sort((a, b) => a.day - b.day).map(PSEDb.toPoint) }),
+  TAKE_IMPORT: async () => {
+    const { pse_import: games } = await chrome.storage.session.get(["pse_import"]);
+    await chrome.storage.session.remove(["pse_import"]);
+    return { ok: true, games: games || [] };
+  },
+  /** Links that came without a name: the game's own page says it. At most 20 pages for one click. */
+  NAME_LINKS: async (m) => {
+    const out = [];
+    let refused = 0;
+    for (const g of (Array.isArray(m.games) ? m.games : []).slice(0, PAGES_PER_DAY)) {
+      const link = PSELibrary.readLink(g && g.storeUrl);
+      if (!link || refused >= 3) continue;
+      await sleep(400);
+      try {
+        const resp = await PSENet.fetch(link.storeUrl, { credentials: "omit", redirect: "follow" });
+        if (!resp.ok) { refused++; continue; }
+        refused = 0;
+        const html = await resp.text();
+        const { data } = PSEPageData.fromHtml(html, { path: new URL(link.storeUrl).pathname });
+        const ld = data && data.name ? null : PSEStore.readJsonLdFromHtml(html);
+        const name = (data && data.name) || (ld && ld.name);
+        if (!name) continue;
+        const main = data && data.main;
+        out.push({ ...link, name, ...(data ? { productId: data.productId || link.productId, conceptId: data.conceptId, englishName: data.englishName } : {}), ...(main && main.price != null ? { amount: main.price, currency: main.currency, orig: main.orig } : {}) });
+      } catch (e) {
+        refused++;
+        PSEDiag.log("wishlist", "link-failed", { message: e && e.message });
+      }
+    }
+    return { ok: true, games: out };
+  },
+  ADD_WISHES: (m) =>
+    withWishlistLock(async () => {
+      const list = await readWishlist();
+      const products = new Set(list.map((w) => w.productId).filter(Boolean));
+      const titles = new Map();
+      for (const w of list) titles.set(PSEMatch.titleKey(w.name), w);
+      let added = 0;
+      let known = 0;
+      for (const raw of (Array.isArray(m.games) ? m.games : []).slice(0, PSELibrary.MAX_ITEMS)) {
+        const g = cleanImport(raw);
+        if (!g || !g.name) continue;
+        const key = PSEMatch.titleKey(g.name);
+        const same = titles.get(key);
+        if ((g.productId && products.has(g.productId)) || (same && !(g.productId && same.productId && g.productId !== same.productId))) { known++; continue; }
+        const price = validPsPrice({ amount: g.amount, currency: g.currency });
+        const item = {
+          name: g.name, ...idsOf(PSEHistory.cleanRef(g)), ...(g.englishName ? { englishName: g.englishName } : {}), storeUrl: g.storeUrl || null,
+          addedAt: Date.now(), targets: [], note: "", psPrice: price && { ...price, orig: g.orig > price.amount ? g.orig : null },
+          lastCheckedPrice: null, lastSavings: null, lastCheapestStore: null, lastCheckedAt: null, armed: {}
+        };
+        list.push(item);
+        titles.set(key, item);
+        if (g.productId) products.add(g.productId);
+        added++;
+      }
+      await chrome.storage.local.set({ wishlist: list });
+      return { ok: true, added, known };
+    }),
+  /** Removes many at once and keeps them in memory, so UNDO_REMOVE can bring back exactly what was there. */
+  REMOVE_MANY: async (m) => {
+    const games = Array.isArray(m.games) ? m.games : [];
+    let removed = 0;
+    if (m.from === "wishlist") {
+      await withWishlistLock(async () => {
+        const list = await readWishlist();
+        const gone = new Set();
+        for (const g of games) {
+          const item = list.find((w) => !gone.has(w) && (g.productId ? w.productId === g.productId : !w.productId && w.name === g.name));
+          if (item) gone.add(item);
+        }
+        removed = gone.size;
+        await chrome.storage.session.set({ pse_undo: { wishlist: [...gone].map((w) => ({ at: list.indexOf(w), item: w })) } });
+        await chrome.storage.local.set({ wishlist: list.filter((w) => !gone.has(w)) });
+      });
+    } else if (m.from === "owned") {
+      await withOwnedLock(async () => {
+        const keys = new Set(games.map((g) => PSEMatch.titleKey(g.name)));
+        const is = (n) => keys.has(PSEMatch.titleKey(n));
+        const d = await chrome.storage.local.get(["manual_owned", "psn_owned", "page_owned", "not_owned"]);
+        const manual = (d.manual_owned || []).filter(is);
+        const reported = [...new Set([...(d.psn_owned || []), ...(d.page_owned || [])].filter(is))];
+        removed = keys.size;
+        await chrome.storage.session.set({ pse_undo: { manual, reported } });
+        await chrome.storage.local.set({ manual_owned: (d.manual_owned || []).filter((n) => !is(n)), not_owned: [...new Set([...(d.not_owned || []), ...reported])] });
+      });
+    }
+    updateBadge();
+    return { ok: true, removed };
+  },
+  UNDO_REMOVE: async () => {
+    const { pse_undo: u } = await chrome.storage.session.get(["pse_undo"]);
+    if (!u) return { ok: false };
+    await chrome.storage.session.remove(["pse_undo"]);
+    if (u.wishlist) {
+      await withWishlistLock(async () => {
+        const list = await readWishlist();
+        for (const { at, item } of u.wishlist.slice().sort((a, b) => a.at - b.at)) {
+          if (!list.some((w) => (item.productId ? w.productId === item.productId : w.name === item.name))) list.splice(Math.min(at, list.length), 0, item);
+        }
+        await chrome.storage.local.set({ wishlist: list });
+      });
+    } else {
+      await withOwnedLock(async () => {
+        const d = await chrome.storage.local.get(["manual_owned", "not_owned"]);
+        const back = new Set(u.reported);
+        await chrome.storage.local.set({
+          manual_owned: [...new Set([...(d.manual_owned || []), ...u.manual])].sort((a, b) => a.localeCompare(b)),
+          not_owned: (d.not_owned || []).filter((n) => !back.has(n))
+        });
+      });
+    }
+    updateBadge();
+    return { ok: true };
+  },
   GET_WISHLIST: async () => ({ list: await readWishlist() }),
   /** `targets` replaces all of them; `targetPrice` / `targetPercent` change only that PC target; `note` only the note. */
   SET_WISHLIST_TARGET: (m) =>
@@ -535,13 +720,13 @@ const HANDLERS = {
   RECORD_PS_PRICES: (m) => handleRecordPsPrices(m),
   /* ──── Backup file ──── */
   EXPORT_BACKUP: async () => {
-    const d = await chrome.storage.local.get(["wishlist", "manual_owned"]);
+    const d = await chrome.storage.local.get(["wishlist", "manual_owned", "page_owned"]);
     const settings = await chrome.storage.sync.get([...Object.keys(PSE_DEFAULTS_SYNC), "userLanguage"]);
     const { games, points } = await withSnapshotLock(() => PSEDb.exportAll());
     return {
       ok: true,
       backup: PSEBackup.build({
-        version: chrome.runtime.getManifest().version, settings, wishlist: d.wishlist || [], owned: d.manual_owned || [], games, points
+        version: chrome.runtime.getManifest().version, settings, wishlist: d.wishlist || [], owned: [...new Set([...(d.manual_owned || []), ...(d.page_owned || [])])], games, points
       })
     };
   },
@@ -1017,7 +1202,7 @@ async function handleTrophyRarity(gameName) {
 /* ──── Live search-box suggestions ──── */
 async function handleSearchSuggestions(query) {
   const q = (query || "").trim();
-  if (q.length < 2) return { success: true, data: [] };
+  if (q.length < 2 || !(await pcAllowed())) return { success: true, data: [] };
   const ck = `search_suggest_${PSEMatch.titleKey(q)}`;
   const cached = await PSECache.get(ck);
   if (cached) return { success: true, data: cached, fromCache: true };

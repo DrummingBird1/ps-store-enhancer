@@ -86,15 +86,24 @@ describe("only the right sender gets an answer", () => {
 });
 
 describe("what is kept of the sign-in", () => {
-  test("the NPSSO is never stored; the access token stays in memory; only the refresh token is on disk", async () => {
+  test("the NPSSO is never stored; the access token stays in memory; with 'stay connected' only the refresh token is on disk", async () => {
     const env = createEnv().loadServiceWorker();
     fakeSony(env);
-    expect((await env.send({ type: "PSN_AUTHENTICATE", npsso: NPSSO })).success).toBe(true);
+    expect((await env.send({ type: "PSN_AUTHENTICATE", npsso: NPSSO, stay: true })).success).toBe(true);
     expect(JSON.stringify(env.stores.local)).not.toContain(NPSSO);
     expect(JSON.stringify(env.stores.local)).not.toContain("acc-1");
     expect(env.stores.session.psn_access_token).toBe("acc-1-0");
     expect(env.stores.local.psn_refresh_token).toBe("ref-1");
     expect(env.calls.accessLevel.local).toBe("TRUSTED_CONTEXTS"); // page scripts can no longer read it
+  });
+
+  test("without that choice nothing secret is written to disk", async () => {
+    const env = createEnv().loadServiceWorker();
+    fakeSony(env);
+    await env.send({ type: "PSN_AUTHENTICATE", npsso: NPSSO });
+    expect(JSON.stringify(env.stores.local)).not.toMatch(/ref-1|acc-1|GOOD/);
+    expect(env.stores.session.psn_refresh_token).toBe("ref-1");
+    expect(await env.send({ type: "PSN_STATUS" })).toMatchObject({ connected: true, staysConnected: false });
   });
 
   test("where storage cannot be locked, nothing secret is written to disk and the status says so", async () => {

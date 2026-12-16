@@ -77,6 +77,7 @@
         <input type="text" id="npssoIn" data-i18n-placeholder="psnPasteToken" placeholder="Paste NPSSO token here..." autocomplete="off" spellcheck="false">
         <button class="btn btn-p" id="connBtn" data-i18n="psnConnect">Connect</button>
       </div>
+      <label class="check-row"><input type="checkbox" id="psnStay"> <span><span data-i18n="psnRemember">Keep me connected after the browser closes</span><small data-i18n="psnRememberDesc">The renewal key is then stored on this device. Without this, the connection ends when the browser closes. This connection is unofficial, and Sony's terms may not allow it.</small></span></label>
       <div class="guide">
         <strong data-i18n="psnGuideTitle">How to get NPSSO Token:</strong><br>
         1. <span data-i18n="psnGuide1">Sign in to</span> <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a><br>
@@ -93,6 +94,7 @@
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-bolt"/></svg></span><span data-i18n="featuresTitle">Active Features</span></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="metacriticToggle">Review scores (Metacritic / Steam)</div><div class="sub" data-i18n="metacriticDesc">Score badges next to the game title</div></div><label class="sw"><input type="checkbox" id="enableMetacritic" data-i18n-aria="metacriticToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="priceHistoryToggle">Price insight</div><div class="sub" data-i18n="priceHistoryDesc">Real lowest-ever PC price, near-low flag and your own recorded trend</div></div><label class="sw"><input type="checkbox" id="enablePriceHistory" data-i18n-aria="priceHistoryToggle"><span class="sl"></span></label></div>
+    <div class="tr"><div class="ti"><div class="lb" data-i18n="pcToggle">Compare with PC prices</div><div class="sub" data-i18n="pcToggleDesc">When off, nothing is sent to CheapShark. PC prices, review scores and live search suggestions are not shown.</div></div><label class="sw"><input type="checkbox" id="pcPrices" data-i18n-aria="pcToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="crossPlatformToggle">Cross-Platform Price Comparison</div><div class="sub" data-i18n="crossPlatformDesc">Steam, Epic, GOG and more via CheapShark</div></div><label class="sw"><input type="checkbox" id="enableCrossPlatform" data-i18n-aria="crossPlatformToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="badgesToggle">Badges on game lists</div><div class="sub" data-i18n="badgesDesc">One small badge per game: target reached, owned, lowest recorded, on your wishlist</div></div><label class="sw"><input type="checkbox" id="tileBadges" data-i18n-aria="badgesToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="trophyToggle">Completionist Info (Trophies)</div><div class="sub" data-i18n="trophyDesc">Difficulty, time, playthroughs + PSN progress</div></div><label class="sw"><input type="checkbox" id="enableTrophies" data-i18n-aria="trophyToggle"><span class="sl"></span></label></div>
@@ -230,6 +232,7 @@
   <div class="card">
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span><span data-i18n="wishlistTitle">Wishlist</span></div>
     <p class="card-desc" data-i18n="wishlistDesc">Track games and get notified when their price drops below your target.</p>
+    <p class="card-desc"><a class="more-link" href="dashboard.html" data-i18n="dashOpen">Open the full list</a></p>
     <div class="wl-tools">
       <input type="search" id="wlFilter" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
       <select id="wlSort" data-i18n-aria="wishlistSortLabel">

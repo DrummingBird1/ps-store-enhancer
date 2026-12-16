@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "ゲームごとに1つ：目標到達、所有済み、記録した最安値、ウィッシュリスト"
+  },
+  "chk_owned": {
+    "message": "ストアの所有済み情報"
+  },
+  "psnRemember": {
+    "message": "ブラウザーを閉じた後も接続を維持する"
+  },
+  "psnRememberDesc": {
+    "message": "更新キーがこの端末に保存されます。オフの場合、ブラウザーを閉じると接続が終わります。この接続は非公式で、Sonyの規約で認められない可能性があります。"
+  },
+  "dashTitle": {
+    "message": "マイゲームと価格"
+  },
+  "dashOpen": {
+    "message": "一覧をすべて開く"
+  },
+  "dashTabOwned": {
+    "message": "所有済み"
+  },
+  "dashTabHistory": {
+    "message": "価格履歴"
+  },
+  "dashTotal": {
+    "message": "リストの合計：$1"
+  },
+  "dashNoPrice": {
+    "message": "PlayStation価格がまだないゲーム：$1"
+  },
+  "dashSelected": {
+    "message": "選択中：$1"
+  },
+  "dashSelectAll": {
+    "message": "表示中をすべて選択"
+  },
+  "dashRemoved": {
+    "message": "削除しました：$1"
+  },
+  "dashUndo": {
+    "message": "元に戻す"
+  },
+  "dashGraph": {
+    "message": "価格グラフを表示"
+  },
+  "dashPcTarget": {
+    "message": "以前設定した目標はPC価格が対象です。"
+  },
+  "dashMakePs": {
+    "message": "代わりにPlayStation価格の目標を設定"
+  },
+  "dashFilterAll": {
+    "message": "すべて"
+  },
+  "dashFilterSale": {
+    "message": "セール中"
+  },
+  "dashEmptyHistory": {
+    "message": "価格はまだ記録されていません。ゲームのページを開いた日ごとに記録されます。"
+  },
+  "addTitle": {
+    "message": "ゲームを追加"
+  },
+  "addHelp": {
+    "message": "PlayStation Storeのリンクかゲーム名を1行に1つ貼り付けるか、CSVまたはJSONファイルを選んでください。"
+  },
+  "addFile": {
+    "message": "ファイルを選択"
+  },
+  "addRead": {
+    "message": "見つかったものを表示"
+  },
+  "addFound": {
+    "message": "見つかったゲーム：$1。追加するものを選んでください。"
+  },
+  "addNone": {
+    "message": "ゲームが見つかりませんでした"
+  },
+  "addToWishlist": {
+    "message": "ウィッシュリストに追加"
+  },
+  "addToOwned": {
+    "message": "所有済みとして追加"
+  },
+  "addDone": {
+    "message": "追加：$1。登録済み：$2。"
+  },
+  "addFromPage": {
+    "message": "このページのゲームを追加"
+  },
+  "popNothing": {
+    "message": "前回の確認では、リストにセール中や目標到達のゲームはありません。"
+  },
+  "setupTitle": {
+    "message": "3つの簡単な設定"
+  },
+  "setupRegion": {
+    "message": "開いたストアページに合わせて決まります。違う場合はここで変更できます。"
+  },
+  "setupPrivacyTitle": {
+    "message": "この端末から送信されるもの"
+  },
+  "setupPrivacyBody": {
+    "message": "開いたゲームの名前と、ストアの検索欄に入力した内容は、PC価格とレビュー点数を探すためCheapShark.comに送信されます。アクセス解析はありません。不要な場合は下でオフにできます。"
+  },
+  "pcToggle": {
+    "message": "PC価格と比較する"
+  },
+  "pcToggleDesc": {
+    "message": "オフの場合、CheapSharkには何も送信されません。PC価格、レビュー点数、検索候補は表示されません。"
+  },
+  "setupStart": {
+    "message": "PlayStation Storeを開く"
+  },
+  "noAccess": {
+    "message": "ブラウザーがこの拡張機能にPlayStation Storeへのアクセスを許可していないため、何も表示されません。"
+  },
+  "allowAccess": {
+    "message": "アクセスを許可"
+  },
+  "addUnnamed": {
+    "message": "ゲーム名を読み取れなかったリンク：$1。名前のないリンクは一度に20件まで読み取ります。"
   }
 }

@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "Un petit badge par jeu : objectif atteint, possédé, plus bas enregistré, dans votre liste"
+  },
+  "chk_owned": {
+    "message": "Indication « possédé » du Store"
+  },
+  "psnRemember": {
+    "message": "Rester connecté après la fermeture du navigateur"
+  },
+  "psnRememberDesc": {
+    "message": "La clé de renouvellement est alors enregistrée sur cet appareil. Sinon, la connexion prend fin à la fermeture du navigateur. Cette connexion n'est pas officielle et les conditions de Sony ne l'autorisent peut-être pas."
+  },
+  "dashTitle": {
+    "message": "Mes jeux et leurs prix"
+  },
+  "dashOpen": {
+    "message": "Ouvrir la liste complète"
+  },
+  "dashTabOwned": {
+    "message": "Possédés"
+  },
+  "dashTabHistory": {
+    "message": "Historique des prix"
+  },
+  "dashTotal": {
+    "message": "Total de la liste : $1"
+  },
+  "dashNoPrice": {
+    "message": "Jeux encore sans prix PlayStation : $1"
+  },
+  "dashSelected": {
+    "message": "Sélectionnés : $1"
+  },
+  "dashSelectAll": {
+    "message": "Tout sélectionner (affichés)"
+  },
+  "dashRemoved": {
+    "message": "Supprimés : $1"
+  },
+  "dashUndo": {
+    "message": "Annuler la suppression"
+  },
+  "dashGraph": {
+    "message": "Afficher la courbe des prix"
+  },
+  "dashPcTarget": {
+    "message": "L'objectif fixé auparavant concerne le prix PC."
+  },
+  "dashMakePs": {
+    "message": "Définir plutôt un objectif PlayStation"
+  },
+  "dashFilterAll": {
+    "message": "Tous"
+  },
+  "dashFilterSale": {
+    "message": "En promotion"
+  },
+  "dashEmptyHistory": {
+    "message": "Aucun prix enregistré. Un prix est enregistré chaque jour où vous ouvrez la page d'un jeu."
+  },
+  "addTitle": {
+    "message": "Ajouter des jeux"
+  },
+  "addHelp": {
+    "message": "Collez des liens PlayStation Store ou des noms de jeux, un par ligne, ou choisissez un fichier CSV ou JSON."
+  },
+  "addFile": {
+    "message": "Choisir un fichier"
+  },
+  "addRead": {
+    "message": "Afficher les jeux trouvés"
+  },
+  "addFound": {
+    "message": "Jeux trouvés : $1. Choisissez ceux à ajouter."
+  },
+  "addNone": {
+    "message": "Aucun jeu trouvé"
+  },
+  "addToWishlist": {
+    "message": "Ajouter à la liste de souhaits"
+  },
+  "addToOwned": {
+    "message": "Ajouter comme possédés"
+  },
+  "addDone": {
+    "message": "Ajoutés : $1. Déjà présents : $2."
+  },
+  "addFromPage": {
+    "message": "Ajouter les jeux de cette page"
+  },
+  "popNothing": {
+    "message": "D'après la dernière vérification, aucun jeu de votre liste n'est en promotion ou à son objectif."
+  },
+  "setupTitle": {
+    "message": "Trois choix rapides"
+  },
+  "setupRegion": {
+    "message": "Suit la page du Store que vous ouvrez. Modifiez-le ici si besoin."
+  },
+  "setupPrivacyTitle": {
+    "message": "Ce qui quitte cet appareil"
+  },
+  "setupPrivacyBody": {
+    "message": "Le nom de chaque jeu ouvert et ce que vous tapez dans la recherche du Store sont envoyés à CheapShark.com pour trouver les prix PC et les notes. Aucune analyse d'audience. Vous pouvez le désactiver ci-dessous."
+  },
+  "pcToggle": {
+    "message": "Comparer avec les prix PC"
+  },
+  "pcToggleDesc": {
+    "message": "Désactivé, rien n'est envoyé à CheapShark. Les prix PC, les notes et les suggestions de recherche ne s'affichent pas."
+  },
+  "setupStart": {
+    "message": "Ouvrir le PlayStation Store"
+  },
+  "noAccess": {
+    "message": "Le navigateur n'a pas donné à cette extension l'accès au PlayStation Store : rien ne s'y affiche."
+  },
+  "allowAccess": {
+    "message": "Autoriser l'accès"
+  },
+  "addUnnamed": {
+    "message": "Liens dont le nom du jeu n'a pas pu être lu : $1. Au plus 20 liens sans nom sont lus à la fois."
   }
 }

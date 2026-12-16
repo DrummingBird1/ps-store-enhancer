@@ -369,7 +369,13 @@
    * Run every lookup the extension relies on against this page and say which strategy answered.
    * Each check: { id, status: "ok"|"warn"|"fail", strategy?, detail? }.
    */
-  function selfCheck(doc, loc) {
+  /**
+   * Off until someone with a real account confirmed, with "Check this page", that the store fills `ownedTitles` for a
+   * game they have and leaves it empty for one they do not. While it is off, nothing is marked as owned from a page.
+   */
+  const OWNED_FROM_PAGE = false;
+
+  function selfCheck(doc, loc, data) {
     const path = (loc && loc.pathname) || "";
     const hint = H.currencyFromStorePath(path);
     const region = regionFromPath(path);
@@ -398,6 +404,15 @@
         status: anchor ? (anchor.strategy === "buy-box" ? "ok" : "warn") : "fail",
         strategy: anchor && anchor.strategy
       });
+      if (data !== undefined) {
+        const said = data && data.ownedTitles;
+        checks.push({
+          id: "owned",
+          status: said ? "ok" : "warn",
+          strategy: data && data.cta ? `button ${data.cta}` : null,
+          detail: said === "some" ? "ownedTitles: filled" : said === "none" ? "ownedTitles: empty" : "ownedTitles: missing"
+        });
+      }
     } else if (isListingPath(path)) {
       page = "listing";
       const tiles = readTiles(doc, { hint });
@@ -433,6 +448,7 @@
     readTiles,
     classifyTile,
     shouldHideTile,
+    OWNED_FROM_PAGE,
     selfCheck
   };
 

@@ -66,6 +66,72 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   } catch {}
 
+  /* The quick answer: what reached its target, then what is on sale. Typing searches the whole wishlist. */
+  const currentTab = async () => {
+    try { return (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || null; } catch { return null; }
+  };
+  try {
+    const list = (await chrome.runtime.sendMessage({ type: "GET_WISHLIST" }))?.list || [];
+    const locale = PSEi18n.getActiveLang().replace("_", "-");
+    const rows = list.map((g) => ({ g, ready: PSEAlerts.isReady(g), sale: !!(g.psPrice && g.psPrice.orig > g.psPrice.amount) }));
+    const paint = () => {
+      const q = $("quickFind").value.trim().toLocaleLowerCase();
+      const hits = q ? rows.filter((x) => x.g.name.toLocaleLowerCase().includes(q)) : rows.filter((x) => x.ready || x.sale);
+      hits.sort((a, b) => b.ready - a.ready || b.sale - a.sale);
+      $("quickList").replaceChildren(...hits.slice(0, 20).map(({ g, ready, sale }) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        const url = PSEHelpers.sanitizeUrl(g.storeUrl || "");
+        a.href = url === "#" ? "dashboard.html" : url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const name = document.createElement("span");
+        name.className = "qn";
+        name.dir = "auto";
+        name.textContent = g.name;
+        const price = document.createElement("span");
+        price.className = `qp${ready || sale ? " good" : ""}`;
+        price.textContent = g.psPrice ? PSEHelpers.formatMoney(g.psPrice.amount, g.psPrice.currency, 1, locale) : "";
+        if (ready || sale) {
+          const why = document.createElement("small");
+          why.textContent = t(ready ? "badgeTarget" : "dashFilterSale");
+          price.append(why);
+        }
+        a.append(name, price);
+        li.append(a);
+        return li;
+      }));
+      $("quickNone").hidden = hits.length > 0;
+      $("quickNone").textContent = !list.length ? t("wishlistEmpty") : q ? t("addNone") : t("popNothing");
+    };
+    $("quickFind").hidden = list.length < 2;
+    $("quickFind").addEventListener("input", paint);
+    paint();
+  } catch { /* worker asleep or unreachable: the rest of the popup still works */ }
+  $("openDash").addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD" }));
+  const openTab = await currentTab();
+  try { $("addPage").hidden = new URL(openTab.url).hostname !== "store.playstation.com"; } catch { /* no page, or its address is not ours to see */ }
+  $("addPage").addEventListener("click", async () => {
+    let r = null;
+    try { r = await chrome.tabs.sendMessage(openTab.id, { type: "PSE_PAGE_GAMES" }); } catch { /* the page was open before the extension */ }
+    const games = ((r && r.games) || []).filter((g) => g.name);
+    if (!games.length) {
+      $("quickNone").hidden = false;
+      $("quickNone").textContent = r ? t("addNone") : t("checkPageNotReady");
+      return;
+    }
+    await chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD", games });
+  });
+
+  /* Firefox lets the user take a site's access away at any time: say so instead of showing nothing. */
+  const STORE = { origins: ["https://store.playstation.com/*"] };
+  const access = async () => { try { $("accessCard").hidden = await chrome.permissions.contains(STORE); } catch { /* cannot be asked here */ } };
+  await access();
+  $("accessBtn").addEventListener("click", async () => {
+    try { await chrome.permissions.request(STORE); } catch { /* refused */ }
+    await access();
+  });
+
   /* PSN status: who is connected, how recently the library synced, and a manual refresh. */
   function relativeTime(ts) {
     const diff = ts - Date.now();
@@ -118,7 +184,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   /* "Check this page": runs every lookup the extension relies on in the active PlayStation Store tab. */
-  const CHECK_LABELS = { title: "chk_title", price: "chk_price", anchor: "chk_anchor", tiles: "chk_tiles", names: "chk_names", prices: "chk_prices" };
+  const CHECK_LABELS = { title: "chk_title", price: "chk_price", anchor: "chk_anchor", tiles: "chk_tiles", names: "chk_names", prices: "chk_prices", owned: "chk_owned" };
   const CHECK_STATUS = { ok: "checkOk", warn: "checkWarn", fail: "checkFail" };
   $("checkPageBtn").addEventListener("click", async () => {
     const list = $("checkList");

@@ -332,7 +332,7 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     await until(() => page.listeners.length > 0, "message listener");
     const r = await page.ask({ type: "PSE_CHECK_PAGE" });
     expect(r.ok).toBe(true);
-    expect(r.result.checks.map((c) => [c.id, c.status])).toEqual([["title", "ok"], ["price", "ok"], ["anchor", "ok"]]);
+    expect(r.result.checks.map((c) => [c.id, c.status])).toEqual([["title", "ok"], ["price", "ok"], ["anchor", "ok"], ["owned", "warn"]]);
   });
 });
 

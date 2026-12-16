@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "One small badge per game: target reached, owned, lowest recorded, on your wishlist"
+  },
+  "chk_owned": {
+    "message": "\"Owned\" sign from the store"
+  },
+  "psnRemember": {
+    "message": "Keep me connected after the browser closes"
+  },
+  "psnRememberDesc": {
+    "message": "The renewal key is then stored on this device. Without this, the connection ends when the browser closes. This connection is unofficial, and Sony's terms may not allow it."
+  },
+  "dashTitle": {
+    "message": "My games and prices"
+  },
+  "dashOpen": {
+    "message": "Open the full list"
+  },
+  "dashTabOwned": {
+    "message": "Owned"
+  },
+  "dashTabHistory": {
+    "message": "Price history"
+  },
+  "dashTotal": {
+    "message": "List total: $1"
+  },
+  "dashNoPrice": {
+    "message": "Games without a PlayStation price yet: $1"
+  },
+  "dashSelected": {
+    "message": "Selected: $1"
+  },
+  "dashSelectAll": {
+    "message": "Select all shown"
+  },
+  "dashRemoved": {
+    "message": "Removed: $1"
+  },
+  "dashUndo": {
+    "message": "Undo"
+  },
+  "dashGraph": {
+    "message": "Show the price graph"
+  },
+  "dashPcTarget": {
+    "message": "The target you set earlier is for the PC price."
+  },
+  "dashMakePs": {
+    "message": "Set a PlayStation target instead"
+  },
+  "dashFilterAll": {
+    "message": "All"
+  },
+  "dashFilterSale": {
+    "message": "On sale"
+  },
+  "dashEmptyHistory": {
+    "message": "No prices recorded yet. A price is recorded each day you open a game's page."
+  },
+  "addTitle": {
+    "message": "Add games"
+  },
+  "addHelp": {
+    "message": "Paste PlayStation Store links or game names, one per line, or choose a CSV or JSON file."
+  },
+  "addFile": {
+    "message": "Choose a file"
+  },
+  "addRead": {
+    "message": "Show what was found"
+  },
+  "addFound": {
+    "message": "Games found: $1. Choose which to add."
+  },
+  "addNone": {
+    "message": "No games found"
+  },
+  "addToWishlist": {
+    "message": "Add to the wishlist"
+  },
+  "addToOwned": {
+    "message": "Add as owned"
+  },
+  "addDone": {
+    "message": "Added: $1. Already there: $2."
+  },
+  "addFromPage": {
+    "message": "Add games from this page"
+  },
+  "popNothing": {
+    "message": "Nothing on your wishlist is on sale or at its target, as far as the last check shows."
+  },
+  "setupTitle": {
+    "message": "Three quick choices"
+  },
+  "setupRegion": {
+    "message": "Follows the store page you open. Change it here if it is wrong."
+  },
+  "setupPrivacyTitle": {
+    "message": "What leaves this device"
+  },
+  "setupPrivacyBody": {
+    "message": "The name of each game you open, and what you type in the store's search box, are sent to CheapShark.com to find PC prices and review scores. There are no analytics. Turn this off below if you do not want it."
+  },
+  "pcToggle": {
+    "message": "Compare with PC prices"
+  },
+  "pcToggleDesc": {
+    "message": "When off, nothing is sent to CheapShark. PC prices, review scores and live search suggestions are not shown."
+  },
+  "setupStart": {
+    "message": "Open the PlayStation Store"
+  },
+  "noAccess": {
+    "message": "The browser has not given this extension access to the PlayStation Store, so nothing is shown there."
+  },
+  "allowAccess": {
+    "message": "Allow access"
+  },
+  "addUnnamed": {
+    "message": "Links whose game name could not be read: $1. At most 20 links without a name are read at a time."
   }
 }

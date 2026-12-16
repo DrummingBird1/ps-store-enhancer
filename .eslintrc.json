@@ -30,6 +30,8 @@
     "PSETypes": "readonly",
     "PSEAlerts": "readonly",
     "PSEVerdict": "readonly",
+    "PSELibrary": "readonly",
+    "PSEPriceGraph": "readonly",
     "PSETargetEditor": "readonly",
     "PSEBackup": "readonly",
     "PSENet": "readonly",

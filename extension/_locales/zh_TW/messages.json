@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "每款遊戲一個小標記：達到目標、已擁有、記錄最低價、在願望清單中"
+  },
+  "chk_owned": {
+    "message": "商店的「已擁有」標記"
+  },
+  "psnRemember": {
+    "message": "關閉瀏覽器後保持連線"
+  },
+  "psnRememberDesc": {
+    "message": "續期金鑰將儲存在此裝置上。否則關閉瀏覽器後連線即結束。此連線並非官方功能，Sony 的條款可能不允許。"
+  },
+  "dashTitle": {
+    "message": "我的遊戲與價格"
+  },
+  "dashOpen": {
+    "message": "開啟完整清單"
+  },
+  "dashTabOwned": {
+    "message": "已擁有"
+  },
+  "dashTabHistory": {
+    "message": "價格歷史"
+  },
+  "dashTotal": {
+    "message": "清單合計：$1"
+  },
+  "dashNoPrice": {
+    "message": "尚無 PlayStation 價格的遊戲：$1"
+  },
+  "dashSelected": {
+    "message": "已選擇：$1"
+  },
+  "dashSelectAll": {
+    "message": "全選顯示的項目"
+  },
+  "dashRemoved": {
+    "message": "已移除：$1"
+  },
+  "dashUndo": {
+    "message": "復原"
+  },
+  "dashGraph": {
+    "message": "顯示價格圖表"
+  },
+  "dashPcTarget": {
+    "message": "你之前設定的目標針對 PC 價格。"
+  },
+  "dashMakePs": {
+    "message": "改為設定 PlayStation 目標"
+  },
+  "dashFilterAll": {
+    "message": "全部"
+  },
+  "dashFilterSale": {
+    "message": "特價中"
+  },
+  "dashEmptyHistory": {
+    "message": "尚未記錄價格。每天開啟遊戲頁面時會記錄一次價格。"
+  },
+  "addTitle": {
+    "message": "新增遊戲"
+  },
+  "addHelp": {
+    "message": "貼上 PlayStation Store 連結或遊戲名稱，每行一個，或選擇 CSV 或 JSON 檔案。"
+  },
+  "addFile": {
+    "message": "選擇檔案"
+  },
+  "addRead": {
+    "message": "顯示找到的內容"
+  },
+  "addFound": {
+    "message": "找到的遊戲：$1。請選擇要新增的。"
+  },
+  "addNone": {
+    "message": "找不到遊戲"
+  },
+  "addToWishlist": {
+    "message": "加入願望清單"
+  },
+  "addToOwned": {
+    "message": "新增為已擁有"
+  },
+  "addDone": {
+    "message": "已新增：$1。已存在：$2。"
+  },
+  "addFromPage": {
+    "message": "新增此頁面上的遊戲"
+  },
+  "popNothing": {
+    "message": "根據上次檢查，願望清單中沒有特價或達到目標的遊戲。"
+  },
+  "setupTitle": {
+    "message": "三項快速設定"
+  },
+  "setupRegion": {
+    "message": "依你開啟的商店頁面決定。如有錯誤可在此變更。"
+  },
+  "setupPrivacyTitle": {
+    "message": "哪些資訊會離開此裝置"
+  },
+  "setupPrivacyBody": {
+    "message": "你開啟的每款遊戲的名稱，以及你在商店搜尋框中輸入的內容，會傳送到 CheapShark.com 以尋找 PC 價格和評分。沒有任何分析統計。如不需要，可在下方關閉。"
+  },
+  "pcToggle": {
+    "message": "與 PC 價格比較"
+  },
+  "pcToggleDesc": {
+    "message": "關閉後不會向 CheapShark 傳送任何內容，也不顯示 PC 價格、評分和搜尋建議。"
+  },
+  "setupStart": {
+    "message": "開啟 PlayStation Store"
+  },
+  "noAccess": {
+    "message": "瀏覽器未授予此擴充功能存取 PlayStation Store 的權限，因此那裡不會顯示任何內容。"
+  },
+  "allowAccess": {
+    "message": "允許存取"
+  },
+  "addUnnamed": {
+    "message": "無法讀取遊戲名稱的連結：$1。每次最多讀取 20 個沒有名稱的連結。"
   }
 }

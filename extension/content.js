@@ -64,7 +64,7 @@
   const DEFAULTS = {
     hideAddons: false, hideDlc: false, hideOwned: false,
     pspricesRegion: "", displayCurrency: "USD", theme: "auto",
-    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true, tileBadges: true,
+    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true, tileBadges: true, pcPrices: true,
     enableCrossPlatform: true, enableWishlist: true, enableSearchAutocomplete: true,
     enableSearchShortcut: true, enableTrophyRarity: false,
     cardsCollapsed: false, cardOrder: DEFAULT_ORDER, cardsHidden: [], regionAutoSet: false,
@@ -150,12 +150,30 @@
   chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
     if (!msg || msg.type !== "PSE_CHECK_PAGE") return false;
     try {
-      const result = PSEStore.selfCheck(document, location);
+      const result = PSEStore.selfCheck(document, location, pageData());
       result.features = [...featureHealth].map(([feature, h]) => ({ feature, ok: h.ok, error: h.error || null }));
       respond({ ok: true, result });
     } catch (err) {
       respond({ ok: false, error: String((err && err.message) || err) });
     }
+    return false;
+  });
+
+  // "Add games from this page" (popup): the games of the list that is open, as the page shows them
+  chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
+    if (!msg || msg.type !== "PSE_PAGE_GAMES") return false;
+    const hint = PSEHelpers.currencyFromStorePath(location.pathname);
+    const game = isProductPage(location.href) ? pageGame() : null;
+    const tiles = game ? [] : PSEStore.readTiles(document, { hint }).filter((x) => {
+      const kind = PSEStore.classifyTile(x);
+      return x.name && !kind.dlc && !kind.addon;
+    });
+    respond({
+      ok: true,
+      games: game
+        ? [{ name: getGameTitle(), ...game, storeUrl: location.origin + location.pathname }]
+        : tiles.map((x) => ({ name: x.name, storeUrl: x.href ? new URL(x.href, location.origin).href : null, amount: x.price, currency: x.currency, orig: x.original }))
+    });
     return false;
   });
 
@@ -188,6 +206,8 @@
       const order = Array.isArray(settings.cardOrder) ? settings.cardOrder.filter((k) => DEFAULT_ORDER.includes(k)) : [];
       for (const k of DEFAULT_ORDER) if (!order.includes(k)) order.push(k);
       settings.cardOrder = order;
+      // "Compare with PC prices" off: nothing that needs CheapShark is shown
+      if (!settings.pcPrices) settings.enableMetacritic = settings.enableCrossPlatform = settings.enableSearchAutocomplete = false;
       if (!Array.isArray(settings.cardsHidden)) settings.cardsHidden = [];
     } catch {
       settings = { ...DEFAULTS };
@@ -1067,6 +1087,7 @@
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
 
+    if (PSEStore.OWNED_FROM_PAGE && (pageData() || {}).ownedTitles === "some") await ask("PAGE_SAYS_OWNED", { gameName });
     const resp = await ask("IS_GAME_OWNED", { gameName });
     if (token !== pageToken) return;
     let isOwned = resp?.owned || false;

@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "شارة صغيرة واحدة لكل لعبة: بلغ الهدف، مملوكة، أدنى سعر مسجل، في قائمة رغباتك"
+  },
+  "chk_owned": {
+    "message": "علامة \"مملوكة\" من المتجر"
+  },
+  "psnRemember": {
+    "message": "إبقائي متصلاً بعد إغلاق المتصفح"
+  },
+  "psnRememberDesc": {
+    "message": "يُحفظ مفتاح التجديد حينها على هذا الجهاز. بدون ذلك ينتهي الاتصال عند إغلاق المتصفح. هذا الاتصال غير رسمي، وقد لا تسمح به شروط Sony."
+  },
+  "dashTitle": {
+    "message": "ألعابي وأسعارها"
+  },
+  "dashOpen": {
+    "message": "فتح القائمة الكاملة"
+  },
+  "dashTabOwned": {
+    "message": "المملوكة"
+  },
+  "dashTabHistory": {
+    "message": "سجل الأسعار"
+  },
+  "dashTotal": {
+    "message": "إجمالي القائمة: $1"
+  },
+  "dashNoPrice": {
+    "message": "ألعاب بلا سعر PlayStation بعد: $1"
+  },
+  "dashSelected": {
+    "message": "المحدد: $1"
+  },
+  "dashSelectAll": {
+    "message": "تحديد كل المعروض"
+  },
+  "dashRemoved": {
+    "message": "تمت الإزالة: $1"
+  },
+  "dashUndo": {
+    "message": "تراجع"
+  },
+  "dashGraph": {
+    "message": "عرض مخطط الأسعار"
+  },
+  "dashPcTarget": {
+    "message": "الهدف الذي حددته سابقًا هو لسعر PC."
+  },
+  "dashMakePs": {
+    "message": "تحديد هدف PlayStation بدلاً منه"
+  },
+  "dashFilterAll": {
+    "message": "الكل"
+  },
+  "dashFilterSale": {
+    "message": "عليها تخفيض"
+  },
+  "dashEmptyHistory": {
+    "message": "لم تُسجل أسعار بعد. يُسجل سعر في كل يوم تفتح فيه صفحة لعبة."
+  },
+  "addTitle": {
+    "message": "إضافة ألعاب"
+  },
+  "addHelp": {
+    "message": "الصق روابط PlayStation Store أو أسماء الألعاب، واحدًا في كل سطر، أو اختر ملف CSV أو JSON."
+  },
+  "addFile": {
+    "message": "اختيار ملف"
+  },
+  "addRead": {
+    "message": "عرض ما تم العثور عليه"
+  },
+  "addFound": {
+    "message": "الألعاب التي عُثر عليها: $1. اختر ما تريد إضافته."
+  },
+  "addNone": {
+    "message": "لم يُعثر على ألعاب"
+  },
+  "addToWishlist": {
+    "message": "إضافة إلى قائمة الرغبات"
+  },
+  "addToOwned": {
+    "message": "إضافة كألعاب مملوكة"
+  },
+  "addDone": {
+    "message": "أُضيف: $1. موجود مسبقًا: $2."
+  },
+  "addFromPage": {
+    "message": "إضافة ألعاب من هذه الصفحة"
+  },
+  "popNothing": {
+    "message": "حسب آخر فحص، لا شيء في قائمتك عليه تخفيض أو بلغ هدفه."
+  },
+  "setupTitle": {
+    "message": "ثلاثة اختيارات سريعة"
+  },
+  "setupRegion": {
+    "message": "يتبع صفحة المتجر التي تفتحها. غيّره هنا إن كان خاطئًا."
+  },
+  "setupPrivacyTitle": {
+    "message": "ما الذي يغادر هذا الجهاز"
+  },
+  "setupPrivacyBody": {
+    "message": "يُرسل اسم كل لعبة تفتحها، وما تكتبه في مربع بحث المتجر، إلى CheapShark.com للعثور على أسعار PC وتقييمات المراجعات. لا توجد تحليلات. يمكنك إيقاف ذلك أدناه."
+  },
+  "pcToggle": {
+    "message": "المقارنة بأسعار PC"
+  },
+  "pcToggleDesc": {
+    "message": "عند الإيقاف لا يُرسل شيء إلى CheapShark، ولا تظهر أسعار PC ولا التقييمات ولا اقتراحات البحث."
+  },
+  "setupStart": {
+    "message": "فتح PlayStation Store"
+  },
+  "noAccess": {
+    "message": "لم يمنح المتصفح هذه الإضافة حق الوصول إلى PlayStation Store، لذا لا يظهر شيء هناك."
+  },
+  "allowAccess": {
+    "message": "السماح بالوصول"
+  },
+  "addUnnamed": {
+    "message": "روابط تعذرت قراءة اسم اللعبة منها: $1. يُقرأ 20 رابطًا بلا اسم كحد أقصى في كل مرة."
   }
 }

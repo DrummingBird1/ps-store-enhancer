@@ -34,9 +34,9 @@ A refused message gets `{ ok: false, success: false, error: "forbidden" }` and a
 |------|---------|----------|
 | `FETCH_PSN_TROPHY` **P** | `gameName` | `{ success, data: { hasPlatinum, earnedPlatinum, totalTrophies, earnedTrophies, progress, npCommunicationId, npServiceName } }` — only when connected and the game is in the user's trophy list |
 | `FETCH_TROPHY_RARITY` **P** | `gameName` | **Experimental** (setting `enableTrophyRarity`, off by default). `{ success, data: { rarestEarned, rarestRemaining, total } }` or `{ success: false, error: "disabled" }` |
-| `PSN_AUTHENTICATE` | `npsso` | `{ success, profile }` or `{ success: false, error: <i18n key>, detail? }` (e.g. `psnErrAuthCode`, `psnErrNeedsRedirectAccess`); `detail` is a short technical code such as `authorize/login-redirect` or `token/401-invalid_client`, shown in the UI so a bug report says which step failed |
+| `PSN_AUTHENTICATE` | `npsso`, `stay?` (keep the connection after the browser closes) | `{ success, profile }` or `{ success: false, error: <i18n key>, detail? }` (e.g. `psnErrAuthCode`, `psnErrNeedsRedirectAccess`); `detail` is a short technical code such as `authorize/login-redirect` or `token/401-invalid_client`, shown in the UI so a bug report says which step failed |
 | `PSN_AUTO_DETECT` | – | `{ found }` — whether this browser has a Sony sign-in; the token itself never leaves the worker |
-| `PSN_CONNECT_DETECTED` | – | the same answer as `PSN_AUTHENTICATE`, using the sign-in found in the browser |
+| `PSN_CONNECT_DETECTED` | `stay?` | the same answer as `PSN_AUTHENTICATE`, using the sign-in found in the browser |
 | `PSN_FETCH_LIBRARY` | – | `{ success, games, totalCount }` or `{ success: false, error }` (30 s cooldown → `psnWait30`) |
 | `PSN_STATUS` | – | `{ connected, needsReconnect, sessionOnly, tokenValid, profile, libraryCount, gameCount, dlcCount, lastSync, needsSync }` |
 | `PSN_DISCONNECT` | – | `{ success }` — removes everything that came from PSN, cached trophy data included; never the manual list |
@@ -46,7 +46,8 @@ A refused message gets `{ ok: false, success: false, error: "forbidden" }` and a
 | Type | Payload | Response |
 |------|---------|----------|
 | `GET_MERGED_OWNED` **P** | – | `{ list }` — PSN + manual, de-duplicated by normalized title |
-| `ADD_MANUAL_OWNED` / `REMOVE_MANUAL_OWNED` **P** | `gameName` | `{ ok, list }` |
+| `ADD_MANUAL_OWNED` / `REMOVE_MANUAL_OWNED` **P** | `gameName` (add: or `gameNames`, many at once) | `{ ok, list, added? }`. Removing also works for a game that a sync reported; it then stays off the list |
+| `PAGE_SAYS_OWNED` **P** | `gameName` | `{ ok }` — the store's page says the signed-in visitor has it. Not sent while `PSEStore.OWNED_FROM_PAGE` is `false` |
 | `IS_GAME_OWNED` **P** | `gameName` | `{ owned }` |
 
 ## Wishlist
@@ -58,6 +59,14 @@ All writes are serialized, so a running price check never overwrites an edit.
 | `ADD_WISHLIST` **P** | `gameName`, `storeUrl?`, `targetPrice?`, `targetPercent?` | `{ ok, list, currentPrice }` or `{ ok: false, error: "wishlistAlreadyAdded" }` |
 | `REMOVE_WISHLIST` **P** | `gameName` | `{ ok, list }` |
 | `GET_WISHLIST` **P** | – | `{ list }` |
+| `OPEN_DASHBOARD` | `games?` (offered in the "Add games" panel) | `{ ok }` — opens `dashboard.html` |
+| `GET_LIBRARY` | – | `{ ok, wishlist, owned: [{ name, manual }], history, hasPlus, dailyCheck }` — wishlist entries with `series`, `low`, `ready` and `check`; `history` is `PSELibrary.summarise` plus a name per series |
+| `GET_SERIES` | `series` | `{ ok, points }` — one recorded price series |
+| `TAKE_IMPORT` | – | `{ ok, games }` — the games passed to `OPEN_DASHBOARD`, once |
+| `NAME_LINKS` | `games` (≤ 20, each with `storeUrl`) | `{ ok, games }` — names and prices read from those store pages, without cookies |
+| `ADD_WISHES` | `games` (≤ 2,000) | `{ ok, added, known }` — no price lookup |
+| `REMOVE_MANY` | `from` (`"wishlist"` or `"owned"`), `games` (`name`, `productId?`) | `{ ok, removed }` |
+| `UNDO_REMOVE` | – | `{ ok }` — brings back what the last `REMOVE_MANY` removed, in its old place |
 | `SET_WISHLIST_TARGET` **P** | `gameName`, `game?` + any of `targets` (replaces all), `targetPrice`, `targetPercent` (that PC target only), `note` (≤ 200 chars) | `{ ok, list, met?, askDaily? }`: `met` is the price when a PlayStation target is already reached, `askDaily` says the daily-check question was never answered |
 | `SET_DAILY_CHECK` **P** | `on` | `{ ok }`. The answer to the daily-check question; it is asked once |
 | `IS_IN_WISHLIST` **P** | `gameName`, `game?` | `{ inWishlist, targets?, region?, hasPlus? }` |
@@ -92,3 +101,4 @@ Sent with `chrome.tabs.sendMessage` (not handled by the service worker, so not i
 |------|---------|----------|
 | `PSE_DATA_CHANGED` | `keys` (of `manual_owned`, `psn_owned`, `wishlist`) | – sent to open store tabs, at most once per 300 ms, after one of these changed |
 | `PSE_CHECK_PAGE` | – | `{ ok, result }` — `result` is `PSEStore.selfCheck`: `{ page: "product"\|"listing"\|"other", checks: [{ id, status: "ok"\|"warn"\|"fail", strategy?, detail? }], ok, total }` plus `features: [{ feature, ok, error }]` (features switched off on this page after an error). Used by the popup's **Check this page** button. |
+| `PSE_PAGE_GAMES` | – | `{ ok, games: [{ name, storeUrl, amount?, currency?, orig? }] }` — the games of the open list, or the game of the open page |

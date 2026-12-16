@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "每款游戏一个小标记：达到目标、已拥有、记录最低价、在愿望单中"
+  },
+  "chk_owned": {
+    "message": "商店的“已拥有”标志"
+  },
+  "psnRemember": {
+    "message": "关闭浏览器后保持连接"
+  },
+  "psnRememberDesc": {
+    "message": "续期密钥将保存在此设备上。否则关闭浏览器后连接即结束。此连接并非官方功能，Sony 的条款可能不允许。"
+  },
+  "dashTitle": {
+    "message": "我的游戏与价格"
+  },
+  "dashOpen": {
+    "message": "打开完整列表"
+  },
+  "dashTabOwned": {
+    "message": "已拥有"
+  },
+  "dashTabHistory": {
+    "message": "价格历史"
+  },
+  "dashTotal": {
+    "message": "列表合计：$1"
+  },
+  "dashNoPrice": {
+    "message": "尚无 PlayStation 价格的游戏：$1"
+  },
+  "dashSelected": {
+    "message": "已选择：$1"
+  },
+  "dashSelectAll": {
+    "message": "全选显示的项目"
+  },
+  "dashRemoved": {
+    "message": "已移除：$1"
+  },
+  "dashUndo": {
+    "message": "撤销"
+  },
+  "dashGraph": {
+    "message": "显示价格图表"
+  },
+  "dashPcTarget": {
+    "message": "你之前设定的目标针对 PC 价格。"
+  },
+  "dashMakePs": {
+    "message": "改为设定 PlayStation 目标"
+  },
+  "dashFilterAll": {
+    "message": "全部"
+  },
+  "dashFilterSale": {
+    "message": "促销中"
+  },
+  "dashEmptyHistory": {
+    "message": "尚未记录价格。每天打开游戏页面时会记录一次价格。"
+  },
+  "addTitle": {
+    "message": "添加游戏"
+  },
+  "addHelp": {
+    "message": "粘贴 PlayStation Store 链接或游戏名称，每行一个，或选择 CSV 或 JSON 文件。"
+  },
+  "addFile": {
+    "message": "选择文件"
+  },
+  "addRead": {
+    "message": "显示找到的内容"
+  },
+  "addFound": {
+    "message": "找到的游戏：$1。请选择要添加的。"
+  },
+  "addNone": {
+    "message": "未找到游戏"
+  },
+  "addToWishlist": {
+    "message": "添加到愿望单"
+  },
+  "addToOwned": {
+    "message": "添加为已拥有"
+  },
+  "addDone": {
+    "message": "已添加：$1。已存在：$2。"
+  },
+  "addFromPage": {
+    "message": "添加此页面上的游戏"
+  },
+  "popNothing": {
+    "message": "根据上次检查，愿望单中没有促销或达到目标的游戏。"
+  },
+  "setupTitle": {
+    "message": "三项快速设置"
+  },
+  "setupRegion": {
+    "message": "跟随你打开的商店页面。如有错误可在此更改。"
+  },
+  "setupPrivacyTitle": {
+    "message": "哪些信息会离开此设备"
+  },
+  "setupPrivacyBody": {
+    "message": "你打开的每款游戏的名称，以及你在商店搜索框中输入的内容，会发送到 CheapShark.com 以查找 PC 价格和评分。没有任何分析统计。如不需要，可在下方关闭。"
+  },
+  "pcToggle": {
+    "message": "与 PC 价格比较"
+  },
+  "pcToggleDesc": {
+    "message": "关闭后不会向 CheapShark 发送任何内容，也不显示 PC 价格、评分和搜索建议。"
+  },
+  "setupStart": {
+    "message": "打开 PlayStation Store"
+  },
+  "noAccess": {
+    "message": "浏览器未授予此扩展访问 PlayStation Store 的权限，因此那里不会显示任何内容。"
+  },
+  "allowAccess": {
+    "message": "允许访问"
+  },
+  "addUnnamed": {
+    "message": "无法读取游戏名称的链接：$1。每次最多读取 20 个没有名称的链接。"
   }
 }

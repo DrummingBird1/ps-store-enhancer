@@ -49,11 +49,13 @@ const PSN = (() => {
    * WHAT IS KEPT, AND WHERE
    *  - NPSSO: nowhere. It is used once, in memory, to connect.
    *  - access token: storage.session (memory only, gone when the browser closes).
-   *  - refresh token: storage.local once content scripts are locked out of it, else storage.session.
+   *  - refresh token: storage.session too, unless the user chose to stay connected after the browser closes.
+   *    Then storage.local, and only where content scripts can be locked out of it.
    * ════════════════════════════════════════════ */
 
   let localLocked = false;
-  const refreshArea = () => (localLocked ? chrome.storage.local : chrome.storage.session);
+  let remember = false; // the user's choice when connecting (kept as psn_remember)
+  const refreshArea = () => (localLocked && remember ? chrome.storage.local : chrome.storage.session);
 
   /** Keep page-side code out of storage.local. Not every browser can; then the refresh token is not written to disk. */
   async function lockStorage() {
@@ -90,7 +92,9 @@ const PSN = (() => {
 
   /** Versions up to 3.0.1 kept everything in storage.local: delete the NPSSO, move the rest to where it belongs now. */
   async function migrateStoredTokens() {
-    const old = await chrome.storage.local.get(["psn_npsso", "psn_access_token", "psn_token_expiry", "psn_refresh_token"]);
+    const old = await chrome.storage.local.get(["psn_npsso", "psn_access_token", "psn_token_expiry", "psn_refresh_token", "psn_remember"]);
+    // Connected before the choice existed: stays connected, as it was
+    remember = old.psn_remember === undefined ? !!old.psn_refresh_token : !!old.psn_remember;
     // An access token alone lasts an hour at most: without a refresh token it is not worth keeping
     if (old.psn_access_token && old.psn_refresh_token) {
       await chrome.storage.session.set({ psn_access_token: old.psn_access_token, psn_token_expiry: Number(old.psn_token_expiry) || 0 });
@@ -191,18 +195,18 @@ const PSN = (() => {
   // One sign-in at a time: it borrows the browser's Sony cookie, so two at once would mix them up.
   let authRunning = null; // { npsso, promise }
 
-  function authenticate(npsso) {
+  function authenticate(npsso, { stay = false } = {}) {
     if (authRunning && authRunning.npsso === npsso) return authRunning.promise;
     const before = authRunning ? authRunning.promise : Promise.resolve();
     const mine = { npsso, promise: null };
     mine.promise = before
-      .then(() => authenticateNow(npsso))
+      .then(() => authenticateNow(npsso, stay))
       .finally(() => { if (authRunning === mine) authRunning = null; });
     authRunning = mine;
     return mine.promise;
   }
 
-  async function authenticateNow(npsso) {
+  async function authenticateNow(npsso, stay) {
     const gen = generation;
     if (!npsso || npsso.length < 30) {
       log("auth-rejected", { reason: "too-short" });
@@ -254,6 +258,10 @@ const PSN = (() => {
         return { success: false, error: "psnErrAccessToken", detail: `token/${reason}` };
       }
 
+      if (gen !== generation) return { success: false, error: "psnErrNotConnected" };
+      await chrome.storage.local.remove(["psn_refresh_token"]);
+      remember = !!stay;
+      await chrome.storage.local.set({ psn_remember: remember });
       if (!(await saveTokens(gen, tokens))) return { success: false, error: "psnErrNotConnected" };
 
       // Step C — profile
@@ -707,6 +715,7 @@ const PSN = (() => {
     return {
       connected,
       needsReconnect: !connected && !!d.psn_profile, // connected once, but nothing is left to continue with
+      staysConnected: connected && localLocked && remember,
       sessionOnly: connected && !localLocked, // this browser cannot lock its storage: the sign-in ends with the browser
       tokenValid: tokens.expiry ? Date.now() < tokens.expiry : false,
       profile: d.psn_profile || null,
@@ -718,12 +727,12 @@ const PSN = (() => {
     };
   }
 
-  /** Merged owned list (PSN + manual), deduplicated by normalized title. */
+  /** Merged owned list (PSN + the store's pages + manual), one per title, without what the user said is not theirs. */
   async function getMergedOwned() {
-    const d = await chrome.storage.local.get(["psn_owned", "manual_owned"]);
-    const seen = new Set();
+    const d = await chrome.storage.local.get(["psn_owned", "page_owned", "manual_owned", "not_owned"]);
+    const seen = new Set((d.not_owned || []).map((n) => PSEMatch.titleKey(n)));
     const merged = [];
-    for (const name of [...(d.psn_owned || []), ...(d.manual_owned || [])]) {
+    for (const name of [...(d.psn_owned || []), ...(d.page_owned || []), ...(d.manual_owned || [])]) {
       const key = PSEMatch.titleKey(name);
       if (key && !seen.has(key)) {
         seen.add(key);
@@ -763,9 +772,9 @@ const PSN = (() => {
     }
   }
 
-  async function connectDetected() {
+  async function connectDetected(opts) {
     const npsso = await findNpsso().catch(() => null);
-    return npsso ? authenticate(npsso) : { success: false, error: "psnTokenNotFound" };
+    return npsso ? authenticate(npsso, opts) : { success: false, error: "psnTokenNotFound" };
   }
 
   return {

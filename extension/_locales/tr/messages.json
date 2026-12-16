@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "Oyun başına tek küçük rozet: hedefe ulaştı, sahipsin, kaydedilen en düşük, istek listende"
+  },
+  "chk_owned": {
+    "message": "Mağazadaki sahiplik işareti"
+  },
+  "psnRemember": {
+    "message": "Tarayıcı kapandıktan sonra bağlı kal"
+  },
+  "psnRememberDesc": {
+    "message": "Yenileme anahtarı o zaman bu cihazda saklanır. Aksi halde tarayıcı kapanınca bağlantı sona erer. Bu bağlantı resmî değildir ve Sony'nin koşulları buna izin vermeyebilir."
+  },
+  "dashTitle": {
+    "message": "Oyunlarım ve fiyatlar"
+  },
+  "dashOpen": {
+    "message": "Tam listeyi aç"
+  },
+  "dashTabOwned": {
+    "message": "Sahip olduklarım"
+  },
+  "dashTabHistory": {
+    "message": "Fiyat geçmişi"
+  },
+  "dashTotal": {
+    "message": "Liste toplamı: $1"
+  },
+  "dashNoPrice": {
+    "message": "Henüz PlayStation fiyatı olmayan oyun: $1"
+  },
+  "dashSelected": {
+    "message": "Seçilen: $1"
+  },
+  "dashSelectAll": {
+    "message": "Gösterilenlerin tümünü seç"
+  },
+  "dashRemoved": {
+    "message": "Kaldırıldı: $1"
+  },
+  "dashUndo": {
+    "message": "Geri al"
+  },
+  "dashGraph": {
+    "message": "Fiyat grafiğini göster"
+  },
+  "dashPcTarget": {
+    "message": "Daha önce belirlediğin hedef PC fiyatı için."
+  },
+  "dashMakePs": {
+    "message": "Bunun yerine PlayStation hedefi belirle"
+  },
+  "dashFilterAll": {
+    "message": "Tümü"
+  },
+  "dashFilterSale": {
+    "message": "İndirimde"
+  },
+  "dashEmptyHistory": {
+    "message": "Henüz fiyat kaydedilmedi. Bir oyunun sayfasını açtığın her gün bir fiyat kaydedilir."
+  },
+  "addTitle": {
+    "message": "Oyun ekle"
+  },
+  "addHelp": {
+    "message": "PlayStation Store bağlantılarını veya oyun adlarını her satıra bir tane gelecek şekilde yapıştır ya da bir CSV veya JSON dosyası seç."
+  },
+  "addFile": {
+    "message": "Dosya seç"
+  },
+  "addRead": {
+    "message": "Bulunanları göster"
+  },
+  "addFound": {
+    "message": "Bulunan oyun: $1. Hangilerinin ekleneceğini seç."
+  },
+  "addNone": {
+    "message": "Oyun bulunamadı"
+  },
+  "addToWishlist": {
+    "message": "İstek listesine ekle"
+  },
+  "addToOwned": {
+    "message": "Sahip olunan olarak ekle"
+  },
+  "addDone": {
+    "message": "Eklendi: $1. Zaten vardı: $2."
+  },
+  "addFromPage": {
+    "message": "Bu sayfadaki oyunları ekle"
+  },
+  "popNothing": {
+    "message": "Son kontrole göre listende indirimde olan ya da hedefine ulaşan oyun yok."
+  },
+  "setupTitle": {
+    "message": "Üç kısa seçim"
+  },
+  "setupRegion": {
+    "message": "Açtığın mağaza sayfasına göre belirlenir. Yanlışsa buradan değiştir."
+  },
+  "setupPrivacyTitle": {
+    "message": "Bu cihazdan ne çıkar"
+  },
+  "setupPrivacyBody": {
+    "message": "Açtığın her oyunun adı ve mağaza aramasına yazdıkların, PC fiyatlarını ve inceleme puanlarını bulmak için CheapShark.com'a gönderilir. Analiz yoktur. İstemiyorsan aşağıdan kapat."
+  },
+  "pcToggle": {
+    "message": "PC fiyatlarıyla karşılaştır"
+  },
+  "pcToggleDesc": {
+    "message": "Kapalıyken CheapShark'a hiçbir şey gönderilmez. PC fiyatları, inceleme puanları ve arama önerileri gösterilmez."
+  },
+  "setupStart": {
+    "message": "PlayStation Store'u aç"
+  },
+  "noAccess": {
+    "message": "Tarayıcı bu uzantıya PlayStation Store erişimi vermedi, bu yüzden orada hiçbir şey gösterilmiyor."
+  },
+  "allowAccess": {
+    "message": "Erişime izin ver"
+  },
+  "addUnnamed": {
+    "message": "Oyun adı okunamayan bağlantı: $1. Adı olmayan en fazla 20 bağlantı bir seferde okunur."
   }
 }

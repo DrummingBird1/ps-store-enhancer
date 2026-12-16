@@ -175,3 +175,7 @@ body:not(.theme-light):not(.theme-contrast) .btn-p{color:#04122a}
   /* the sticky bar covers the top of the page: leave room for it (options.js writes its real height to --nav-h) */
   .card{scroll-margin-top:calc(var(--nav-h,76px) + 16px)}
 }
+
+.check-row{display:flex;gap:10px;align-items:flex-start;margin:12px 0;font-size:13px;cursor:pointer}
+.check-row input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--accent-deep)}
+.check-row small{display:block;color:var(--dim);font-size:12px}

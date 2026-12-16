@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS Store Enhancer</title>
+<link rel="icon" href="icons/icon48.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="options.css">
+<link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+<main class="dash">
+  <header class="dash-head">
+    <div class="hero"><h1 data-i18n="dashTitle">My games and prices</h1><p id="total" role="status"></p></div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-p" id="addBtn" aria-expanded="false" aria-controls="addPanel" data-i18n="addTitle">Add games</button>
+      <button type="button" class="btn btn-g" id="checkBtn" data-i18n="wishlistCheckNow">Check prices now</button>
+      <button type="button" class="btn btn-g" id="settingsBtn" data-i18n="advancedSettings">Advanced settings</button>
+    </div>
+  </header>
+
+  <section class="card" id="addPanel" hidden aria-labelledby="addHead">
+    <h2 class="card-title" id="addHead" data-i18n="addTitle">Add games</h2>
+    <label class="card-desc" for="addText" data-i18n="addHelp">Paste PlayStation Store links or game names, one per line, or choose a CSV or JSON file.</label>
+    <textarea id="addText" rows="6" spellcheck="false" dir="auto"></textarea>
+    <div class="btn-row">
+      <button type="button" class="btn btn-p" id="addRead" data-i18n="addRead">Show what was found</button>
+      <button type="button" class="btn btn-g" id="addFileBtn" data-i18n="addFile">Choose a file</button>
+      <input type="file" id="addFile" accept=".csv,.json,.txt,text/csv,application/json,text/plain" hidden>
+      <button type="button" class="btn btn-g" id="addClose" data-i18n="backupCancel">Cancel</button>
+    </div>
+    <p id="addMsg" class="card-desc" role="status"></p>
+    <div id="addResult" hidden>
+      <ul class="pick" id="addList"></ul>
+      <div class="btn-row">
+        <button type="button" class="btn btn-p" id="addToWishlist" data-i18n="addToWishlist">Add to the wishlist</button>
+        <button type="button" class="btn btn-g" id="addToOwned" data-i18n="addToOwned">Add as owned</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist" data-i18n-aria="dashTitle" aria-label="My games and prices">
+    <button type="button" role="tab" id="tab-wishlist" aria-controls="panel" aria-selected="true"><span data-i18n="wishlistTitle">Wishlist</span> <span class="num" id="n-wishlist"></span></button>
+    <button type="button" role="tab" id="tab-owned" aria-controls="panel" aria-selected="false" tabindex="-1"><span data-i18n="dashTabOwned">Owned</span> <span class="num" id="n-owned"></span></button>
+    <button type="button" role="tab" id="tab-history" aria-controls="panel" aria-selected="false" tabindex="-1"><span data-i18n="dashTabHistory">Price history</span> <span class="num" id="n-history"></span></button>
+  </div>
+
+  <section id="panel" role="tabpanel" aria-labelledby="tab-wishlist">
+    <div class="wl-tools">
+      <input type="search" id="filter" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
+      <select id="show" data-i18n-aria="filterTitle" aria-label="Filter">
+        <option value="all" data-i18n="dashFilterAll">All</option>
+        <option value="ready" data-i18n="badgeTarget">Target reached</option>
+        <option value="sale" data-i18n="dashFilterSale">On sale</option>
+      </select>
+      <select id="sort" data-i18n-aria="wishlistSortLabel" aria-label="Sort">
+        <option value="added" data-i18n="sortAdded">Newest first</option>
+        <option value="name" data-i18n="sortName">Name</option>
+        <option value="price" data-i18n="sortPrice">Lowest price</option>
+        <option value="discount" data-i18n="sortDiscount">Biggest discount</option>
+      </select>
+    </div>
+    <div class="bulk" id="bulk">
+      <label class="pick-all"><input type="checkbox" id="all"> <span data-i18n="dashSelectAll">Select all shown</span></label>
+      <span id="selected" role="status"></span>
+      <button type="button" class="btn btn-g" id="bulkOwned" data-i18n="markOwned" disabled>Mark as owned</button>
+      <button type="button" class="btn btn-d" id="bulkRemove" data-i18n="removeTitle" disabled>Remove</button>
+    </div>
+    <ul class="games" id="games"></ul>
+    <p class="own-empty" id="empty" hidden></p>
+  </section>
+</main>
+
+<div class="undo" id="undo" role="status" hidden><span id="undoText"></span><button type="button" class="btn btn-p" id="undoBtn" data-i18n="dashUndo">Undo</button></div>
+
+<script src="i18n.js"></script>
+<script src="match.js"></script>
+<script src="helpers.js"></script>
+<script src="alerts/engine.js"></script>
+<script src="data/library.js"></script>
+<script src="ui/target-editor.js"></script>
+<script src="ui/price-graph.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

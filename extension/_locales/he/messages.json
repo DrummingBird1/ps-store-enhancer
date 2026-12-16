@@ -1316,5 +1316,125 @@
   },
   "badgesDesc": {
     "message": "תג קטן אחד לכל משחק: הגיע ליעד, בבעלותך, הנמוך שנרשם, ברשימת המשאלות"
+  },
+  "chk_owned": {
+    "message": "סימן \"בבעלותך\" מהחנות"
+  },
+  "psnRemember": {
+    "message": "להישאר מחובר גם אחרי סגירת הדפדפן"
+  },
+  "psnRememberDesc": {
+    "message": "מפתח החידוש נשמר אז במכשיר הזה. בלי זה החיבור נגמר כשהדפדפן נסגר. החיבור הזה אינו רשמי, וייתכן שתנאי השימוש של Sony לא מתירים אותו."
+  },
+  "dashTitle": {
+    "message": "המשחקים והמחירים שלי"
+  },
+  "dashOpen": {
+    "message": "פתיחת הרשימה המלאה"
+  },
+  "dashTabOwned": {
+    "message": "בבעלותי"
+  },
+  "dashTabHistory": {
+    "message": "היסטוריית מחירים"
+  },
+  "dashTotal": {
+    "message": "סך הרשימה: $1"
+  },
+  "dashNoPrice": {
+    "message": "משחקים שעוד אין להם מחיר PlayStation: $1"
+  },
+  "dashSelected": {
+    "message": "נבחרו: $1"
+  },
+  "dashSelectAll": {
+    "message": "לבחור את כל מה שמוצג"
+  },
+  "dashRemoved": {
+    "message": "הוסרו: $1"
+  },
+  "dashUndo": {
+    "message": "ביטול ההסרה"
+  },
+  "dashGraph": {
+    "message": "הצגת גרף המחירים"
+  },
+  "dashPcTarget": {
+    "message": "היעד שקבעת בעבר הוא למחיר ב-PC."
+  },
+  "dashMakePs": {
+    "message": "לקבוע במקומו יעד במחיר PlayStation"
+  },
+  "dashFilterAll": {
+    "message": "הכול"
+  },
+  "dashFilterSale": {
+    "message": "במבצע"
+  },
+  "dashEmptyHistory": {
+    "message": "עוד לא נרשמו מחירים. מחיר נרשם בכל יום שבו פותחים דף של משחק."
+  },
+  "addTitle": {
+    "message": "הוספת משחקים"
+  },
+  "addHelp": {
+    "message": "מדביקים קישורים לחנות PlayStation או שמות משחקים, אחד בכל שורה, או בוחרים קובץ CSV או JSON."
+  },
+  "addFile": {
+    "message": "בחירת קובץ"
+  },
+  "addRead": {
+    "message": "הצגת מה שנמצא"
+  },
+  "addFound": {
+    "message": "נמצאו משחקים: $1. בוחרים מה להוסיף."
+  },
+  "addNone": {
+    "message": "לא נמצאו משחקים"
+  },
+  "addToWishlist": {
+    "message": "הוספה לרשימת המשאלות"
+  },
+  "addToOwned": {
+    "message": "הוספה כמשחקים שבבעלותי"
+  },
+  "addDone": {
+    "message": "נוספו: $1. כבר היו ברשימה: $2."
+  },
+  "addFromPage": {
+    "message": "הוספת משחקים מהדף הזה"
+  },
+  "popNothing": {
+    "message": "לפי הבדיקה האחרונה, שום משחק ברשימה שלך לא במבצע ולא הגיע ליעד."
+  },
+  "setupTitle": {
+    "message": "שלוש בחירות קצרות"
+  },
+  "setupRegion": {
+    "message": "נקבע לפי דף החנות שפותחים. אפשר לשנות כאן אם הוא שגוי."
+  },
+  "setupPrivacyTitle": {
+    "message": "מה יוצא מהמכשיר הזה"
+  },
+  "setupPrivacyBody": {
+    "message": "השם של כל משחק שפותחים, ומה שמקלידים בחיפוש של החנות, נשלחים ל-CheapShark.com כדי למצוא מחירי PC וציוני ביקורות. אין מעקב סטטיסטי. אפשר לכבות את זה כאן למטה."
+  },
+  "pcToggle": {
+    "message": "השוואה למחירי PC"
+  },
+  "pcToggleDesc": {
+    "message": "כשזה כבוי, שום דבר לא נשלח ל-CheapShark. מחירי PC, ציוני ביקורות והצעות חיפוש לא מוצגים."
+  },
+  "setupStart": {
+    "message": "פתיחת חנות PlayStation"
+  },
+  "noAccess": {
+    "message": "הדפדפן לא נתן לתוסף גישה לחנות PlayStation, ולכן לא מוצג בה כלום."
+  },
+  "allowAccess": {
+    "message": "מתן גישה"
+  },
+  "addUnnamed": {
+    "message": "קישורים שלא הצלחנו לקרוא מהם את שם המשחק: $1. בכל פעם נקראים עד 20 קישורים בלי שם."
   }
 }

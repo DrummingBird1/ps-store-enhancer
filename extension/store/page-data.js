@@ -148,6 +148,8 @@
         ...(offers.get(id) || { price: null, orig: null, plus: null, ends: null, currency: null, free: false })
       });
     }
+    // Which button the store offers for this edition (ADD_TO_CART, …): only its type, shown in "Check this page"
+    const cta = [...entities.keys()].find((k) => k.startsWith("GameCTA:") && productId && k.includes(productId));
     const main = editions.find((e) => e.productId === productId) || null;
     return {
       data: {
@@ -160,6 +162,7 @@
         editions,
         // null: the page says nothing. Only ever "some" or "none": which titles they are is not read.
         ownedTitles: Array.isArray(concept.ownedTitles) ? (concept.ownedTitles.length ? "some" : "none") : null,
+        cta: cta ? (cta.split(":")[1].match(/^[A-Z_]{2,40}$/) || [null])[0] : null,
         source: "page-json"
       },
       reason: null,

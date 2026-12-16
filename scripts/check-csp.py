@@ -27,7 +27,7 @@ for html in sorted(EXT.glob("*.html")):
     if re.search(r"href\s*=\s*[\"']\s*javascript:", text, re.I):
         problems.append(f"{html.name}: javascript: URL")
 
-for js in sorted(EXT.glob("*.js")):
+for js in sorted(EXT.rglob("*.js")):
     text = js.read_text(encoding="utf-8")
     code = re.sub(r"//.*|/\*.*?\*/", "", text, flags=re.S)
     if re.search(r"\beval\s*\(", code) or re.search(r"\bnew\s+Function\s*\(", code):

@@ -44,6 +44,18 @@ h1{width:fit-content;max-width:100%;font-size:34px;line-height:1.15;font-weight:
 .support{display:inline-block;padding:10px 22px;font-size:13px;font-weight:600;color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,transparent);border:1px solid color-mix(in srgb,var(--pink) 28%,transparent);border-radius:999px;text-decoration:none;transition:background .2s}
 .support:hover{background:color-mix(in srgb,var(--pink) 20%,transparent)}
 .disclaimer{margin-top:32px;font-size:11px;color:var(--faint);padding:12px;border:1px solid var(--line);border-radius:12px}
+.setup{text-align:start;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;margin-bottom:24px;display:grid;gap:16px}
+.setup h2{font-size:18px;font-weight:600}
+.setup p{font-size:13px;color:var(--dim);line-height:1.55;margin-top:4px}
+.step label{font-size:15px;font-weight:600}
+.step select{margin-inline-start:12px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:14px;font-family:inherit}
+.tick{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.tick input{width:20px;height:20px;flex:none;accent-color:var(--accent-deep)}
+.privacy{border:1px solid var(--accent);border-radius:14px;padding:14px 16px}
+.privacy .tick{margin-top:10px}
+.setup .cta{justify-self:center}
+select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cta.second{background:transparent;color:var(--accent);border:1px solid var(--line);box-shadow:none}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion: reduce){*{transition:none !important}.cta:hover{transform:none}}
 /* Windows contrast themes drop the fill: keep the button recognisable with a border */
@@ -55,6 +67,20 @@ h1{width:fit-content;max-width:100%;font-size:34px;line-height:1.15;font-weight:
   <div class="logo"><img src="icons/icon128.png" alt="PS Store Enhancer"></div>
   <h1 data-i18n="welcomeTitle">Welcome to PS Store Enhancer!</h1>
   <p class="sub" data-i18n="welcomeSubtitle">Your PlayStation™ Store just got better.</p>
+
+  <section class="setup" aria-labelledby="setupHead">
+    <h2 id="setupHead" data-i18n="setupTitle">Three quick choices</h2>
+    <div class="step"><label for="region" data-i18n="regionLabel">Store region</label>
+      <select id="region"><option value="IL">Israel</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="DE">Germany</option><option value="FR">France</option><option value="JP">Japan</option><option value="AU">Australia</option><option value="CA">Canada</option><option value="BR">Brazil</option><option value="TR">Turkey</option><option value="SA">Saudi Arabia</option><option value="AE">UAE</option></select>
+      <p data-i18n="setupRegion">Follows the store page you open. Change it here if it is wrong.</p></div>
+    <div class="step"><label class="tick"><input type="checkbox" id="hasPlus"> <span data-i18n="targetHasPlus">I have PlayStation Plus: count Plus prices too</span></label></div>
+    <div class="step"><label class="tick"><input type="checkbox" id="daily"> <span data-i18n="dailyToggle">Check wishlist pages once a day</span></label>
+      <p data-i18n="dailyAskBody"></p></div>
+    <div class="step privacy"><strong data-i18n="setupPrivacyTitle">What leaves this device</strong>
+      <p data-i18n="setupPrivacyBody">The name of each game you open, and what you type in the store's search box, are sent to CheapShark.com to find PC prices and review scores. There are no analytics. Turn this off below if you do not want it.</p>
+      <label class="tick"><input type="checkbox" id="pcPrices" checked> <span data-i18n="pcToggle">Compare with PC prices</span></label></div>
+    <a class="cta" href="https://store.playstation.com/" target="_blank" rel="noopener noreferrer" data-i18n="setupStart">Open the PlayStation Store</a>
+  </section>
 
   <div class="grid">
     <div class="feat">
@@ -79,7 +105,7 @@ h1{width:fit-content;max-width:100%;font-size:34px;line-height:1.15;font-weight:
     </div>
   </div>
 
-  <button type="button" class="cta" id="openSettings" data-i18n="welcomeCta">Open Settings</button>
+  <button type="button" class="cta second" id="openSettings" data-i18n="welcomeCta">Open Settings</button>
   <p class="note" data-i18n="welcomeNote">Tip: Click the extension icon in your toolbar for quick filter toggles.</p>
 
   <div class="support-row">
