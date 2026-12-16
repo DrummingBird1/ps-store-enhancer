@@ -74,6 +74,7 @@ All writes are serialized, so a running price check never overwrites an edit.
 |------|---------|----------|
 | `GET_PAGE_STATE` **P** | – | `{ collapsed, tourPending, changelogUnseen, rate }` — the few small values the content script keeps in local storage |
 | `SET_PAGE_STATE` **P** | any of `collapsed`, `rate`, `tourPending: false` | `{ ok }` — only these fields, each validated |
+| `OPEN_CHANGELOG` **P** | – | `{ ok }`. Opens the changelog page in a new tab (a web page may not link to it) |
 | `CHANGELOG_SEEN` **P** | – | `{ ok }` |
 | `CACHE_STATS` | – | `{ totalEntries, expiredEntries, activeEntries, sizeKB }` |
 | `PURGE_CACHE` / `CLEAR_CACHE` | – | `{ ok }` / `{ ok, removed }` |

@@ -383,8 +383,8 @@
 .pse-rate-nudge { bottom:90px; }
 .pse-wn-text { font-size:12px; color:var(--pse-text-primary); flex:1; }
 .pse-wn-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
-.pse-wn-link { font-size:11px; font-weight:600; color:var(--pse-accent-light); text-decoration:none; white-space:nowrap; }
-.pse-wn-link:hover { text-decoration:underline; }
+.pse-injected .pse-wn-link { padding:4px 0; border:0; background:none; cursor:pointer; font-family:var(--pse-font); font-size:12px; font-weight:600; color:var(--pse-accent-light); text-decoration:none; white-space:nowrap; }
+.pse-injected .pse-wn-link:hover { text-decoration:underline; }
 .pse-injected .pse-wn-close { background:none; border:none; color:var(--pse-text-muted); cursor:pointer; font-size:12px; padding:2px 4px; line-height:1; }
 .pse-injected .pse-wn-close:hover { color:var(--pse-text-primary); }
 

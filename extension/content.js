@@ -1493,13 +1493,15 @@
     const actions = document.createElement("div");
     actions.className = "pse-wn-actions";
 
-    const link = document.createElement("a");
-    link.href = chrome.runtime.getURL("changelog.html");
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    // Not a link: the browser refuses to open the extension's own pages from a web page, so the worker opens it
+    const link = document.createElement("button");
+    link.type = "button";
     link.className = "pse-wn-link";
     link.textContent = t("viewChangelog");
-    link.addEventListener("click", () => dismissChangelogBanner(banner));
+    link.addEventListener("click", () => {
+      chrome.runtime.sendMessage({ type: "OPEN_CHANGELOG" }).catch(() => {});
+      dismissChangelogBanner(banner);
+    });
     actions.appendChild(link);
 
     const close = document.createElement("button");

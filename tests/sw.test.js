@@ -723,6 +723,15 @@ describe("lifecycle", () => {
     expect(env.calls.tabs).toHaveLength(1); // the update itself opens nothing
     expect(env.calls.badge.at(-1)).toBe("●");
   });
+
+  test("an install never overwrites what is already there (settings synced from another computer, lists)", async () => {
+    const env = createEnv({ local: { wishlist: [{ name: "Hades" }], manual_owned: ["Journey"] }, sync: { theme: "dark", displayCurrency: "ILS" } }).loadServiceWorker();
+    await env.fireInstalled({ reason: "install" });
+    await env.settle();
+    expect(env.stores.sync).toMatchObject({ theme: "dark", displayCurrency: "ILS", digestMode: "instant" });
+    expect(env.stores.local.wishlist).toHaveLength(1);
+    expect(env.stores.local.manual_owned).toEqual(["Journey"]);
+  });
 });
 
 describe("messaging docs stay in sync with the handlers", () => {

@@ -568,6 +568,15 @@ describe("live search suggestions in a right-to-left language", () => {
   });
 });
 
+test("the update banner opens the changelog through the worker: a web page may not link to an extension page", async () => {
+  const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", { local: { pse_changelog_unseen: "4.0.0" } });
+  await until(() => page.doc.querySelector(".pse-wn-link"), "the banner");
+  expect(page.doc.querySelector('.pse-injected a[href^="chrome-extension:"]')).toBe(null);
+  page.doc.querySelector(".pse-wn-link").click();
+  expect(page.of("OPEN_CHANGELOG")).toHaveLength(1);
+  expect(page.doc.querySelector(".pse-wn-banner")).toBe(null);
+});
+
 describe("a price target on the product page", () => {
   const visit = async (reply) => {
     const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", {

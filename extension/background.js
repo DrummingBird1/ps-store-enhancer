@@ -115,21 +115,16 @@ chrome.storage.onChanged.addListener((changes, area) => {
 
 /* ──── lifecycle ──── */
 chrome.runtime.onInstalled.addListener(async (details) => {
+  if (details.reason === "install" || details.reason === "update") {
+    // Only what is missing is filled in: an install can find the settings of another computer in sync storage
+    const current = await chrome.storage.sync.get(Object.keys(PSE_DEFAULTS_SYNC));
+    const missing = Object.fromEntries(Object.entries(PSE_DEFAULTS_SYNC).filter(([k]) => current[k] === undefined));
+    if (Object.keys(missing).length) await chrome.storage.sync.set(missing);
+  }
   if (details.reason === "install") {
-    await chrome.storage.sync.set(PSE_DEFAULTS_SYNC);
-    await chrome.storage.local.set({ manual_owned: [], psn_owned: [], wishlist: [], pse_tour_pending: true });
+    await chrome.storage.local.set({ pse_tour_pending: true });
     chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
   } else if (details.reason === "update") {
-    // Backfill any missing defaults without overwriting existing values
-    const current = await chrome.storage.sync.get(Object.keys(PSE_DEFAULTS_SYNC));
-    const missing = {};
-    for (const [k, v] of Object.entries(PSE_DEFAULTS_SYNC)) {
-      if (current[k] === undefined) missing[k] = v;
-    }
-    if (Object.keys(missing).length) await chrome.storage.sync.set(missing);
-    // Ensure wishlist storage exists
-    const loc = await chrome.storage.local.get(["wishlist"]);
-    if (!loc.wishlist) await chrome.storage.local.set({ wishlist: [] });
     // Every update is announced quietly (popup, on-store banner, icon dot). It never opens a tab.
     const next = chrome.runtime.getManifest().version;
     if (details.previousVersion && details.previousVersion !== next) {
@@ -226,7 +221,7 @@ const STORE_PAGE_MESSAGES = new Set([
   "FETCH_SEARCH_SUGGESTIONS", "GET_RATES", "PS_PRICE_HISTORY", "RECORD_PS_PRICE", "RECORD_PS_PRICES", "SET_WISHLIST_TARGET", "SET_DAILY_CHECK",
   "GET_MERGED_OWNED", "IS_GAME_OWNED", "ADD_MANUAL_OWNED", "REMOVE_MANUAL_OWNED",
   "ADD_WISHLIST", "REMOVE_WISHLIST", "GET_WISHLIST", "IS_IN_WISHLIST",
-  "GET_PAGE_STATE", "SET_PAGE_STATE", "CHANGELOG_SEEN", "DIAG_LOG"
+  "GET_PAGE_STATE", "SET_PAGE_STATE", "CHANGELOG_SEEN", "OPEN_CHANGELOG", "DIAG_LOG"
 ]);
 
 /** "page" (popup, Settings…), "store" (our content script on the PlayStation Store) or null. */
@@ -382,6 +377,10 @@ const HANDLERS = {
   FETCH_PSN_TROPHY: (m) => handlePsnTrophy(m.gameName),
   FETCH_TROPHY_RARITY: (m) => handleTrophyRarity(m.gameName),
   FETCH_SEARCH_SUGGESTIONS: (m) => handleSearchSuggestions(m.query),
+  OPEN_CHANGELOG: async () => {
+    await chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html") });
+    return { ok: true };
+  },
   CHANGELOG_SEEN: async () => {
     await chrome.storage.local.remove("pse_changelog_unseen");
     updateBadge();
