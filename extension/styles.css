@@ -107,6 +107,16 @@
 /* Small inline icons (SVG, drawn in content.js): same stroke style everywhere */
 .pse-ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -0.2em; }
 
+/* ─── room for our blocks ───
+   The store hangs its buy box from the bottom of the header, so every block added under it pushed the title and the buy
+   button up. Hung from the top, and with the header as tall as the window from the first paint, nothing on screen moves
+   when the blocks arrive. `pse-plain` is set when every block is switched off. */
+@media (min-width: 1024px) {
+  html:not(.pse-plain) .psw-l-grid:has(> .psw-pdp-card-anchor) { min-height: 100vh; }
+  html:not(.pse-plain) .psw-pdp-card-anchor.psw-l-stack-bottom,
+  html:not(.pse-plain) .psw-pdp-card-anchor .psw-l-stack-bottom { justify-content: flex-start; }
+}
+
 /* ─── shared card ─── */
 /* Direction is set per-element via the [dir] attribute (set in content.js based on
    the user's selected language). LTR users get LTR cards; HE/AR get RTL cards. */
@@ -179,9 +189,10 @@
 @keyframes pse-shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
 
 /* ─── score badges ─── */
+.pse-scores { display:flex; flex-wrap:wrap; gap:10px; min-height:28px; margin:12px 0; max-width:380px; }
 .pse-mc-link { display:inline-flex; text-decoration:none; vertical-align:middle; transition:transform 0.2s; }
 .pse-mc-link:hover { transform:scale(1.08); }
-.pse-metacritic-badge { display:inline-flex; align-items:center; border-radius:8px; overflow:hidden; box-shadow:var(--pse-shadow-sm); border:1px solid var(--pse-border); line-height:1; animation:pse-popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+.pse-metacritic-badge { direction:ltr; display:inline-flex; align-items:center; border-radius:8px; overflow:hidden; box-shadow:var(--pse-shadow-sm); border:1px solid var(--pse-border); line-height:1; animation:pse-popIn 0.3s cubic-bezier(0.34,1.56,0.64,1); }
 .pse-mc-logo { background:#333; color:#fff; font-size:11px; font-weight:700; letter-spacing:0.5px; padding:6px 7px; }
 .pse-mc-score { color:#0b1020; font-size:14px; font-weight:800; padding:5px 9px; min-width:24px; text-align:center; }
 

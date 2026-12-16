@@ -235,6 +235,34 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     }
   });
 
+  test("the score row takes its place before the scores are known, leaves the title alone, and goes when there are none", async () => {
+    let answer;
+    const page = loadPage("gta6-concept-en-us.html", PATH, { respond: { FETCH_REVIEW_SCORES: () => new Promise((r) => { answer = r; }) } });
+    await until(() => answer && page.doc.querySelector(".pse-scores"), "the empty row");
+    const before = [...page.doc.querySelectorAll(".pse-injected")].indexOf(page.doc.querySelector(".pse-scores"));
+    answer(REVIEW_FOUND);
+    await until(() => page.doc.querySelector(".pse-scores .pse-mc-link"), "the score");
+    expect([...page.doc.querySelectorAll(".pse-injected")].indexOf(page.doc.querySelector(".pse-scores"))).toBe(before);
+    expect(page.doc.querySelector("h1 .pse-injected, h1[style]")).toBeNull();
+    const none = loadPage("gta6-concept-en-us.html", PATH, { respond: { FETCH_REVIEW_SCORES: () => ({ success: true, data: { found: false } }) } });
+    await settled(none);
+    expect(none.doc.querySelector(".pse-scores")).toBeNull();
+  });
+
+  test('"Compare with PC prices" off: no PC card, no scores, and the page asks for neither', async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH, { sync: { pcPrices: false }, respond: { FETCH_REVIEW_SCORES: () => REVIEW_FOUND } });
+    await settled(page);
+    expect(page.doc.querySelector(".pse-xplatform, .pse-scores, .pse-mc-link")).toBeNull();
+    expect(page.of("FETCH_REVIEW_SCORES").concat(page.of("FETCH_CROSS_PLATFORM"))).toEqual([]);
+  });
+
+  test("the popup can ask which games the page shows", async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH);
+    await settled(page);
+    const r = await page.ask({ type: "PSE_PAGE_GAMES" });
+    expect(r.games).toEqual([expect.objectContaining({ name: expect.stringMatching(/Grand Theft Auto/), region: "US", storeUrl: `https://store.playstation.com${PATH}` })]);
+  });
+
   test("when the store swaps the container for a new one, the blocks are built again in the new one", async () => {
     const page = loadPage("gta6-concept-en-us.html", PATH);
     await settled(page);

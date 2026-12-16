@@ -337,7 +337,7 @@
      the store's to remove and that pass never touches them, nor repeats their first-view side effects. */
   const OUR_BLOCKS = ".pse-injected.pse-card, .pse-injected.pse-wishlist-btn-wrap, .pse-injected.pse-owned-btn-wrap, .pse-injected.pse-mc-link";
   // Everything a product-page pass puts into the store's own tree, and so everything the store can remove.
-  const PAGE_BOUND = `${OUR_BLOCKS}, .pse-injected.pse-skeleton, .pse-injected.pse-inline-notice`;
+  const PAGE_BOUND = `${OUR_BLOCKS}, .pse-injected.pse-skeleton, .pse-injected.pse-scores, .pse-injected.pse-inline-notice`;
   const PAGE_FEATURES = ["reviewScores", ...DEFAULT_ORDER, "ownedButton", "wishlistButton"];
   const REINJECT_CHECK_MS = 200; // the page may mutate constantly: look at our blocks at most this often
   const REINJECT_DELAY_MS = 400; // let the store finish its re-render before building again
@@ -418,6 +418,8 @@
       if (!gameName) return;
       if (!again) psRecorded = isolate("recordPsPrice", () => recordPsPrice(gameName));
       const jobs = [];
+      const anyCard = settings.cardOrder.some((key) => !settings.cardsHidden.includes(key) && CARD_DEFS[key] && CARD_DEFS[key].enabled());
+      document.documentElement.classList.toggle("pse-plain", !anyCard);
       if (settings.enableMetacritic) jobs.push(isolate("reviewScores", () => injectReviewScores(gameName)));
       // Skeletons are placed synchronously in the user's chosen order, then filled in parallel.
       for (const key of settings.cardOrder) {
@@ -582,11 +584,16 @@
   }
 
   async function injectReviewScores(gameName) {
-    const titleEl = findElement(SEL.titleFallbacks);
-    if (!titleEl || titleEl.querySelector(".pse-mc-link")) return;
+    if (document.querySelector(".pse-scores")) return;
     const token = pageToken;
+    // The row takes its place before the scores are known, so that nothing moves when they arrive
+    const row = document.createElement("div");
+    row.className = "pse-injected pse-scores";
+    row.dir = activeDir();
+    row.dataset.pseTheme = resolvedTheme();
+    insertAfterAnchor(row);
     const resp = await ask("FETCH_REVIEW_SCORES", { gameName, game: pageGame() }, 60000);
-    if (token !== pageToken || !resp?.success || !resp.data?.found) return;
+    if (token !== pageToken || !resp?.success || !resp.data?.found) { row.remove(); return; }
     const { metacritic, steam } = resp.data;
     const badges = [];
     if (metacritic) {
@@ -605,12 +612,8 @@
         title: t("steamRatingTitle", String(p), steam.count.toLocaleString(uiLocale()))
       }));
     }
-    if (!badges.length) return;
-    titleEl.style.display = "flex";
-    titleEl.style.alignItems = "center";
-    titleEl.style.gap = "12px";
-    titleEl.style.flexWrap = "wrap";
-    for (const b of badges) titleEl.appendChild(b);
+    if (!badges.length) row.remove();
+    row.append(...badges);
   }
 
   /* ═══════════════════════════════════════════════
