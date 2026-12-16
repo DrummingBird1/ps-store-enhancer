@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return t("checkDays", seen);
   }
   /** The entry itself, not just its name: two editions of a game can both be on the list. */
-  const entryRef = (i) => (i.productId ? { conceptId: i.conceptId, productId: i.productId, region: i.region } : undefined);
+  const entryRef = (i) => ({ conceptId: i.conceptId, productId: i.productId, region: i.region });
 
   function paintWishlist() {
     const list = PSEHelpers.sortWishlist(wishlistCache, el.wlSort.value, el.wlFilter.value);

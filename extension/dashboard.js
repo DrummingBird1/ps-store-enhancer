@@ -37,7 +37,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   /* ──── list ──── */
   /** Only while the price can still be today's: what was on sale when it was last read may not be any more. */
-  const onSale = (g) => (tab === "history" ? g.orig > g.now && PSEAlerts.isCurrent({ seenAt: g.day * 86400000 }, Date.now()) : PSEAlerts.onSale(g, Date.now()));
+  const onSale = (g) => (tab === "history" ? g.orig > g.now && PSEAlerts.isCurrent({ seenAt: g.day * 86400000, ends: g.ends }, Date.now()) : PSEAlerts.onSale(g, Date.now()));
   const priceOf = (g) => (tab === "history" ? g.now : g.psPrice ? g.psPrice.amount : null);
   const offOf = (g) => {
     const orig = !onSale(g) ? 0 : tab === "history" ? g.orig : g.psPrice.orig;

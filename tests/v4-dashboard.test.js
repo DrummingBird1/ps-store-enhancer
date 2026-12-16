@@ -37,7 +37,7 @@ describe("reading a list", () => {
   test("a summary per series leaves out PC prices and uncertain points", () => {
     const pt = (series, d, price, o) => ({ series, gameId: "n:x", currency: "ILS", day: d, price, ...o });
     const s = L.summarise([pt("IL|a", 10, 200), pt("IL|a", 12, 100, { orig: 200 }), pt("IL|a", 11, 250), pt("IL|a", 13, 1, { uncertain: true }), pt("pc|1", 10, 5)]);
-    expect([...s.values()]).toEqual([{ series: "IL|a", gameId: "n:x", currency: "ILS", now: 100, orig: 200, day: 12, low: 100, lowDay: 12, high: 250, days: 3 }]);
+    expect([...s.values()]).toEqual([{ series: "IL|a", gameId: "n:x", currency: "ILS", now: 100, orig: 200, day: 12, ends: null, low: 100, lowDay: 12, high: 250, days: 3 }]);
   });
 });
 

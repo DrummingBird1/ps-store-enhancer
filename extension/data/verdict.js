@@ -22,12 +22,13 @@
   /**
    * How many sales in the last year, today not counted. A discount seen on several days is one sale until a day without
    * it. A drop the store did not mark counts only once the price went back up: one that stayed is the new price.
+   * Either way, a sale that starts within SALE_GAP_DAYS of the last discounted day is the same sale.
    */
   function countSales(pts, today) {
     let sales = 0;
     let running = false;
     let last = -Infinity; // the last discounted day
-    let drop = null; // price of an unmarked drop that has not gone back up yet
+    let drop = null; // an unmarked drop that has not gone back up yet: { price, fresh: is it a new sale, day: last seen }
     for (const p of pts) {
       if (p[0] <= today - 365 || p[0] >= today) continue;
       if (marked(p[1], p[2])) {
@@ -37,10 +38,12 @@
         drop = null;
         continue;
       }
-      if (drop != null && p[1] >= drop * 1.05) {
-        sales++;
+      if (drop && p[1] >= drop.price * 1.05) {
+        if (drop.fresh) sales++;
+        last = drop.day;
         drop = null;
-      } else if (drop == null && !running && p[1] <= recentHigh(pts, p[0]) * 0.95) drop = p[1];
+      } else if (drop) drop.day = p[0];
+      else if (p[1] <= recentHigh(pts, p[0]) * 0.95) drop = { price: p[1], fresh: p[0] - last > SALE_GAP_DAYS, day: p[0] };
       running = false;
     }
     return sales;

@@ -117,11 +117,15 @@
       if (p.uncertain || String(p.series).startsWith("pc|") || !(p.price > 0)) continue;
       let s = out.get(p.series);
       if (!s) {
-        s = { series: p.series, gameId: p.gameId, currency: p.currency, now: p.price, orig: p.orig ?? null, day: p.day, low: p.price, lowDay: p.day, high: p.price, days: 0 };
+        s = { series: p.series, gameId: p.gameId, currency: p.currency, now: p.price, orig: p.orig ?? null, day: p.day, ends: null, low: p.price, lowDay: p.day, high: p.price, days: 0 };
         out.set(p.series, s);
       }
       s.days++;
-      if (p.day >= s.day) { s.day = p.day; s.now = p.price; s.orig = p.orig ?? null; }
+      if (p.day >= s.day) {
+        // Only the game's own page says when a sale ends: a later reading of the same price in a list keeps that
+        s.ends = p.ends ?? (p.price === s.now && s.ends >= p.day ? s.ends : null);
+        s.day = p.day; s.now = p.price; s.orig = p.orig ?? null;
+      }
       if (p.price < s.low || (p.price === s.low && p.day > s.lowDay)) { s.low = p.price; s.lowDay = p.day; }
       s.high = Math.max(s.high, p.price);
     }

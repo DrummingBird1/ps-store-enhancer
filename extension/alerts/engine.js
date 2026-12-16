@@ -84,7 +84,9 @@
   }
 
   /**
-   * @returns {{armed: {price:number}|null, hit: {target:object, price:number}|null, event: boolean}}
+   * A price that only the Plus offer gives is armed `until` the last day that offer is known to run. After that day the
+   * next deal is news again, unless it is the same Plus offer, extended.
+   * @returns {{armed: {price:number, plus?:boolean, until?:number}|null, hit: {target:object, price:number}|null, event: boolean}}
    *   armed: what to keep for next time; event: tell the user now
    */
   function evaluate({ targets, reading, seen, armed }) {
@@ -93,24 +95,29 @@
       const price = meets(target, reading, seen);
       if (price != null && (!hit || price < hit.price - EPS)) hit = { target, price };
     }
+    const over = plusOver(armed, reading.day);
     if (hit) {
-      const event = !armed || hit.price < armed.price - EPS;
       const viaPlus = !(num(reading.price) <= hit.price + EPS);
-      return { armed: event ? { price: hit.price, ...(viaPlus ? { plus: true } : {}) } : armed, hit, event };
+      const event = !armed || hit.price < armed.price - EPS || (over && !viaPlus);
+      const plus = viaPlus ? { plus: true, ...(reading.plusUntil ? { until: reading.plusUntil } : {}) } : {};
+      return { armed: event ? { price: hit.price, ...plus } : { ...armed, ...plus }, hit, event };
     }
     const now = num(reading.price);
     // Not met, but not dearer either: the reading only lacks a detail (a page that does not show the old price)
     const unseen = armed && armed.plus && reading.plusKnown === false;
-    const same = armed && (unseen || (now != null && now <= armed.price + EPS)) && targets.some((t) => t.platform === reading.platform);
+    const same = armed && !over && (unseen || (now != null && now <= armed.price + EPS)) && targets.some((t) => t.platform === reading.platform);
     return { armed: same ? armed : null, hit: null, event: false };
   }
 
+  /** Is the Plus offer that armed this entry known to have ended before `day`? */
+  const plusOver = (armed, day) => !!(armed && armed.plus && armed.until < day);
+
+  /** The last day a price read at `seenAt` can be taken as today's, when its sale ends on `ends` (if known). */
+  const currentUntil = ({ ends, seenAt }) => (num(ends) ? Number(ends) : Math.floor(Number(seenAt || 0) / 86400000) + FRESH_DAYS);
+
   /** Can a PlayStation price that was read earlier still be today's price? Not after its sale ended, nor after a week. */
   function isCurrent(psPrice, now) {
-    if (!psPrice) return false;
-    const day = Math.floor(now / 86400000);
-    if (num(psPrice.ends)) return day <= Number(psPrice.ends);
-    return day - Math.floor(Number(psPrice.seenAt || 0) / 86400000) <= FRESH_DAYS;
+    return !!psPrice && Math.floor(now / 86400000) <= currentUntil(psPrice);
   }
 
   const onSale = (item, now) => !!(item.psPrice && num(item.psPrice.orig) > item.psPrice.amount + EPS && isCurrent(item.psPrice, now));
@@ -119,7 +126,11 @@
   function isReady(item, now = Date.now()) {
     if (!item) return false;
     const targets = targetsOf(item);
-    if (item.armed && item.armed.ps && isCurrent(item.psPrice, now) && targets.some((t) => t.platform === "ps")) return true;
+    if (item.armed && item.armed.ps && isCurrent(item.psPrice, now) && targets.some((t) => t.platform === "ps")) {
+      if (!plusOver(item.armed.ps, Math.floor(now / 86400000))) return true;
+      const { amount, orig, pct, currency } = item.psPrice; // the Plus offer is over: does the price for everyone do?
+      if (targets.some((t) => meets(t, { platform: "ps", price: amount, orig, pct, currency }) != null)) return true;
+    }
     if (num(item.lastCheckedAt) && now - item.lastCheckedAt > FRESH_DAYS * 86400000) return false;
     const reading = { platform: "pc", price: item.lastCheckedPrice, pct: item.lastSavings, currency: "USD" };
     return targets.some((t) => t.platform === "pc" && meets(t, reading) != null);
@@ -135,7 +146,7 @@
     return { code: days === 0 ? "today" : "days", days };
   }
 
-  const api = { KINDS, cleanTarget, cleanTargets, targetsOf, upgrade, meets, evaluate, isCurrent, onSale, isReady, checkStatus };
+  const api = { KINDS, cleanTarget, cleanTargets, targetsOf, upgrade, meets, evaluate, currentUntil, isCurrent, onSale, isReady, checkStatus };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.PSEAlerts = api;

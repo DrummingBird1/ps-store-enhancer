@@ -742,15 +742,24 @@ const PSN = (() => {
     return merged;
   }
 
+  /** Remembers which of the names the user took off the list came from PSN, for as long as PSN is connected. */
+  async function noteRemoved(names) {
+    const d = await chrome.storage.local.get(["psn_owned", "psn_removed"]);
+    const mine = new Set(d.psn_owned || []);
+    const add = names.filter((n) => mine.has(n));
+    if (add.length) await chrome.storage.local.set({ psn_removed: [...new Set([...(d.psn_removed || []), ...add])] });
+  }
+
   /** Disconnect removes everything that came from PSN (tokens, library, cached trophies) and keeps manual_owned. */
   async function disconnect() {
     generation++;
     lastSyncTime = 0;
     // The names the user took off the list are PSN data too when they came from there
-    const d = await chrome.storage.local.get(["psn_owned", "page_owned", "not_owned"]);
-    if ((d.not_owned || []).length && (d.psn_owned || []).length) {
+    const d = await chrome.storage.local.get(["psn_owned", "psn_removed", "page_owned", "not_owned"]);
+    const fromPsn = [...(d.psn_owned || []), ...(d.psn_removed || [])]; // a later sync may no longer list a removed game
+    if ((d.not_owned || []).length && fromPsn.length) {
       const keys = (list) => new Set((list || []).map((n) => PSEMatch.titleKey(n)));
-      const [psn, page] = [keys(d.psn_owned), keys(d.page_owned)];
+      const [psn, page] = [keys(fromPsn), keys(d.page_owned)];
       await chrome.storage.local.set({ not_owned: d.not_owned.filter((n) => { const k = PSEMatch.titleKey(n); return !psn.has(k) || page.has(k); }) });
     }
     const ofPsn = (k) => /^(psn_|pse_cache_psn_)/.test(k);
@@ -786,7 +795,7 @@ const PSN = (() => {
 
   return {
     authenticate, getAccessToken, fetchLibrary, fetchProfile,
-    fetchTrophyInfo, fetchTrophyRarity, getStatus, getMergedOwned, disconnect,
+    fetchTrophyInfo, fetchTrophyRarity, getStatus, getMergedOwned, noteRemoved, disconnect,
     detect, connectDetected, start, generation: () => generation, installRedirectObserver, installNoOriginRule, SYNC_INTERVAL
   };
 })();

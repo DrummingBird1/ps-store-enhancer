@@ -151,11 +151,16 @@
     return { settings: cleanSettings(raw.settings, env.defaults), wishlist, owned, games, points, skipped };
   }
 
+  /** One entry per country and product; by name when one of the two has no product id. */
+  const sameWish = (a, b) =>
+    (!a.region || !b.region || a.region === b.region) &&
+    (a.productId && b.productId ? a.productId === b.productId : Match.sameGame(a.name, b.name));
+
   /** What a merge would add to what is here now. */
   function plan(data, current) {
     const wishlist = [...current.wishlist];
     const newWishes = data.wishlist.filter((w) => {
-      if (wishlist.some((g) => (w.productId && g.productId === w.productId) || Match.sameGame(g.name, w.name))) return false;
+      if (wishlist.some((g) => sameWish(g, w))) return false;
       wishlist.push(w);
       return true;
     });
