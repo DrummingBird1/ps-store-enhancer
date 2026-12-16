@@ -1,0 +1,122 @@
+/**
+ * PS Store Enhancer — price targets. Pure functions: no storage, no network, no clock of their own.
+ *
+ * target   { platform: "ps"|"pc", kind: "price"|"percent"|"low"|"sale", value, currency, region, includePlus }
+ * reading  { platform, price, orig, pct, plus, currency, region }   one price that was seen, wherever it was seen
+ * armed    { price }   kept per platform on the wishlist entry: the price the user was last told about
+ *
+ * One alert per sale. While the price stays where it was (or only details of it are missing in a reading) nothing is
+ * said again; a further drop is said; once the price has gone back up, the next sale counts as new.
+ */
+(function (root) {
+  "use strict";
+
+  const KINDS = ["price", "percent", "low", "sale"];
+  const EPS = 0.005;
+  const num = (v) => (v != null && v !== "" && Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
+
+  /** One target with every field checked, or null. */
+  function cleanTarget(t) {
+    if (!t || typeof t !== "object" || !KINDS.includes(t.kind)) return null;
+    const platform = t.platform === "pc" ? "pc" : t.platform === "ps" ? "ps" : null;
+    if (!platform || (platform === "pc" && (t.kind === "low" || t.kind === "sale"))) return null;
+    const value = num(t.value);
+    const currency = platform === "pc" ? "USD" : /^[A-Z]{3}$/.test(String(t.currency)) ? t.currency : null;
+    if (t.kind === "price" && (!value || value > 1e9 || !currency)) return null;
+    if (t.kind === "percent" && (!value || value > 100)) return null;
+    return {
+      platform,
+      kind: t.kind,
+      value: t.kind === "price" || t.kind === "percent" ? value : null,
+      currency,
+      region: platform === "ps" && /^[A-Z]{2}$/.test(String(t.region)) ? t.region : null,
+      includePlus: platform === "ps" && t.includePlus === true
+    };
+  }
+
+  const cleanTargets = (list) => (Array.isArray(list) ? list : []).slice(0, 8).map(cleanTarget).filter(Boolean);
+
+  /** An entry's targets. Up to 3.0 an entry had one target, always in US dollars against the PC price. */
+  function targetsOf(item) {
+    if (item && Array.isArray(item.targets)) return cleanTargets(item.targets);
+    return cleanTargets([
+      { platform: "pc", kind: "price", value: item && item.targetPrice },
+      { platform: "pc", kind: "percent", value: item && item.targetPercent }
+    ]);
+  }
+
+  /** The entry in its 4.0 shape (changed in place). */
+  function upgrade(item) {
+    if (!Array.isArray(item.targets)) item.targets = targetsOf(item);
+    delete item.targetPrice;
+    delete item.targetPercent;
+    return item;
+  }
+
+  /**
+   * Does this reading meet the target? Returns the price that does, or null.
+   * @param {{low?: number|null, high?: number|null}} [seen] lowest and highest price recorded before this reading
+   */
+  function meets(target, reading, seen = {}) {
+    const price = num(reading.price);
+    if (target.platform !== reading.platform || (target.region && reading.region && target.region !== reading.region)) return null;
+    const plus = target.includePlus ? num(reading.plus) : null;
+    const best = price == null ? plus : plus == null ? price : Math.min(price, plus);
+    if (best == null) return null;
+    if (target.currency && reading.currency && target.currency !== reading.currency) return null;
+    const orig = num(reading.orig) || (plus != null && price != null && plus < price ? price : null);
+    const full = Math.max(orig || 0, num(seen.high) || 0);
+    if (target.kind === "price") return best <= target.value + EPS ? best : null;
+    if (target.kind === "percent") {
+      const pct = orig ? (1 - best / orig) * 100 : num(reading.pct) || 0;
+      return Math.round(pct) >= target.value ? best : null;
+    }
+    if (target.kind === "sale") return orig && best < orig - EPS ? best : null;
+    // "low": the price it always has is not a low, so something higher must have been seen
+    return num(seen.low) && best <= seen.low + EPS && best < full - EPS ? best : null;
+  }
+
+  /**
+   * @returns {{armed: {price:number}|null, hit: {target:object, price:number}|null, event: boolean}}
+   *   armed: what to keep for next time; event: tell the user now
+   */
+  function evaluate({ targets, reading, seen, armed }) {
+    let hit = null;
+    for (const target of targets) {
+      const price = meets(target, reading, seen);
+      if (price != null && (!hit || price < hit.price - EPS)) hit = { target, price };
+    }
+    if (hit) {
+      const event = !armed || hit.price < armed.price - EPS;
+      return { armed: event ? { price: hit.price } : armed, hit, event };
+    }
+    const now = num(reading.price);
+    // Not met, but not dearer either: the reading only lacks a detail (a page that does not show the old price)
+    const same = armed && now != null && now <= armed.price + EPS && targets.some((t) => t.platform === reading.platform);
+    return { armed: same ? armed : null, hit: null, event: false };
+  }
+
+  /** Is at least one of the entry's targets met right now? Drives the number on the toolbar icon. */
+  function isReady(item) {
+    if (!item) return false;
+    const targets = targetsOf(item);
+    if (item.armed && item.armed.ps && targets.some((t) => t.platform === "ps")) return true;
+    const reading = { platform: "pc", price: item.lastCheckedPrice, pct: item.lastSavings, currency: "USD" };
+    return targets.some((t) => t.platform === "pc" && meets(t, reading) != null);
+  }
+
+  /** When was the PlayStation price last read: { code: "never"|"today"|"days"|"failed", days }. */
+  function checkStatus(item, now) {
+    const seen = num(item.psPrice && item.psPrice.seenAt);
+    const days = seen ? Math.max(0, Math.floor(now / 86400000) - Math.floor(seen / 86400000)) : null;
+    const c = item.psCheck;
+    if (c && c.ok === false && Number(c.at) > (seen || 0)) return { code: "failed", days };
+    if (days == null) return { code: "never", days: null };
+    return { code: days === 0 ? "today" : "days", days };
+  }
+
+  const api = { KINDS, cleanTarget, cleanTargets, targetsOf, upgrade, meets, evaluate, isReady, checkStatus };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root) root.PSEAlerts = api;
+})(typeof self !== "undefined" ? self : typeof globalThis !== "undefined" ? globalThis : this);

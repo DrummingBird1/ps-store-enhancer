@@ -44,10 +44,10 @@
   }
 
   /**
-   * @param {{storage: any, sync: any, db: any, now?: number}} env
+   * @param {{storage: any, sync: any, db: any, upgradeWish?: Function, now?: number}} env
    * @returns {Promise<{ran: boolean, games?: number, points?: number, skipped?: number}>}
    */
-  async function run({ storage, sync, db, now = Date.now() }) {
+  async function run({ storage, sync, db, upgradeWish, now = Date.now() }) {
     const d = await storage.get(["pse_schema", "pse_snapshots", "wishlist", "manual_owned", "psn_owned", BACKUP]);
     if (Number(d.pse_schema) >= SCHEMA) {
       if (d[BACKUP] && now - Number(d[BACKUP].at) > KEEP_BACKUP_MS) await storage.remove(BACKUP);
@@ -80,6 +80,7 @@
     const arrived = await db.load({ games: list, points: rows });
     if (arrived < rows.length) throw new Error(`history copy incomplete: ${arrived} of ${rows.length}`);
 
+    if (upgradeWish && Array.isArray(d.wishlist)) await storage.set({ wishlist: d.wishlist.filter((w) => w && w.name).map((w) => upgradeWish({ ...w })) });
     await storage.set({ pse_schema: SCHEMA });
     await storage.remove("pse_snapshots");
     return { ran: true, games: games.size, points: rows.length, skipped };

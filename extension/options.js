@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     enableMetacritic: true, enablePriceHistory: true, enableCrossPlatform: true,
     enableTrophies: true, enableTrophyRarity: false, enableSearchAutocomplete: true,
     enableSearchShortcut: true, hideAddons: false, hideDlc: false, hideOwned: false,
-    cardsCollapsed: false
+    cardsCollapsed: false, dailyCheck: false
   };
   const CARD_KEYS = ["priceInsight", "crossPlatform", "trophies"];
   const CARD_LABELS = { priceInsight: "cardPriceInsight", crossPlatform: "cardCrossPlatform", trophies: "cardTrophies" };
@@ -56,6 +56,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   for (const k of Object.keys(TOGGLE_DEFAULTS)) {
     $(k).addEventListener("change", () => { chrome.storage.sync.set({ [k]: $(k).checked }); toast(t("saved")); });
   }
+  // Set here, the question on the store page has been answered
+  $("dailyCheck").addEventListener("change", () => send({ type: "SET_DAILY_CHECK", on: $("dailyCheck").checked }));
   el.region.addEventListener("change", () => { chrome.storage.sync.set({ pspricesRegion: el.region.value, regionAutoSet: true }); toast(t("saved")); });
   el.displayCurrency.addEventListener("change", () => { chrome.storage.sync.set({ displayCurrency: el.displayCurrency.value, currencyAutoSet: true }); toast(t("saved")); });
   el.digestMode.addEventListener("change", () => { chrome.storage.sync.set({ digestMode: el.digestMode.value }); toast(t("saved")); });
@@ -208,7 +210,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.statOwned.textContent = String(ownedTotal);
     el.statWishlist.textContent = String(wishlistCache.length);
     el.statWishlistValue.textContent = `$${value.toFixed(2)}`;
-    el.statReady.textContent = String(wishlistCache.filter((i) => PSEHelpers.isDealReady(i)).length);
+    el.statReady.textContent = String(wishlistCache.filter((i) => PSEAlerts.isReady(i)).length);
   }
 
   /* ═══ PSN ═══ */
@@ -390,6 +392,21 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  /** How fresh the PlayStation price is, in words: a page that was not read must not look like "no sale". */
+  function checkText(item) {
+    const s = PSEAlerts.checkStatus(item, Date.now());
+    const seen = item.psPrice ? fmtDate(item.psPrice.seenAt) : "";
+    if (s.code === "never") return t("checkNever");
+    if (s.code === "today") return t("checkToday");
+    if (s.code === "failed") return [t("checkFailed"), seen && t("checkDays", seen)].filter(Boolean).join(" · ");
+    return t("checkDays", seen);
+  }
+  /** The entry itself, not just its name: two editions of a game can both be on the list. */
+  const entryRef = (name) => {
+    const i = wishlistCache.find((x) => x.name === name);
+    return i && i.productId ? { conceptId: i.conceptId, productId: i.productId, region: i.region } : undefined;
+  };
+
   function paintWishlist() {
     const list = PSEHelpers.sortWishlist(wishlistCache, el.wlSort.value, el.wlFilter.value);
     if (!wishlistCache.length) {
@@ -400,11 +417,17 @@ document.addEventListener("DOMContentLoaded", async () => {
     const fmt = (p) => (p == null ? "—" : `$${Number(p).toFixed(2)}`);
     el.wlList.innerHTML = list.map((item) => {
       const lastDate = item.lastCheckedAt ? fmtDate(item.lastCheckedAt) : "—";
-      const percentMode = item.targetPercent != null;
-      const val = percentMode ? Number(item.targetPercent) : item.targetPrice != null ? Number(item.targetPrice).toFixed(2) : "";
+      const pc = item.targets.find((x) => x.platform === "pc");
+      const percentMode = !!pc && pc.kind === "percent";
+      const val = !pc ? "" : percentMode ? pc.value : pc.value.toFixed(2);
       const ps = item.psPrice
         ? ` · ${esc(t("psPriceSeen", `${Number(item.psPrice.amount).toFixed(2)} ${item.psPrice.currency}`, fmtDate(item.psPrice.seenAt)))}`
         : "";
+      const psTarget = item.targets.find((x) => x.platform === "ps");
+      const status = [
+        psTarget && PSETargetEditor.describe({ t, money: (n, cur) => PSEHelpers.formatMoney(n, cur) }, psTarget),
+        checkText(item)
+      ].filter(Boolean).join(" · ");
       const store = item.lastCheapestStore ? ` (${esc(item.lastCheapestStore)})` : "";
       const nm = esc(item.name);
       return `<div class="own-item wl-item" data-name="${nm}">
@@ -412,6 +435,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div class="wl-main">
             <div class="wl-name">${nm}</div>
             <div class="wl-meta">${esc(t("wishlistLastChecked"))} ${esc(lastDate)} · ${esc(t("wishlistColLast"))} ${esc(fmt(item.lastCheckedPrice))}${store}${ps}</div>
+            <div class="wl-meta">${esc(status)}</div>
           </div>
           <div class="wl-target-wrap">
             <select class="wl-mode" data-name="${nm}" aria-label="${esc(t("wishlistColTarget"))}: ${nm}">
@@ -432,7 +456,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const mode = row.querySelector(".wl-mode").value;
       const raw = row.querySelector(".wl-target").value;
       const num = raw === "" ? null : Number(raw);
-      const msg = { type: "SET_WISHLIST_TARGET", gameName: name, targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
+      const msg = { type: "SET_WISHLIST_TARGET", gameName: name, game: entryRef(name), targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
       const resp = await send(msg);
       if (resp?.list) { wishlistCache = resp.list; renderStats(); paintWishlist(); }
       toast(t("saved"));
@@ -440,12 +464,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.wlList.querySelectorAll(".wl-target").forEach((i) => i.addEventListener("change", () => saveTarget(i.dataset.name)));
     el.wlList.querySelectorAll(".wl-mode").forEach((s) => s.addEventListener("change", () => saveTarget(s.dataset.name)));
     el.wlList.querySelectorAll(".wl-note").forEach((i) => i.addEventListener("change", async () => {
-      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: i.dataset.name, note: i.value });
+      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: i.dataset.name, game: entryRef(i.dataset.name), note: i.value });
       if (resp?.list) wishlistCache = resp.list;
       toast(t("saved"));
     }));
     el.wlList.querySelectorAll(".wl-rm").forEach((b) => b.addEventListener("click", async () => {
-      await send({ type: "REMOVE_WISHLIST", gameName: b.dataset.name });
+      await send({ type: "REMOVE_WISHLIST", gameName: b.dataset.name, game: entryRef(b.dataset.name) });
       await renderWishlist();
       toast(t("wishlistRemoved"));
     }));

@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Segui i giochi e ricevi una notifica quando il prezzo scende sotto il tuo obiettivo."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Nota: gli avvisi usano il prezzo PC più basso di CheapShark (Steam/Epic/GOG, in USD). I prezzi del PS Store compaiono solo quando visiti la pagina di un gioco."
-  },
   "hltbLink": {
     "message": "Tempi di storia / completamento su HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "Il browser non è riuscito ad aprire lo storico dei prezzi, quindi il prezzo di oggi non viene registrato. Di solito basta riavviare il browser."
+  },
+  "targetTitle": {
+    "message": "Avvisami quando"
+  },
+  "targetKindPrice": {
+    "message": "il prezzo arriva a"
+  },
+  "targetKindPercent": {
+    "message": "lo sconto è almeno"
+  },
+  "targetKindLow": {
+    "message": "è al prezzo più basso registrato qui"
+  },
+  "targetKindSale": {
+    "message": "è in offerta, a qualsiasi prezzo"
+  },
+  "targetHasPlus": {
+    "message": "Ho PlayStation Plus: considera anche i prezzi Plus"
+  },
+  "targetSave": {
+    "message": "Salva obiettivo"
+  },
+  "targetRemove": {
+    "message": "Rimuovi obiettivo"
+  },
+  "targetInvalid": {
+    "message": "Inserisci un numero maggiore di zero. Lo sconto può essere al massimo del 100%."
+  },
+  "targetSet": {
+    "message": "Imposta un prezzo obiettivo"
+  },
+  "targetIsPrice": {
+    "message": "Obiettivo: $1 o meno"
+  },
+  "targetIsPercent": {
+    "message": "Obiettivo: sconto del $1 o più"
+  },
+  "targetIsLow": {
+    "message": "Obiettivo: prezzo più basso registrato"
+  },
+  "targetIsSale": {
+    "message": "Obiettivo: qualsiasi offerta"
+  },
+  "targetWithPlus": {
+    "message": "con prezzi Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "Già raggiunto: ora $1. Riceverai un avviso se scende ancora."
+  },
+  "dailyAskTitle": {
+    "message": "Controllare le pagine della tua lista dei desideri una volta al giorno?"
+  },
+  "dailyAskBody": {
+    "message": "Con il browser aperto, l'estensione legge fino a 20 pagine al giorno di PlayStation Store dalla tua lista, senza i tuoi cookie né il tuo account. Altrimenti ricevi un avviso solo se vedi il prezzo navigando. Puoi cambiarlo nelle impostazioni."
+  },
+  "dailyAskYes": {
+    "message": "Sì, una volta al giorno"
+  },
+  "dailyAskNo": {
+    "message": "No, solo mentre navigo"
+  },
+  "dailyToggle": {
+    "message": "Controlla le pagine della lista una volta al giorno"
+  },
+  "alertTitle": {
+    "message": "Prezzo obiettivo raggiunto"
+  },
+  "alertPrice": {
+    "message": "$1 costa ora $2 su PlayStation Store. Il tuo obiettivo: $3."
+  },
+  "alertLow": {
+    "message": "$1 costa ora $2 su PlayStation Store, il prezzo più basso registrato qui."
+  },
+  "alertSale": {
+    "message": "$1 è in offerta su PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "Prezzo PlayStation letto oggi"
+  },
+  "checkDays": {
+    "message": "Prezzo PlayStation letto l'ultima volta: $1"
+  },
+  "checkNever": {
+    "message": "Prezzo PlayStation non ancora letto. Apri una volta la pagina del gioco."
+  },
+  "checkFailed": {
+    "message": "All'ultimo controllo non è stato possibile leggere la pagina dello store"
   }
 }

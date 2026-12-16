@@ -242,10 +242,10 @@ describe("start-up", () => {
 
 describe("page state goes through the worker", () => {
   test("a store page reads and writes only its own small settings", async () => {
-    const env = createEnv({ local: { pse_collapsed: { trophies: true }, pse_tour_pending: true, pse_changelog_unseen: "4.0.0", wishlist: [1] } }).loadServiceWorker();
+    const env = createEnv({ local: { pse_collapsed: { trophies: true }, pse_tour_pending: true, pse_changelog_unseen: "4.0.0", wishlist: [{ name: "Hades" }] } }).loadServiceWorker();
     expect(await env.sendFromStore({ type: "GET_PAGE_STATE" })).toEqual({ collapsed: { trophies: true }, tourPending: true, changelogUnseen: "4.0.0", rate: {} });
     await env.sendFromStore({ type: "SET_PAGE_STATE", collapsed: { priceInsight: true, evil: "x" }, tourPending: false, rate: { views: 3, first: 5, done: false, junk: 1 }, wishlist: [] });
-    expect(env.stores.local).toMatchObject({ pse_collapsed: { priceInsight: true }, pse_rate: { views: 3, first: 5, done: false }, wishlist: [1] });
+    expect(env.stores.local).toMatchObject({ pse_collapsed: { priceInsight: true }, pse_rate: { views: 3, first: 5, done: false }, wishlist: [{ name: "Hades" }] });
     expect(env.stores.local.pse_collapsed.evil).toBeUndefined();
     expect(env.stores.local.pse_rate.junk).toBeUndefined();
     expect(env.stores.local.pse_tour_pending).toBeUndefined();

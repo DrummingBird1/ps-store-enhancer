@@ -270,6 +270,16 @@
 
   const TILE_QA = /#productTile\d+$/;
 
+  function subscribersOnly(tile) {
+    const el = tile.matches("[data-telemetry-meta]") ? tile : tile.querySelector("[data-telemetry-meta]");
+    try {
+      const brands = [].concat(JSON.parse(el.getAttribute("data-telemetry-meta")).price.serviceBrand || []);
+      return brands.length > 0 && !brands.includes("NONE");
+    } catch {
+      return false; // no such data on the tile
+    }
+  }
+
   /** Tile elements on a listing page, outermost per tile (the store nests the same data-qa twice). */
   function readTiles(doc, opts) {
     const hint = (opts && opts.hint) || null;
@@ -288,7 +298,8 @@
       const badge = text(q("#discount-badge#text"));
       const link = tile.querySelector('a[href*="/product/"], a[href*="/concept/"]');
       const href = link ? link.getAttribute("href") || "" : "";
-      const price = parsePrice(display, hint);
+      // The tile says when the price it shows is only for subscribers: that is not what the game costs
+      const price = subscribersOnly(tile) ? null : parsePrice(display, hint);
       const original = strike ? parsePrice(strike, hint) : null;
       const pct = (badge.match(/(\d{1,3})\s*%/) || [])[1];
       tiles.push({

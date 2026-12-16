@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Volg games en ontvang een melding als de prijs onder je doel zakt."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Let op: meldingen gebruiken de laagste pc-prijs van CheapShark (Steam/Epic/GOG, in USD). PS Store-prijzen worden alleen getoond als je de pagina van een game bezoekt."
-  },
   "hltbLink": {
     "message": "Verhaal- / uitspeeltijden op HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "De browser kon de prijsgeschiedenis niet openen, dus de prijs van vandaag wordt niet vastgelegd. De browser herstarten helpt meestal."
+  },
+  "targetTitle": {
+    "message": "Laat het me weten als"
+  },
+  "targetKindPrice": {
+    "message": "de prijs dit bereikt"
+  },
+  "targetKindPercent": {
+    "message": "de korting minstens zo hoog is"
+  },
+  "targetKindLow": {
+    "message": "het de laagste hier vastgelegde prijs heeft"
+  },
+  "targetKindSale": {
+    "message": "het in de aanbieding is, voor welke prijs dan ook"
+  },
+  "targetHasPlus": {
+    "message": "Ik heb PlayStation Plus: tel Plus-prijzen ook mee"
+  },
+  "targetSave": {
+    "message": "Doel opslaan"
+  },
+  "targetRemove": {
+    "message": "Doel verwijderen"
+  },
+  "targetInvalid": {
+    "message": "Vul een getal boven nul in. Een korting is maximaal 100%."
+  },
+  "targetSet": {
+    "message": "Prijsdoel instellen"
+  },
+  "targetIsPrice": {
+    "message": "Doel: $1 of minder"
+  },
+  "targetIsPercent": {
+    "message": "Doel: $1 korting of meer"
+  },
+  "targetIsLow": {
+    "message": "Doel: laagste vastgelegde prijs"
+  },
+  "targetIsSale": {
+    "message": "Doel: elke aanbieding"
+  },
+  "targetWithPlus": {
+    "message": "met Plus-prijzen"
+  },
+  "targetAlreadyMet": {
+    "message": "Al bereikt: nu $1. Je krijgt bericht als de prijs verder daalt."
+  },
+  "dailyAskTitle": {
+    "message": "De pagina's op je verlanglijst één keer per dag controleren?"
+  },
+  "dailyAskBody": {
+    "message": "Als de browser open is, leest de extensie per dag maximaal 20 PlayStation Store-pagina's van je lijst, zonder je cookies of account. Anders krijg je alleen bericht als je een prijs tijdens het browsen ziet. Aan te passen in Instellingen."
+  },
+  "dailyAskYes": {
+    "message": "Ja, één keer per dag"
+  },
+  "dailyAskNo": {
+    "message": "Nee, alleen tijdens het browsen"
+  },
+  "dailyToggle": {
+    "message": "Verlanglijstpagina's één keer per dag controleren"
+  },
+  "alertTitle": {
+    "message": "Prijsdoel bereikt"
+  },
+  "alertPrice": {
+    "message": "$1 kost nu $2 in de PlayStation Store. Je doel: $3."
+  },
+  "alertLow": {
+    "message": "$1 kost nu $2 in de PlayStation Store, de laagste hier vastgelegde prijs."
+  },
+  "alertSale": {
+    "message": "$1 is in de aanbieding in de PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation-prijs vandaag gelezen"
+  },
+  "checkDays": {
+    "message": "PlayStation-prijs laatst gelezen: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation-prijs nog niet gelezen. Open de gamepagina één keer."
+  },
+  "checkFailed": {
+    "message": "De storepagina kon bij de laatste controle niet worden gelezen"
   }
 }

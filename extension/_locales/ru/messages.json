@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Отслеживайте игры и получайте уведомления, когда цена упадёт ниже вашего порога."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Примечание: уведомления используют самую низкую цену на ПК из CheapShark (Steam/Epic/GOG, в USD). Цены PS Store показываются только на странице игры."
-  },
   "hltbLink": {
     "message": "Время прохождения на HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "Браузер не смог открыть историю цен, поэтому сегодняшняя цена не записывается. Обычно помогает перезапуск браузера."
+  },
+  "targetTitle": {
+    "message": "Сообщить, когда"
+  },
+  "targetKindPrice": {
+    "message": "цена достигнет"
+  },
+  "targetKindPercent": {
+    "message": "скидка составит не меньше"
+  },
+  "targetKindLow": {
+    "message": "цена станет самой низкой из записанных здесь"
+  },
+  "targetKindSale": {
+    "message": "начнётся распродажа, по любой цене"
+  },
+  "targetHasPlus": {
+    "message": "У меня есть PlayStation Plus: учитывать и цены Plus"
+  },
+  "targetSave": {
+    "message": "Сохранить цель"
+  },
+  "targetRemove": {
+    "message": "Убрать цель"
+  },
+  "targetInvalid": {
+    "message": "Введите число больше нуля. Скидка не может быть больше 100%."
+  },
+  "targetSet": {
+    "message": "Задать целевую цену"
+  },
+  "targetIsPrice": {
+    "message": "Цель: $1 или меньше"
+  },
+  "targetIsPercent": {
+    "message": "Цель: скидка $1 или больше"
+  },
+  "targetIsLow": {
+    "message": "Цель: самая низкая записанная цена"
+  },
+  "targetIsSale": {
+    "message": "Цель: любая распродажа"
+  },
+  "targetWithPlus": {
+    "message": "с ценами Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "Уже достигнуто: сейчас $1. Сообщим, если цена снизится ещё."
+  },
+  "dailyAskTitle": {
+    "message": "Проверять страницы из списка желаемого раз в день?"
+  },
+  "dailyAskBody": {
+    "message": "Пока браузер открыт, расширение читает до 20 страниц PlayStation Store из вашего списка в день, без ваших cookie и аккаунта. Иначе сообщим только когда вы сами увидите цену. Это можно изменить в настройках."
+  },
+  "dailyAskYes": {
+    "message": "Да, раз в день"
+  },
+  "dailyAskNo": {
+    "message": "Нет, только когда я смотрю"
+  },
+  "dailyToggle": {
+    "message": "Проверять страницы из списка раз в день"
+  },
+  "alertTitle": {
+    "message": "Целевая цена достигнута"
+  },
+  "alertPrice": {
+    "message": "$1 сейчас стоит $2 в PlayStation Store. Ваша цель: $3."
+  },
+  "alertLow": {
+    "message": "$1 сейчас стоит $2 в PlayStation Store, это самая низкая записанная здесь цена."
+  },
+  "alertSale": {
+    "message": "$1 продаётся со скидкой в PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "Цена PlayStation прочитана сегодня"
+  },
+  "checkDays": {
+    "message": "Цена PlayStation последний раз прочитана: $1"
+  },
+  "checkNever": {
+    "message": "Цена PlayStation ещё не прочитана. Откройте страницу игры один раз."
+  },
+  "checkFailed": {
+    "message": "При последней проверке не удалось прочитать страницу магазина"
   }
 }

@@ -58,9 +58,10 @@ All writes are serialized, so a running price check never overwrites an edit.
 | `ADD_WISHLIST` **P** | `gameName`, `storeUrl?`, `targetPrice?`, `targetPercent?` | `{ ok, list, currentPrice }` or `{ ok: false, error: "wishlistAlreadyAdded" }` |
 | `REMOVE_WISHLIST` **P** | `gameName` | `{ ok, list }` |
 | `GET_WISHLIST` **P** | – | `{ list }` |
-| `SET_WISHLIST_TARGET` | `gameName` + any of `targetPrice`, `targetPercent`, `note` (≤ 200 chars) | `{ ok, list }` — only keys present in the message change |
-| `IS_IN_WISHLIST` **P** | `gameName` | `{ inWishlist }` |
-| `CHECK_WISHLIST_NOW` | – | `{ ok }` |
+| `SET_WISHLIST_TARGET` **P** | `gameName`, `game?` + any of `targets` (replaces all), `targetPrice`, `targetPercent` (that PC target only), `note` (≤ 200 chars) | `{ ok, list, met?, askDaily? }`: `met` is the price when a PlayStation target is already reached, `askDaily` says the daily-check question was never answered |
+| `SET_DAILY_CHECK` **P** | `on` | `{ ok }`. The answer to the daily-check question; it is asked once |
+| `IS_IN_WISHLIST` **P** | `gameName`, `game?` | `{ inWishlist, targets?, region?, hasPlus? }` |
+| `CHECK_WISHLIST_NOW` | – | `{ ok }`. PC prices for the whole list, plus PlayStation pages within the 20-a-day limit |
 | `RECORD_PS_PRICE` **P** | `gameName`, `game`, `amount`, `currency` (ISO), optional `orig`, `pct`, `ends` (UTC day number), `plus` | `{ ok }` — the price shown on the PS Store page (and its sale details), stored in the price history and on the wishlist item |
 | `RECORD_PS_PRICES` **P** | `items: [{ gameName, id?, amount, currency, orig?, pct? }]` (max 60), `region`, `locale` | `{ ok, recorded }` — prices read from a search/category grid; only games whose history already exists or that are on the wishlist get a point |
 | `EXPORT_BACKUP` | — | `{ ok, backup }` — the backup file's content (format 2): settings, wishlist, owned games and price history; nothing about the PlayStation sign-in |

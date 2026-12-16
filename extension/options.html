@@ -229,10 +229,6 @@
   <div class="card">
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span><span data-i18n="wishlistTitle">Wishlist</span></div>
     <p class="card-desc" data-i18n="wishlistDesc">Track games and get notified when their price drops below your target.</p>
-    <div class="note-warn">
-      <svg class="i"><use href="#i-info"/></svg>
-      <span data-i18n="wishlistPcOnlyNote">Note: alerts use the cheapest PC price from CheapShark (Steam/Epic/GOG, in USD). PS Store prices are only shown when you visit a game's page.</span>
-    </div>
     <div class="wl-tools">
       <input type="search" id="wlFilter" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
       <select id="wlSort" data-i18n-aria="wishlistSortLabel">
@@ -244,6 +240,10 @@
     </div>
     <div class="own-list" id="wlList"><div class="own-empty" data-i18n="wishlistEmpty">Your wishlist is empty</div></div>
     <div class="own-count" id="wlCount"></div>
+    <div class="tr" style="margin-top:12px">
+      <div class="ti"><div class="lb" id="dailyCheckLabel" data-i18n="dailyToggle">Check wishlist pages once a day</div><div class="sub" data-i18n="dailyAskBody"></div></div>
+      <label class="sw"><input type="checkbox" id="dailyCheck" aria-labelledby="dailyCheckLabel"><span class="sl"></span></label>
+    </div>
     <div class="sel-row" style="margin-top:12px">
       <div class="ti"><div class="lb" data-i18n="digestTitle">Alert delivery</div><div class="sub" data-i18n="digestDesc">One notification per deal, or a single weekly summary</div></div>
       <select id="digestMode" data-i18n-aria="digestTitle">
@@ -326,6 +326,8 @@
 <script src="i18n.js"></script>
 <script src="match.js"></script>
 <script src="helpers.js"></script>
+<script src="alerts/engine.js"></script>
+<script src="ui/target-editor.js"></script>
 <script src="diag.js"></script>
 <script src="net.js"></script>
 <script src="options.js"></script>

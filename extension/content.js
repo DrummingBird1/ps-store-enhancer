@@ -1059,10 +1059,69 @@
     const r = await ask("IS_IN_WISHLIST", { gameName, game: pageGame() });
     if (token !== pageToken) return;
     let inList = r?.inWishlist || false;
+    let state = r || {};
+    const panel = document.createElement("div");
+    panel.className = "pse-target";
+    wrap.appendChild(panel);
     const paint = () => {
       btn.className = "pse-wishlist-btn" + (inList ? " pse-wishlist-active" : "");
       btn.innerHTML = `${ic("star")}<span>${escapeHtml(inList ? t("wishlistInBtn") : t("wishlistAddBtn"))}</span>`;
       btn.disabled = false;
+      paintTarget();
+    };
+
+    const note = (text) => {
+      const p = document.createElement("p");
+      p.className = "pse-target-note";
+      p.setAttribute("role", "status");
+      p.textContent = text;
+      panel.appendChild(p);
+    };
+
+    /** Under the star: the target as it is now and a button that opens the form. */
+    const paintTarget = () => {
+      panel.replaceChildren();
+      const price = readPsPrice();
+      if (!inList || (!price && !(state.targets || []).length)) return null;
+      const target = (state.targets || []).find((x) => x.platform === "ps") || null;
+      const money = (n, cur) => PSEHelpers.formatMoney(n, cur, 1, uiLocale());
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "pse-target-open";
+      open.textContent = target ? PSETargetEditor.describe({ t, money }, target) : t("targetSet");
+      open.setAttribute("aria-expanded", "false");
+      panel.appendChild(open);
+      open.addEventListener("click", () => {
+        panel.replaceChildren();
+        const back = () => paintTarget()?.focus();
+        const form = PSETargetEditor.create({
+          doc: document, t, target, hasPlus: !!state.hasPlus,
+          currency: price ? price.currency : target.currency,
+          price: price ? price.amount : null,
+          region: PSEStore.regionFromPath(location.pathname),
+          onClose: back,
+          onSave: async (next) => {
+            const others = (state.targets || []).filter((x) => x.platform !== "ps");
+            const res = await ask("SET_WISHLIST_TARGET", { gameName, game: pageGame(), targets: next ? [...others, next] : others });
+            if (!res?.ok) return;
+            state = { ...state, targets: next ? [...others, next] : others, hasPlus: next ? next.includePlus : state.hasPlus };
+            msgCache.clear();
+            back();
+            if (res.met != null) note(t("targetAlreadyMet", money(res.met, next.currency)));
+            if (res.askDaily) {
+              const box = PSETargetEditor.askDaily({
+                doc: document, t,
+                onAnswer: async (on) => { await ask("SET_DAILY_CHECK", { on }); back(); }
+              });
+              panel.appendChild(box);
+              box.focus();
+            }
+          }
+        });
+        panel.appendChild(form);
+        form.querySelector("input:checked")?.focus();
+      });
+      return open;
     };
     paint();
     btn.addEventListener("click", async () => {
@@ -1073,6 +1132,7 @@
         await ask("ADD_WISHLIST", { gameName, game: pageGame(), storeUrl: location.origin + location.pathname, psPrice: seen ? { amount: seen.amount, currency: seen.currency } : undefined });
       }
       inList = !inList;
+      state = { ...state, targets: [] };
       msgCache.clear();
       paint();
     });
@@ -1140,7 +1200,7 @@
     }
     if (p.mismatch) diagLog("price-differs-from-json-ld", { amount: p.amount, currency: p.currency });
     await ask("RECORD_PS_PRICE", {
-      gameName, game: pageGame(), amount: p.amount, currency: p.currency, source: p.source,
+      gameName, game: pageGame(), storeUrl: location.origin + location.pathname, amount: p.amount, currency: p.currency, source: p.source,
       orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount
     });
   }

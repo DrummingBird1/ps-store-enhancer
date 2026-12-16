@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "追踪游戏，价格低于目标时收到通知。"
   },
-  "wishlistPcOnlyNote": {
-    "message": "注意：提醒使用 CheapShark 的最低 PC 价格（Steam/Epic/GOG，美元）。只有访问游戏页面时才会显示 PS Store 价格。"
-  },
   "hltbLink": {
     "message": "在 HowLongToBeat 查看剧情 / 通关时间 →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "浏览器无法打开价格历史，因此今天的价格没有被记录。重启浏览器通常可以解决。"
+  },
+  "targetTitle": {
+    "message": "在以下情况通知我"
+  },
+  "targetKindPrice": {
+    "message": "价格达到"
+  },
+  "targetKindPercent": {
+    "message": "折扣至少为"
+  },
+  "targetKindLow": {
+    "message": "达到这里记录的最低价"
+  },
+  "targetKindSale": {
+    "message": "开始促销，不限价格"
+  },
+  "targetHasPlus": {
+    "message": "我有 PlayStation Plus：也计入 Plus 价格"
+  },
+  "targetSave": {
+    "message": "保存目标"
+  },
+  "targetRemove": {
+    "message": "移除目标"
+  },
+  "targetInvalid": {
+    "message": "请输入大于零的数字。折扣最高为 100%。"
+  },
+  "targetSet": {
+    "message": "设置目标价格"
+  },
+  "targetIsPrice": {
+    "message": "目标：$1 或更低"
+  },
+  "targetIsPercent": {
+    "message": "目标：折扣 $1 或以上"
+  },
+  "targetIsLow": {
+    "message": "目标：记录的最低价"
+  },
+  "targetIsSale": {
+    "message": "目标：任意促销"
+  },
+  "targetWithPlus": {
+    "message": "含 Plus 价格"
+  },
+  "targetAlreadyMet": {
+    "message": "已达到：现在 $1。若继续降价会通知你。"
+  },
+  "dailyAskTitle": {
+    "message": "每天检查一次愿望单中的页面？"
+  },
+  "dailyAskBody": {
+    "message": "浏览器打开时，扩展每天最多读取愿望单中的 20 个 PlayStation Store 页面，不使用你的 Cookie 或帐户。否则，只有在你浏览时看到价格才会通知。可在设置中更改。"
+  },
+  "dailyAskYes": {
+    "message": "好，每天一次"
+  },
+  "dailyAskNo": {
+    "message": "不，仅在浏览时"
+  },
+  "dailyToggle": {
+    "message": "每天检查一次愿望单页面"
+  },
+  "alertTitle": {
+    "message": "已达到目标价格"
+  },
+  "alertPrice": {
+    "message": "$1 在 PlayStation Store 现售 $2。你的目标：$3。"
+  },
+  "alertLow": {
+    "message": "$1 在 PlayStation Store 现售 $2，是这里记录的最低价。"
+  },
+  "alertSale": {
+    "message": "$1 正在 PlayStation Store 促销：$2。"
+  },
+  "checkToday": {
+    "message": "PlayStation 价格今天已读取"
+  },
+  "checkDays": {
+    "message": "PlayStation 价格上次读取：$1"
+  },
+  "checkNever": {
+    "message": "尚未读取 PlayStation 价格。请打开一次游戏页面。"
+  },
+  "checkFailed": {
+    "message": "上次检查时无法读取商店页面"
   }
 }

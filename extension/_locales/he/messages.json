@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "עקוב אחר משחקים וקבל התראה כשהמחיר יורד מתחת ליעד שהגדרת."
   },
-  "wishlistPcOnlyNote": {
-    "message": "שימו לב: ההתראות מבוססות על המחיר הזול ביותר ב-PC מ-CheapShark (Steam/Epic/GOG, ב-USD). מחירי PS Store מוצגים רק כשנכנסים לדף המשחק."
-  },
   "hltbLink": {
     "message": "זמני סיפור וסיום ב-HowLongToBeat ←"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "הדפדפן לא הצליח לפתוח את היסטוריית המחירים, ולכן המחיר של היום לא נרשם. הפעלה מחדש של הדפדפן בדרך כלל פותרת את זה."
+  },
+  "targetTitle": {
+    "message": "להודיע לי כש…"
+  },
+  "targetKindPrice": {
+    "message": "המחיר מגיע ל־"
+  },
+  "targetKindPercent": {
+    "message": "ההנחה היא לפחות"
+  },
+  "targetKindLow": {
+    "message": "זה המחיר הנמוך ביותר שנרשם כאן"
+  },
+  "targetKindSale": {
+    "message": "יש מבצע, בכל מחיר"
+  },
+  "targetHasPlus": {
+    "message": "יש לי PlayStation Plus: לספור גם מחירי Plus"
+  },
+  "targetSave": {
+    "message": "שמירת היעד"
+  },
+  "targetRemove": {
+    "message": "הסרת היעד"
+  },
+  "targetInvalid": {
+    "message": "צריך להזין מספר גדול מאפס. הנחה יכולה להיות עד 100%."
+  },
+  "targetSet": {
+    "message": "קביעת יעד מחיר"
+  },
+  "targetIsPrice": {
+    "message": "יעד: $1 או פחות"
+  },
+  "targetIsPercent": {
+    "message": "יעד: הנחה של $1 או יותר"
+  },
+  "targetIsLow": {
+    "message": "יעד: המחיר הנמוך ביותר שנרשם"
+  },
+  "targetIsSale": {
+    "message": "יעד: כל מבצע"
+  },
+  "targetWithPlus": {
+    "message": "כולל מחירי Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "היעד כבר הושג: $1 עכשיו. תגיע הודעה אם המחיר ירד עוד."
+  },
+  "dailyAskTitle": {
+    "message": "לבדוק את הדפים ברשימת המשאלות פעם ביום?"
+  },
+  "dailyAskBody": {
+    "message": "כשהדפדפן פתוח, התוסף קורא עד 20 דפי PlayStation Store מהרשימה שלך ביום, בלי העוגיות ובלי החשבון שלך. בלי זה תגיע הודעה רק כשהמחיר מופיע בזמן גלישה. אפשר לשנות בהגדרות."
+  },
+  "dailyAskYes": {
+    "message": "כן, פעם ביום"
+  },
+  "dailyAskNo": {
+    "message": "לא, רק בזמן גלישה"
+  },
+  "dailyToggle": {
+    "message": "בדיקת הדפים ברשימת המשאלות פעם ביום"
+  },
+  "alertTitle": {
+    "message": "יעד המחיר הושג"
+  },
+  "alertPrice": {
+    "message": "$1 עולה עכשיו $2 ב-PlayStation Store. היעד שלך: $3."
+  },
+  "alertLow": {
+    "message": "$1 עולה עכשיו $2 ב-PlayStation Store, המחיר הנמוך ביותר שנרשם כאן."
+  },
+  "alertSale": {
+    "message": "$1 במבצע ב-PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "מחיר ה-PlayStation נקרא היום"
+  },
+  "checkDays": {
+    "message": "מחיר ה-PlayStation נקרא לאחרונה: $1"
+  },
+  "checkNever": {
+    "message": "מחיר ה-PlayStation עוד לא נקרא. צריך לפתוח פעם אחת את דף המשחק."
+  },
+  "checkFailed": {
+    "message": "בבדיקה האחרונה לא ניתן היה לקרוא את דף החנות"
   }
 }

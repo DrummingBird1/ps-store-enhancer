@@ -11,6 +11,7 @@
   const node = typeof require === "function" && typeof module !== "undefined";
   const H = root.PSEHelpers || (node ? require("../helpers.js") : null);
   const Match = root.PSEMatch || (node ? require("../match.js") : null);
+  const Alerts = root.PSEAlerts || (node ? require("../alerts/engine.js") : null);
   const Migrations = root.PSEMigrations || (node ? require("./migrations.js") : null);
 
   const FORMAT = 2;
@@ -86,19 +87,18 @@
       ...helpers.idsOf(helpers.cleanRef(w)),
       storeUrl: helpers.cleanStoreUrl(w.storeUrl),
       addedAt: added && added <= helpers.now ? added : helpers.now,
-      targetPrice: positive(w.targetPrice),
-      targetPercent: positive(w.targetPercent) && Number(w.targetPercent) <= 100 ? Number(w.targetPercent) : null,
+      targets: Alerts.targetsOf(w),
       note: text(w.note, 200),
       psPrice: helpers.validPsPrice(w.psPrice),
       lastCheckedPrice: positive(w.lastCheckedPrice),
       lastSavings: positive(w.lastSavings),
       lastCheapestStore: text(w.lastCheapestStore, 60) || null,
       lastCheckedAt: positive(w.lastCheckedAt),
-      notified: false
+      armed: {}
     };
     const seenAt = positive(w.psPrice && w.psPrice.seenAt);
     if (item.psPrice) item.psPrice.seenAt = seenAt && seenAt <= helpers.now ? seenAt : item.addedAt; // not "seen just now"
-    return helpers.more ? { ...item, ...helpers.more(w) } : item;
+    return item;
   }
 
   function build({ version, settings, wishlist, owned, games, points, now = Date.now() }) {
@@ -111,7 +111,7 @@
   /**
    * A parsed file → clean data, or null when it is not one of our files.
    * @param {any} raw
-   * @param {{defaults: object, cleanRef: Function, idsOf: Function, cleanStoreUrl: Function, validPsPrice: Function, more?: Function, now?: number}} env
+   * @param {{defaults: object, cleanRef: Function, idsOf: Function, cleanStoreUrl: Function, validPsPrice: Function, now?: number}} env
    */
   function read(raw, env) {
     const now = env.now || Date.now();

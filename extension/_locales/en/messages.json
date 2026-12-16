@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Track games and get notified when their price drops below your target."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Note: alerts use the cheapest PC price from CheapShark (Steam/Epic/GOG, in USD). PS Store prices are only shown when you visit a game's page."
-  },
   "hltbLink": {
     "message": "Story / completion times on HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "The browser could not open the price history, so today's price is not being recorded. Restarting the browser usually fixes this."
+  },
+  "targetTitle": {
+    "message": "Tell me when"
+  },
+  "targetKindPrice": {
+    "message": "the price reaches"
+  },
+  "targetKindPercent": {
+    "message": "the discount is at least"
+  },
+  "targetKindLow": {
+    "message": "it is at the lowest price recorded here"
+  },
+  "targetKindSale": {
+    "message": "it goes on sale, at any price"
+  },
+  "targetHasPlus": {
+    "message": "I have PlayStation Plus: count Plus prices too"
+  },
+  "targetSave": {
+    "message": "Save target"
+  },
+  "targetRemove": {
+    "message": "Remove target"
+  },
+  "targetInvalid": {
+    "message": "Enter a number above zero. A discount can be 100% at most."
+  },
+  "targetSet": {
+    "message": "Set a price target"
+  },
+  "targetIsPrice": {
+    "message": "Target: $1 or less"
+  },
+  "targetIsPercent": {
+    "message": "Target: $1 off or more"
+  },
+  "targetIsLow": {
+    "message": "Target: lowest recorded price"
+  },
+  "targetIsSale": {
+    "message": "Target: any sale"
+  },
+  "targetWithPlus": {
+    "message": "with Plus prices"
+  },
+  "targetAlreadyMet": {
+    "message": "Already there: $1 now. You will be told if it drops further."
+  },
+  "dailyAskTitle": {
+    "message": "Check your wishlist pages once a day?"
+  },
+  "dailyAskBody": {
+    "message": "While the browser is open, the extension reads up to 20 PlayStation Store pages from your wishlist a day, without your cookies or account. Without this, you are told only when you see a price while browsing. You can change it in Settings."
+  },
+  "dailyAskYes": {
+    "message": "Yes, once a day"
+  },
+  "dailyAskNo": {
+    "message": "No, only while I browse"
+  },
+  "dailyToggle": {
+    "message": "Check wishlist pages once a day"
+  },
+  "alertTitle": {
+    "message": "Price target reached"
+  },
+  "alertPrice": {
+    "message": "$1 is now $2 on the PlayStation Store. Your target: $3."
+  },
+  "alertLow": {
+    "message": "$1 is now $2 on the PlayStation Store, the lowest price recorded here."
+  },
+  "alertSale": {
+    "message": "$1 is on sale on the PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation price read today"
+  },
+  "checkDays": {
+    "message": "PlayStation price last read: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation price not read yet. Open the game's page once."
+  },
+  "checkFailed": {
+    "message": "The store page could not be read on the last check"
   }
 }

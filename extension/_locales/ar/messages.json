@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "تتبع الألعاب واحصل على إشعار عند انخفاض السعر دون الهدف."
   },
-  "wishlistPcOnlyNote": {
-    "message": "ملاحظة: تعتمد التنبيهات على أرخص سعر على PC من CheapShark (Steam/Epic/GOG بالدولار). تظهر أسعار PS Store فقط عند زيارة صفحة اللعبة."
-  },
   "hltbLink": {
     "message": "أوقات اللعب على HowLongToBeat ←"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "تعذر على المتصفح فتح سجل الأسعار، لذلك لا يُسجل سعر اليوم. إعادة تشغيل المتصفح تحل المشكلة عادةً."
+  },
+  "targetTitle": {
+    "message": "أبلغني عندما"
+  },
+  "targetKindPrice": {
+    "message": "يصل السعر إلى"
+  },
+  "targetKindPercent": {
+    "message": "يكون الخصم على الأقل"
+  },
+  "targetKindLow": {
+    "message": "يكون بأدنى سعر مسجل هنا"
+  },
+  "targetKindSale": {
+    "message": "يكون عليه تخفيض، بأي سعر"
+  },
+  "targetHasPlus": {
+    "message": "لديّ PlayStation Plus: احسب أسعار Plus أيضًا"
+  },
+  "targetSave": {
+    "message": "حفظ الهدف"
+  },
+  "targetRemove": {
+    "message": "إزالة الهدف"
+  },
+  "targetInvalid": {
+    "message": "أدخل رقمًا أكبر من صفر. الحد الأقصى للخصم 100%."
+  },
+  "targetSet": {
+    "message": "تحديد سعر مستهدف"
+  },
+  "targetIsPrice": {
+    "message": "الهدف: $1 أو أقل"
+  },
+  "targetIsPercent": {
+    "message": "الهدف: خصم $1 أو أكثر"
+  },
+  "targetIsLow": {
+    "message": "الهدف: أدنى سعر مسجل"
+  },
+  "targetIsSale": {
+    "message": "الهدف: أي تخفيض"
+  },
+  "targetWithPlus": {
+    "message": "مع أسعار Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "تحقق الهدف بالفعل: $1 الآن. سنبلغك إذا انخفض أكثر."
+  },
+  "dailyAskTitle": {
+    "message": "هل تريد فحص صفحات قائمة رغباتك مرة يوميًا؟"
+  },
+  "dailyAskBody": {
+    "message": "أثناء فتح المتصفح، تقرأ الإضافة حتى 20 صفحة يوميًا من PlayStation Store في قائمة رغباتك، دون ملفات تعريف الارتباط أو حسابك. بدون ذلك لن يصلك تنبيه إلا عند رؤية السعر أثناء التصفح. يمكنك تغيير ذلك في الإعدادات."
+  },
+  "dailyAskYes": {
+    "message": "نعم، مرة يوميًا"
+  },
+  "dailyAskNo": {
+    "message": "لا، أثناء التصفح فقط"
+  },
+  "dailyToggle": {
+    "message": "فحص صفحات قائمة الرغبات مرة يوميًا"
+  },
+  "alertTitle": {
+    "message": "تم بلوغ السعر المستهدف"
+  },
+  "alertPrice": {
+    "message": "$1 الآن بسعر $2 في PlayStation Store. هدفك: $3."
+  },
+  "alertLow": {
+    "message": "$1 الآن بسعر $2 في PlayStation Store، وهو أدنى سعر مسجل هنا."
+  },
+  "alertSale": {
+    "message": "$1 عليه تخفيض في PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "قُرئ سعر PlayStation اليوم"
+  },
+  "checkDays": {
+    "message": "آخر قراءة لسعر PlayStation: $1"
+  },
+  "checkNever": {
+    "message": "لم يُقرأ سعر PlayStation بعد. افتح صفحة اللعبة مرة واحدة."
+  },
+  "checkFailed": {
+    "message": "تعذرت قراءة صفحة المتجر في آخر فحص"
   }
 }

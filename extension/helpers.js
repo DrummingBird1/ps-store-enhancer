@@ -240,16 +240,6 @@
 
   /* ───────────── wishlist ───────────── */
 
-  /** A wishlist item is "ready to buy" when its last price meets its price OR percent target. */
-  function isDealReady(item) {
-    if (!item || item.lastCheckedPrice == null) return false;
-    if (item.targetPrice != null && item.lastCheckedPrice <= item.targetPrice) return true;
-    if (item.targetPercent != null && item.lastSavings != null && item.lastSavings >= item.targetPercent) {
-      return true;
-    }
-    return false;
-  }
-
   /** Sort/filter the options-page wishlist. `mode`: added | name | price | discount. */
   function sortWishlist(list, mode, filterText) {
     const f = String(filterText || "").trim().toLowerCase();
@@ -477,7 +467,6 @@
     isPlausiblePrice,
     trendFromSnapshots,
     lowStatus,
-    isDealReady,
     sortWishlist,
     midpointHours,
     completionistScore,

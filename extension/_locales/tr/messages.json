@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Oyunları takip edin ve fiyatı hedefinizin altına düştüğünde bildirim alın."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Not: Uyarılar, CheapShark'taki en düşük PC fiyatını (Steam/Epic/GOG, USD) kullanır. PS Store fiyatları yalnızca oyun sayfasını ziyaret ettiğinizde gösterilir."
-  },
   "hltbLink": {
     "message": "HowLongToBeat'te hikâye / tamamlama süreleri →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "Tarayıcı fiyat geçmişini açamadı, bu yüzden bugünün fiyatı kaydedilmiyor. Tarayıcıyı yeniden başlatmak genellikle sorunu çözer."
+  },
+  "targetTitle": {
+    "message": "Şu olduğunda haber ver"
+  },
+  "targetKindPrice": {
+    "message": "fiyat şuna ulaştığında"
+  },
+  "targetKindPercent": {
+    "message": "indirim en az şu kadar olduğunda"
+  },
+  "targetKindLow": {
+    "message": "burada kaydedilen en düşük fiyatta olduğunda"
+  },
+  "targetKindSale": {
+    "message": "fiyatı ne olursa olsun indirime girdiğinde"
+  },
+  "targetHasPlus": {
+    "message": "PlayStation Plus üyesiyim: Plus fiyatlarını da say"
+  },
+  "targetSave": {
+    "message": "Hedefi kaydet"
+  },
+  "targetRemove": {
+    "message": "Hedefi kaldır"
+  },
+  "targetInvalid": {
+    "message": "Sıfırdan büyük bir sayı gir. İndirim en fazla %100 olabilir."
+  },
+  "targetSet": {
+    "message": "Hedef fiyat belirle"
+  },
+  "targetIsPrice": {
+    "message": "Hedef: $1 veya altı"
+  },
+  "targetIsPercent": {
+    "message": "Hedef: $1 veya daha fazla indirim"
+  },
+  "targetIsLow": {
+    "message": "Hedef: kaydedilen en düşük fiyat"
+  },
+  "targetIsSale": {
+    "message": "Hedef: herhangi bir indirim"
+  },
+  "targetWithPlus": {
+    "message": "Plus fiyatları dahil"
+  },
+  "targetAlreadyMet": {
+    "message": "Zaten ulaşıldı: şimdi $1. Daha da düşerse haber veririz."
+  },
+  "dailyAskTitle": {
+    "message": "İstek listendeki sayfalar günde bir kez kontrol edilsin mi?"
+  },
+  "dailyAskBody": {
+    "message": "Tarayıcı açıkken eklenti, listendeki günde en fazla 20 PlayStation Store sayfasını çerezlerin ve hesabın olmadan okur. Bu olmadan yalnızca gezinirken bir fiyat gördüğünde haber verilir. Ayarlardan değiştirebilirsin."
+  },
+  "dailyAskYes": {
+    "message": "Evet, günde bir kez"
+  },
+  "dailyAskNo": {
+    "message": "Hayır, yalnızca gezinirken"
+  },
+  "dailyToggle": {
+    "message": "Liste sayfalarını günde bir kez kontrol et"
+  },
+  "alertTitle": {
+    "message": "Hedef fiyata ulaşıldı"
+  },
+  "alertPrice": {
+    "message": "$1 şu anda PlayStation Store'da $2. Hedefin: $3."
+  },
+  "alertLow": {
+    "message": "$1 şu anda PlayStation Store'da $2, burada kaydedilen en düşük fiyat."
+  },
+  "alertSale": {
+    "message": "$1 PlayStation Store'da indirimde: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation fiyatı bugün okundu"
+  },
+  "checkDays": {
+    "message": "PlayStation fiyatı son okunma: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation fiyatı henüz okunmadı. Oyunun sayfasını bir kez aç."
+  },
+  "checkFailed": {
+    "message": "Son kontrolde mağaza sayfası okunamadı"
   }
 }

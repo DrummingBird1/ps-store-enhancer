@@ -101,7 +101,7 @@ describe("wishlist", () => {
   test("an entry from before 4.0 gets its ids at the next visit", async () => {
     const env = createEnv({ local: { wishlist: [{ name: "Elden Ring", targetPrice: 20 }] } }).loadServiceWorker();
     await record(env, "ELDEN RING", ref(), 239);
-    expect((await list(env))[0]).toMatchObject({ name: "Elden Ring", targetPrice: 20, productId: STD, psPrice: { amount: 239, currency: "ILS" } });
+    expect((await list(env))[0]).toMatchObject({ name: "Elden Ring", targets: [{ platform: "pc", value: 20 }], productId: STD, psPrice: { amount: 239, currency: "ILS" } });
   });
 
   test("the cleaning alarm never forgets a wishlisted or owned game", async () => {

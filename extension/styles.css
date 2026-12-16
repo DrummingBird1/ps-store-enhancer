@@ -294,6 +294,37 @@
 .pse-injected .pse-wishlist-btn.pse-wishlist-active:hover { background:linear-gradient(var(--pse-danger-soft), var(--pse-danger-soft)), var(--pse-solid); border-color:rgba(255,64,64,0.3); color:var(--pse-danger); }
 .pse-injected .pse-wishlist-btn:disabled { opacity:0.5; cursor:wait; }
 
+/* ─── Price target, under the wishlist button ─── */
+.pse-injected .pse-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.pse-injected .pse-target-open {
+  width:100%; margin-top:8px; padding:8px 12px; border:0; background:none; color:var(--pse-accent-light);
+  font-family:var(--pse-font); font-size:13px; font-weight:600; text-decoration:underline; text-underline-offset:3px; cursor:pointer;
+}
+.pse-injected .pse-target-form, .pse-injected .pse-target-ask {
+  margin-top:8px; padding:14px 16px; border:1px solid var(--pse-border-accent); border-radius:14px;
+  background:linear-gradient(var(--pse-panel), var(--pse-panel)), var(--pse-solid);
+  color:var(--pse-text); font-family:var(--pse-font); font-size:13px; line-height:1.5;
+}
+.pse-injected .pse-target-form fieldset { margin:0; padding:0; border:0; }
+.pse-injected .pse-target-form legend { padding:0 0 6px; font-weight:700; }
+.pse-injected .pse-target-form label { display:flex; align-items:flex-start; gap:8px; min-height:24px; padding:3px 0; cursor:pointer; }
+.pse-injected .pse-target-form label.pse-sr { display:block; min-height:0; padding:0; }
+.pse-injected .pse-target-form input[type="radio"], .pse-injected .pse-target-form input[type="checkbox"] { flex:none; width:18px; height:18px; margin:1px 0 0; accent-color:var(--pse-accent); }
+.pse-injected .pse-target-valuerow { display:flex; align-items:center; gap:8px; margin:8px 0; }
+.pse-injected .pse-target-valuerow[hidden], .pse-injected .pse-target-error[hidden] { display:none; }
+.pse-injected .pse-target-value {
+  width:140px; padding:8px 10px; border:1px solid var(--pse-text-secondary); border-radius:8px;
+  background:var(--pse-solid); color:var(--pse-text); font-family:var(--pse-font); font-size:15px;
+}
+.pse-injected .pse-target-error { margin:6px 0; color:var(--pse-danger); }
+.pse-injected .pse-target-buttons { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+.pse-injected .pse-target-buttons button {
+  padding:8px 14px; border:1px solid var(--pse-border-accent); border-radius:999px; background:none; color:var(--pse-text);
+  font-family:var(--pse-font); font-size:13px; font-weight:600; cursor:pointer;
+}
+.pse-injected .pse-target-buttons .pse-target-save { border-color:var(--pse-accent-light); color:var(--pse-accent-light); }
+.pse-injected .pse-target-ask p, .pse-injected .pse-target-note { margin:6px 0; color:var(--pse-text-secondary); font-size:13px; line-height:1.5; }
+
 /* ─── Inline notice (API down etc.) ─── */
 .pse-inline-notice {
   font-family: var(--pse-font);

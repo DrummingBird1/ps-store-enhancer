@@ -49,6 +49,7 @@
         "data/product-types.js",
         "store-adapter.js",
         "store/page-data.js",
+        "ui/target-editor.js",
         "content-extras.js",
         "content.js"
       ],

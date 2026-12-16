@@ -28,6 +28,8 @@
     "PSEMigrations": "readonly",
     "PSEHistory": "readonly",
     "PSETypes": "readonly",
+    "PSEAlerts": "readonly",
+    "PSETargetEditor": "readonly",
     "PSEBackup": "readonly",
     "PSENet": "readonly",
     "CheapShark": "readonly",
@@ -48,7 +50,7 @@
       "env": { "node": true, "jest": true }
     },
     {
-      "files": ["extension/match.js", "extension/helpers.js", "extension/store-adapter.js", "extension/changelog-data.js", "extension/store/*.js", "extension/data/*.js"],
+      "files": ["extension/match.js", "extension/helpers.js", "extension/store-adapter.js", "extension/changelog-data.js", "extension/store/*.js", "extension/data/*.js", "extension/alerts/*.js", "extension/ui/*.js"],
       "env": { "node": true, "browser": true, "serviceworker": true }
     },
     {

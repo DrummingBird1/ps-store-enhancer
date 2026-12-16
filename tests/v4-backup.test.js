@@ -22,7 +22,7 @@ describe("backup", () => {
     expect((await b.send({ type: "GET_WISHLIST" })).list).toEqual([]); // a preview changes nothing
     await b.send({ type: "IMPORT_BACKUP", backup: file, apply: true, settings: true });
     expect(await b.history()).toEqual(history);
-    expect((await b.send({ type: "GET_WISHLIST" })).list[0]).toMatchObject({ name: "ELDEN RING", productId: ID, targetPrice: 20, psPrice: { amount: 239, currency: "ILS" }, storeUrl: `https://store.playstation.com/en-il/product/${ID}` });
+    expect((await b.send({ type: "GET_WISHLIST" })).list[0]).toMatchObject({ name: "ELDEN RING", productId: ID, targets: [{ platform: "pc", kind: "price", value: 20 }], psPrice: { amount: 239, currency: "ILS" }, storeUrl: `https://store.playstation.com/en-il/product/${ID}` });
     expect(b.stores.sync).toMatchObject({ theme: "light", hideDlc: true });
     expect((await b.send({ type: "IMPORT_BACKUP", backup: file, apply: true })).counts).toMatchObject({ wishlist: 0, owned: 0, prices: 0 });
   });
@@ -32,7 +32,7 @@ describe("backup", () => {
       const env = createEnv().loadServiceWorker();
       const r = await env.send({ type: "IMPORT_BACKUP", apply: true, backup: { app, version: "2.9", manual_owned: ["Journey"], wishlist: [{ name: "Valheim", targetPrice: "15", note: "x" }], pse_snapshots: { ps_ILS_valheim: { p: [[20400, 95.2]], u: 20400 } } } });
       expect(r.counts).toMatchObject({ wishlist: 1, owned: 1, prices: 1 });
-      expect((await env.send({ type: "GET_WISHLIST" })).list[0]).toMatchObject({ name: "Valheim", targetPrice: 15 });
+      expect((await env.send({ type: "GET_WISHLIST" })).list[0]).toMatchObject({ name: "Valheim", targets: [{ platform: "pc", value: 15 }] });
     }
   });
 
@@ -49,7 +49,7 @@ describe("backup", () => {
     expect(r.counts).toMatchObject({ wishlist: 1, owned: 0, prices: 0, skipped: 7 });
     const { list } = await env.send({ type: "GET_WISHLIST" });
     expect(list[0]).toMatchObject({ name: "Mine", note: "keep", psPrice: { amount: 10 } });
-    expect(list[1]).toMatchObject({ name: "Bad link", storeUrl: null, targetPercent: null });
+    expect(list[1]).toMatchObject({ name: "Bad link", storeUrl: null, targets: [] });
     expect(list[1].psPrice).toBeUndefined();
     expect(env.stores.sync.displayCurrency).toBe("EUR");
     expect(env.stores.sync.cardOrder).toEqual(["trophies"]);

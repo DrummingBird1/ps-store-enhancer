@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Verfolge Spiele und werde benachrichtigt, wenn der Preis unter dein Ziel fällt."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Hinweis: Alarme nutzen den günstigsten PC-Preis von CheapShark (Steam/Epic/GOG, in USD). PS-Store-Preise werden nur auf der Spielseite angezeigt."
-  },
   "hltbLink": {
     "message": "Spielzeiten auf HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "Der Browser konnte den Preisverlauf nicht öffnen, daher wird der heutige Preis nicht aufgezeichnet. Ein Neustart des Browsers hilft meistens."
+  },
+  "targetTitle": {
+    "message": "Sag mir Bescheid, wenn"
+  },
+  "targetKindPrice": {
+    "message": "der Preis erreicht"
+  },
+  "targetKindPercent": {
+    "message": "der Rabatt mindestens so hoch ist"
+  },
+  "targetKindLow": {
+    "message": "es den niedrigsten hier aufgezeichneten Preis hat"
+  },
+  "targetKindSale": {
+    "message": "es im Angebot ist, egal zu welchem Preis"
+  },
+  "targetHasPlus": {
+    "message": "Ich habe PlayStation Plus: Plus-Preise mitzählen"
+  },
+  "targetSave": {
+    "message": "Ziel speichern"
+  },
+  "targetRemove": {
+    "message": "Ziel entfernen"
+  },
+  "targetInvalid": {
+    "message": "Gib eine Zahl größer als null ein. Ein Rabatt beträgt höchstens 100 %."
+  },
+  "targetSet": {
+    "message": "Preisziel festlegen"
+  },
+  "targetIsPrice": {
+    "message": "Ziel: $1 oder weniger"
+  },
+  "targetIsPercent": {
+    "message": "Ziel: mindestens $1 Rabatt"
+  },
+  "targetIsLow": {
+    "message": "Ziel: niedrigster aufgezeichneter Preis"
+  },
+  "targetIsSale": {
+    "message": "Ziel: jedes Angebot"
+  },
+  "targetWithPlus": {
+    "message": "mit Plus-Preisen"
+  },
+  "targetAlreadyMet": {
+    "message": "Schon erreicht: jetzt $1. Du erfährst es, wenn der Preis weiter fällt."
+  },
+  "dailyAskTitle": {
+    "message": "Deine Wunschlisten-Seiten einmal täglich prüfen?"
+  },
+  "dailyAskBody": {
+    "message": "Solange der Browser offen ist, liest die Erweiterung täglich bis zu 20 PlayStation-Store-Seiten deiner Wunschliste, ohne deine Cookies oder dein Konto. Sonst erfährst du es nur, wenn du den Preis beim Surfen siehst. Änderbar in den Einstellungen."
+  },
+  "dailyAskYes": {
+    "message": "Ja, einmal täglich"
+  },
+  "dailyAskNo": {
+    "message": "Nein, nur beim Surfen"
+  },
+  "dailyToggle": {
+    "message": "Wunschlisten-Seiten einmal täglich prüfen"
+  },
+  "alertTitle": {
+    "message": "Preisziel erreicht"
+  },
+  "alertPrice": {
+    "message": "$1 kostet im PlayStation Store jetzt $2. Dein Ziel: $3."
+  },
+  "alertLow": {
+    "message": "$1 kostet im PlayStation Store jetzt $2, der niedrigste hier aufgezeichnete Preis."
+  },
+  "alertSale": {
+    "message": "$1 ist im PlayStation Store im Angebot: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation-Preis heute gelesen"
+  },
+  "checkDays": {
+    "message": "PlayStation-Preis zuletzt gelesen: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation-Preis noch nicht gelesen. Öffne die Spielseite einmal."
+  },
+  "checkFailed": {
+    "message": "Die Store-Seite konnte bei der letzten Prüfung nicht gelesen werden"
   }
 }

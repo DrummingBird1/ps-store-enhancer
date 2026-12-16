@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "追蹤遊戲，價格低於目標時收到通知。"
   },
-  "wishlistPcOnlyNote": {
-    "message": "注意：提醒使用 CheapShark 的最低 PC 價格（Steam/Epic/GOG，美元）。只有瀏覽遊戲頁面時才會顯示 PS Store 價格。"
-  },
   "hltbLink": {
     "message": "在 HowLongToBeat 查看劇情 / 通關時間 →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "瀏覽器無法開啟價格歷史，因此今天的價格沒有被記錄。重新啟動瀏覽器通常可以解決。"
+  },
+  "targetTitle": {
+    "message": "在以下情況通知我"
+  },
+  "targetKindPrice": {
+    "message": "價格達到"
+  },
+  "targetKindPercent": {
+    "message": "折扣至少為"
+  },
+  "targetKindLow": {
+    "message": "達到這裡記錄的最低價"
+  },
+  "targetKindSale": {
+    "message": "開始特價，不限價格"
+  },
+  "targetHasPlus": {
+    "message": "我有 PlayStation Plus：也計入 Plus 價格"
+  },
+  "targetSave": {
+    "message": "儲存目標"
+  },
+  "targetRemove": {
+    "message": "移除目標"
+  },
+  "targetInvalid": {
+    "message": "請輸入大於零的數字。折扣最高為 100%。"
+  },
+  "targetSet": {
+    "message": "設定目標價格"
+  },
+  "targetIsPrice": {
+    "message": "目標：$1 或更低"
+  },
+  "targetIsPercent": {
+    "message": "目標：折扣 $1 或以上"
+  },
+  "targetIsLow": {
+    "message": "目標：記錄的最低價"
+  },
+  "targetIsSale": {
+    "message": "目標：任何特價"
+  },
+  "targetWithPlus": {
+    "message": "含 Plus 價格"
+  },
+  "targetAlreadyMet": {
+    "message": "已達到：現在 $1。若繼續降價會通知你。"
+  },
+  "dailyAskTitle": {
+    "message": "每天檢查一次願望清單中的頁面？"
+  },
+  "dailyAskBody": {
+    "message": "瀏覽器開啟時，擴充功能每天最多讀取願望清單中的 20 個 PlayStation Store 頁面，不使用你的 Cookie 或帳號。否則，只有在你瀏覽時看到價格才會通知。可在設定中變更。"
+  },
+  "dailyAskYes": {
+    "message": "好，每天一次"
+  },
+  "dailyAskNo": {
+    "message": "不，僅在瀏覽時"
+  },
+  "dailyToggle": {
+    "message": "每天檢查一次願望清單頁面"
+  },
+  "alertTitle": {
+    "message": "已達到目標價格"
+  },
+  "alertPrice": {
+    "message": "$1 在 PlayStation Store 現售 $2。你的目標：$3。"
+  },
+  "alertLow": {
+    "message": "$1 在 PlayStation Store 現售 $2，是這裡記錄的最低價。"
+  },
+  "alertSale": {
+    "message": "$1 正在 PlayStation Store 特價：$2。"
+  },
+  "checkToday": {
+    "message": "PlayStation 價格今天已讀取"
+  },
+  "checkDays": {
+    "message": "PlayStation 價格上次讀取：$1"
+  },
+  "checkNever": {
+    "message": "尚未讀取 PlayStation 價格。請開啟一次遊戲頁面。"
+  },
+  "checkFailed": {
+    "message": "上次檢查時無法讀取商店頁面"
   }
 }

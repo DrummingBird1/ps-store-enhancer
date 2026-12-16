@@ -1,4 +1,5 @@
 const H = require("../extension/helpers.js");
+const Alerts = require("../extension/alerts/engine.js");
 
 const DAY = H.DAY;
 
@@ -96,14 +97,14 @@ describe("trendFromSnapshots / lowStatus", () => {
 });
 
 describe("wishlist helpers", () => {
-  test("isDealReady honours price and percent targets", () => {
-    expect(H.isDealReady({ lastCheckedPrice: 10, targetPrice: 12 })).toBe(true);
-    expect(H.isDealReady({ lastCheckedPrice: 13, targetPrice: 12 })).toBe(false);
-    expect(H.isDealReady({ lastCheckedPrice: 13, targetPercent: 30, lastSavings: 35 })).toBe(true);
-    expect(H.isDealReady({ lastCheckedPrice: 13, targetPercent: 30, lastSavings: 20 })).toBe(false);
-    expect(H.isDealReady({ lastCheckedPrice: null, targetPrice: 12 })).toBe(false);
-    expect(H.isDealReady(null)).toBe(false);
-    expect(H.isDealReady({ lastCheckedPrice: 5 })).toBe(false);
+  test("isReady honours price and percent targets", () => {
+    expect(Alerts.isReady({ lastCheckedPrice: 10, targetPrice: 12 })).toBe(true);
+    expect(Alerts.isReady({ lastCheckedPrice: 13, targetPrice: 12 })).toBe(false);
+    expect(Alerts.isReady({ lastCheckedPrice: 13, targetPercent: 30, lastSavings: 35 })).toBe(true);
+    expect(Alerts.isReady({ lastCheckedPrice: 13, targetPercent: 30, lastSavings: 20 })).toBe(false);
+    expect(Alerts.isReady({ lastCheckedPrice: null, targetPrice: 12 })).toBe(false);
+    expect(Alerts.isReady(null)).toBe(false);
+    expect(Alerts.isReady({ lastCheckedPrice: 5 })).toBe(false);
   });
   test("sortWishlist sorts and filters", () => {
     const list = [

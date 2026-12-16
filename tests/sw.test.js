@@ -233,8 +233,8 @@ describe("wishlist", () => {
 
     const t = await env.send({ type: "SET_WISHLIST_TARGET", gameName: "Elden Ring", targetPercent: 25, note: "x".repeat(500) });
     const item = t.list[0];
-    expect(item.targetPercent).toBe(25);
-    expect(item.targetPrice).toBe(40); // untouched: only keys present in the message change
+    // the price target is untouched: only keys present in the message change
+    expect(item.targets.map((x) => [x.platform, x.kind, x.value])).toEqual([["pc", "price", 40], ["pc", "percent", 25]]);
     expect(item.note.length).toBe(200);
     expect((await env.send({ type: "IS_IN_WISHLIST", gameName: "elden ring" })).inWishlist).toBe(true);
     await env.send({ type: "REMOVE_WISHLIST", gameName: "Elden Ring" });

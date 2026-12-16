@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "ゲームを追跡し、価格が目標を下回ったら通知を受け取れます。"
   },
-  "wishlistPcOnlyNote": {
-    "message": "注: 通知にはCheapSharkのPC最安値(Steam/Epic/GOG、USD)を使用します。PS Storeの価格はゲームのページを開いたときのみ表示されます。"
-  },
   "hltbLink": {
     "message": "プレイ時間をHowLongToBeatで見る →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "ブラウザーが価格履歴を開けなかったため、今日の価格は記録されていません。通常はブラウザーを再起動すると直ります。"
+  },
+  "targetTitle": {
+    "message": "通知する条件"
+  },
+  "targetKindPrice": {
+    "message": "価格が次の額になったとき"
+  },
+  "targetKindPercent": {
+    "message": "割引率が次以上のとき"
+  },
+  "targetKindLow": {
+    "message": "ここで記録した最安値のとき"
+  },
+  "targetKindSale": {
+    "message": "価格を問わずセールになったとき"
+  },
+  "targetHasPlus": {
+    "message": "PlayStation Plusに加入中：Plus価格も対象にする"
+  },
+  "targetSave": {
+    "message": "条件を保存"
+  },
+  "targetRemove": {
+    "message": "条件を削除"
+  },
+  "targetInvalid": {
+    "message": "0より大きい数を入力してください。割引率は100%までです。"
+  },
+  "targetSet": {
+    "message": "目標価格を設定"
+  },
+  "targetIsPrice": {
+    "message": "目標：$1以下"
+  },
+  "targetIsPercent": {
+    "message": "目標：$1以上の割引"
+  },
+  "targetIsLow": {
+    "message": "目標：記録した最安値"
+  },
+  "targetIsSale": {
+    "message": "目標：すべてのセール"
+  },
+  "targetWithPlus": {
+    "message": "Plus価格を含む"
+  },
+  "targetAlreadyMet": {
+    "message": "すでに達成：現在$1。さらに下がったら通知します。"
+  },
+  "dailyAskTitle": {
+    "message": "ウィッシュリストのページを1日1回確認しますか？"
+  },
+  "dailyAskBody": {
+    "message": "ブラウザーが開いている間、リストのPlayStation Storeページを1日最大20件読み取ります。Cookieやアカウントは使いません。オフの場合は、閲覧中に価格を見たときだけ通知します。設定で変更できます。"
+  },
+  "dailyAskYes": {
+    "message": "はい、1日1回"
+  },
+  "dailyAskNo": {
+    "message": "いいえ、閲覧中のみ"
+  },
+  "dailyToggle": {
+    "message": "リストのページを1日1回確認"
+  },
+  "alertTitle": {
+    "message": "目標価格に到達しました"
+  },
+  "alertPrice": {
+    "message": "$1がPlayStation Storeで$2になりました。目標：$3。"
+  },
+  "alertLow": {
+    "message": "$1がPlayStation Storeで$2になりました。ここで記録した最安値です。"
+  },
+  "alertSale": {
+    "message": "$1がPlayStation Storeでセール中です：$2。"
+  },
+  "checkToday": {
+    "message": "PlayStation価格は今日確認済み"
+  },
+  "checkDays": {
+    "message": "PlayStation価格の最終確認：$1"
+  },
+  "checkNever": {
+    "message": "PlayStation価格は未確認です。ゲームのページを一度開いてください。"
+  },
+  "checkFailed": {
+    "message": "前回の確認でストアのページを読み取れませんでした"
   }
 }

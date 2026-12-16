@@ -7,7 +7,8 @@ const LOCALES = fs.readdirSync(path.join(EXT, "_locales")).filter((d) => fs.stat
 const load = (l) => JSON.parse(fs.readFileSync(path.join(EXT, "_locales", l, "messages.json"), "utf8"));
 const en = load("en");
 const sources = fs
-  .readdirSync(EXT)
+  .readdirSync(EXT, { recursive: true })
+  .map((f) => String(f))
   .filter((f) => /\.(js|html)$/.test(f))
   .map((f) => [f, fs.readFileSync(path.join(EXT, f), "utf8")]);
 const allSource = sources.map(([, s]) => s).join("\n");

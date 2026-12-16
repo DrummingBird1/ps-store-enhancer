@@ -567,3 +567,39 @@ describe("live search suggestions in a right-to-left language", () => {
     expect(price.querySelector("bdi").getAttribute("dir")).toBe("ltr");
   });
 });
+
+describe("a price target on the product page", () => {
+  const visit = async (reply) => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", {
+      respond: { IS_IN_WISHLIST: () => ({ inWishlist: true, targets: [], hasPlus: false }), SET_WISHLIST_TARGET: () => reply, SET_DAILY_CHECK: () => ({ ok: true }) }
+    });
+    await until(() => page.doc.querySelector(".pse-target-open"), "the target button");
+    page.doc.querySelector(".pse-target-open").click();
+    page.doc.querySelector('.pse-target-form input[value="sale"]').checked = true;
+    page.doc.querySelector(".pse-target-form").dispatchEvent(new page.win.Event("submit", { cancelable: true, bubbles: true }));
+    await until(() => page.of("SET_WISHLIST_TARGET").length && !page.doc.querySelector(".pse-target-form"), "the saved target");
+    return page;
+  };
+
+  test("saved with the store's currency and country; the question is asked once and its answer sent", async () => {
+    const page = await visit({ ok: true, askDaily: true });
+    const { targets, game } = page.of("SET_WISHLIST_TARGET")[0];
+    expect(targets).toHaveLength(1);
+    expect(targets[0]).toMatchObject({ platform: "ps", kind: "sale", includePlus: false });
+    expect(targets[0].currency).toMatch(/^[A-Z]{3}$/);
+    expect(targets[0].region).toBe(page.win.PSEStore.regionFromPath("/en-us/concept/10000730"));
+    expect(game).toBeTruthy();
+    expect(page.of("SET_DAILY_CHECK")).toEqual([]); // nothing is switched on by itself
+    page.doc.querySelector(".pse-target-ask .pse-target-close").click();
+    await until(() => page.of("SET_DAILY_CHECK").length, "the answer");
+    expect(page.of("SET_DAILY_CHECK")[0].on).toBe(false);
+    expect(page.doc.querySelector(".pse-target-ask")).toBe(null);
+    expect(page.doc.querySelector(".pse-target-open").textContent).toContain("targetIsSale");
+  });
+
+  test("a target that is already met is said next to the button", async () => {
+    const page = await visit({ ok: true, met: 10, askDaily: false });
+    expect(page.doc.querySelector(".pse-target-note").textContent).toMatch(/^targetAlreadyMet/);
+    expect(page.doc.querySelector(".pse-target-ask")).toBe(null);
+  });
+});

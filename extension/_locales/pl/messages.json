@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Śledź gry i otrzymuj powiadomienie, gdy cena spadnie poniżej Twojego celu."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Uwaga: alerty korzystają z najniższej ceny na PC z CheapShark (Steam/Epic/GOG, w USD). Ceny PS Store są pokazywane tylko na stronie gry."
-  },
   "hltbLink": {
     "message": "Czas przejścia / ukończenia na HowLongToBeat →"
   },
@@ -1205,5 +1202,92 @@
   },
   "historyOffline": {
     "message": "Przeglądarka nie mogła otworzyć historii cen, więc dzisiejsza cena nie jest zapisywana. Zwykle pomaga ponowne uruchomienie przeglądarki."
+  },
+  "targetTitle": {
+    "message": "Powiadom mnie, gdy"
+  },
+  "targetKindPrice": {
+    "message": "cena osiągnie"
+  },
+  "targetKindPercent": {
+    "message": "zniżka wyniesie co najmniej"
+  },
+  "targetKindLow": {
+    "message": "ma najniższą zapisaną tu cenę"
+  },
+  "targetKindSale": {
+    "message": "jest w promocji, w dowolnej cenie"
+  },
+  "targetHasPlus": {
+    "message": "Mam PlayStation Plus: uwzględniaj też ceny Plus"
+  },
+  "targetSave": {
+    "message": "Zapisz cel"
+  },
+  "targetRemove": {
+    "message": "Usuń cel"
+  },
+  "targetInvalid": {
+    "message": "Wpisz liczbę większą od zera. Zniżka może wynosić najwyżej 100%."
+  },
+  "targetSet": {
+    "message": "Ustaw cel cenowy"
+  },
+  "targetIsPrice": {
+    "message": "Cel: $1 lub mniej"
+  },
+  "targetIsPercent": {
+    "message": "Cel: zniżka $1 lub większa"
+  },
+  "targetIsLow": {
+    "message": "Cel: najniższa zapisana cena"
+  },
+  "targetIsSale": {
+    "message": "Cel: dowolna promocja"
+  },
+  "targetWithPlus": {
+    "message": "z cenami Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "Już osiągnięto: teraz $1. Powiadomimy, jeśli cena spadnie bardziej."
+  },
+  "dailyAskTitle": {
+    "message": "Sprawdzać strony z listy życzeń raz dziennie?"
+  },
+  "dailyAskBody": {
+    "message": "Gdy przeglądarka jest otwarta, rozszerzenie czyta dziennie do 20 stron PlayStation Store z Twojej listy, bez plików cookie i konta. Bez tego powiadomimy tylko, gdy zobaczysz cenę podczas przeglądania. Można to zmienić w ustawieniach."
+  },
+  "dailyAskYes": {
+    "message": "Tak, raz dziennie"
+  },
+  "dailyAskNo": {
+    "message": "Nie, tylko podczas przeglądania"
+  },
+  "dailyToggle": {
+    "message": "Sprawdzaj strony z listy raz dziennie"
+  },
+  "alertTitle": {
+    "message": "Osiągnięto cel cenowy"
+  },
+  "alertPrice": {
+    "message": "$1 kosztuje teraz $2 w PlayStation Store. Twój cel: $3."
+  },
+  "alertLow": {
+    "message": "$1 kosztuje teraz $2 w PlayStation Store, to najniższa zapisana tu cena."
+  },
+  "alertSale": {
+    "message": "$1 jest w promocji w PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "Cena PlayStation odczytana dzisiaj"
+  },
+  "checkDays": {
+    "message": "Cena PlayStation ostatnio odczytana: $1"
+  },
+  "checkNever": {
+    "message": "Cena PlayStation jeszcze nieodczytana. Otwórz raz stronę gry."
+  },
+  "checkFailed": {
+    "message": "Podczas ostatniego sprawdzania nie udało się odczytać strony sklepu"
   }
 }
