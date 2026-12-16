@@ -1417,7 +1417,7 @@
     "message": "Bu cihazdan ne çıkar"
   },
   "setupPrivacyBody": {
-    "message": "Açtığın her oyunun adı ve mağaza aramasına yazdıkların, PC fiyatlarını ve inceleme puanlarını bulmak için CheapShark.com'a gönderilir. Analiz yoktur. İstemiyorsan aşağıdan kapat."
+    "message": "Açtığın her oyunun adı ve mağaza aramasına yazdıkların, PC fiyatlarını ve inceleme puanlarını bulmak için CheapShark.com'a gönderilir. “Fiyatları şimdi kontrol et” istek listendeki oyunların adlarını da gönderir. Analiz yoktur. İstemiyorsan aşağıdan kapat."
   },
   "pcToggle": {
     "message": "PC fiyatlarıyla karşılaştır"

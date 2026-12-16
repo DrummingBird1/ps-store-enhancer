@@ -746,6 +746,13 @@ const PSN = (() => {
   async function disconnect() {
     generation++;
     lastSyncTime = 0;
+    // The names the user took off the list are PSN data too when they came from there
+    const d = await chrome.storage.local.get(["psn_owned", "page_owned", "not_owned"]);
+    if ((d.not_owned || []).length && (d.psn_owned || []).length) {
+      const keys = (list) => new Set((list || []).map((n) => PSEMatch.titleKey(n)));
+      const [psn, page] = [keys(d.psn_owned), keys(d.page_owned)];
+      await chrome.storage.local.set({ not_owned: d.not_owned.filter((n) => { const k = PSEMatch.titleKey(n); return !psn.has(k) || page.has(k); }) });
+    }
     const ofPsn = (k) => /^(psn_|pse_cache_psn_)/.test(k);
     for (const area of [chrome.storage.local, chrome.storage.session]) {
       const keys = Object.keys(await area.get(null)).filter(ofPsn);

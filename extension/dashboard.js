@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let rows = []; // what is on screen, in order
   const selected = new Set(); // row keys
 
-  const keyOf = { wishlist: (g) => g.productId || `n:${g.name}`, owned: (g) => g.name, history: (g) => g.series };
+  const keyOf = { wishlist: (g) => `${g.region || ""}|${g.productId || `n:${g.name}`}`, owned: (g) => g.name, history: (g) => g.series };
   const key = (g) => keyOf[tab](g);
 
   async function load() {
@@ -36,10 +36,11 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   /* ──── list ──── */
-  const onSale = (g) => !!(g.psPrice && g.psPrice.orig > g.psPrice.amount) || (tab === "history" && g.orig > g.now);
+  /** Only while the price can still be today's: what was on sale when it was last read may not be any more. */
+  const onSale = (g) => (tab === "history" ? g.orig > g.now && PSEAlerts.isCurrent({ seenAt: g.day * 86400000 }, Date.now()) : PSEAlerts.onSale(g, Date.now()));
   const priceOf = (g) => (tab === "history" ? g.now : g.psPrice ? g.psPrice.amount : null);
   const offOf = (g) => {
-    const orig = tab === "history" ? g.orig : g.psPrice && g.psPrice.orig;
+    const orig = !onSale(g) ? 0 : tab === "history" ? g.orig : g.psPrice.orig;
     const now = priceOf(g);
     return orig > now ? 1 - now / orig : 0;
   };
@@ -88,14 +89,14 @@ document.addEventListener("DOMContentLoaded", async () => {
         const text = pc.kind === "percent" ? t("targetIsPercent", `${pc.value}%`) : t("targetIsPrice", money(pc.value, "USD"));
         sub += `<div class="pc-note"><span>${esc(t("dashPcTarget"))} ${esc(text)}</span><button type="button" class="linkish" data-act="target">${esc(t("dashMakePs"))}</button></div>`;
       }
-      price = priceHtml(g.psPrice && g.psPrice.amount, g.psPrice && g.psPrice.orig, g.psPrice && g.psPrice.currency, g.low);
+      price = priceHtml(g.psPrice && g.psPrice.amount, onSale(g) && g.psPrice.orig, g.psPrice && g.psPrice.currency, g.low);
       acts = (g.psPrice ? act("target", t("targetSet"), esc(t("wishlistColTarget"))) : "") + (g.series ? act("graph", t("dashGraph"), icon("graph")) : "") + act("remove", t("removeTitle"), icon("remove"));
     } else if (tab === "owned") {
       sub = `<div class="game-sub">${esc(g.manual ? t("srcManual") : t("srcPsn"))}</div>`;
       acts = act("remove", t("removeTitle"), icon("remove"));
     } else {
       sub = `<div class="game-sub">${esc([g.region, dayText(g.day)].filter(Boolean).join(" · "))}</div>`;
-      price = priceHtml(g.now, g.orig, g.currency, g.days > 1 ? g.low : null);
+      price = priceHtml(g.now, onSale(g) && g.orig, g.currency, g.days > 1 ? g.low : null);
       acts = act("graph", t("dashGraph"), icon("graph"));
     }
     const tags = (g.ready ? `<span class="tag-ready">${esc(t("badgeTarget"))}</span>` : "") + (onSale(g) ? `<span class="tag-sale">${esc(t("dashFilterSale"))}</span>` : "");
@@ -153,16 +154,24 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   /* ──── remove, with ten seconds to change one's mind ──── */
   let undoTimer = null;
-  function say(text, canUndo = false) {
+  let undoMs = 0;
+  function hideUndoLater(ms) {
     clearTimeout(undoTimer);
+    undoMs = ms;
+    undoTimer = setTimeout(() => { $("undo").hidden = true; }, ms);
+  }
+  // It does not go away while the keyboard is on it: focus would fall out of the page
+  $("undo").addEventListener("focusin", () => clearTimeout(undoTimer));
+  $("undo").addEventListener("focusout", () => { if (!$("undo").hidden) hideUndoLater(undoMs); });
+  function say(text, canUndo = false) {
     $("undoText").textContent = text;
     $("undoBtn").hidden = !canUndo;
     $("undo").hidden = false;
-    undoTimer = setTimeout(() => { $("undo").hidden = true; }, canUndo ? UNDO_MS : 4000);
+    hideUndoLater(canUndo ? UNDO_MS : 4000);
   }
   async function remove(games) {
     if (!games.length) return;
-    const r = await send({ type: "REMOVE_MANY", from: tab, games: games.map((g) => ({ name: g.name, productId: g.productId })) });
+    const r = await send({ type: "REMOVE_MANY", from: tab, games: games.map((g) => ({ name: g.name, productId: g.productId, region: g.region })) });
     if (!r || !r.ok) return;
     selected.clear();
     await load();
@@ -216,6 +225,15 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (field) field.focus();
   });
 
+  /** The list is drawn anew after a change; the keyboard stays on the same game. */
+  async function reloadAt(g) {
+    const at = key(g);
+    await load();
+    const li = $("games").children[rows.findIndex((x) => key(x) === at)];
+    const to = (li && (li.querySelector('.act[data-act="target"]') || li.querySelector(".act"))) || $("filter");
+    to.focus();
+  }
+
   function targetForm(g, box, close) {
     return PSETargetEditor.create({
       doc: document, t, currency: g.psPrice.currency, region: g.region || null, price: g.psPrice.amount,
@@ -224,16 +242,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         // A PC target set before 4.0 stays unless a PlayStation target takes its place
         const r = await send({
           type: "SET_WISHLIST_TARGET", gameName: g.name, targets: target ? [target] : g.targets.filter((x) => x.platform === "pc"),
-          game: g.productId ? { conceptId: g.conceptId, productId: g.productId, region: g.region } : undefined
+          game: { conceptId: g.conceptId, productId: g.productId, region: g.region }
         });
         if (!r || !r.ok) return;
         if (r.askDaily) {
-          box.replaceChildren(PSETargetEditor.askDaily({ doc: document, t, onAnswer: async (on) => { await send({ type: "SET_DAILY_CHECK", on }); await load(); } }));
+          box.replaceChildren(PSETargetEditor.askDaily({ doc: document, t, onAnswer: async (on) => { await send({ type: "SET_DAILY_CHECK", on }); await reloadAt(g); } }));
           const yes = box.querySelector("button");
           if (yes) yes.focus();
           return;
         }
-        await load();
+        await reloadAt(g);
         say(r.met != null ? t("targetAlreadyMet", money(r.met, g.psPrice.currency)) : t("saved"));
       }
     });

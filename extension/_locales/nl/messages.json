@@ -1417,7 +1417,7 @@
     "message": "Wat dit apparaat verlaat"
   },
   "setupPrivacyBody": {
-    "message": "De naam van elke game die je opent en wat je in het zoekvak van de store typt, gaan naar CheapShark.com om pc-prijzen en scores te vinden. Er zijn geen statistieken. Hieronder kun je dit uitzetten."
+    "message": "De naam van elke game die je opent en wat je in het zoekvak van de store typt, gaan naar CheapShark.com om pc-prijzen en scores te vinden. “Prijzen nu controleren” stuurt ook de namen van de games op je verlanglijst. Er zijn geen statistieken. Hieronder kun je dit uitzetten."
   },
   "pcToggle": {
     "message": "Vergelijken met pc-prijzen"

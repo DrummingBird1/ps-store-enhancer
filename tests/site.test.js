@@ -36,7 +36,7 @@ const OG_IMAGE = SITE + "assets/og-image.png";
  * sha256 of the privacy policy's wording (wordingOf). A change to the policy must be a decision, not a side effect of a
  * restyle: when the wording is changed on purpose, put the new hash here and update the policy's date.
  */
-const POLICY_WORDING = "56abf159a4fe3a576ea11353fd1d0358828364477d6ee870cb2906cdb23ddcff";
+const POLICY_WORDING = "6d8dcb37d0bb105e86a7b1b4d87831b934673c0d73133625280130f61b9c23ec";
 
 const readDocs = (rel) => fs.readFileSync(path.join(DOCS, rel), "utf8");
 const listDocs = (ext) => fs.readdirSync(DOCS).filter((f) => f.toLowerCase().endsWith(ext)).sort();

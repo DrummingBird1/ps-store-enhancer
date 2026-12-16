@@ -76,7 +76,7 @@ Yerleşik dil seçici — tarayıcı dilini Ayarlar'dan değiştirebilirsiniz.
 🔒 ÖNCE GİZLİLİK
 • Tüm verileriniz cihazınızda kalır
 • Analiz yok, izleme yok, reklam yok, hiçbir şey satılmaz
-• Kendi sunucumuz yok. PC fiyatlarını ve puanları bulmak için açtığınız her oyunun adı ve mağazanın arama kutusuna yazdığınız metin CheapShark'a gönderilir; tek bir anahtar bunu kapatır. Diğer istekler Frankfurter'a (döviz kurları), PlayStation Store'un kendisine (istek listenizdeki her oyunun kayıtlı sayfası, günde bir kez, yalnızca onayladıysanız) ve — yalnızca bağlanırsanız — Sony'ye gider. Tarayıcınız ayrıca canlı aramadaki küçük resimleri (çoğunlukla Steam'in görsel sunucusundan) ve PSN avatarınızı yükler
+• Kendi sunucumuz yok. PC fiyatlarını ve puanları bulmak için açtığınız her oyunun adı ve mağazanın arama kutusuna yazdığınız metin CheapShark'a gönderilir; tek bir anahtar bunu kapatır. “Fiyatları şimdi kontrol et” istek listendeki oyunların adlarını da gönderir. Diğer istekler Frankfurter'a (döviz kurları), PlayStation Store'un kendisine (istek listenizdeki her oyunun kayıtlı sayfası, günde bir kez, yalnızca onayladıysanız) ve — yalnızca bağlanırsanız — Sony'ye gider. Tarayıcınız ayrıca canlı aramadaki küçük resimleri (çoğunlukla Steam'in görsel sunucusundan) ve PSN avatarınızı yükler
 • Açılır pencerede ve Ayarlar'da "Tüm verilerimi sil" düğmesi
 • Belirteçleri veya parolaları asla kaydetmeyen yerel tanılama günlüğü ve ağ günlüğü (yalnızca ana makine adı ve yol)
 • GitHub'da açık kaynak (MIT); tam gizlilik politikası mevcut

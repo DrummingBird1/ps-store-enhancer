@@ -73,7 +73,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     const list = (await chrome.runtime.sendMessage({ type: "GET_WISHLIST" }))?.list || [];
     const locale = PSEi18n.getActiveLang().replace("_", "-");
-    const rows = list.map((g) => ({ g, ready: PSEAlerts.isReady(g), sale: !!(g.psPrice && g.psPrice.orig > g.psPrice.amount) }));
+    const rows = list.map((g) => ({ g, ready: PSEAlerts.isReady(g), sale: PSEAlerts.onSale(g, Date.now()) }));
     const paint = () => {
       const q = $("quickFind").value.trim().toLocaleLowerCase();
       const hits = q ? rows.filter((x) => x.g.name.toLocaleLowerCase().includes(q)) : rows.filter((x) => x.ready || x.sale);
@@ -92,9 +92,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         const price = document.createElement("span");
         price.className = `qp${ready || sale ? " good" : ""}`;
         price.textContent = g.psPrice ? PSEHelpers.formatMoney(g.psPrice.amount, g.psPrice.currency, 1, locale) : "";
-        if (ready || sale) {
+        // Why it is shown, or how old the price is
+        const day = g.psPrice && g.psPrice.seenAt ? new Date(g.psPrice.seenAt).toLocaleDateString(locale) : "";
+        if (ready || sale || day) {
           const why = document.createElement("small");
-          why.textContent = t(ready ? "badgeTarget" : "dashFilterSale");
+          why.textContent = ready || sale ? [t(ready ? "badgeTarget" : "dashFilterSale"), day].filter(Boolean).join(" · ") : day;
           price.append(why);
         }
         a.append(name, price);
@@ -238,8 +240,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* One-click panic button: disconnect PSN and erase everything stored locally. */
   $("wipeBtn").addEventListener("click", async () => {
     if (!confirm(t("wipeConfirm"))) return;
-    await chrome.runtime.sendMessage({ type: "WIPE_ALL_DATA" });
+    const r = await chrome.runtime.sendMessage({ type: "WIPE_ALL_DATA" }).catch(() => null);
     await renderPsn();
-    $("wipeBtn").textContent = t("wipeDone");
+    $("wipeBtn").textContent = t(r?.ok ? "wipeDone" : "genericError");
   });
 });

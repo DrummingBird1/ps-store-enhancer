@@ -3,7 +3,8 @@
  *
  * target   { platform: "ps"|"pc", kind: "price"|"percent"|"low"|"sale", value, currency, region, includePlus }
  * reading  { platform, price, orig, pct, plus, currency, region }   one price that was seen, wherever it was seen
- * armed    { price }   kept per platform on the wishlist entry: the price the user was last told about
+ *          plusKnown: false when the place it was read from never shows Plus prices (a tile in a list)
+ * armed    { price, plus }   kept per platform on the wishlist entry: the price the user was last told about
  *
  * One alert per sale. While the price stays where it was (or only details of it are missing in a reading) nothing is
  * said again; a further drop is said; once the price has gone back up, the next sale counts as new.
@@ -13,6 +14,7 @@
 
   const KINDS = ["price", "percent", "low", "sale"];
   const EPS = 0.005;
+  const FRESH_DAYS = 7; // a price without a known end date says nothing about today after this long
   const num = (v) => (v != null && v !== "" && Number.isFinite(Number(v)) && Number(v) > 0 ? Number(v) : null);
 
   /** One target with every field checked, or null. */
@@ -48,6 +50,11 @@
   /** The entry in its 4.0 shape (changed in place). */
   function upgrade(item) {
     if (!Array.isArray(item.targets)) item.targets = targetsOf(item);
+    // Up to 3.0 `notified` meant "already told about this price"
+    if (item.notified === true && num(item.lastCheckedPrice) && item.targets.some((t) => t.platform === "pc")) {
+      item.armed = { ...item.armed, pc: { price: Number(item.lastCheckedPrice) } };
+    }
+    delete item.notified;
     delete item.targetPrice;
     delete item.targetPercent;
     return item;
@@ -88,19 +95,32 @@
     }
     if (hit) {
       const event = !armed || hit.price < armed.price - EPS;
-      return { armed: event ? { price: hit.price } : armed, hit, event };
+      const viaPlus = !(num(reading.price) <= hit.price + EPS);
+      return { armed: event ? { price: hit.price, ...(viaPlus ? { plus: true } : {}) } : armed, hit, event };
     }
     const now = num(reading.price);
     // Not met, but not dearer either: the reading only lacks a detail (a page that does not show the old price)
-    const same = armed && now != null && now <= armed.price + EPS && targets.some((t) => t.platform === reading.platform);
+    const unseen = armed && armed.plus && reading.plusKnown === false;
+    const same = armed && (unseen || (now != null && now <= armed.price + EPS)) && targets.some((t) => t.platform === reading.platform);
     return { armed: same ? armed : null, hit: null, event: false };
   }
 
-  /** Is at least one of the entry's targets met right now? Drives the number on the toolbar icon. */
-  function isReady(item) {
+  /** Can a PlayStation price that was read earlier still be today's price? Not after its sale ended, nor after a week. */
+  function isCurrent(psPrice, now) {
+    if (!psPrice) return false;
+    const day = Math.floor(now / 86400000);
+    if (num(psPrice.ends)) return day <= Number(psPrice.ends);
+    return day - Math.floor(Number(psPrice.seenAt || 0) / 86400000) <= FRESH_DAYS;
+  }
+
+  const onSale = (item, now) => !!(item.psPrice && num(item.psPrice.orig) > item.psPrice.amount + EPS && isCurrent(item.psPrice, now));
+
+  /** Is at least one of the entry's targets met, as far as is known at `now`? Drives the number on the toolbar icon. */
+  function isReady(item, now = Date.now()) {
     if (!item) return false;
     const targets = targetsOf(item);
-    if (item.armed && item.armed.ps && targets.some((t) => t.platform === "ps")) return true;
+    if (item.armed && item.armed.ps && isCurrent(item.psPrice, now) && targets.some((t) => t.platform === "ps")) return true;
+    if (num(item.lastCheckedAt) && now - item.lastCheckedAt > FRESH_DAYS * 86400000) return false;
     const reading = { platform: "pc", price: item.lastCheckedPrice, pct: item.lastSavings, currency: "USD" };
     return targets.some((t) => t.platform === "pc" && meets(t, reading) != null);
   }
@@ -115,7 +135,7 @@
     return { code: days === 0 ? "today" : "days", days };
   }
 
-  const api = { KINDS, cleanTarget, cleanTargets, targetsOf, upgrade, meets, evaluate, isReady, checkStatus };
+  const api = { KINDS, cleanTarget, cleanTargets, targetsOf, upgrade, meets, evaluate, isCurrent, onSale, isReady, checkStatus };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (root) root.PSEAlerts = api;

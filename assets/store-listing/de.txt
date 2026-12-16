@@ -76,7 +76,7 @@ Integrierte Sprachauswahl – überschreibe die Browsersprache in den Einstellun
 🔒 DATENSCHUTZ ZUERST
 • Alle Daten bleiben auf deinem Gerät
 • Keine Analysen, kein Tracking, keine Werbung, nichts wird verkauft
-• Keine eigenen Server. Um PC-Preise und Wertungen zu finden, werden der Name jedes Spiels, das du öffnest, und der Text, den du in das Suchfeld des Stores tippst, an CheapShark gesendet; ein Schalter stellt das ab. Weitere Anfragen gehen an Frankfurter (Wechselkurse), den PlayStation Store selbst (die gespeicherte Seite jedes Spiels auf der Wunschliste, einmal am Tag, nur mit deiner Zustimmung) und – nur wenn du dich verbindest – Sony. Dein Browser lädt außerdem die Vorschaubilder der Live-Suche (meist vom Bildserver von Steam) und deinen PSN-Avatar
+• Keine eigenen Server. Um PC-Preise und Wertungen zu finden, werden der Name jedes Spiels, das du öffnest, und der Text, den du in das Suchfeld des Stores tippst, an CheapShark gesendet; ein Schalter stellt das ab. „Preise jetzt prüfen“ sendet auch die Namen der Spiele auf deiner Wunschliste. Weitere Anfragen gehen an Frankfurter (Wechselkurse), den PlayStation Store selbst (die gespeicherte Seite jedes Spiels auf der Wunschliste, einmal am Tag, nur mit deiner Zustimmung) und – nur wenn du dich verbindest – Sony. Dein Browser lädt außerdem die Vorschaubilder der Live-Suche (meist vom Bildserver von Steam) und deinen PSN-Avatar
 • Schaltfläche „Alle meine Daten löschen“ im Popup und in den Einstellungen
 • Lokale Diagnose- und Netzwerkprotokolle (nur Host und Pfad), die nie Token oder Passwörter aufzeichnen
 • Open Source (MIT) auf GitHub; vollständige Datenschutzerklärung verfügbar

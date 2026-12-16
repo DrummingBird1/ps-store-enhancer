@@ -76,7 +76,7 @@ Wbudowany wybór języka — zmień język przeglądarki w ustawieniach.
 🔒 PRYWATNOŚĆ NA PIERWSZYM MIEJSCU
 • Wszystkie dane zostają na Twoim urządzeniu
 • Bez analityki, bez śledzenia, bez reklam, nic nie jest sprzedawane
-• Nie mamy własnych serwerów. Aby znaleźć ceny PC i oceny, nazwa każdej otwieranej gry i tekst wpisywany w wyszukiwarkę sklepu są wysyłane do CheapShark; jeden przełącznik to wyłącza. Inne żądania trafiają do Frankfurter (kursy walut), samego PlayStation Store (zapisana strona każdej gry z listy życzeń, raz dziennie, tylko za Twoją zgodą) i — tylko jeśli się połączysz — do Sony. Przeglądarka wczytuje też miniatury w wyszukiwaniu na żywo (głównie z serwera obrazów Steam) i Twój awatar PSN
+• Nie mamy własnych serwerów. Aby znaleźć ceny PC i oceny, nazwa każdej otwieranej gry i tekst wpisywany w wyszukiwarkę sklepu są wysyłane do CheapShark; jeden przełącznik to wyłącza. „Sprawdź ceny teraz” wysyła też nazwy gier z Twojej listy życzeń. Inne żądania trafiają do Frankfurter (kursy walut), samego PlayStation Store (zapisana strona każdej gry z listy życzeń, raz dziennie, tylko za Twoją zgodą) i — tylko jeśli się połączysz — do Sony. Przeglądarka wczytuje też miniatury w wyszukiwaniu na żywo (głównie z serwera obrazów Steam) i Twój awatar PSN
 • Przycisk „Usuń wszystkie moje dane” w oknie podręcznym i w ustawieniach
 • Lokalne dzienniki diagnostyczne i sieciowe (tylko host i ścieżka), które nigdy nie zapisują tokenów ani haseł
 • Otwarte oprogramowanie (MIT) na GitHubie; dostępna pełna polityka prywatności

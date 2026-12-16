@@ -3,7 +3,7 @@
  *
  * Up to 3.0.1 the price history was one object in storage.local (`pse_snapshots`), keyed by name and currency and
  * capped at 300 games. 4.0 keeps it in IndexedDB (db.js). The steps:
- *   1. copy what the user has to `pse_backup_v3` (no sign-in data), kept for 60 days
+ *   1. copy what the user has to `pse_backup_v3` (nothing that came from a PlayStation account), kept for 60 days
  *   2. copy every recorded price into the database, under "old|<old key>"
  *   3. count what arrived; only when it is all there remove the old object and write the schema number
  * The worker can be stopped after any step: the next start runs them again, and every step gives the same result twice.
@@ -48,7 +48,7 @@
    * @returns {Promise<{ran: boolean, games?: number, points?: number, skipped?: number}>}
    */
   async function run({ storage, sync, db, upgradeWish, now = Date.now() }) {
-    const d = await storage.get(["pse_schema", "pse_snapshots", "wishlist", "manual_owned", "psn_owned", BACKUP]);
+    const d = await storage.get(["pse_schema", "pse_snapshots", "wishlist", "manual_owned", BACKUP]);
     if (Number(d.pse_schema) >= SCHEMA) {
       if (d[BACKUP] && now - Number(d[BACKUP].at) > KEEP_BACKUP_MS) await storage.remove(BACKUP);
       return { ran: false };
@@ -59,7 +59,7 @@
     if (!d[BACKUP]) {
       const settings = await sync.get(null);
       await storage.set({
-        [BACKUP]: { at: now, wishlist: d.wishlist || [], manual_owned: d.manual_owned || [], psn_owned: d.psn_owned || [], settings, snapshots }
+        [BACKUP]: { at: now, wishlist: d.wishlist || [], manual_owned: d.manual_owned || [], settings, snapshots }
       });
     }
 

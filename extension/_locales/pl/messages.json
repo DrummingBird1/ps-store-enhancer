@@ -1417,7 +1417,7 @@
     "message": "Co opuszcza to urządzenie"
   },
   "setupPrivacyBody": {
-    "message": "Nazwa każdej otwartej gry oraz tekst wpisany w wyszukiwarkę sklepu trafiają do CheapShark.com, aby znaleźć ceny PC i oceny. Nie ma żadnej analityki. Możesz to wyłączyć poniżej."
+    "message": "Nazwa każdej otwartej gry oraz tekst wpisany w wyszukiwarkę sklepu trafiają do CheapShark.com, aby znaleźć ceny PC i oceny. „Sprawdź ceny teraz” wysyła też nazwy gier z Twojej listy życzeń. Nie ma żadnej analityki. Możesz to wyłączyć poniżej."
   },
   "pcToggle": {
     "message": "Porównuj z cenami PC"

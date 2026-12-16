@@ -35,7 +35,8 @@
   function create(o) {
     const { doc, t } = o;
     const id = `pse-target-${++seq}`;
-    const cur = o.target || { kind: "price", value: null, includePlus: o.hasPlus };
+    const usable = o.target && (o.target.kind !== "price" || o.target.currency === o.currency); // a number in another currency says nothing here
+    const cur = usable ? o.target : { kind: "price", value: null, includePlus: o.hasPlus };
     const kinds = [["price", "targetKindPrice"], ["percent", "targetKindPercent"], ["low", "targetKindLow"], ["sale", "targetKindSale"]];
     const form = h(doc, "form", { class: "pse-target-form", novalidate: true, "aria-label": t("targetTitle") });
     const error = h(doc, "p", { class: "pse-target-error", role: "alert", hidden: true });

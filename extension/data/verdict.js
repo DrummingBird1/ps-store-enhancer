@@ -10,12 +10,40 @@
 
   const ENOUGH = { days: 30, span: 90 };
   const NEAR = 1.1; // up to 10% above the recorded low still counts as close to it
-  const SALE_GAP_DAYS = 45; // discounted days further apart than this are two sales, not one seen twice
+  const SALE_GAP_DAYS = 14; // discounted days closer than this belong to one sale, even with a full price read in between
+  const RECENT_DAYS = 60; // without a crossed-out price, only a drop from a price this recent can be a sale
   const EPS = 0.005;
 
-  /** Was this day's price a discount? The store said so, or it was clearly below a price recorded before it. */
-  function discounted(pt, highBefore) {
-    return (Number(pt[2]) > 0 && pt[1] < pt[2] - EPS) || (highBefore > 0 && pt[1] <= highBefore * 0.95);
+  const marked = (price, orig) => Number(orig) > price + EPS;
+
+  /** The highest price recorded in the weeks before `day`. */
+  const recentHigh = (pts, day) => pts.reduce((m, p) => (p[0] < day && p[0] >= day - RECENT_DAYS ? Math.max(m, p[1]) : m), 0);
+
+  /**
+   * How many sales in the last year, today not counted. A discount seen on several days is one sale until a day without
+   * it. A drop the store did not mark counts only once the price went back up: one that stayed is the new price.
+   */
+  function countSales(pts, today) {
+    let sales = 0;
+    let running = false;
+    let last = -Infinity; // the last discounted day
+    let drop = null; // price of an unmarked drop that has not gone back up yet
+    for (const p of pts) {
+      if (p[0] <= today - 365 || p[0] >= today) continue;
+      if (marked(p[1], p[2])) {
+        if (!running && p[0] - last > SALE_GAP_DAYS) sales++;
+        running = true;
+        last = p[0];
+        drop = null;
+        continue;
+      }
+      if (drop != null && p[1] >= drop * 1.05) {
+        sales++;
+        drop = null;
+      } else if (drop == null && !running && p[1] <= recentHigh(pts, p[0]) * 0.95) drop = p[1];
+      running = false;
+    }
+    return sales;
   }
 
   /** What was recorded, in numbers. `prices` excludes days without a usable price. */
@@ -24,20 +52,13 @@
     if (!pts.length) return null;
     let low = pts[0];
     let high = 0;
-    let lastSaleDay = null;
-    let sales = 0;
     for (const p of pts) {
-      const isSale = discounted(p, high);
       if (p[1] <= low[1]) low = p;
       high = Math.max(high, p[1]);
-      if (isSale && p[0] < today && p[0] > today - 365) {
-        if (lastSaleDay == null || p[0] - lastSaleDay > SALE_GAP_DAYS) sales++;
-        lastSaleDay = p[0];
-      }
     }
     const days = new Set(pts.map((p) => p[0])).size;
     const span = pts[pts.length - 1][0] - pts[0][0] + 1;
-    return { low: low[1], lowDay: low[0], high, days, span, sales, enough: days >= ENOUGH.days && span >= ENOUGH.span };
+    return { low: low[1], lowDay: low[0], high, recentHigh: recentHigh(pts, today), days, span, sales: countSales(pts, today), enough: days >= ENOUGH.days && span >= ENOUGH.span };
   }
 
   /**
@@ -61,7 +82,7 @@
     if (owned) return answer("owned");
     if (target) return answer("target");
     if (!f) return answer("unknown");
-    const onSale = Number(orig) > now + EPS || now <= f.high * 0.95;
+    const onSale = marked(now, orig) || now <= f.recentHigh * 0.95;
     if (onSale && f.low < now / NEAR - EPS) return answer("sale");
     if (onSale) return answer(!f.enough ? "unknown" : now <= f.low + EPS ? "low" : "near");
     if (f.sales > 0) return answer("wait");

@@ -76,7 +76,7 @@ Selettore di lingua integrato: cambia la lingua del browser dalle Impostazioni.
 🔒 PRIVACY PRIMA DI TUTTO
 • Tutti i tuoi dati restano sul tuo dispositivo
 • Nessuna analisi, nessun tracciamento, nessuna pubblicità, nulla viene venduto
-• Nessun server nostro. Per trovare prezzi PC e voti, il nome di ogni gioco che apri e il testo che scrivi nella ricerca dello store vengono inviati a CheapShark; un interruttore lo disattiva. Le altre richieste vanno a Frankfurter (tassi di cambio), a PlayStation Store stesso (la pagina salvata di ogni gioco nella lista dei desideri, una volta al giorno, solo se hai accettato) e — solo se ti connetti — a Sony. Il browser carica anche le miniature della ricerca dal vivo (per lo più dal server immagini di Steam) e il tuo avatar PSN
+• Nessun server nostro. Per trovare prezzi PC e voti, il nome di ogni gioco che apri e il testo che scrivi nella ricerca dello store vengono inviati a CheapShark; un interruttore lo disattiva. “Controlla i prezzi ora” invia anche i nomi dei giochi nella tua lista dei desideri. Le altre richieste vanno a Frankfurter (tassi di cambio), a PlayStation Store stesso (la pagina salvata di ogni gioco nella lista dei desideri, una volta al giorno, solo se hai accettato) e — solo se ti connetti — a Sony. Il browser carica anche le miniature della ricerca dal vivo (per lo più dal server immagini di Steam) e il tuo avatar PSN
 • Pulsante «Cancella tutti i miei dati» nel popup e nelle Impostazioni
 • Registro diagnostico e registro di rete locali (solo host e percorso) che non memorizzano mai token o password
 • Open source (MIT) su GitHub; informativa sulla privacy completa disponibile

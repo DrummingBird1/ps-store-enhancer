@@ -127,12 +127,13 @@ describe("migration", () => {
     expect((await db.rowsOf("old|ps_ILS_elden ring"))[0].uncertain).toBeUndefined();
   });
 
-  test("the copy that is kept has the user's data and settings, and no sign-in", async () => {
+  test("the copy that is kept has the user's data and settings, and nothing from the PlayStation account", async () => {
     const local = area(v301);
     await run(local);
     const copy = local.data.pse_backup_v3;
-    expect(copy).toMatchObject({ wishlist: v301.wishlist, psn_owned: ["Astro Bot"], settings: { theme: "dark" }, snapshots: v301.pse_snapshots });
+    expect(copy).toMatchObject({ wishlist: v301.wishlist, settings: { theme: "dark" }, snapshots: v301.pse_snapshots });
     expect(JSON.stringify(copy)).not.toContain("must-not-be-copied");
+    expect(copy.psn_owned).toBeUndefined();
     await run(local, undefined, 1e12 + 59 * 86400000);
     expect(local.data.pse_backup_v3).toBeDefined();
     await run(local, undefined, 1e12 + 61 * 86400000);

@@ -773,9 +773,11 @@
     const pspUrl = `https://psprices.com/search/?q=${encodeURIComponent(gameName)}&platform=PS5&region=${region}`;
     const link = `<a href="${escapeHtml(sanitizeUrl(pspUrl))}" target="_blank" rel="noopener noreferrer" class="pse-ph-link">${escapeHtml(t("viewFullHistory"))}${ic("link")}</a>`;
 
+    const pcOff = settings.pcPrices === false; // nothing was asked, so nothing is said about PC prices
     let body = "";
     let summary = "";
-    if (!d.found) {
+    if (pcOff) body = link;
+    else if (!d.found) {
       body = `<p class="pse-card-note">${escapeHtml(d.failed ? t("errorApiDown") : t("noPcData"))}</p>${link}`;
       summary = d.failed ? t("errorApiDown") : t("noPcData");
     } else {
@@ -822,13 +824,13 @@
 
     const verdict = renderVerdict(ps);
     if (psSection.html) {
-      body = verdict.html + psSection.html + renderEditions(ps) + `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>` + body;
+      body = verdict.html + psSection.html + renderEditions(ps) + (pcOff ? "" : `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>`) + body;
       summary = [verdict.summary, psSection.summary, summary].filter(Boolean).join(" · ");
     }
     const card = buildCard({
       key: "priceInsight", cls: "pse-price-insight",
       icon: ic("pulse"),
-      title: t("priceHistory"), tag: psSection.html ? "PS + PC" : t("insightPcLabel"), summary, body
+      title: t("priceHistory"), tag: pcOff ? "PS" : psSection.html ? "PS + PC" : t("insightPcLabel"), summary, body
     });
     fillSlot(slot, card);
     announce(t("priceHistory"));

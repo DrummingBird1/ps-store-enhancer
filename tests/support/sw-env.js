@@ -123,7 +123,7 @@ function createEnv(opts = {}) {
       clear: async (n) => alarms.delete(n),
       onAlarm: { addListener: (fn) => (ev.alarm = fn) }
     },
-    contextMenus: { removeAll: (cb) => cb && cb(), create: () => {}, onClicked: { addListener: () => {} } },
+    contextMenus: { removeAll: (cb) => cb && cb(), create: () => {}, onClicked: { addListener: (fn) => (ev.menu = fn) } },
     notifications: {
       create: async (id, o) => { calls.notifications.push({ id, ...o }); return id; },
       clear: () => {},
@@ -218,6 +218,7 @@ function createEnv(opts = {}) {
     fireAlarm(name) { return ev.alarm({ name }); },
     fireInstalled(details) { return ev.installed(details); },
     fireNotifClick(id) { return ev.notif(id); },
+    menuClick: (info) => ev.menu(info),
     /** Evaluate the real extension files in service-worker order. */
     loadServiceWorker() {
       global.self = global;

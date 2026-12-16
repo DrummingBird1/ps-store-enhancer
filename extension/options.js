@@ -402,10 +402,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     return t("checkDays", seen);
   }
   /** The entry itself, not just its name: two editions of a game can both be on the list. */
-  const entryRef = (name) => {
-    const i = wishlistCache.find((x) => x.name === name);
-    return i && i.productId ? { conceptId: i.conceptId, productId: i.productId, region: i.region } : undefined;
-  };
+  const entryRef = (i) => (i.productId ? { conceptId: i.conceptId, productId: i.productId, region: i.region } : undefined);
 
   function paintWishlist() {
     const list = PSEHelpers.sortWishlist(wishlistCache, el.wlSort.value, el.wlFilter.value);
@@ -415,7 +412,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     const fmt = (p) => (p == null ? "—" : `$${Number(p).toFixed(2)}`);
-    el.wlList.innerHTML = list.map((item) => {
+    el.wlList.innerHTML = list.map((item, i) => {
       const lastDate = item.lastCheckedAt ? fmtDate(item.lastCheckedAt) : "—";
       const pc = item.targets.find((x) => x.platform === "pc");
       const percentMode = !!pc && pc.kind === "percent";
@@ -430,7 +427,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       ].filter(Boolean).join(" · ");
       const store = item.lastCheapestStore ? ` (${esc(item.lastCheapestStore)})` : "";
       const nm = esc(item.name);
-      return `<div class="own-item wl-item" data-name="${nm}">
+      return `<div class="own-item wl-item" data-i="${i}" data-name="${nm}">
         <div class="wl-row">
           <div class="wl-main">
             <div class="wl-name">${nm}</div>
@@ -451,25 +448,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }).join("");
     el.wlCount.textContent = t("wlCountFmt", String(list.length));
 
-    const saveTarget = async (name) => {
-      const row = [...el.wlList.querySelectorAll(".wl-item")].find((r) => r.dataset.name === name);
+    const itemOf = (field) => list[Number(field.closest(".wl-item").dataset.i)];
+    const saveTarget = async (field) => {
+      const row = field.closest(".wl-item");
+      const item = itemOf(field);
       const mode = row.querySelector(".wl-mode").value;
       const raw = row.querySelector(".wl-target").value;
       const num = raw === "" ? null : Number(raw);
-      const msg = { type: "SET_WISHLIST_TARGET", gameName: name, game: entryRef(name), targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
+      const msg = { type: "SET_WISHLIST_TARGET", gameName: item.name, game: entryRef(item), targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
       const resp = await send(msg);
       if (resp?.list) { wishlistCache = resp.list; renderStats(); paintWishlist(); }
       toast(t("saved"));
     };
-    el.wlList.querySelectorAll(".wl-target").forEach((i) => i.addEventListener("change", () => saveTarget(i.dataset.name)));
-    el.wlList.querySelectorAll(".wl-mode").forEach((s) => s.addEventListener("change", () => saveTarget(s.dataset.name)));
+    el.wlList.querySelectorAll(".wl-target").forEach((i) => i.addEventListener("change", () => saveTarget(i)));
+    el.wlList.querySelectorAll(".wl-mode").forEach((s) => s.addEventListener("change", () => saveTarget(s)));
     el.wlList.querySelectorAll(".wl-note").forEach((i) => i.addEventListener("change", async () => {
-      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: i.dataset.name, game: entryRef(i.dataset.name), note: i.value });
+      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: itemOf(i).name, game: entryRef(itemOf(i)), note: i.value });
       if (resp?.list) wishlistCache = resp.list;
       toast(t("saved"));
     }));
     el.wlList.querySelectorAll(".wl-rm").forEach((b) => b.addEventListener("click", async () => {
-      await send({ type: "REMOVE_WISHLIST", gameName: b.dataset.name, game: entryRef(b.dataset.name) });
+      await send({ type: "REMOVE_WISHLIST", gameName: itemOf(b).name, game: entryRef(itemOf(b)) });
       await renderWishlist();
       toast(t("wishlistRemoved"));
     }));
@@ -615,7 +614,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* ═══ Privacy: erase everything ═══ */
   el.wipeBtn.addEventListener("click", async () => {
     if (!confirm(t("wipeConfirm"))) return;
-    await send({ type: "WIPE_ALL_DATA" });
+    const r = await send({ type: "WIPE_ALL_DATA" }).catch(() => null);
+    if (!r?.ok) { toast(t("genericError")); return; }
     toast(t("wipeDone"));
     setTimeout(() => location.reload(), 600);
   });

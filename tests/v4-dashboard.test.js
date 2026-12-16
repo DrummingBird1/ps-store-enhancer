@@ -11,6 +11,8 @@ const wish = (name, o = {}) => ({ name, addedAt: 1, targets: [], note: "", armed
 
 afterEach(closePages);
 
+afterEach(() => jest.restoreAllMocks()); // the worker tests stop the clock, the page tests need the real one
+
 describe("reading a list", () => {
   test("links, names and both on one line, without repeats or links to other sites", () => {
     const games = L.parseList(`${link(P1)}?x=1\n\n- Hades\nhades\nStray ${link(P2)}\nhttps://example.com/product/${P1}\nhttps://store.playstation.com.evil.example/en-us/concept/1`, "en-us");
@@ -160,7 +162,7 @@ describe("dashboard page", () => {
     expect(page.$("all").indeterminate).toBe(true);
     page.$("bulkRemove").click();
     await until(() => !page.$("undo").hidden, "undo");
-    expect(page.calls.sent.find((m) => m.type === "REMOVE_MANY")).toEqual({ type: "REMOVE_MANY", from: "wishlist", games: [{ name: "Zed <b>", productId: P1 }, { name: "Alpha", productId: undefined }] });
+    expect(page.calls.sent.find((m) => m.type === "REMOVE_MANY")).toEqual({ type: "REMOVE_MANY", from: "wishlist", games: [{ name: "Zed <b>", productId: P1, region: "IL" }, { name: "Alpha", productId: undefined }] });
     expect(page.doc.activeElement).toBe(page.$("undoBtn"));
     page.$("undoBtn").click();
     await until(() => page.$("undo").hidden, "undone");

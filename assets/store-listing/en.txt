@@ -76,7 +76,7 @@ Built-in language selector — override your browser language in Settings.
 🔒 PRIVACY FIRST
 • All your data stays on your device
 • No analytics, no tracking, no ads, nothing sold
-• No servers of our own. To find PC prices and scores, the name of each game you open and the text you type in the store's search box are sent to CheapShark; one switch turns that off. Other requests go to Frankfurter (exchange rates), the PlayStation Store itself (the saved page of each wishlisted game, once a day, only if you agreed) and — only if you connect — Sony. Your browser also loads the thumbnails in live search (mostly from Steam's image server) and your PSN avatar
+• No servers of our own. To find PC prices and scores, the name of each game you open and the text you type in the store's search box are sent to CheapShark; one switch turns that off. “Check prices now” also sends the names of the games on your wishlist. Other requests go to Frankfurter (exchange rates), the PlayStation Store itself (the saved page of each wishlisted game, once a day, only if you agreed) and — only if you connect — Sony. Your browser also loads the thumbnails in live search (mostly from Steam's image server) and your PSN avatar
 • “Erase all my data” button in the popup and in Settings
 • A local diagnostics log and network log (host and path only) that never record tokens or passwords
 • Open source (MIT) on GitHub; full privacy policy available

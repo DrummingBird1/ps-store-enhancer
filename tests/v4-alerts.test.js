@@ -122,8 +122,8 @@ describe("from a price to an alert", () => {
   test("the lowest recorded price is the lowest before this reading", async () => {
     const env = await wished(t("low"));
     for (const p of [289, 200, 289]) { await env.see(p, { orig: p < 289 ? 289 : undefined }); env.advanceDays(1); }
-    expect(env.notes.length).toBeLessThanOrEqual(1);
-    const before = env.notes.length;
+    expect(env.notes).toHaveLength(1); // 200 was the first price below the usual one
+    const before = 1;
     await env.see(199, { orig: 289 });
     expect(env.notes).toHaveLength(before + 1);
     expect(env.notes.at(-1).message).toMatch(/^alertLow/);

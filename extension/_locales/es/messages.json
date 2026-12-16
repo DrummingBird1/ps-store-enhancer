@@ -1417,7 +1417,7 @@
     "message": "Qué sale de este dispositivo"
   },
   "setupPrivacyBody": {
-    "message": "El nombre de cada juego que abres y lo que escribes en el buscador de la tienda se envían a CheapShark.com para buscar precios de PC y notas. No hay analíticas. Puedes desactivarlo abajo."
+    "message": "El nombre de cada juego que abres y lo que escribes en el buscador de la tienda se envían a CheapShark.com para buscar precios de PC y notas. «Comprobar precios ahora» también envía los nombres de los juegos de tu lista de deseos. No hay analíticas. Puedes desactivarlo abajo."
   },
   "pcToggle": {
     "message": "Comparar con precios de PC"

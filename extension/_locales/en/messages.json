@@ -1417,7 +1417,7 @@
     "message": "What leaves this device"
   },
   "setupPrivacyBody": {
-    "message": "The name of each game you open, and what you type in the store's search box, are sent to CheapShark.com to find PC prices and review scores. There are no analytics. Turn this off below if you do not want it."
+    "message": "The name of each game you open, and what you type in the store's search box, are sent to CheapShark.com to find PC prices and review scores. “Check prices now” also sends the names of the games on your wishlist. There are no analytics. Turn this off below if you do not want it."
   },
   "pcToggle": {
     "message": "Compare with PC prices"

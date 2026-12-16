@@ -76,7 +76,7 @@ Seletor de idioma integrado — troque o idioma do navegador nas Configurações
 🔒 PRIVACIDADE EM PRIMEIRO LUGAR
 • Todos os seus dados ficam no seu dispositivo
 • Sem análises, sem rastreamento, sem anúncios, nada é vendido
-• Sem servidores próprios. Para encontrar preços de PC e notas, o nome de cada jogo que você abre e o texto que digita na busca da loja são enviados ao CheapShark; uma chave desliga isso. Os outros pedidos vão para o Frankfurter (câmbio), a própria PlayStation Store (a página salva de cada jogo da lista de desejos, uma vez por dia, só se você aceitou) e — só se você conectar — a Sony. O navegador também carrega as miniaturas da busca ao vivo (a maioria do servidor de imagens do Steam) e seu avatar da PSN
+• Sem servidores próprios. Para encontrar preços de PC e notas, o nome de cada jogo que você abre e o texto que digita na busca da loja são enviados ao CheapShark; uma chave desliga isso. “Verificar preços agora” também envia os nomes dos jogos da sua lista de desejos. Os outros pedidos vão para o Frankfurter (câmbio), a própria PlayStation Store (a página salva de cada jogo da lista de desejos, uma vez por dia, só se você aceitou) e — só se você conectar — a Sony. O navegador também carrega as miniaturas da busca ao vivo (a maioria do servidor de imagens do Steam) e seu avatar da PSN
 • Botão “Apagar todos os meus dados” no popup e nas Configurações
 • Registros de diagnóstico e de rede locais (somente host e caminho) que nunca gravam tokens ou senhas
 • Código aberto (MIT) no GitHub; política de privacidade completa disponível

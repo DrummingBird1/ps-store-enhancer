@@ -256,6 +256,14 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     expect(page.of("FETCH_REVIEW_SCORES").concat(page.of("FETCH_CROSS_PLATFORM"))).toEqual([]);
   });
 
+  test('"Compare with PC prices" off: the price card says nothing about PC prices', async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH, { sync: { pcPrices: false }, respond: { FETCH_PRICE_INSIGHT: () => ({ success: true, data: { found: false } }) } });
+    await settled(page);
+    const card = page.doc.querySelector(".pse-price-insight");
+    expect(card).not.toBeNull();
+    expect(card.textContent).not.toMatch(/PC/);
+  });
+
   test("the popup can ask which games the page shows", async () => {
     const page = loadPage("gta6-concept-en-us.html", PATH);
     await settled(page);

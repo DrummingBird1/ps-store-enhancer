@@ -1417,7 +1417,7 @@
     "message": "Was dieses Gerät verlässt"
   },
   "setupPrivacyBody": {
-    "message": "Der Name jedes geöffneten Spiels und deine Eingaben im Suchfeld des Stores werden an CheapShark.com gesendet, um PC-Preise und Wertungen zu finden. Es gibt keine Analyse. Unten kannst du das abschalten."
+    "message": "Der Name jedes geöffneten Spiels und deine Eingaben im Suchfeld des Stores werden an CheapShark.com gesendet, um PC-Preise und Wertungen zu finden. „Preise jetzt prüfen“ sendet auch die Namen der Spiele auf deiner Wunschliste. Es gibt keine Analyse. Unten kannst du das abschalten."
   },
   "pcToggle": {
     "message": "Mit PC-Preisen vergleichen"

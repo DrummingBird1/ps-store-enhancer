@@ -76,7 +76,7 @@ Ingebouwde taalkeuze — overschrijf de browsertaal in de instellingen.
 🔒 PRIVACY EERST
 • Al je gegevens blijven op je apparaat
 • Geen analyse, geen tracking, geen advertenties, er wordt niets verkocht
-• Geen eigen servers. Om pc-prijzen en scores te vinden, worden de naam van elke game die je opent en de tekst die je in het zoekvak van de winkel typt naar CheapShark gestuurd; één schakelaar zet dat uit. Andere verzoeken gaan naar Frankfurter (wisselkoersen), de PlayStation Store zelf (de opgeslagen pagina van elke game op je verlanglijst, één keer per dag, alleen als je akkoord ging) en — alleen als je verbinding maakt — Sony. Je browser laadt ook de miniaturen in live zoeken (meestal van de afbeeldingsserver van Steam) en je PSN-avatar
+• Geen eigen servers. Om pc-prijzen en scores te vinden, worden de naam van elke game die je opent en de tekst die je in het zoekvak van de winkel typt naar CheapShark gestuurd; één schakelaar zet dat uit. “Prijzen nu controleren” stuurt ook de namen van de games op je verlanglijst. Andere verzoeken gaan naar Frankfurter (wisselkoersen), de PlayStation Store zelf (de opgeslagen pagina van elke game op je verlanglijst, één keer per dag, alleen als je akkoord ging) en — alleen als je verbinding maakt — Sony. Je browser laadt ook de miniaturen in live zoeken (meestal van de afbeeldingsserver van Steam) en je PSN-avatar
 • Knop “Al mijn gegevens wissen” in de popup en in de instellingen
 • Lokale diagnose- en netwerklogboeken (alleen host en pad) die nooit tokens of wachtwoorden vastleggen
 • Open source (MIT) op GitHub; volledig privacybeleid beschikbaar
