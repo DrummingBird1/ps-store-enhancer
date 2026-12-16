@@ -343,8 +343,8 @@ describe("PSN", () => {
     const env = firefoxEnv([]);
     fakeSony(env);
     expect(await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD })).toEqual({ success: false, error: "psnAccessDenied" });
-    env.stores.local.psn_access_token = "acc-1";
-    env.stores.local.psn_token_expiry = Date.now() + 3600000;
+    env.stores.session.psn_access_token = "acc-1";
+    env.stores.session.psn_token_expiry = Date.now() + 3600000;
     expect(await env.send({ type: "PSN_FETCH_LIBRARY" })).toEqual({ success: false, error: "psnAccessDenied" });
     expect(env.fetchLog.filter((u) => /sony\.com|playstation\.com\/api/.test(u))).toEqual([]);
   });
@@ -363,7 +363,7 @@ describe("PSN", () => {
     expect(r.success).toBe(true);
     expect(r.profile.onlineId).toBe("Tester");
     expect(env.getCookie(SONY, "npsso").value).toBe("REAL-USER-COOKIE"); // user's own cookie survived
-    expect(env.stores.local.psn_access_token).toBe("acc-1");
+    expect(env.stores.session.psn_access_token).toBe("acc-1");
   });
 
   test("identifies as Sony's PlayStation app at every step (client id, Basic auth, JWT tokens)", async () => {
@@ -382,7 +382,7 @@ describe("PSN", () => {
     expect(body.get("redirect_uri")).toBe(REF_REDIRECT);
     expect(body.get("code")).toBe("v3.TESTCODE");
     // refresh exchange (expire the token so the next call refreshes)
-    await env.chrome.storage.local.set({ psn_token_expiry: 0 });
+    await env.chrome.storage.session.set({ psn_token_expiry: 0 });
     await self.PSN.getAccessToken();
     expect(init.refresh_token.headers.Authorization).toBe(REF_BASIC);
     expect(new URLSearchParams(init.refresh_token.body).get("token_format")).toBe("jwt");
@@ -713,6 +713,7 @@ describe("lifecycle", () => {
   test("fresh install seeds defaults and opens the welcome page; update marks the changelog unseen", async () => {
     const env = createEnv().loadServiceWorker();
     await env.fireInstalled({ reason: "install" });
+    await env.settle();
     expect(env.stores.sync.enableMetacritic).toBe(true);
     expect(env.stores.sync.digestMode).toBe("instant");
     expect(env.stores.local.pse_tour_pending).toBe(true);
@@ -721,7 +722,7 @@ describe("lifecycle", () => {
 
     await env.fireInstalled({ reason: "update", previousVersion: "2.6.0" });
     expect(env.stores.local.pse_changelog_unseen).toBe("9.9.9");
-    expect(env.calls.tabs).toContain("chrome-extension://test/changelog.html");
+    expect(env.calls.tabs).toHaveLength(1); // the update itself opens nothing
     expect(env.calls.badge.at(-1)).toBe("●");
   });
 });

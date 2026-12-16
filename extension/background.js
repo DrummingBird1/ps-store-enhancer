@@ -15,9 +15,12 @@ if (typeof importScripts === "function") {
 PSN.installRedirectObserver();
 PSN.installNoOriginRule();
 
+// Finished before any message or alarm is handled: storage locked, old tokens moved, an interrupted connect undone.
+const started = PSN.start().catch((e) => console.error("[PSE/bg] start-up failed:", e));
+
 const PSE_DEFAULTS_SYNC = {
   hideAddons: false, hideDlc: false, hideOwned: false,
-  pspricesRegion: "IL", displayCurrency: "USD",
+  pspricesRegion: "", displayCurrency: "USD",
   theme: "auto",
   enableMetacritic: true, enablePriceHistory: true,
   enableTrophies: true, enableCrossPlatform: true,
@@ -62,6 +65,41 @@ async function updateBadge() {
 
 chrome.runtime.onStartup.addListener(() => updateBadge());
 
+/* ──── alarms: checked on every start, because the browser may drop them; an existing one keeps its schedule ──── */
+const ALARMS = {
+  "pse-cache-purge": 360,
+  "pse-psn-sync": 120,
+  "pse-wishlist-check": 24 * 60,
+  "pse-wishlist-digest": 7 * 24 * 60
+};
+async function ensureAlarms() {
+  for (const [name, periodInMinutes] of Object.entries(ALARMS)) {
+    const existing = await chrome.alarms.get(name);
+    if (!existing) await chrome.alarms.create(name, { periodInMinutes });
+  }
+}
+ensureAlarms().catch((e) => console.warn("[PSE/bg] alarms:", e));
+
+/* ──── tell open store pages when what they show has changed (they cannot see storage.local themselves) ──── */
+const PAGE_KEYS = ["manual_owned", "psn_owned", "wishlist"];
+const changedKeys = new Set();
+let changedTimer = null;
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== "local") return;
+  for (const k of PAGE_KEYS) if (k in changes) changedKeys.add(k);
+  if (!changedKeys.size || changedTimer) return;
+  changedTimer = setTimeout(async () => {
+    changedTimer = null;
+    const keys = [...changedKeys];
+    changedKeys.clear();
+    try {
+      for (const tab of await chrome.tabs.query({ url: "https://store.playstation.com/*" })) {
+        Promise.resolve(chrome.tabs.sendMessage(tab.id, { type: "PSE_DATA_CHANGED", keys })).catch(() => {});
+      }
+    } catch { /* no store tab, or no access to the site */ }
+  }, 300);
+});
+
 /* ──── lifecycle ──── */
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason === "install") {
@@ -79,28 +117,13 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     // Ensure wishlist storage exists
     const loc = await chrome.storage.local.get(["wishlist"]);
     if (!loc.wishlist) await chrome.storage.local.set({ wishlist: [] });
-    // Mark the new version's changelog as unseen on EVERY update (patch included) so it
-    // surfaces quietly in the popup / on-store banner; only minor/major bumps also force-open
-    // the full changelog tab, to avoid spamming users on every small fix release.
-    const prev = details.previousVersion || "";
+    // Every update is announced quietly (popup, on-store banner, icon dot). It never opens a tab.
     const next = chrome.runtime.getManifest().version;
-    if (prev && prev !== next) {
+    if (details.previousVersion && details.previousVersion !== next) {
       await chrome.storage.local.set({ pse_changelog_unseen: next });
-    }
-    const isMinorOrMajor = (() => {
-      const a = prev.split(".").map(Number);
-      const b = next.split(".").map(Number);
-      return (a[0] || 0) !== (b[0] || 0) || (a[1] || 0) !== (b[1] || 0);
-    })();
-    if (isMinorOrMajor && prev) {
-      chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html") });
     }
   }
   updateBadge();
-  chrome.alarms.create("pse-cache-purge", { periodInMinutes: 360 });
-  chrome.alarms.create("pse-psn-sync", { periodInMinutes: 120 });
-  chrome.alarms.create("pse-wishlist-check", { periodInMinutes: 24 * 60 });
-  chrome.alarms.create("pse-wishlist-digest", { periodInMinutes: 7 * 24 * 60 });
   // Register right-click context menu (idempotent)
   try {
     chrome.contextMenus.removeAll(() => {
@@ -115,6 +138,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 });
 
 chrome.alarms.onAlarm.addListener(async (alarm) => {
+  await started;
   if (alarm.name === "pse-cache-purge") await PSECache.purgeExpired();
   if (alarm.name === "pse-psn-sync") {
     const s = await PSN.getStatus();
@@ -169,11 +193,33 @@ chrome.notifications.onClicked.addListener(async (notifId) => {
 });
 
 /* ──── message router ──── */
+/** What the content script may ask for. Everything else is for the extension's own pages (see MESSAGING.md). */
+const STORE_PAGE_MESSAGES = new Set([
+  "FETCH_CROSS_PLATFORM", "FETCH_REVIEW_SCORES", "FETCH_PRICE_INSIGHT", "FETCH_PSN_TROPHY", "FETCH_TROPHY_RARITY",
+  "FETCH_SEARCH_SUGGESTIONS", "GET_RATES", "PS_PRICE_HISTORY", "RECORD_PS_PRICE", "RECORD_PS_PRICES",
+  "GET_MERGED_OWNED", "IS_GAME_OWNED", "ADD_MANUAL_OWNED", "REMOVE_MANUAL_OWNED",
+  "ADD_WISHLIST", "REMOVE_WISHLIST", "GET_WISHLIST", "IS_IN_WISHLIST",
+  "GET_PAGE_STATE", "SET_PAGE_STATE", "CHANGELOG_SEEN", "DIAG_LOG"
+]);
+
+/** "page" (popup, Settings…), "store" (our content script on the PlayStation Store) or null. */
+function senderKind(sender) {
+  if (!sender || sender.id !== chrome.runtime.id) return null;
+  const url = String(sender.url || "");
+  if (url.startsWith(chrome.runtime.getURL(""))) return "page";
+  return sender.tab && isSafeStoreUrl(url) ? "store" : null;
+}
+
 chrome.runtime.onMessage.addListener((msg, sender, respond) => {
-  if (!msg?.type) return false;
+  if (!msg?.type || !Object.hasOwn(HANDLERS, msg.type)) return false;
   const handler = HANDLERS[msg.type];
-  if (!handler) return false;
-  Promise.resolve()
+  const kind = senderKind(sender);
+  if (!kind || (kind === "store" && !STORE_PAGE_MESSAGES.has(msg.type))) {
+    PSEDiag.log("router", "refused", { type: msg.type, from: kind || "unknown" });
+    respond({ ok: false, success: false, error: "forbidden" });
+    return true;
+  }
+  started
     .then(() => handler(msg))
     .then(respond)
     .catch((err) => {
@@ -269,12 +315,30 @@ const HANDLERS = {
     updateBadge();
     return { ok: true };
   },
+  /* The content script cannot read storage.local: these are the few small things it keeps there. */
+  GET_PAGE_STATE: async () => {
+    const d = await chrome.storage.local.get(["pse_collapsed", "pse_tour_pending", "pse_changelog_unseen", "pse_rate"]);
+    return { collapsed: d.pse_collapsed || {}, tourPending: !!d.pse_tour_pending, changelogUnseen: d.pse_changelog_unseen || null, rate: d.pse_rate || {} };
+  },
+  SET_PAGE_STATE: async (m) => {
+    const set = {};
+    if (m.collapsed && typeof m.collapsed === "object") {
+      set.pse_collapsed = Object.fromEntries(PSE_DEFAULTS_SYNC.cardOrder.filter((k) => k in m.collapsed).map((k) => [k, !!m.collapsed[k]]));
+    }
+    if (m.rate && typeof m.rate === "object") {
+      set.pse_rate = { views: Number(m.rate.views) || 0, first: Number(m.rate.first) || 0, done: !!m.rate.done };
+    }
+    if (Object.keys(set).length) await chrome.storage.local.set(set);
+    if (m.tourPending === false) await chrome.storage.local.remove("pse_tour_pending");
+    return { ok: true };
+  },
   GET_MERGED_OWNED: () => PSN.getMergedOwned().then((list) => ({ list })),
   PURGE_CACHE: () => PSECache.purgeExpired().then(() => ({ ok: true })),
   CLEAR_CACHE: () => PSECache.clearAll().then((n) => ({ ok: true, removed: n })),
   CACHE_STATS: () => PSECache.getStats(),
   PSN_AUTHENTICATE: (m) => PSN.authenticate(m.npsso),
-  PSN_AUTO_DETECT: () => PSN.tryAutoDetectNpsso(),
+  PSN_AUTO_DETECT: () => PSN.detect(),
+  PSN_CONNECT_DETECTED: () => PSN.connectDetected(),
   PSN_FETCH_LIBRARY: () => PSN.fetchLibrary(),
   PSN_STATUS: () => PSN.getStatus(),
   PSN_DISCONNECT: () => PSN.disconnect(),
@@ -635,15 +699,19 @@ async function handleRecordPsPrice(m) {
 
 /* ──── Currency conversion via Frankfurter ──── */
 async function getExchangeRates(target) {
+  if (!/^[A-Z]{3}$/.test(target)) return { ok: false, error: "bad currency" };
   const ck = `fx_USD_${target}`;
   const cached = await PSECache.get(ck);
   if (cached) return { ok: true, base: "USD", rates: cached, fromCache: true };
   try {
-    const resp = await PSENet.fetch(`https://api.frankfurter.dev/v1/latest?base=USD&symbols=${target}`);
+    // v2 also covers currencies the European Central Bank does not publish (RUB, AED, SAR, TWD, …)
+    const resp = await PSENet.fetch(`https://api.frankfurter.dev/v2/rates?base=USD&quotes=${target}`);
     if (!resp.ok) throw new Error(`Frankfurter ${resp.status}`);
     const data = await resp.json();
-    if (!data.rates || data.rates[target] == null) throw new Error("Missing rate");
-    const rates = { USD: 1, [target]: data.rates[target] };
+    const row = (Array.isArray(data) ? data : []).find((r) => r && r.base === "USD" && r.quote === target);
+    const rate = row ? Number(row.rate) : NaN;
+    if (!(rate > 0) || !Number.isFinite(rate)) throw new Error("Missing rate");
+    const rates = { USD: 1, [target]: rate };
     await PSECache.set(ck, rates, 24 * 3600000); // 24h TTL
     return { ok: true, base: "USD", rates, fromCache: false };
   } catch (err) {
@@ -659,8 +727,9 @@ async function handlePsnTrophy(gameName) {
   const cached = await PSECache.get(ck);
   if (cached) return { success: true, data: cached, fromCache: true };
 
+  const gen = PSN.generation();
   const data = await PSN.fetchTrophyInfo(gameName);
-  if (data) {
+  if (data && gen === PSN.generation()) { // not disconnected meanwhile
     await PSECache.set(ck, data, PSECache.TTL.TROPHY);
     return { success: true, data, fromCache: false };
   }
@@ -676,8 +745,9 @@ async function handleTrophyRarity(gameName) {
   const ck = `psn_rarity_${trophy.data.npCommunicationId}`;
   const cached = await PSECache.get(ck);
   if (cached) return { success: true, data: cached, fromCache: true };
+  const gen = PSN.generation();
   const data = await PSN.fetchTrophyRarity(trophy.data.npCommunicationId, trophy.data.npServiceName);
-  if (!data) return { success: false };
+  if (!data || gen !== PSN.generation()) return { success: false };
   await PSECache.set(ck, data, 24 * 3600000);
   return { success: true, data };
 }

@@ -10,7 +10,8 @@ const vm = require("vm");
 const { JSDOM } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
-const SCRIPTS = ["i18n.js", "cache.js", "match.js", "helpers.js", "store-adapter.js", "content-extras.js", "content.js"];
+// The list the browser itself uses
+const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8")).content_scripts[0].js;
 const fixtureHtml = (name) => fs.readFileSync(path.join(__dirname, "fixtures", "ps-store", name), "utf8");
 const source = Object.fromEntries(SCRIPTS.map((f) => [f, fs.readFileSync(path.join(ROOT, "extension", f), "utf8")]));
 
@@ -40,6 +41,14 @@ function loadPage(fixture, pathname, opts = {}) {
     RECORD_PS_PRICE: () => ({ ok: true }),
     RECORD_PS_PRICES: () => ({ ok: true, recorded: 0 }),
     DIAG_LOG: () => ({ ok: true }),
+    // what the worker keeps in storage.local on the page's behalf
+    GET_PAGE_STATE: () => ({ collapsed: local.pse_collapsed || {}, tourPending: !!local.pse_tour_pending, changelogUnseen: local.pse_changelog_unseen || null, rate: local.pse_rate || {} }),
+    SET_PAGE_STATE: (m) => {
+      if (m.collapsed) local.pse_collapsed = m.collapsed;
+      if (m.rate) local.pse_rate = m.rate;
+      if (m.tourPending === false) delete local.pse_tour_pending;
+      return { ok: true };
+    },
     ...(opts.respond || {})
   };
   const sync = { ...(opts.sync || {}) };
@@ -53,8 +62,11 @@ function loadPage(fixture, pathname, opts = {}) {
     set: async (o) => Object.assign(store, o),
     remove: async (keys) => { for (const k of [].concat(keys)) delete store[k]; }
   });
+  // The worker closes storage.local to content scripts (setAccessLevel), so any use of it here is a bug
+  const refuse = async () => { throw new Error("Access to storage is not allowed from this context."); };
+  const lockedArea = { get: refuse, set: refuse, remove: refuse };
   w.chrome = {
-    storage: { sync: area(sync), local: area(local), onChanged: { addListener: (fn) => changeListeners.push(fn) } },
+    storage: { sync: area(sync), local: lockedArea, onChanged: { addListener: (fn) => changeListeners.push(fn) } },
     runtime: {
       id: "testextensionid",
       getURL: (p) => `chrome-extension://test/${p}`,

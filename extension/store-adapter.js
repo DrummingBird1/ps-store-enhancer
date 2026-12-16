@@ -27,10 +27,7 @@
 
   const isProductPath = (path) => /\/(concept|product)\/[A-Z0-9_-]+/i.test(String(path || ""));
   const isListingPath = (path) => /\/(search|category|deals|collection)/i.test(String(path || ""));
-  const regionFromPath = (path) => {
-    const m = String(path || "").match(/^\/[a-z]{2}-([a-z]{2})\//i);
-    return m ? m[1].toUpperCase() : null;
-  };
+  const regionFromPath = (path) => H.regionFromStorePath(path);
 
   /* ───────────── JSON-LD ───────────── */
 

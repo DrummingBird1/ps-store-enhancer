@@ -38,7 +38,13 @@ This error is **expected behavior** when no valid PSN session exists — it is N
 
 ### Why we use `cookies` permission
 
-We use `chrome.cookies` solely to set the NPSSO token on `ca.account.sony.com` (Sony's own auth endpoint) so that Sony's OAuth code-exchange API can read it. This is the standard authentication method used by Sony's official PlayStation App, because Sony does not expose a public OAuth client for third-party apps. The token never leaves the user's device except to Sony's own endpoints. We do not read or transmit any other cookies.
+The optional PlayStation connection needs three cookie operations, all on one cookie (`npsso`, Sony's sign-in token), and only after the user presses a connect button in Settings:
+
+1. **Read** it, when the user presses "Auto-detect" (on `ca.account.sony.com` and `store.playstation.com`), and before step 2 to remember the user's own value.
+2. **Set** it on `ca.account.sony.com` for the moment of the sign-in request, because Sony's authorization endpoint reads it from there.
+3. **Put the user's own cookie back** (or remove ours when there was none) as soon as the request ends. If the browser stops the worker in between, the next start does it.
+
+The token is never written to disk, never shown to a page and never logged. What remains afterwards is Sony's refresh token, in `storage.local`, which is closed to content scripts (`setAccessLevel`). Where a browser cannot close it, the refresh token stays in memory until the browser closes. "Disconnect" deletes all of it. No other cookie is read or changed.
 
 **App identity (v2.7.1):** Sony offers no client registration for third-party extensions, so the sign-in and token requests are made with the same public OAuth client identifiers that Sony's own PlayStation mobile app uses — the identifiers published by the open-source [psn-api](https://github.com/achievements-app/psn-api) project (MIT). They identify the app, not the user, and no user credential is embedded in the extension. Versions up to 2.7.0 used a wrong client id and could never complete the sign-in; v2.7.1 fixes that.
 
@@ -102,7 +108,7 @@ The extension's single purpose is enhancing the PlayStation Store website with p
 - ✅ No remote code execution (no `eval`, no `Function()`, no external script injection)
 - ✅ No analytics, no tracking, no user data sent to third parties
 - ✅ All user data stored locally via `chrome.storage`
-- ✅ Privacy policy hosted at: <YOUR-PRIVACY-POLICY-URL>
+- ✅ Privacy policy hosted at: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
 - ✅ All declared permissions are actually used in the code
 - ✅ Source code available on request
 

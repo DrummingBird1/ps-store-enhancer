@@ -98,13 +98,13 @@ gamedeals-plus/
 │       └── assets/             Website-only image copies (kept separate on purpose, see assets/README.md)
 │
 ├── dist/                       ← Latest build output (git-ignored, regenerate with scripts/build.py)
-│   ├── ps-store-enhancer-vX.Y.Z.zip   Ready to upload to the Chrome Web Store
+│   ├── ps-store-enhancer-vX.Y.Z-<target>.zip   One per store: chrome, firefox, edge
 │   └── extension/              Same thing, unpacked (for quick "Load unpacked" testing)
 │
 ├── archive/                    ← Superseded assets kept for reference (old icons, old docs, etc.)
 │
 ├── scripts/
-│   ├── build.py                Builds dist/ (Chrome; `--target firefox` is experimental/untested)
+│   ├── build.py                Builds and checks the packages (`--target chrome|firefox|edge|all`)
 │   ├── check-apis.py           Live check of CheapShark/Frankfurter (nightly in CI)
 │   ├── check-csp.py            MV3 CSP guard (no inline scripts/handlers/eval)
 │   └── generate-assets/        Pillow scripts for the promo tiles, icon and version badges (see its README)
@@ -199,7 +199,7 @@ Pictures are the one thing the browser loads straight from other servers: the li
 
 1. Register at [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) ($5 one-time)
 2. `assets/docs/privacy-policy.html` is already hosted via GitHub Pages
-3. Run `python scripts/build.py` → upload `dist/ps-store-enhancer-vX.Y.Z.zip`
+3. Run `python scripts/build.py` → upload `dist/ps-store-enhancer-vX.Y.Z-chrome.zip`
 4. Fill listing using `assets/STORE-LISTING.txt`
 5. Upload screenshots from `assets/screenshots/`
 6. Upload promo images from `assets/promo/`
@@ -222,7 +222,7 @@ pnpm run lint && pnpm run typecheck && pnpm run check:csp
 # Live check that CheapShark / Frankfurter still answer as expected
 pnpm run check:apis
 
-# Build dist/ (Chrome); `pnpm run build:firefox` is an experimental, untested target
+# Build the Chrome, Firefox and Edge packages into dist/
 python scripts/build.py
 
 # See the UI without installing: real pages + mocked chrome.* in any browser tab

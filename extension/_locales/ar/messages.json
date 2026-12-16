@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "يلزم تجديد اتصالك بحساب PlayStation. اتصل مرة أخرى أدناه. الألعاب التي تمت مزامنتها ما زالت هنا."
+  },
+  "psnSessionOnly": {
+    "message": "لا يستطيع هذا المتصفح قفل المكان الذي يُحفظ فيه تسجيل الدخول، لذلك يبقى محفوظًا حتى إغلاق المتصفح فقط."
   }
 }

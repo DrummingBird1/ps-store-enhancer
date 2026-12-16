@@ -3,7 +3,7 @@
 Edge is Chromium-based, so the **Chrome build is submitted unchanged** — no code or manifest
 differences are needed. This is a manual, parallel store submission.
 
-1. Build: `python scripts/build.py` → `dist/ps-store-enhancer-vX.Y.Z.zip` (the same zip as Chrome).
+1. Build: `python scripts/build.py` → `dist/ps-store-enhancer-vX.Y.Z-edge.zip` (the same content as the Chrome one).
 2. Sign in to the [Partner Center](https://partner.microsoft.com/dashboard/microsoftedge/overview)
    (free developer account) → **Edge Add-ons** → **Create new extension** → upload the zip.
    The publisher display name is **Solvaris** (the same in every store); check it in the account

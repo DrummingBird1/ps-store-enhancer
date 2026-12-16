@@ -60,4 +60,3 @@ jobs:
       - name: Build both targets (smoke)
         run: |
           python3 scripts/build.py
-          python3 scripts/build.py --target firefox

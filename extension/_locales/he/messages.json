@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/he/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "צריך לחדש את החיבור ל-PlayStation. התחברו שוב כאן למטה. המשחקים שכבר סונכרנו נשארו."
+  },
+  "psnSessionOnly": {
+    "message": "הדפדפן הזה לא יכול לנעול את המקום שבו החיבור נשמר, ולכן החיבור נשמר רק עד לסגירת הדפדפן."
   }
 }

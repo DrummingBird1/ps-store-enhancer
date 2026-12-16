@@ -64,7 +64,7 @@ jobs:
           print(f"Building {product_name} {tag}")
           PY
 
-      - name: Build zip (dist/)
+      - name: Build the three store packages (dist/)
         run: python scripts/build.py
 
       - name: Create GitHub Release
@@ -79,9 +79,11 @@ jobs:
 
             ---
 
-            **Download:** `ps-store-enhancer-${{ steps.meta.outputs.tag }}.zip` — unzip and load via `chrome://extensions` → "Load unpacked", or upload directly to the Chrome Web Store dashboard.
+            **Download:** one package per browser: `-chrome`, `-firefox` and `-edge`. To try it by hand, unzip the Chrome or Edge one into a folder and choose that folder under "Load unpacked" on the browser's extensions page.
           files: |
-            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}.zip
+            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-chrome.zip
+            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-firefox.zip
+            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-edge.zip
           draft: false
           prerelease: false
           generate_release_notes: true

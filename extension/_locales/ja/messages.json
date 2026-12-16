@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "PlayStationとの接続を更新する必要があります。下からもう一度接続してください。同期済みのゲームは残っています。"
+  },
+  "psnSessionOnly": {
+    "message": "このブラウザーではサインイン情報の保存場所を保護できないため、ブラウザーを閉じるまでの間だけ保持されます。"
   }
 }

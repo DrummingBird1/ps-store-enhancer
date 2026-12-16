@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "Połączenie z PlayStation wymaga odnowienia. Połącz się ponownie poniżej. Zsynchronizowane gry nadal tu są."
+  },
+  "psnSessionOnly": {
+    "message": "Ta przeglądarka nie może zablokować miejsca, w którym zapisane jest logowanie, więc jest ono przechowywane tylko do jej zamknięcia."
   }
 }

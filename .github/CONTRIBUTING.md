@@ -126,7 +126,7 @@ git tag v2.6.0
 git push origin v2.6.0
 ```
 
-The workflow (`.github/workflows/release.yml`) builds `dist/ps-store-enhancer-vX.Y.Z.zip` from
+The workflow (`.github/workflows/release.yml`) builds the three `dist/ps-store-enhancer-vX.Y.Z-<target>.zip` packages from
 `extension/` (same logic as `scripts/build.py`, run it locally to preview) — the Chrome build, which
 Edge accepts unchanged (see `assets/EDGE-LISTING.md`). The Firefox target
 (`python scripts/build.py --target firefox`) is experimental and untested, so it is **not** part of
@@ -139,7 +139,7 @@ Release with:
 - **Body** with that version's actual release badge image and its *full* changelog text (pulled
   from `CHANGELOG.md`, not just a link to it) — a release page is often the first thing someone
   sees, and "click through to read what changed" is worse than just showing it.
-- **One zip** — `ps-store-enhancer-vX.Y.Z.zip`, the extension only. There used to be a second
+- **Three zips** — `ps-store-enhancer-vX.Y.Z-chrome.zip`, `-firefox.zip` and `-edge.zip`, the extension only, with `manifest.json` at the root. There used to be a second
   "full project" zip; nobody asked for it, cloning the repo already does that job, and it doubled
   the release page's clutter for no benefit — removed.
 

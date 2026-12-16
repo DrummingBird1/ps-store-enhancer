@@ -132,7 +132,7 @@ pnpm run lint && pnpm run typecheck && pnpm run check:csp
 # בדיקה חיה ש-CheapShark / Frankfurter עדיין עונים כמצופה
 pnpm run check:apis
 
-# בניית dist/ (Chrome); ‎`pnpm run build:firefox` ניסיוני ולא נבדק
+# בניית החבילות ל-Chrome, ל-Firefox ול-Edge בתוך dist/
 python scripts/build.py
 
 # לראות את הממשק בלי להתקין: דפים אמיתיים + chrome.* מדומה בכל לשונית

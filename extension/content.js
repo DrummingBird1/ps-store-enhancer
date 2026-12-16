@@ -63,7 +63,7 @@
 
   const DEFAULTS = {
     hideAddons: false, hideDlc: false, hideOwned: false,
-    pspricesRegion: "IL", displayCurrency: "USD", theme: "auto",
+    pspricesRegion: "", displayCurrency: "USD", theme: "auto",
     enableMetacritic: true, enablePriceHistory: true, enableTrophies: true,
     enableCrossPlatform: true, enableWishlist: true, enableSearchAutocomplete: true,
     enableSearchShortcut: true, enableTrophyRarity: false,
@@ -130,6 +130,22 @@
       .catch((err) => reportFeatureFailure(feature, err));
   }
 
+  /* ──── the few things kept in storage.local (which only the worker can read) ──── */
+  let pageState = { collapsed: {}, tourPending: false, changelogUnseen: null, rate: {} };
+  async function loadPageState() {
+    const r = await ask("GET_PAGE_STATE");
+    if (r && r.collapsed) pageState = r;
+    collapsedMap = pageState.collapsed || {};
+  }
+
+  // The worker says so when the owned list or the wishlist changed (in Settings, or on another tab)
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (!msg || msg.type !== "PSE_DATA_CHANGED") return false;
+    msgCache.clear();
+    if (isSearchOrBrowsePage(location.href)) isolate("searchFilters", applySearchFilters);
+    return false;
+  });
+
   // "Check this page" (popup / settings) asks the page to run every lookup and report which worked.
   chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
     if (!msg || msg.type !== "PSE_CHECK_PAGE") return false;
@@ -146,7 +162,7 @@
   /* ──── init ──── */
   async function init() {
     await initI18n();
-    await loadSettings();
+    await Promise.all([loadSettings(), loadPageState()]);
     autoDetectRegion();
     ensureRates();
     observePageChanges();
@@ -173,31 +189,26 @@
       for (const k of DEFAULT_ORDER) if (!order.includes(k)) order.push(k);
       settings.cardOrder = order;
       if (!Array.isArray(settings.cardsHidden)) settings.cardsHidden = [];
-      const local = await chrome.storage.local.get(["pse_collapsed"]);
-      collapsedMap = local.pse_collapsed || {};
     } catch {
       settings = { ...DEFAULTS };
     }
   }
 
   /* ──── Auto-detect PS Store region (and a matching display currency) from the URL ──── */
-  const REGION_CURRENCY = {
-    US: "USD", GB: "GBP", DE: "EUR", FR: "EUR", JP: "JPY", AU: "AUD", CA: "CAD", BR: "BRL",
-    IL: "ILS", TR: "USD", SA: "USD", AE: "USD"
-  };
+  // The regions the "more price history" link can open (the list in Settings)
+  const LINK_REGIONS = ["IL", "US", "GB", "DE", "FR", "JP", "AU", "CA", "BR", "TR", "SA", "AE"];
   function autoDetectRegion() {
-    const m = location.pathname.match(/^\/[a-z]{2}-([a-z]{2})\//i);
-    if (!m) return;
-    const region = m[1].toUpperCase();
-    if (!Object.hasOwn(REGION_CURRENCY, region)) return;
+    const region = PSEHelpers.regionFromStorePath(location.pathname);
+    const currency = PSEHelpers.currencyFromStorePath(location.pathname);
+    if (!region || !currency) return;
     const patch = {};
-    if (!settings.regionAutoSet) {
+    if (!settings.regionAutoSet && LINK_REGIONS.includes(region)) {
       patch.pspricesRegion = region;
       patch.regionAutoSet = true;
     }
     // Only ever fill the currency in once, and only if the user never changed it themselves.
     if (!settings.currencyAutoSet && settings.displayCurrency === "USD") {
-      patch.displayCurrency = REGION_CURRENCY[region];
+      patch.displayCurrency = currency;
       patch.currencyAutoSet = true;
     } else if (!settings.currencyAutoSet) {
       patch.currencyAutoSet = true;
@@ -283,10 +294,10 @@
     setInterval(check, 1000); // one string comparison per second — the safety net for pushState
 
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === "sync" || area === "local") {
+      if (area === "sync") {
         loadSettings().then(() => {
           // The popup / Settings theme switch applies to the cards already on this tab, not only to new ones
-          if (area === "sync" && changes.theme) restampTheme();
+          if (changes.theme) restampTheme();
           if (isSearchOrBrowsePage(location.href)) isolate("searchFilters", applySearchFilters);
         });
       }
@@ -508,7 +519,7 @@
     el.querySelector(".pse-card-head").addEventListener("click", () => {
       const nowCollapsed = !isCollapsed(key);
       collapsedMap = { ...collapsedMap, [key]: nowCollapsed };
-      chrome.storage.local.set({ pse_collapsed: collapsedMap }).catch(() => {});
+      ask("SET_PAGE_STATE", { collapsed: collapsedMap });
       el.querySelector(".pse-card-head").setAttribute("aria-expanded", String(!nowCollapsed));
       el.querySelector(".pse-card-summary").hidden = !nowCollapsed;
       el.querySelector(".pse-card-body").hidden = nowCollapsed;
@@ -588,9 +599,10 @@
    * ═══════════════════════════════════════════════ */
   /** The PlayStation Store prices this browser recorded for the game, in the page's own currency. */
   async function loadPsHistory(gameName) {
-    const currency = PSEHelpers.currencyFromStorePath(location.pathname);
-    if (!currency) return null;
     await psRecorded; // today's price is written before the history is read back
+    const live = readPsPrice(); // what the page really charges; the address decides only when no price is shown
+    const currency = (live && live.currency) || PSEHelpers.currencyFromStorePath(location.pathname);
+    if (!currency) return null;
     const r = await ask("PS_PRICE_HISTORY", { gameName, currency });
     return r && r.ok ? { currency, stats: r.stats, points: r.points || [] } : null;
   }
@@ -680,7 +692,7 @@
     const d = pcOk ? resp.data : { found: false, failed: true };
     const psSection = await renderPsHistory(ps, d);
     if (token !== pageToken) return;
-    const region = settings.pspricesRegion || "IL";
+    const region = settings.pspricesRegion || PSEHelpers.regionFromStorePath(location.pathname) || "US";
     const pspUrl = `https://psprices.com/search/?q=${encodeURIComponent(gameName)}&platform=PS5&region=${region}`;
     const link = `<a href="${escapeHtml(sanitizeUrl(pspUrl))}" target="_blank" rel="noopener noreferrer" class="pse-ph-link">${escapeHtml(t("viewFullHistory"))}${ic("link")}</a>`;
 
@@ -1099,21 +1111,21 @@
    * First-run tour and one-time review nudge
    * ═══════════════════════════════════════════════ */
   async function maybeShowTour() {
-    try {
-      const d = await chrome.storage.local.get(["pse_tour_pending"]);
-      if (!d.pse_tour_pending) return;
-      PSEExtras.showTour({
-        t, dir: activeDir, theme: resolvedTheme,
-        onDone: () => chrome.storage.local.remove("pse_tour_pending").catch(() => {})
-      });
-    } catch { /* storage unavailable */ }
+    if (!pageState.tourPending) return;
+    PSEExtras.showTour({
+      t, dir: activeDir, theme: resolvedTheme,
+      onDone: () => { pageState.tourPending = false; ask("SET_PAGE_STATE", { tourPending: false }); }
+    });
   }
 
   function maybeRateNudge() {
     PSEExtras.maybeRateNudge({
       t, dir: activeDir, theme: resolvedTheme,
       reviewUrl: PSEHelpers.reviewUrl(chrome.runtime.getURL(""), chrome.runtime.id),
-      storage: chrome.storage.local
+      storage: {
+        get: async () => ({ pse_rate: ((await ask("GET_PAGE_STATE")) || {}).rate }),
+        set: (o) => ask("SET_PAGE_STATE", { rate: o.pse_rate })
+      }
     });
   }
 
@@ -1350,13 +1362,9 @@
   let whatsNewShown = false;
   async function initChangelogBanner() {
     if (whatsNewShown) return;
-    try {
-      const d = await chrome.storage.local.get(["pse_changelog_unseen"]);
-      const version = d.pse_changelog_unseen;
-      if (!version) return;
-      whatsNewShown = true;
-      showChangelogBanner(version);
-    } catch {}
+    if (!pageState.changelogUnseen) return;
+    whatsNewShown = true;
+    showChangelogBanner(pageState.changelogUnseen);
   }
 
   function showChangelogBanner(version) {

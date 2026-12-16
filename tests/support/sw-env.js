@@ -52,12 +52,26 @@ function cheapSharkRoute(url) {
   return jsonResponse({ error: "no fixture" }, 404);
 }
 
-function createEnv() {
+/**
+ * @param {object} [opts]
+ * @param {object} [opts.local] / [opts.sync] / [opts.session]  what storage holds before the worker starts
+ * @param {boolean} [opts.noAccessLevel]  a browser without storage.setAccessLevel (Firefox)
+ * @param {object[]} [opts.alarms]  alarms that already exist
+ */
+function createEnv(opts = {}) {
   jest.resetModules();
-  const stores = { local: {}, sync: {}, session: {} };
+  const stores = { local: { ...(opts.local || {}) }, sync: { ...(opts.sync || {}) }, session: { ...(opts.session || {}) } };
   const changeListeners = [];
+  const notifyChange = (name, before, after) => {
+    const changes = {};
+    for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) changes[k] = { oldValue: before[k], newValue: after[k] };
+    }
+    if (Object.keys(changes).length) changeListeners.forEach((l) => l(changes, name));
+  };
 
   const area = (name) => ({
+    ...(opts.noAccessLevel ? {} : { setAccessLevel: async ({ accessLevel }) => { calls.accessLevel[name] = accessLevel; } }),
     async get(keys) {
       const all = stores[name];
       if (keys == null) return clone(all);
@@ -70,32 +84,44 @@ function createEnv() {
       return out;
     },
     async set(items) {
+      const before = { ...stores[name] };
       for (const [k, v] of Object.entries(items)) stores[name][k] = clone(v);
-      changeListeners.forEach((l) => l({}, name));
+      notifyChange(name, before, stores[name]);
     },
     async remove(keys) {
+      const before = { ...stores[name] };
       for (const k of [].concat(keys)) delete stores[name][k];
+      notifyChange(name, before, stores[name]);
     },
     async clear() {
+      const before = { ...stores[name] };
       for (const k of Object.keys(stores[name])) delete stores[name][k];
+      notifyChange(name, before, stores[name]);
     }
   });
 
   const ev = { message: null, installed: null, alarm: null, ctx: null, notif: null };
-  const calls = { notifications: [], badge: [], alarms: [], tabs: [], cookiesSet: [], cookiesRemoved: [] };
+  const calls = { notifications: [], badge: [], alarms: [], tabs: [], tabMessages: [], cookiesSet: [], cookiesRemoved: [], accessLevel: {} };
+  const alarms = new Map((opts.alarms || []).map((a) => [a.name, a]));
   const cookies = new Map();
   const webRequestListeners = [];
 
   const chrome = {
     storage: { local: area("local"), sync: area("sync"), session: area("session"), onChanged: { addListener: (fn) => changeListeners.push(fn) } },
     runtime: {
+      id: "testextensionid",
       getURL: (p) => `chrome-extension://test/${p}`,
       getManifest: () => ({ version: "9.9.9" }),
       onMessage: { addListener: (fn) => (ev.message = fn) },
       onInstalled: { addListener: (fn) => (ev.installed = fn) },
       onStartup: { addListener: () => {} }
     },
-    alarms: { create: (n) => calls.alarms.push(n), onAlarm: { addListener: (fn) => (ev.alarm = fn) } },
+    alarms: {
+      create: (n, o) => { calls.alarms.push(n); alarms.set(n, { name: n, ...o }); },
+      get: async (n) => alarms.get(n),
+      clear: async (n) => alarms.delete(n),
+      onAlarm: { addListener: (fn) => (ev.alarm = fn) }
+    },
     contextMenus: { removeAll: (cb) => cb && cb(), create: () => {}, onClicked: { addListener: () => {} } },
     notifications: {
       create: async (id, o) => { calls.notifications.push({ id, ...o }); return id; },
@@ -103,7 +129,11 @@ function createEnv() {
       onClicked: { addListener: (fn) => (ev.notif = fn) }
     },
     action: { setBadgeText: ({ text }) => calls.badge.push(text), setBadgeBackgroundColor: () => {} },
-    tabs: { create: (o) => calls.tabs.push(o.url) },
+    tabs: {
+      create: (o) => calls.tabs.push(o.url),
+      query: async () => env.storeTabs,
+      sendMessage: async (id, msg) => { calls.tabMessages.push({ id, msg }); }
+    },
     i18n: { getMessage: (k, subs) => `${k}:${[].concat(subs || []).join("|")}` },
     cookies: {
       get: async ({ url, name }) => cookies.get(`${url}|${name}`) || null,
@@ -162,12 +192,21 @@ function createEnv() {
     },
     setCookie(url, name, value) { cookies.set(`${url}|${name}`, { name, value, path: "/", secure: true, httpOnly: true, hostOnly: true }); },
     getCookie(url, name) { return cookies.get(`${url}|${name}`) || null; },
-    send(msg) {
+    /** Open store tabs, as chrome.tabs.query reports them. */
+    storeTabs: [],
+    /** A message from one of the extension's own pages (popup, Settings). */
+    send(msg, sender) {
       return new Promise((resolve) => {
-        const ret = ev.message(msg, {}, resolve);
+        const ret = ev.message(msg, sender || { id: "testextensionid", url: chrome.runtime.getURL("options.html") }, resolve);
         if (ret !== true) resolve(undefined);
       });
     },
+    /** The same message from the content script on a store page. */
+    sendFromStore(msg, url = "https://store.playstation.com/en-us/concept/1") {
+      return env.send(msg, { id: "testextensionid", tab: { id: 7 }, frameId: 0, url });
+    },
+    /** Let everything the worker started on its own (start-up, storage events) finish. */
+    async settle(ms = 0) { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, ms)); },
     fireAlarm(name) { return ev.alarm({ name }); },
     fireInstalled(details) { return ev.installed(details); },
     fireNotifClick(id) { return ev.notif(id); },

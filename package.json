@@ -14,7 +14,6 @@
     "typecheck": "tsc -p tsconfig.json",
     "check:csp": "python scripts/check-csp.py",
     "check:apis": "python scripts/check-apis.py",
-    "build:firefox": "python scripts/build.py --target firefox",
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "devDependencies": {

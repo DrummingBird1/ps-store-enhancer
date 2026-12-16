@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "digestMode", "cardOrder", "cardsHidden"
   ]);
   for (const [k, dflt] of Object.entries(TOGGLE_DEFAULTS)) $(k).checked = sync[k] ?? dflt;
-  el.region.value = sync.pspricesRegion ?? "IL";
+  el.region.value = sync.pspricesRegion || "US";
   el.displayCurrency.value = sync.displayCurrency ?? "USD";
   el.themeSel.value = sync.theme ?? "auto";
   el.userLanguage.value = sync.userLanguage ?? "auto";
@@ -210,7 +210,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   /* ═══ PSN ═══ */
-  let pendingNpsso = null; // held in memory only, while waiting for the optional permission
+  let pendingConnect = null; // the connect message to repeat once the optional permission is there (memory only)
   await refreshPsnUI();
 
   function psnMsg(text, type = "info") {
@@ -236,6 +236,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function refreshPsnUI() {
     try {
       const s = await send({ type: "PSN_STATUS" });
+      const note = s?.needsReconnect ? t("psnReconnect") : s?.sessionOnly ? t("psnSessionOnly") : "";
+      $("psnNote").textContent = note;
+      $("psnNote").hidden = !note;
       if (s?.connected) {
         el.psnConnUI.style.display = "block"; el.psnDiscUI.style.display = "none";
         el.psnName.textContent = s.profile?.onlineId || "PSN User";
@@ -263,10 +266,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   /** Shared by manual connect, auto-detect and the "allow access and retry" button. */
-  async function connectWith(npsso) {
-    const r = await send({ type: "PSN_AUTHENTICATE", npsso });
+  async function connectWith(msg) {
+    const r = await send(msg);
     if (r?.success) {
-      pendingNpsso = null;
+      pendingConnect = null;
       el.grantBtn.style.display = "none";
       psnMsg(t("psnConnectedSync"), "success");
       await send({ type: "PSN_FETCH_LIBRARY" });
@@ -276,7 +279,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return true;
     }
     if (r?.error === "psnErrNeedsRedirectAccess") {
-      pendingNpsso = npsso;
+      pendingConnect = msg;
       el.grantBtn.style.display = "inline-block";
     } else {
       el.grantBtn.style.display = "none";
@@ -321,7 +324,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (r?.found) {
         psnMsg(t("psnTokenFound"), "info");
         if (!FIREFOX) await ensureRedirectAccess();
-        await connectWith(r.npsso);
+        await connectWith({ type: "PSN_CONNECT_DETECTED" }); // the worker uses the token itself; this page never sees it
       } else psnMsg(t("psnTokenNotFound"), "error");
     } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.autoBtn.disabled = false; el.autoBtn.innerHTML = `<svg class="i"><use href="#i-scan"/></svg> ${esc(t("psnAutoDetect"))}`;
@@ -333,7 +336,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const asked = askFirefoxAccess();
     if (await refused(asked)) return;
     el.connBtn.disabled = true; el.connBtn.innerHTML = `<span class="spinner"></span>`;
-    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith(npsso); } catch (e) { psnMsg(errMsg(e.message), "error"); }
+    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith({ type: "PSN_AUTHENTICATE", npsso }); } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.connBtn.disabled = false; el.connBtn.textContent = t("psnConnect");
   });
 
@@ -341,10 +344,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   el.grantBtn.addEventListener("click", async () => {
     try {
       const granted = await (askFirefoxAccess() || chrome.permissions.request({ permissions: ["webRequest"] }));
-      if (granted && pendingNpsso) {
+      if (granted && pendingConnect) {
         psnMsg(t("psnAccessGranted"), "info");
         el.grantBtn.style.display = "none";
-        await connectWith(pendingNpsso);
+        await connectWith(pendingConnect);
       } else if (!granted) {
         psnMsg(t("psnAccessDenied"), "error");
       }

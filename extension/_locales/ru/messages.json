@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "Подключение к PlayStation нужно обновить. Подключитесь снова ниже. Уже синхронизированные игры сохранены."
+  },
+  "psnSessionOnly": {
+    "message": "Этот браузер не может закрыть место, где хранится вход, поэтому вход сохраняется только до закрытия браузера."
   }
 }

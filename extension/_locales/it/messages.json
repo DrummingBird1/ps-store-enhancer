@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "La connessione a PlayStation va rinnovata. Connettiti di nuovo qui sotto. I giochi già sincronizzati sono ancora qui."
+  },
+  "psnSessionOnly": {
+    "message": "Questo browser non può bloccare il punto in cui viene salvato l'accesso, quindi resta solo finché non chiudi il browser."
   }
 }

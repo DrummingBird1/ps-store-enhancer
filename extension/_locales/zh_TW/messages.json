@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "需要更新與 PlayStation 的連線。請在下方重新連線。已同步的遊戲仍然保留。"
+  },
+  "psnSessionOnly": {
+    "message": "此瀏覽器無法鎖定登入資訊的儲存位置，因此登入資訊只保留到關閉瀏覽器為止。"
   }
 }

@@ -1184,5 +1184,11 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "PlayStation 연결을 갱신해야 합니다. 아래에서 다시 연결하세요. 이미 동기화된 게임은 그대로 있습니다."
+  },
+  "psnSessionOnly": {
+    "message": "이 브라우저는 로그인 정보가 저장되는 위치를 잠글 수 없어서 브라우저를 닫을 때까지만 유지됩니다."
   }
 }
