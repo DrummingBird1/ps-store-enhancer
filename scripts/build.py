@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Build the store packages from extension/ into dist/ (git-ignored).
+"""Build the store packages from extension/ into dist/<target>/ (git-ignored).
 
   python scripts/build.py                    all three stores
   python scripts/build.py --target chrome    one of: chrome, firefox, edge, all
 
 For each target it writes
-  dist/ps-store-enhancer-vX.Y.Z-<target>.zip   ready to upload: manifest.json is at the root of the zip
-  dist/<target>/                               the same files unpacked, for "Load unpacked" testing
+  dist/<target>/ps-store-enhancer-vX.Y.Z-<target>.zip   ready to upload: manifest.json is at the root of the zip
+  build/<target>/                                      the same files unpacked, for "Load unpacked" testing
+
+dist/ holds only the packages to upload, one folder per browser. A package of an older version found in
+dist/<target>/ is moved to archive/<version>/packages/ (never overwritten there) before the new one is written.
 
 and then opens the zip again and checks it: the version, that every file the manifest and the pages name is inside,
 that nothing that does not belong there is, and that the permissions are exactly the approved ones below.
@@ -26,6 +29,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXT_SRC = ROOT / "extension"
 DIST = ROOT / "dist"
+STAGE = ROOT / "build"
+ARCHIVE = ROOT / "archive"
 TARGETS = ("chrome", "firefox", "edge")
 MAX_ZIP_BYTES = 600 * 1024
 
@@ -107,7 +112,7 @@ def verify(zip_path: Path, target: str, version: str) -> None:
         check("manifest.json" in names, "manifest.json is not at the root of the zip")
         m = json.loads(zf.read("manifest.json"))
         check(m["version"] == version, f"manifest version {m['version']} is not {version}")
-        missing = sorted(referenced_files(DIST / target, m) - names)
+        missing = sorted(referenced_files(STAGE / target, m) - names)
         check(not missing, f"missing files: {missing}")
         strays = sorted(n for n in names if n in DEV_ONLY or n.startswith(".") or n.endswith((".md", ".map", ".ts")))
         check(not strays, f"files that do not belong in a package: {strays}")
@@ -122,11 +127,27 @@ def verify(zip_path: Path, target: str, version: str) -> None:
     check(size <= MAX_ZIP_BYTES, f"{size} bytes is more than the {MAX_ZIP_BYTES} limit")
 
 
+def archive_older(out_dir: Path, target: str, version: str) -> None:
+    """Move packages of other versions out of dist/<target>/ into archive/<their version>/packages/."""
+    for old in sorted(out_dir.glob(f"ps-store-enhancer-v*-{target}.zip")):
+        old_version = old.name[len("ps-store-enhancer-v"):-len(f"-{target}.zip")]
+        if old_version == version:
+            continue
+        dest = ARCHIVE / old_version / "packages" / old.name
+        if dest.exists():
+            raise SystemExit(f"{old} is from {old_version}, and {dest} already exists: move one of them by hand")
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(old), str(dest))
+        print(f"moved {old.name} to {dest.relative_to(ROOT).as_posix()}")
+
+
 def build(target: str) -> Path:
     manifest = source_manifest()
     version = manifest["version"]
-    folder = DIST / target
-    DIST.mkdir(parents=True, exist_ok=True)
+    folder = STAGE / target
+    out_dir = DIST / target
+    out_dir.mkdir(parents=True, exist_ok=True)
+    archive_older(out_dir, target, version)
     if folder.exists():
         shutil.rmtree(folder)
     shutil.copytree(EXT_SRC, folder, ignore=shutil.ignore_patterns(*DEV_ONLY))
@@ -138,7 +159,7 @@ def build(target: str) -> Path:
         fonts_css = folder / "fonts-content.css"
         fonts_css.write_text(fonts_css.read_text(encoding="utf-8").replace("chrome-extension://", "moz-extension://"), encoding="utf-8", newline="\n")
 
-    zip_path = DIST / f"ps-store-enhancer-v{version}-{target}.zip"
+    zip_path = out_dir / f"ps-store-enhancer-v{version}-{target}.zip"
     zip_path.unlink(missing_ok=True)
     files = sorted(p for p in folder.rglob("*") if p.is_file())
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
@@ -154,7 +175,7 @@ def build(target: str) -> Path:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the store packages into dist/")
+    parser = argparse.ArgumentParser(description="Build the store packages into dist/<target>/")
     parser.add_argument("--target", choices=[*TARGETS, "all"], default="all")
     args = parser.parse_args()
     for target in TARGETS if args.target == "all" else [args.target]:

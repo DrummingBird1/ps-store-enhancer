@@ -18,18 +18,20 @@ Chrome extension (Manifest V3, 16 languages) that adds lowest-ever prices and cr
 ## Layout
 
 - `extension/`: the shippable extension. Translations are `extension/_locales/<lang>/messages.json`; English is the reference set.
-- `scripts/build.py` builds `dist/` (git-ignored). `tests/` holds the Jest suites. `CHANGELOG.md` records user-visible changes.
+- `store-assets/`: everything for the store listings (screenshots and promo tiles per language, icons, listing texts, reviewer notes, version badges). `site/`: the GitHub Pages website.
+- `dist/<browser>/` (`chrome/`, `edge/`, `firefox/`) holds only the packages to upload; `build/` is scratch (unpacked builds, asset drafts). Both are git-ignored. Replaced assets and older packages go to `archive/<version>/` (local, git-ignored); never delete or overwrite them.
+- `scripts/build.py` builds `dist/<browser>/`. `tests/` holds the Jest suites. `CHANGELOG.md` records user-visible changes.
 - `.github/workflows`: `ci.yml` (lint + tests on pull requests), `release.yml` (build and publish on a tag), `pages.yml` (landing page), `api-health.yml`.
 
 ## Commands
 
 - `npm install`
 - `npm test` (Jest), `npm run lint`, `npm run format:check`, `npm run validate-locales`
-- `python scripts/build.py` builds the store zip into `dist/`
+- `python scripts/build.py` builds the store zips into `dist/<browser>/`
 
 ## Rules
 
 - User-visible strings go through `_locales`: add the key to every locale, then run `npm run validate-locales`.
-- Do not commit `dist/`, `.env` files, store credentials or API keys.
+- Do not commit `dist/`, `build/`, `.env` files, store credentials or API keys.
 - Changes go through a branch and a pull request; do not push to `main` and do not force-push. CI must pass.
 - Do not tag a release or publish to a store without the owner's approval.

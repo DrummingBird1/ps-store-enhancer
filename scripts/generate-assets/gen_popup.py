@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mockkit import *
 from PIL import ImageDraw
 
-OUT = os.path.join(ROOT, "dist", "asset-drafts", "screenshots")
+OUT = os.path.join(ROOT, "build", "asset-drafts", "screenshots")
 os.makedirs(OUT, exist_ok=True)
 W, H = 640, 400
 PAGE_BG = (13, 27, 42)  # #0d1b2a — real popup body bg

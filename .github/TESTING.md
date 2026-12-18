@@ -27,7 +27,7 @@ in seconds; it does **not** replace layer 3.
 ### Setup
 
 1. Open `chrome://extensions` → toggle **Developer mode** on
-2. **Load unpacked** → select `extension/` (or `dist/chrome/` after `python scripts/build.py`)
+2. **Load unpacked** → select `extension/` (or `build/chrome/` after `python scripts/build.py`)
 3. Confirm the icon appears in the toolbar; a first install opens the welcome page and the first
    product page you visit runs the short tour
 
@@ -211,11 +211,11 @@ injected cards *look*, and they cannot load the extension itself, so look at the
 - [ ] Add the release's section to `CHANGELOG.md` (with its badge from
       `python scripts/generate-assets/gen_badges.py`), `extension/changelog.html` and
       `extension/changelog-data.js` (+ the `chl_*` keys in every locale) — kept in sync by hand
-- [ ] `python scripts/build.py` and load `dist/chrome/` unpacked to smoke-test
+- [ ] `python scripts/build.py` and load `build/chrome/` unpacked to smoke-test
 - [ ] `git tag vX.Y.Z && git push origin vX.Y.Z` — the release workflow builds
-      the three `dist/ps-store-enhancer-vX.Y.Z-<target>.zip` packages and publishes the GitHub Release automatically
-- [ ] Update `assets/STORE-LISTING.txt` if the description or feature list changed
-- [ ] Update `assets/REVIEWER-NOTES.md` if permissions changed (a new `optional_permissions` entry
+      the three `dist/<target>/ps-store-enhancer-vX.Y.Z-<target>.zip` packages and publishes the GitHub Release automatically
+- [ ] Update `store-assets/STORE-LISTING.txt` if the description or feature list changed
+- [ ] Update `store-assets/REVIEWER-NOTES.md` if permissions changed (a new `optional_permissions` entry
       is documented there)
-- [ ] Submit to the Chrome Web Store and Firefox Add-ons (and Edge Add-ons — see `assets/EDGE-LISTING.md`)
+- [ ] Submit to the Chrome Web Store and Firefox Add-ons (and Edge Add-ons — see `store-assets/EDGE-LISTING.md`)
 - [ ] Move the shipped items to **✅ Shipped** on the Trello roadmap board

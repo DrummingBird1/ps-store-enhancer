@@ -47,10 +47,12 @@ ps-store-enhancer/
 │   ├── styles.css          Theme-aware styles for injected cards
 │   ├── icons/              16/48/128 PNG icons
 │   └── _locales/           Per-language messages.json (16 languages)
-├── assets/                 Chrome Web Store + social media materials (see assets/README.md)
-│   └── docs/               GitHub Pages site (landing + privacy policy) — deployed via
+├── store-assets/           Everything for the store listings: screenshots, promo tiles, icons, listing
+│                           texts, reviewer notes, version badges (see store-assets/README.md)
+├── site/                   GitHub Pages site (landing + privacy policy) — deployed via
 │                           .github/workflows/pages.yml, self-contained (own assets/ inside)
-├── dist/                   Latest build output — git-ignored, made by scripts/build.py
+├── dist/<browser>/         Only the packages to upload (chrome/, edge/, firefox/) — git-ignored, made by scripts/build.py
+├── build/                  Unpacked builds and asset drafts — git-ignored scratch output
 ├── archive/                Older versions (archive/<version>/), kept locally and ignored by git
 ├── scripts/                build.py (Chrome, Firefox and Edge packages), check-apis.py, check-csp.py, generate-assets/
 ├── tests/                  Jest suites + fixtures; harness/ = browser harness with mocked chrome.*
@@ -88,8 +90,8 @@ ps-store-enhancer/
 ### Adding a new permission to manifest.json
 If you need a new Chrome permission (or `host_permissions`):
 - Add it to `manifest.json`
-- Add a justification in `assets/STORE-LISTING.txt`
-- Update `assets/REVIEWER-NOTES.md`
+- Add a justification in `store-assets/STORE-LISTING.txt`
+- Update `store-assets/REVIEWER-NOTES.md`
 - **Expect a fresh Chrome Web Store review** — new permissions invalidate the previous approval
 
 ### Trophy / completionist data
@@ -126,9 +128,9 @@ git tag v2.6.0
 git push origin v2.6.0
 ```
 
-The workflow (`.github/workflows/release.yml`) builds the three `dist/ps-store-enhancer-vX.Y.Z-<target>.zip` packages from
+The workflow (`.github/workflows/release.yml`) builds the three `dist/<target>/ps-store-enhancer-vX.Y.Z-<target>.zip` packages from
 `extension/` (same logic as `scripts/build.py`, run it locally to preview) — one
-for each store: Chrome, Firefox and Edge (see `assets/EDGE-LISTING.md`). The workflow creates a GitHub
+for each store: Chrome, Firefox and Edge (see `store-assets/EDGE-LISTING.md`). The workflow creates a GitHub
 Release with:
 - **Title** using the current product name (`PS Store Enhancer vX.Y.Z`) — pulled from
   `extension/_locales/en/messages.json`'s `extName` key at build time, so it can't go stale on a
@@ -144,7 +146,7 @@ Release with:
 Before tagging: bump the version in `extension/manifest.json` **and** `package.json`, update both
 version strings in `extension/popup.html` (header *and* footer — easy to miss one), the version
 badges in `README.md`/`README.he.md`, add the release's badge
-(`python scripts/generate-assets/gen_badges.py`, copy it to `assets/badges/`), and add the release's
+(`python scripts/generate-assets/gen_badges.py`, copy it to `store-assets/badges/`), and add the release's
 section to `CHANGELOG.md` + `extension/changelog.html` + `extension/changelog-data.js` (all three,
 kept in sync by hand; the popup's highlights come from `chl_*` keys in every locale).
 

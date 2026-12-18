@@ -1,13 +1,13 @@
 /**
- * The website: everything in assets/docs, which .github/workflows/pages.yml deploys as is to
+ * The website: everything in site/, which .github/workflows/pages.yml deploys as is to
  * https://drummingbird1.github.io/ps-store-enhancer/ ("Midnight Glass": site.css, three pages, the bundled Rubik).
  *
  * Every guard is a function of one page (or of site.css) that returns a list of problems, so each one is tried twice:
  * on the real files (no problems) and on an in-memory copy broken in the one way the guard exists for (a problem,
- * named). Nothing in assets/docs is ever written. Run the suite against a scratch copy of the site with
+ * named). Nothing in site/ is ever written. Run the suite against a scratch copy of the site with
  * SITE_DOCS_DIR=<folder> to watch a real file fail.
  *
- *  - links: every local href / src / srcset / url() / fetch() / <use> points at a file that exists inside assets/docs
+ *  - links: every local href / src / srcset / url() / fetch() / <use> points at a file that exists inside site/
  *    (spelled exactly: GitHub Pages is case-sensitive, Windows is not), every #anchor has its target, also across pages;
  *  - nothing is loaded from another origin (scripts, stylesheets, images, frames, @import, url(), preconnect, fetch);
  *  - the <head>: title, description, Open Graph, viewport, theme-color; the document: ids, one h1, landmarks, skip link,
@@ -28,7 +28,7 @@ const { parseRules, declarations, declaration, declared, layered, ratio, flatten
 
 /* ── the site as files ── */
 const REPO = path.join(__dirname, "..");
-const DOCS = process.env.SITE_DOCS_DIR ? path.resolve(process.env.SITE_DOCS_DIR) : path.join(REPO, "assets", "docs");
+const DOCS = process.env.SITE_DOCS_DIR ? path.resolve(process.env.SITE_DOCS_DIR) : path.join(REPO, "site");
 const EXT_FONTS = path.join(REPO, "extension", "fonts");
 const SITE = "https://drummingbird1.github.io/ps-store-enhancer/";
 const OG_IMAGE = SITE + "assets/og-image.png";
@@ -86,7 +86,7 @@ function classify(url) {
   const m = /^([^?#]*)(?:\?[^#]*)?(?:#(.*))?$/.exec(u);
   return { kind: "local", path: decode(m[1]), fragment: m[2] === undefined ? undefined : decode(m[2]) };
 }
-/** The path of a relative URL, from the folder `dir` of assets/docs (null when it leaves assets/docs). */
+/** The path of a relative URL, from the folder `dir` of site/ (null when it leaves site/). */
 function resolveLocal(dir, urlPath) {
   let rel = path.posix.normalize(path.posix.join(dir, urlPath));
   if (rel === ".." || rel.startsWith("../")) return null;
@@ -161,8 +161,8 @@ function linkProblems(label, ids, refs, dir = "") {
       if (ids && c.id !== "" && c.id.toLowerCase() !== "top" && !ids.has(c.id)) bad(`points at #${c.id}, but nothing on the page has that id`);
     } else if (c.kind === "local" && c.path !== "") {
       const rel = resolveLocal(dir, c.path);
-      if (rel === null) bad("points outside assets/docs, which is all that gets deployed");
-      else if (!existsExact(rel)) bad(`points at ${rel}, which is not in assets/docs${fs.existsSync(path.join(DOCS, rel)) ? " under that exact spelling (GitHub Pages is case-sensitive)" : ""}`);
+      if (rel === null) bad("points outside site/, which is all that gets deployed");
+      else if (!existsExact(rel)) bad(`points at ${rel}, which is not in site/${fs.existsSync(path.join(DOCS, rel)) ? " under that exact spelling (GitHub Pages is case-sensitive)" : ""}`);
       else if (c.fragment && /\.html$/i.test(rel) && !idsOfFile(rel).has(c.fragment)) bad(`points at ${rel}#${c.fragment}, but ${rel} has no element with that id`);
     }
   }
@@ -179,7 +179,7 @@ const JS_REMOTE = [
   [/\b(?:sendBeacon|WebSocket|EventSource)\b/, "opens a channel (sendBeacon, WebSocket or EventSource) the privacy policy does not mention"]
 ];
 const jsRemoteProblems = (label, js) => JS_REMOTE.filter(([re]) => re.test(jsCode(js))).map(([, why]) => `${label}: the script ${why}`);
-/** A fetch() of a relative URL must ask for a file that exists (relative to the page, which is the folder of assets/docs). */
+/** A fetch() of a relative URL must ask for a file that exists (relative to the page, which is the folder of site/). */
 function jsFetchProblems(label, js) {
   return [...jsCode(js).matchAll(/\bfetch\s*\(\s*["']([^"']+)["']/g)].flatMap((m) => linkProblems(label, null, [{ url: m[1], via: `fetch("${m[1]}")` }]));
 }
@@ -230,7 +230,7 @@ function metaProblems({ file, doc }, themes = THEMES) {
   const image = meta('property="og:image"');
   if (image === null) bad("has no og:image");
   else if (image !== OG_IMAGE) bad(`og:image is ${image}, it must stay ${OG_IMAGE}`);
-  else if (!existsExact("assets/og-image.png")) bad(`og:image points at assets/og-image.png, which is not in assets/docs`);
+  else if (!existsExact("assets/og-image.png")) bad(`og:image points at assets/og-image.png, which is not in site/`);
   const url = meta('property="og:url"');
   const wanted = SITE + (file === "index.html" ? "" : file);
   if (url !== null && url !== wanted && !(file === "index.html" && url === SITE + "index.html")) bad(`og:url is ${url}, this page is ${wanted}`);
@@ -574,7 +574,7 @@ function guardProblems(css) {
 }
 
 /* ── fonts ── */
-/** `files` and `ext` map a file name to its bytes (the woff2 files and OFL.txt) in assets/docs/fonts and extension/fonts. */
+/** `files` and `ext` map a file name to its bytes (the woff2 files and OFL.txt) in site/fonts and extension/fonts. */
 function fontProblems({ css, files, ext }) {
   const problems = [];
   const faces = parseRules(css).filter((r) => r.atRule === "@font-face");
@@ -590,7 +590,7 @@ function fontProblems({ css, files, ext }) {
       continue;
     }
     const url = m[1] ?? m[2] ?? m[3];
-    if (!/^fonts\/[^/]+\.woff2$/.test(url)) problems.push(`${where}: the file is not fonts/<name>.woff2 (relative, inside assets/docs)`);
+    if (!/^fonts\/[^/]+\.woff2$/.test(url)) problems.push(`${where}: the file is not fonts/<name>.woff2 (relative, inside site/)`);
     const file = path.posix.basename(url);
     named.add(file);
     if (declaration(r.body, "font-family").replace(/["']/g, "") !== "Rubik") problems.push(`${where}: family is not Rubik`);
@@ -600,7 +600,7 @@ function fontProblems({ css, files, ext }) {
     if (!/^U\+/.test(range)) problems.push(`${where}: no unicode-range`);
     if (ranges.has(range)) problems.push(`${where}: shares its unicode-range with another subset`);
     ranges.add(range);
-    if (!files[file]) problems.push(`${where}: fonts/${file} is not in assets/docs`);
+    if (!files[file]) problems.push(`${where}: fonts/${file} is not in site/`);
     else if (files[file].subarray(0, 4).toString("latin1") !== "wOF2") problems.push(`fonts/${file} is not a WOFF2 file`);
     else if (!ext[file] || !files[file].equals(ext[file])) problems.push(`fonts/${file} differs from extension/fonts/${file} (the site says it uses the same font files)`);
   }
@@ -730,7 +730,7 @@ function dropAtRule(css, head) {
 /* ═════════════════════════════ the tests ═════════════════════════════ */
 
 describe("the site's files", () => {
-  test("assets/docs holds the three pages the site links between, and the stylesheet they share", () => {
+  test("site/ holds the three pages the site links between, and the stylesheet they share", () => {
     expect(PAGES.map((p) => p.file)).toEqual(expect.arrayContaining(["index.html", "privacy-policy.html", "wishlist.html"]));
     expect(listDocs(".css")).toContain("site.css");
   });
@@ -740,7 +740,7 @@ describe("links: every local reference leads somewhere", () => {
   test.each(PAGE_ROWS)("%s: files and #anchors exist, also on the other pages", (_file, page) => {
     expect(pageLinkProblems(page)).toEqual([]);
   });
-  test.each(CSS_ROWS)("%s: every url() and @import is a file in assets/docs", (file) => {
+  test.each(CSS_ROWS)("%s: every url() and @import is a file in site/", (file) => {
     expect(cssLinkProblems(file, readDocs(file))).toEqual([]);
   });
   test.each(JS_ROWS)("%s: a fetch() asks for a file that exists", (file) => {
@@ -752,8 +752,8 @@ describe("links: every local reference leads somewhere", () => {
     const policy = pageOf("privacy-policy.html");
     const run = (page, edit) => pageLinkProblems(variant(page, edit));
     test.each([
-      ["an image that is not there", () => run(index, (d) => pick(d, "img").setAttribute("src", "assets/icn.png")), /icn\.png, which is not in assets\/docs/],
-      ["a file spelled in the wrong case (Pages is case-sensitive)", () => run(index, (d) => pick(d, "img").setAttribute("src", "assets/Icon.png")), /Icon\.png, which is not in assets\/docs/],
+      ["an image that is not there", () => run(index, (d) => pick(d, "img").setAttribute("src", "assets/icn.png")), /icn\.png, which is not in site\//],
+      ["a file spelled in the wrong case (Pages is case-sensitive)", () => run(index, (d) => pick(d, "img").setAttribute("src", "assets/Icon.png")), /Icon\.png, which is not in site\//],
       ["a link to a page that is gone", () => run(index, (d) => pick(d, 'a[href="privacy-policy.html"]').setAttribute("href", "privacy.html")), /privacy\.html/],
       ["a script that is not there", () => run(index, (d) => pick(d, "script[src]").setAttribute("src", "nope.js")), /nope\.js/],
       ["an anchor with no target", () => run(index, (d) => pick(d, 'a[href="#features"]').setAttribute("href", "#featurez")), /#featurez, but nothing on the page/],
@@ -761,7 +761,7 @@ describe("links: every local reference leads somewhere", () => {
       ["an icon that is not in the sprite", () => run(index, (d) => pick(d, "use").setAttribute("href", "#i-nope")), /#i-nope/],
       ["an empty href", () => run(index, (d) => pick(d, 'a[href="#install"]').setAttribute("href", "")), /is empty/],
       ["a root-relative URL (leaves /ps-store-enhancer/)", () => run(index, (d) => pick(d, "img").setAttribute("src", "/assets/icon.png")), /starts with \//],
-      ["a URL that climbs out of assets/docs", () => run(index, (d) => pick(d, "img").setAttribute("src", "../../README.md")), /outside assets\/docs/],
+      ["a URL that climbs out of site/", () => run(index, (d) => pick(d, "img").setAttribute("src", "../../README.md")), /outside site\//],
       ["a url() in a <style> that is not there", () => run(index, (d) => pick(d, "style").append(".x { background: url(assets/gone.png) }")), /gone\.png/],
       ["a url() in a style attribute that is not there", () => run(index, (d) => pick(d, "main").setAttribute("style", "background: url('gone.png')")), /gone\.png/],
       ["a srcset candidate that is not there", () => run(index, (d) => pick(d, "main img").setAttribute("srcset", "assets/screenshot-popup.png 1x, assets/gone@2x.png 2x")), /gone@2x\.png/],
@@ -1020,7 +1020,7 @@ describe("fonts: Rubik is bundled, listed, licensed and the same as the extensio
     const woff = (name) => `rubik-${name}-wght-normal.woff2`;
     const without = (obj, key) => Object.fromEntries(Object.entries(obj).filter(([k]) => k !== key));
     test.each([
-      ["a font file that is gone", () => ((r) => fontProblems({ ...r, files: without(r.files, woff("hebrew")) }))(real()), /fonts\/rubik-hebrew-wght-normal\.woff2 is not in assets\/docs/],
+      ["a font file that is gone", () => ((r) => fontProblems({ ...r, files: without(r.files, woff("hebrew")) }))(real()), /fonts\/rubik-hebrew-wght-normal\.woff2 is not in site\//],
       ["a font file that is shipped but not used", () => ((r) => fontProblems({ ...r, files: { ...r.files, "stray.woff2": Buffer.from("wOF2....") } }))(real()), /stray\.woff2 is shipped but no @font-face names it/],
       ["a font file that is not a font (an HTML 404 saved as .woff2)", () => ((r) => fontProblems({ ...r, files: { ...r.files, [woff("latin")]: Buffer.from("<html>404</html>") } }))(real()), /is not a WOFF2 file/],
       ["a font file that differs from the extension's", () => ((r) => fontProblems({ ...r, files: { ...r.files, [woff("latin")]: Buffer.concat([r.files[woff("latin")], Buffer.from([0])]) } }))(real()), /differs from extension\/fonts/],

@@ -11,9 +11,9 @@ test.each([["icons", manifest.icons], ["toolbar button", manifest.action.default
 });
 
 test("store and site pictures of the icon", () => {
-  expect(size("assets/store-icon-128.png")).toEqual([128, 128]);
-  expect(size("assets/icon.png")).toEqual([128, 128]);
-  expect(size("assets/edge-logo-300.png")).toEqual([300, 300]);
+  expect(size("store-assets/store-icon-128.png")).toEqual([128, 128]);
+  expect(size("store-assets/icon.png")).toEqual([128, 128]);
+  expect(size("store-assets/edge-logo-300.png")).toEqual([300, 300]);
   // the site uses the same picture as the READMEs
-  expect(fs.readFileSync(path.join(root, "assets/docs/assets/icon.png")).equals(fs.readFileSync(path.join(root, "assets/icon.png")))).toBe(true);
+  expect(fs.readFileSync(path.join(root, "site/assets/icon.png")).equals(fs.readFileSync(path.join(root, "store-assets/icon.png")))).toBe(true);
 });

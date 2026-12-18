@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.png" width="96" height="96" alt="PS Store Enhancer icon"></p>
+<p align="center"><img src="store-assets/icon.png" width="96" height="96" alt="PS Store Enhancer icon"></p>
 
 <h1 align="center">🎮 PS Store Enhancer</h1>
 
@@ -90,8 +90,8 @@ gamedeals-plus/
 │   ├── icons/                  Extension icons (16, 48, 128)
 │   └── _locales/               16 language translations (the same keys in every language, checked by the `validate-locales` script)
 │
-├── assets/                     ← Everything for the Chrome Web Store listing, social media & website
-│   ├── README.md               What's here and why (incl. why docs/assets/ duplicates a few files)
+├── store-assets/               ← Everything for the store listings (Chrome, Firefox, Edge) and social media
+│   ├── README.md               What's here and why (incl. why site/assets/ duplicates a few files)
 │   ├── EDGE-LISTING.md         How to publish the same build to Microsoft Edge Add-ons
 │   ├── STORE-LISTING.txt       Full description, privacy justifications
 │   ├── store-listing/          The detailed store description in all 16 languages (one .txt each)
@@ -99,16 +99,19 @@ gamedeals-plus/
 │   ├── icon.png, store-icon-128.png   Logo / store listing icon
 │   ├── badges/                 One graphic per released version, used in CHANGELOG.md
 │   ├── promo/<lang>/           Promotional tiles (440×280 small, 1400×560 marquee), one folder per language
-│   ├── screenshots/<lang>/     Five store screenshots (real 1280×800 captures) in each of the 16 languages
-│   └── docs/                   GitHub Pages site — self-contained (own assets/ subfolder)
-│       ├── index.html          Landing page (feature tour + screenshots)
-│       ├── wishlist.html       Read-only viewer for shared wishlist links (list lives in the URL #fragment)
-│       ├── privacy-policy.html Privacy policy
-│       └── assets/             Website-only image copies (kept separate on purpose, see assets/README.md)
+│   └── screenshots/<lang>/     Five store screenshots (real 1280×800 captures) in each of the 16 languages
 │
-├── dist/                       ← Latest build output (git-ignored, regenerate with scripts/build.py)
-│   ├── ps-store-enhancer-vX.Y.Z-<target>.zip   One per store: chrome, firefox, edge
-│   └── extension/              Same thing, unpacked (for quick "Load unpacked" testing)
+├── site/                       ← GitHub Pages site — self-contained (own assets/ subfolder)
+│   ├── index.html              Landing page (feature tour + screenshots)
+│   ├── wishlist.html           Read-only viewer for shared wishlist links (list lives in the URL #fragment)
+│   ├── privacy-policy.html     Privacy policy
+│   └── assets/                 Website-only image copies (kept separate on purpose, see store-assets/README.md)
+│
+├── dist/                       ← Only the packages to upload (git-ignored, regenerate with scripts/build.py)
+│   └── <target>/ps-store-enhancer-vX.Y.Z-<target>.zip   One folder per store: chrome/, edge/, firefox/
+│
+├── build/                      ← Scratch output (git-ignored): build/<target>/ is the same package unpacked,
+│                                 for "Load unpacked" testing; build/asset-drafts/ is the asset scripts' output
 │
 ├── archive/                    ← Older versions (archive/<version>/), kept locally and not in git
 │
@@ -208,11 +211,11 @@ Pictures are the one thing the browser loads straight from other servers: the li
 ## 📦 Publishing to Chrome Web Store
 
 1. Register at [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) ($5 one-time)
-2. `assets/docs/privacy-policy.html` is already hosted via GitHub Pages
-3. Run `python scripts/build.py` → upload `dist/ps-store-enhancer-vX.Y.Z-chrome.zip`
-4. Fill listing using `assets/STORE-LISTING.txt`
-5. Upload screenshots from `assets/screenshots/<lang>/` (en is the default set; add each other language under it)
-6. Upload promo images from `assets/promo/<lang>/`
+2. `site/privacy-policy.html` is already hosted via GitHub Pages
+3. Run `python scripts/build.py` → upload `dist/chrome/ps-store-enhancer-vX.Y.Z-chrome.zip`
+4. Fill listing using `store-assets/STORE-LISTING.txt`
+5. Upload screenshots from `store-assets/screenshots/<lang>/` (en is the default set; add each other language under it)
+6. Upload promo images from `store-assets/promo/<lang>/`
 7. Set privacy policy URL → submit for review
 
 ---
@@ -232,7 +235,7 @@ pnpm run lint && pnpm run typecheck && pnpm run check:csp
 # Live check that CheapShark / Frankfurter still answer as expected
 pnpm run check:apis
 
-# Build the Chrome, Firefox and Edge packages into dist/
+# Build the Chrome, Firefox and Edge packages into dist/<browser>/ (unpacked copies in build/)
 python scripts/build.py
 
 # See the UI without installing: real pages + mocked chrome.* in any browser tab

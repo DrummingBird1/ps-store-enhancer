@@ -25,7 +25,7 @@ test("there are 16 languages", () => {
 describe.each(LOCALES)("%s", (lang) => {
   test("has the five screenshots at 1280×800", () => {
     for (const f of SHOTS) {
-      const p = path.join(ROOT, "assets", "screenshots", lang, f);
+      const p = path.join(ROOT, "store-assets", "screenshots", lang, f);
       expect([f, fs.existsSync(p)]).toEqual([f, true]);
       expect([f, pngSize(p)]).toEqual([f, [1280, 800]]);
     }
@@ -33,7 +33,7 @@ describe.each(LOCALES)("%s", (lang) => {
 
   test("has both promo tiles at their sizes", () => {
     for (const [f, size] of Object.entries(TILES)) {
-      const p = path.join(ROOT, "assets", "promo", lang, f);
+      const p = path.join(ROOT, "store-assets", "promo", lang, f);
       expect([f, fs.existsSync(p)]).toEqual([f, true]);
       expect([f, pngSize(p)]).toEqual([f, size]);
     }
@@ -41,15 +41,15 @@ describe.each(LOCALES)("%s", (lang) => {
 });
 
 test("no picture folder for a language the extension does not have", () => {
-  expect(dirs(path.join(ROOT, "assets", "screenshots")).sort()).toEqual(LOCALES);
-  expect(dirs(path.join(ROOT, "assets", "promo")).filter((d) => d !== "src").sort()).toEqual(LOCALES);
+  expect(dirs(path.join(ROOT, "store-assets", "screenshots")).sort()).toEqual(LOCALES);
+  expect(dirs(path.join(ROOT, "store-assets", "promo")).filter((d) => d !== "src").sort()).toEqual(LOCALES);
 });
 
 test("no two languages share the same picture", () => {
   const seen = new Map();
   for (const lang of LOCALES) {
     for (const f of SHOTS) {
-      const key = fs.readFileSync(path.join(ROOT, "assets", "screenshots", lang, f)).toString("base64");
+      const key = fs.readFileSync(path.join(ROOT, "store-assets", "screenshots", lang, f)).toString("base64");
       expect([lang, f, seen.get(key)]).toEqual([lang, f, undefined]);
       seen.set(key, `${lang}/${f}`);
     }

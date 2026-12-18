@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mockkit import *
 from PIL import ImageDraw, ImageFilter
 
-OUT = os.path.join(ROOT, "dist", "asset-drafts", "badges")
+OUT = os.path.join(ROOT, "build", "asset-drafts", "badges")
 os.makedirs(OUT, exist_ok=True)
 
 # (version, label, top_color, bottom_color, accent_text_color)
