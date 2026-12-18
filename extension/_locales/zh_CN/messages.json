@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "价格历史不再在 400 天后被截断，同名游戏也会分开保存"
+  },
+  "whatsNewOpen": {
+    "message": "查看全部新内容"
+  },
+  "wnHistory": {
+    "message": "完整版本历史"
+  },
+  "wnAdded": {
+    "message": "新增"
+  },
+  "wnChanged": {
+    "message": "变更"
+  },
+  "wnFixed": {
+    "message": "修复"
   }
 }

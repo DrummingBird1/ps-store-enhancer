@@ -35,11 +35,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   psnRow.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === psnRow) { e.preventDefault(); chrome.runtime.openOptionsPage(); }
   });
-  const changelogLink = $("openChangelog");
-  if (changelogLink) changelogLink.addEventListener("click", (e) => {
+  const openChangelog = (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html") });
-  });
+    chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html#whats-new") });
+  };
+  const changelogLink = $("openChangelog");
+  if (changelogLink) changelogLink.addEventListener("click", openChangelog);
+  const seen = async () => {
+    $("whatsNewCard").style.display = "none";
+    try { await chrome.runtime.sendMessage({ type: "CHANGELOG_SEEN" }); } catch {}
+  };
+  const whatsNewOpen = $("whatsNewOpen");
+  if (whatsNewOpen) whatsNewOpen.addEventListener("click", (e) => { openChangelog(e); seen(); });
 
   /* What's new — highlights are translated when the release shipped i18n keys for them. */
   try {
@@ -59,9 +66,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         ul.appendChild(li);
       });
       $("whatsNewCard").style.display = "block";
-      $("whatsNewClose").addEventListener("click", async () => {
-        $("whatsNewCard").style.display = "none";
-        try { await chrome.runtime.sendMessage({ type: "CHANGELOG_SEEN" }); } catch {}
+      $("whatsNewClose").addEventListener("click", () => {
+        $("openChangelog").focus(); // the closed card took the focus with it; the footer's "What's new" stays
+        seen();
       });
     }
   } catch {}

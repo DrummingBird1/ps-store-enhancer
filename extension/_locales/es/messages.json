@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "El historial de precios ya no se recorta a los 400 días, y los juegos con el mismo nombre se guardan por separado"
+  },
+  "whatsNewOpen": {
+    "message": "Ver todas las novedades"
+  },
+  "wnHistory": {
+    "message": "Historial completo de versiones"
+  },
+  "wnAdded": {
+    "message": "Nuevo"
+  },
+  "wnChanged": {
+    "message": "Cambios"
+  },
+  "wnFixed": {
+    "message": "Correcciones"
   }
 }

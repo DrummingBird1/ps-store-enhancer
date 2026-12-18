@@ -6,7 +6,10 @@
 const PSE_CHANGELOG = [
   {
     version: "4.0.0",
+    name: "Bullseye",
     keys: ["chl_4_0_1", "chl_4_0_2", "chl_4_0_3", "chl_4_0_4"],
+    // What each highlight is, for the "What's new" page: changed, added or fixed
+    groups: ["changed", "added", "added", "fixed"],
     highlights: [
       "Price targets now follow the PlayStation Store price, in your store's currency",
       "Buy now or wait: a clear answer with its reasons, from the prices your browser recorded",

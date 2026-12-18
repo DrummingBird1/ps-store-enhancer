@@ -128,6 +128,7 @@ body.theme-contrast .wn-card{background:#000;border:2px solid #fff}
 .wn-card li{display:flex;gap:8px;align-items:flex-start}
 .wn-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
 body.theme-contrast .wn-card ul{color:#fff}
+.wn-card .wn-more{margin-top:8px;font-size:12px;padding:0}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 /* Windows contrast themes drop background colours and shadows: draw the switch with a border and system colours instead
    (!important so that the extension's own theme classes above cannot out-rank them) */
@@ -179,6 +180,7 @@ body.theme-contrast .wn-card ul{color:#fff}
 <div class="wn-card" id="whatsNewCard" style="display:none">
   <div class="wn-top"><span id="whatsNewTitleText"></span><button type="button" id="whatsNewClose" data-i18n-aria="whatsNewDismiss" aria-label="Dismiss">✕</button></div>
   <ul id="whatsNewList"></ul>
+  <button type="button" class="opt opt-btn wn-more" id="whatsNewOpen" data-i18n="whatsNewOpen">See everything that's new</button>
 </div>
 
 <div class="sec" id="accessCard" hidden>

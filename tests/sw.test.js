@@ -720,7 +720,8 @@ describe("lifecycle", () => {
 
     await env.fireInstalled({ reason: "update", previousVersion: "2.6.0" });
     expect(env.stores.local.pse_changelog_unseen).toBe("9.9.9");
-    expect(env.calls.tabs).toHaveLength(1); // the update itself opens nothing
+    // Every update opens the what's-new page at the new version (rule: one tab per update, patches too)
+    expect(env.calls.tabs).toEqual(["chrome-extension://test/welcome.html", "chrome-extension://test/changelog.html?v=9.9.9#whats-new"]);
     expect(env.calls.badge.at(-1)).toBe("●");
   });
 

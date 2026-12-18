@@ -115,7 +115,7 @@ function createEnv(opts = {}) {
       getManifest: () => ({ version: "9.9.9" }),
       onMessage: { addListener: (fn) => (ev.message = fn) },
       onInstalled: { addListener: (fn) => (ev.installed = fn) },
-      onStartup: { addListener: () => {} }
+      onStartup: { addListener: (fn) => (ev.startup = fn) }
     },
     alarms: {
       create: (n, o) => { calls.alarms.push(n); alarms.set(n, { name: n, ...o }); },
@@ -131,7 +131,7 @@ function createEnv(opts = {}) {
     },
     action: { setBadgeText: ({ text }) => calls.badge.push(text), setBadgeBackgroundColor: () => {} },
     tabs: {
-      create: (o) => calls.tabs.push(o.url),
+      create: async (o) => { if (env.noWindow) throw new Error("No current window"); calls.tabs.push(o.url); },
       query: async () => env.storeTabs,
       sendMessage: async (id, msg) => { calls.tabMessages.push({ id, msg }); }
     },
@@ -217,6 +217,7 @@ function createEnv(opts = {}) {
     async settle(ms = 0) { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, ms)); },
     fireAlarm(name) { return ev.alarm({ name }); },
     fireInstalled(details) { return ev.installed(details); },
+    fireStartup() { return ev.startup && ev.startup(); },
     fireNotifClick(id) { return ev.notif(id); },
     menuClick: (info) => ev.menu(info),
     /** Evaluate the real extension files in service-worker order. */

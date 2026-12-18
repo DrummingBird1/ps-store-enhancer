@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "価格履歴は400日で切り捨てられなくなり、同じ名前のゲームも別々に保存されます"
+  },
+  "whatsNewOpen": {
+    "message": "新機能をすべて見る"
+  },
+  "wnHistory": {
+    "message": "すべてのバージョン履歴"
+  },
+  "wnAdded": {
+    "message": "新機能"
+  },
+  "wnChanged": {
+    "message": "変更点"
+  },
+  "wnFixed": {
+    "message": "修正"
   }
 }

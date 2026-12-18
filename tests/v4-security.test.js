@@ -241,11 +241,30 @@ describe("start-up", () => {
     expect(env.calls.tabMessages).toEqual([{ id: 3, msg: { type: "PSE_DATA_CHANGED", keys: ["manual_owned"] } }]);
   });
 
-  test("an update does not open a tab by itself", async () => {
+  test("an update from 3.x opens the what's-new page once, and a reload of the same version opens nothing", async () => {
     const env = createEnv().loadServiceWorker();
     await env.fireInstalled({ reason: "update", previousVersion: "3.0.1" });
-    expect(env.calls.tabs).toEqual([]);
+    expect(env.calls.tabs).toEqual(["chrome-extension://test/changelog.html?v=9.9.9#whats-new"]);
     expect(env.stores.local.pse_changelog_unseen).toBe("9.9.9");
+
+    const reload = createEnv().loadServiceWorker();
+    await reload.fireInstalled({ reason: "update", previousVersion: "9.9.9" });
+    expect(reload.calls.tabs).toEqual([]);
+    expect(reload.stores.local.pse_changelog_unseen).toBeUndefined();
+  });
+
+  test("an update applied with no window open opens the what's-new page at the next browser start, once", async () => {
+    const env = createEnv().loadServiceWorker();
+    env.noWindow = true;
+    await env.fireInstalled({ reason: "update", previousVersion: "3.0.1" });
+    expect(env.calls.tabs).toEqual([]);
+    expect(env.stores.local.pse_whatsnew_tab).toBe("9.9.9");
+    env.noWindow = false;
+    await env.fireStartup();
+    expect(env.calls.tabs).toEqual(["chrome-extension://test/changelog.html?v=9.9.9#whats-new"]);
+    expect(env.stores.local.pse_whatsnew_tab).toBeUndefined();
+    await env.fireStartup();
+    expect(env.calls.tabs).toHaveLength(1);
   });
 });
 

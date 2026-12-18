@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "Der Preisverlauf wird nicht mehr nach 400 Tagen gekürzt, und Spiele mit gleichem Namen bleiben getrennt"
+  },
+  "whatsNewOpen": {
+    "message": "Alle Neuerungen ansehen"
+  },
+  "wnHistory": {
+    "message": "Vollständiger Versionsverlauf"
+  },
+  "wnAdded": {
+    "message": "Neu"
+  },
+  "wnChanged": {
+    "message": "Geändert"
+  },
+  "wnFixed": {
+    "message": "Behoben"
   }
 }

@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "L'historique des prix n'est plus coupé après 400 jours, et les jeux de même nom restent séparés"
+  },
+  "whatsNewOpen": {
+    "message": "Voir toutes les nouveautés"
+  },
+  "wnHistory": {
+    "message": "Historique complet des versions"
+  },
+  "wnAdded": {
+    "message": "Nouveau"
+  },
+  "wnChanged": {
+    "message": "Modifié"
+  },
+  "wnFixed": {
+    "message": "Corrigé"
   }
 }

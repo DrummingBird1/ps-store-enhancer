@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "價格歷史不再於 400 天後被截斷，同名遊戲也會分開保存"
+  },
+  "whatsNewOpen": {
+    "message": "查看所有新內容"
+  },
+  "wnHistory": {
+    "message": "完整版本歷史"
+  },
+  "wnAdded": {
+    "message": "新增"
+  },
+  "wnChanged": {
+    "message": "變更"
+  },
+  "wnFixed": {
+    "message": "修正"
   }
 }

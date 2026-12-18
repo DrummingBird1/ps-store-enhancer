@@ -52,7 +52,7 @@ own currency.
 - The add-on and DLC filters know the labels of every store language. A label they do not know hides nothing.
 - Buttons that the store removed while the page was still loading come back.
 - Installing on a second computer no longer overwrites settings that were already synced.
-- The update banner's link opens the changelog, and an update no longer opens a tab.
+- The update banner's link opens the changelog. Every update, a small fix too, opens the "What's new" page in a new tab and shows a short summary in the popup, with the support links and the Solvaris page.
 - The backup file holds the settings, wishlist, owned games and recorded prices, shows what is inside before
   anything is added, and never holds your PlayStation sign-in.
 

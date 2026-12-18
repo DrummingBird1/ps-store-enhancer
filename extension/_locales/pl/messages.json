@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "Historia cen nie jest już ucinana po 400 dniach, a gry o tej samej nazwie są przechowywane osobno"
+  },
+  "whatsNewOpen": {
+    "message": "Zobacz wszystkie nowości"
+  },
+  "wnHistory": {
+    "message": "Pełna historia wersji"
+  },
+  "wnAdded": {
+    "message": "Nowe"
+  },
+  "wnChanged": {
+    "message": "Zmienione"
+  },
+  "wnFixed": {
+    "message": "Naprawione"
   }
 }

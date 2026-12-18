@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "Price history is no longer trimmed after 400 days, and games with the same name are kept apart"
+  },
+  "whatsNewOpen": {
+    "message": "See everything that's new"
+  },
+  "wnHistory": {
+    "message": "Full version history"
+  },
+  "wnAdded": {
+    "message": "New"
+  },
+  "wnChanged": {
+    "message": "Changed"
+  },
+  "wnFixed": {
+    "message": "Fixed"
   }
 }

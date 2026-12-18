@@ -132,7 +132,7 @@ describe("popup: Report a problem and the page links", () => {
     expect(page.calls.openOptions).toBe(1);
     page.$("openChangelog").click();
     await until(() => page.calls.tabs.length > 0, "the changelog to open");
-    expect(page.calls.tabs).toEqual([{ url: "chrome-extension://testextensionid/changelog.html" }]);
+    expect(page.calls.tabs).toEqual([{ url: "chrome-extension://testextensionid/changelog.html#whats-new" }]);
   });
 
   test("the PSN row works from the keyboard too (Enter and Space)", async () => {

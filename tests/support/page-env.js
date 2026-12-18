@@ -29,7 +29,7 @@ const closePages = () => {
  */
 function loadExtensionPage(file, opts = {}) {
   const html = read(file);
-  const dom = new JSDOM(html, { url: `chrome-extension://testextensionid/${file}`, runScripts: "outside-only", pretendToBeVisual: true });
+  const dom = new JSDOM(html, { url: `chrome-extension://testextensionid/${file}${opts.query || ""}`, runScripts: "outside-only", pretendToBeVisual: true });
   open.push(dom);
   const w = dom.window;
   const manifest = JSON.parse(read("manifest.json"));

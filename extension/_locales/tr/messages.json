@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "Fiyat geçmişi artık 400 günden sonra kesilmiyor ve aynı adlı oyunlar ayrı tutuluyor"
+  },
+  "whatsNewOpen": {
+    "message": "Tüm yenilikleri gör"
+  },
+  "wnHistory": {
+    "message": "Tam sürüm geçmişi"
+  },
+  "wnAdded": {
+    "message": "Yeni"
+  },
+  "wnChanged": {
+    "message": "Değişenler"
+  },
+  "wnFixed": {
+    "message": "Düzeltilenler"
   }
 }

@@ -1448,5 +1448,20 @@
   },
   "chl_4_0_4": {
     "message": "De prijsgeschiedenis wordt niet meer ingekort na 400 dagen, en games met dezelfde naam blijven gescheiden"
+  },
+  "whatsNewOpen": {
+    "message": "Bekijk alles wat nieuw is"
+  },
+  "wnHistory": {
+    "message": "Volledige versiegeschiedenis"
+  },
+  "wnAdded": {
+    "message": "Nieuw"
+  },
+  "wnChanged": {
+    "message": "Gewijzigd"
+  },
+  "wnFixed": {
+    "message": "Opgelost"
   }
 }

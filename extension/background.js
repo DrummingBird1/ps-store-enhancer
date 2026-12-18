@@ -81,7 +81,23 @@ async function updateBadge() {
   } catch {}
 }
 
-chrome.runtime.onStartup.addListener(() => updateBadge());
+/** Opens the what's-new page of a version. When no window is open yet (an update applied in the background),
+ *  the version is kept and the page opens at the next browser start instead. */
+async function openWhatsNew(version) {
+  try {
+    await chrome.tabs.create({ url: chrome.runtime.getURL(`changelog.html?v=${encodeURIComponent(version)}#whats-new`) });
+    await chrome.storage.local.remove("pse_whatsnew_tab");
+  } catch (e) {
+    console.warn("[PSE/bg] could not open the what's-new page now, will at the next start:", e);
+    await chrome.storage.local.set({ pse_whatsnew_tab: version });
+  }
+}
+chrome.runtime.onStartup.addListener(async () => {
+  updateBadge();
+  const d = await chrome.storage.local.get("pse_whatsnew_tab");
+  if (d.pse_whatsnew_tab === chrome.runtime.getManifest().version) await openWhatsNew(d.pse_whatsnew_tab);
+  else if (d.pse_whatsnew_tab) await chrome.storage.local.remove("pse_whatsnew_tab");
+});
 
 /* ──── alarms: checked on every start, because the browser may drop them; an existing one keeps its schedule ──── */
 const ALARMS = {
@@ -150,10 +166,12 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     await chrome.storage.local.set({ pse_tour_pending: true });
     chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
   } else if (details.reason === "update") {
-    // Every update is announced quietly (popup, on-store banner, icon dot). It never opens a tab.
+    // Every update, a patch too, opens the in-package "What's new" page and leaves a summary in the popup.
+    // A reload in development keeps the same version and opens nothing.
     const next = chrome.runtime.getManifest().version;
     if (details.previousVersion && details.previousVersion !== next) {
       await chrome.storage.local.set({ pse_changelog_unseen: next });
+      await openWhatsNew(next);
     }
   }
   updateBadge();
