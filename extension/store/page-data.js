@@ -82,7 +82,21 @@
    * A release day from the page: the edition's own `releaseDate` (an ISO time), else the concept's when the store gives
    * a whole date (type DAY_MONTH_YEAR; a month or a year alone is not a day). Seen on real pages on 2026-12-18.
    */
-  function releaseDay(product, concept, now) {
+  // The store's own time zone for countries where midnight plus half a day is not enough: east of UTC+12 in summer
+  // (New Zealand), or where a release at a set hour of the day would cross midnight UTC
+  const STORE_ZONES = {
+    NZ: "Pacific/Auckland", AU: "Australia/Sydney", JP: "Asia/Tokyo", KR: "Asia/Seoul", TW: "Asia/Taipei", HK: "Asia/Hong_Kong",
+    US: "America/New_York", CA: "America/Toronto", BR: "America/Sao_Paulo", MX: "America/Mexico_City", GB: "Europe/London", DE: "Europe/Berlin", FR: "Europe/Paris", IL: "Asia/Jerusalem"
+  };
+  const dayIn = (ts, zone) => {
+    try {
+      const f = new Intl.DateTimeFormat("en-CA", { timeZone: zone, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(ts));
+      const d = Date.parse(f + "T00:00:00Z");
+      return Number.isFinite(d) ? Math.floor(d / DAY) : null;
+    } catch { return null; }
+  };
+
+  function releaseDay(product, concept, now, region) {
     const iso = (v) => (typeof v === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v) ? Date.parse(v) : NaN);
     let ts = iso(product && product.releaseDate);
     const c = concept && concept.releaseDate;
@@ -90,7 +104,9 @@
     if (!Number.isFinite(ts) || ts < now - 3 * 366 * DAY || ts > now + 5 * 366 * DAY) return null;
     // The store gives the release as midnight in its own country, as a UTC time (05:00Z for the US, 15:00Z the day
     // before for Japan). Half a day later is inside that same calendar day for every time zone within ±12 hours.
-    return Math.floor((ts + DAY / 2) / DAY);
+    const zone = STORE_ZONES[String(region || "").toUpperCase()];
+    const local = zone ? dayIn(ts, zone) : null;
+    return local != null ? local : Math.floor((ts + DAY / 2) / DAY);
   }
 
   /** The store marks a pre-order on the edition's button: webctas[].meta.preOrder. */
@@ -154,6 +170,7 @@
     const concept = entities.get(`Concept:${conceptId}`) || {};
     const productId = products.has(pathId) ? pathId : args.productId || idOf(refOf(concept.defaultProduct), "Product");
     const offers = readOffers(entities, now);
+    const region = H.regionFromStorePath(path);
     const editions = [];
     for (const [id, p] of products) {
       if (idOf(refOf(p.concept), "Concept") !== conceptId) continue;
@@ -163,7 +180,7 @@
         englishName: cleanName(p.invariantName),
         edition: cleanName(p.edition && p.edition.name),
         kind: p.storeDisplayClassification ? String(p.storeDisplayClassification) : null,
-        release: releaseDay(p, concept, now),
+        release: releaseDay(p, concept, now, region),
         preOrder: isPreOrder(p),
         ...(offers.get(id) || { price: null, orig: null, plus: null, ends: null, currency: null, free: false })
       });
@@ -175,13 +192,13 @@
       data: {
         conceptId,
         productId: main ? main.productId : null,
-        region: H.regionFromStorePath(path),
+        region,
         name: main ? main.name : cleanName(concept.name),
         englishName: main ? main.englishName : cleanName(concept.invariantName),
         main,
         editions,
         // The release of the edition the page is about; for a concept page without one, the concept's
-        release: main ? main.release : releaseDay(null, concept, now),
+        release: main ? main.release : releaseDay(null, concept, now, region),
         preOrder: main ? main.preOrder : false,
         // null: the page says nothing. Only ever "some" or "none": which titles they are is not read.
         ownedTitles: Array.isArray(concept.ownedTitles) ? (concept.ownedTitles.length ? "some" : "none") : null,

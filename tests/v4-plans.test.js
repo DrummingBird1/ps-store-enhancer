@@ -130,6 +130,17 @@ describe("release dates and pre-orders", () => {
     const at = (iso) => PageData.fromHtml(`<script id="env:1">${block({ [`Product:${P}`]: product({ releaseDate: iso }) })}</script>`, { path: `/ja-jp/product/${P}`, now: NOW }).data.release;
     expect(at("2026-11-18T15:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY)); // 19 Nov, 00:00 in Japan
     expect(at("2026-11-19T05:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY)); // 19 Nov, 00:00 in New York
+    const atIn = (locale, iso) => PageData.fromHtml(`<script id="env:1">${block({ [`Product:${P}`]: product({ releaseDate: iso }) })}</script>`, { path: `/${locale}/product/${P}`, now: NOW }).data.release;
+    expect(atIn("en-nz", "2026-11-18T11:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY)); // 19 Nov, 00:00 in New Zealand's summer (UTC+13)
+    expect(atIn("en-us", "2026-11-19T15:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY)); // a set hour of the day in the US
+    expect(atIn("en-gb", "2026-11-19T00:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY));
+    expect(atIn("en-sg", "2026-11-18T16:00:00Z")).toBe(Math.floor(Date.UTC(2026, 10, 19) / DAY)); // a country not listed: midnight within ±12 hours
+  });
+
+  test("a monthly budget may be larger than any single price", () => {
+    expect(Plans.cleanBudget({ amount: 30000, currency: "INR" })).toEqual({ amount: 30000, currency: "INR" });
+    expect(Plans.cleanBudget({ amount: 8000, currency: "USD" })).toEqual({ amount: 8000, currency: "USD" });
+    expect(Plans.cleanBudget({ amount: 1e9, currency: "USD" })).toBeNull();
   });
 
   test("the store page's own data gives the release day and the pre-order flag (shape seen on real pages)", () => {
@@ -186,15 +197,26 @@ describe("the service worker", () => {
     expect(env.stores.local.manual_owned).toEqual(["Foo Game"]);
   });
 
-  test("a second Bought for an entry already taken off the wishlist adds nothing", async () => {
-    const env = await boot({ wishlist: [wish()] });
-    const msg = { type: "ADD_PURCHASE", purchase: { name: "Foo Game", price: 30, currency: "USD" }, fromWishlist: { name: "Foo Game", productId: P, region: "US" }, markOwned: true };
-    const [a, b] = await Promise.all([env.send(msg), env.send(msg)]);
-    expect([a.removed, b.removed].sort()).toEqual([false, true]);
+  test("Bought in a dashboard opened before the game left the wishlist still keeps the purchase, and its Undo takes back only it", async () => {
+    const env = await boot({ wishlist: [wish(), wish({ name: "Other", productId: null, conceptId: "9" })] });
+    await env.send({ type: "REMOVE_MANY", from: "wishlist", games: [{ name: "Other", conceptId: "9", region: "US" }] }); // an older action
+    expect(env.stores.local.wishlist).toHaveLength(1);
+    await env.send({ type: "REMOVE_MANY", from: "wishlist", games: [{ name: "Foo Game", productId: P, region: "US" }] }); // in another tab
+    const r = await env.send({ type: "ADD_PURCHASE", purchase: { name: "Foo Game", price: 30, currency: "USD" }, fromWishlist: { name: "Foo Game", productId: P, region: "US" }, markOwned: true });
+    expect(r).toMatchObject({ ok: true, removed: false });
+    expect(r.purchase).toMatchObject({ name: "Foo Game", price: 30 });
     expect(env.stores.local.purchases).toHaveLength(1);
     await env.send({ type: "UNDO_REMOVE" });
     expect(env.stores.local.purchases).toEqual([]);
-    expect(env.stores.local.wishlist).toHaveLength(1);
+    expect(env.stores.local.wishlist).toEqual([]); // neither game comes back: Undo was for the purchase
+  });
+
+  test("purchases or owned games damaged in storage do not stop a new purchase", async () => {
+    const env = await boot({ purchases: { broken: true }, manual_owned: "nope" });
+    const r = await env.send({ type: "ADD_PURCHASE", purchase: { name: "Bar", price: 5, currency: "USD" }, markOwned: true });
+    expect(r.ok).toBe(true);
+    expect(env.stores.local.purchases).toHaveLength(1);
+    expect(env.stores.local.manual_owned).toEqual(["Bar"]);
   });
 
   test("Undo after a purchase typed in by hand takes back that purchase and the owned game, not an older action", async () => {
@@ -208,12 +230,44 @@ describe("the service worker", () => {
     expect(env.stores.local.manual_owned).toEqual(["Other"]); // the older removal of "Old One" is not undone
   });
 
-  test("with the weekly digest chosen, a pre-order drop is not sent on its own", async () => {
+  test("with the weekly digest chosen, a pre-order drop is not sent on its own but goes into the digest, once", async () => {
     const day = Math.floor(Date.now() / DAY) + 40;
     const env = await boot({ wishlist: [wish()] }, { digestMode: "weekly" });
     await page(env, { amount: 70, release: { day, preOrder: true } });
     await page(env, { amount: 50, release: { day, preOrder: true } });
-    expect(env.calls.notifications.filter((n) => n.title === "preOrderDropTitle:")).toHaveLength(0);
+    expect(env.calls.notifications).toHaveLength(0);
+    await env.fireAlarm("pse-wishlist-digest");
+    await env.settle();
+    expect(env.calls.notifications.map((n) => n.title)).toEqual(["wishlistDigestTitle:"]);
+    expect(env.calls.notifications[0].message).toContain("Foo Game");
+    await page(env, { amount: 50, release: { day, preOrder: true } }); // the same low again
+    await env.fireAlarm("pse-wishlist-digest");
+    await env.settle();
+    expect(env.calls.notifications).toHaveLength(1);
+  });
+
+  test("a pre-order drop that also meets a target is told once, and a new target does not forget it", async () => {
+    const day = Math.floor(Date.now() / DAY) + 40;
+    const env = await boot({ wishlist: [wish({ targets: [{ platform: "ps", kind: "sale" }] })] });
+    await page(env, { amount: 70, orig: null, release: { day, preOrder: true } });
+    await page(env, { amount: 60, orig: 70, pct: 14, release: { day, preOrder: true } });
+    expect(env.calls.notifications).toHaveLength(1);
+    expect(env.stores.local.wishlist[0].armed.preorder).toEqual({ amount: 60, currency: "USD" });
+    await env.send({ type: "SET_WISHLIST_TARGET", gameName: "Foo Game", game: { productId: P, region: "US" }, targets: [{ platform: "ps", kind: "price", value: 20 }] });
+    expect(env.stores.local.wishlist[0].armed.preorder).toEqual({ amount: 60, currency: "USD" });
+    await page(env, { amount: 70, release: { day, preOrder: true } });
+    await page(env, { amount: 60, release: { day, preOrder: true } }); // the low already told
+    expect(env.calls.notifications).toHaveLength(1);
+  });
+
+  test("a game already out when its date is first seen is not announced days late", async () => {
+    const out = Math.floor(ENV_NOW / DAY) - 4;
+    const env = await boot({ wishlist: [wish()] });
+    await page(env, { amount: 70, release: { day: out, preOrder: false } });
+    expect(env.stores.local.wishlist[0].releaseTold).toBe(out);
+    await env.fireAlarm("pse-wishlist-check");
+    await env.settle();
+    expect(env.calls.notifications.filter((n) => n.title === "releaseOutTitle:")).toHaveLength(0);
   });
 
   test("a wrong purchase is refused and nothing changes; one can be removed by its id", async () => {
@@ -264,6 +318,27 @@ describe("the service worker", () => {
     expect(env.calls.notifications).toHaveLength(1);
     await page(env, { amount: 50, release: { day, preOrder: true } });
     expect(env.calls.notifications).toHaveLength(2);
+  });
+
+  test("clicking a release-day or pre-order notification opens the game's store page", async () => {
+    const today = Math.floor(ENV_NOW / DAY);
+    const env = await boot({ wishlist: [wish({ release: { day: today, preOrder: false } })] });
+    await env.fireAlarm("pse-wishlist-check");
+    await env.settle();
+    const rel = env.calls.notifications.find((n) => n.title === "releaseOutTitle:");
+    expect(rel.id).toMatch(/^pse-rel-/);
+    await env.fireNotifClick(rel.id);
+    await env.settle();
+    expect(env.calls.tabs).toContain(url("en-us"));
+    const day = Math.floor(Date.now() / DAY) + 40;
+    const env2 = await boot({ wishlist: [wish()] });
+    await page(env2, { amount: 70, release: { day, preOrder: true } });
+    await page(env2, { amount: 50, release: { day, preOrder: true } });
+    const pre = env2.calls.notifications.find((n) => n.title === "preOrderDropTitle:");
+    expect(pre.id).toMatch(/^pse-pre-/);
+    await env2.fireNotifClick(pre.id);
+    await env2.settle();
+    expect(env2.calls.tabs).toContain(url("en-us"));
   });
 
   test("a store page cannot set a release that makes no sense", async () => {

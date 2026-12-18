@@ -249,7 +249,8 @@ function isSafeStoreUrl(url) {
 }
 
 chrome.notifications.onClicked.addListener(async (notifId) => {
-  if (!notifId.startsWith("pse-wl-")) return;
+  // price alerts (pse-wl-), pre-order drops (pse-pre-) and release days (pse-rel-) all open the game's page
+  if (!/^pse-(wl|pre|rel)-/.test(notifId)) return;
   try {
     const d = await chrome.storage.session.get(["notif_targets"]);
     const map = d.notif_targets || {};
@@ -643,14 +644,14 @@ const HANDLERS = {
       if (!p) return { ok: false, error: "purchaseInvalid" };
       const list = m.fromWishlist ? await readWishlist() : null;
       const item = list && findWish(list, m.fromWishlist.name, wishRef(m.fromWishlist));
-      // The entry is gone already (a second click on the same form, or another tab): it was recorded the first time
-      if (m.fromWishlist && !item) return { ok: true, purchase: null, removed: false };
+      // An entry already gone (removed in another tab) does not lose the purchase: it is kept, nothing is taken off.
+      // A second click on the same form cannot get here: the form's button is off while it sends.
       const d = await chrome.storage.local.get(["purchases", "manual_owned"]);
-      const purchases = [...(d.purchases || []), p].slice(-PSEPlans.MAX_PURCHASES);
+      const purchases = [...(Array.isArray(d.purchases) ? d.purchases : []), p].slice(-PSEPlans.MAX_PURCHASES);
       const set = { purchases };
       let removed = false;
       if (m.markOwned) {
-        const owned = d.manual_owned || [];
+        const owned = Array.isArray(d.manual_owned) ? d.manual_owned : [];
         if (!owned.some((n) => PSEMatch.sameGame(n, p.name))) set.manual_owned = [...owned, p.name].sort((a, b) => a.localeCompare(b));
       }
       if (item) {
@@ -844,7 +845,8 @@ const HANDLERS = {
         item.targets = PSEAlerts.cleanTargets([...rest, { platform: "pc", kind, value: m[field] }]);
       }
       if (JSON.stringify(item.targets) !== before) {
-        item.armed = {};
+        // a new target starts the price alerts afresh; the pre-order low already told stays told
+        item.armed = item.armed && item.armed.preorder ? { preorder: item.armed.preorder } : {};
         item.digestPending = false;
         const ps = item.targets.filter((t) => t.platform === "ps");
         if (ps.length) {
@@ -1079,13 +1081,16 @@ async function applyReading(item, reading, seen, mode) {
   const targets = item.targets.filter((t) => t.platform === reading.platform);
   item.armed = item.armed || {};
   const r = PSEAlerts.evaluate({ targets, reading, seen, armed: item.armed[reading.platform] || null });
+  let told = false;
   if (r.event) {
     if (mode === "weekly") item.digestPending = true;
-    else if (!(await notifyDeal(item, r.hit))) return; // not told: stay ready to tell at the next reading
+    else if (!(await notifyDeal(item, r.hit))) return false; // not told: stay ready to tell at the next reading
+    told = true;
     PSEDb.addEvent({ gameId: item.conceptId ? `c:${item.conceptId}` : `n:${PSEMatch.titleKey(item.name)}`, type: "alert", at: Date.now(), platform: reading.platform, price: r.hit.price }).catch(() => {});
   }
   if (r.armed) item.armed[reading.platform] = r.armed;
   else delete item.armed[reading.platform];
+  return told;
 }
 
 const readingOf = (p, region) => ({
@@ -1149,9 +1154,13 @@ async function observePsPrices(readings, gen = epoch) {
       if (!item) continue;
       // Only the game's own page says when it comes out and whether it is a pre-order
       const rel = release ? PSEPlans.cleanRelease(release) : null;
-      if (rel) item.release = rel;
-      // A price alert like the others: with the weekly digest chosen, it is not sent on its own (release day still is)
-      const drop = mode === "weekly" ? null : PSEPlans.preOrderDrop(item, { amount, currency }, Date.now());
+      if (rel) {
+        // A game already out when the extension first hears of its date is not announced days late
+        if (!item.release && rel.day < PSEPlans.localDay()) item.releaseTold = rel.day;
+        item.release = rel;
+      }
+      // Compared with the price before this reading, which is replaced below
+      const drop = PSEPlans.preOrderDrop(item, { amount, currency }, Date.now());
       if (ref && !item.productId) Object.assign(item, idsOf(ref), ref.englishName ? { englishName: ref.englishName } : {});
       if (!item.storeUrl && storeUrl) item.storeUrl = cleanStoreUrl(storeUrl);
       // A tile in a list shows neither the Plus price nor the end of the sale. What the game's page said stays while the
@@ -1164,8 +1173,14 @@ async function observePsPrices(readings, gen = epoch) {
       const plus = extras.plusKnown ? extras.plus : same && PSEAlerts.isCurrent({ ends, seenAt: plusAt }, now) ? same.plus : null;
       item.psPrice = { amount, currency, seenAt: now, orig: extras.orig, pct: extras.pct, plus: plus || null, ...(plus ? { plusAt } : {}), ends };
       item.psCheck = { at: Date.now(), ok: true };
-      await applyReading(item, readingOf({ ...item.psPrice, plusKnown: extras.plusKnown }, item.region), await seenPrices(item), mode);
-      if (drop && (await notifyPreOrder(item, drop))) item.armed = { ...(item.armed || {}), preorder: { amount: drop.to, currency: drop.currency } };
+      const told = await applyReading(item, readingOf({ ...item.psPrice, plusKnown: extras.plusKnown }, item.region), await seenPrices(item), mode);
+      if (drop) {
+        const low = { amount: drop.to, currency: drop.currency };
+        // One alert per event: a target alert already told of this price, or the weekly digest will
+        if (told) item.armed = { ...(item.armed || {}), preorder: low };
+        else if (mode === "weekly") Object.assign(item, { digestPending: true, digestPreOrder: true, armed: { ...(item.armed || {}), preorder: low } });
+        else if (await notifyPreOrder(item, drop)) item.armed = { ...(item.armed || {}), preorder: low };
+      }
       changed = true;
     }
     if (changed) await chrome.storage.local.set({ wishlist: list });
@@ -1324,7 +1339,8 @@ const markUnread = (seen, reason) =>
 async function sendWishlistDigest() {
   await withWishlistLock(async () => {
     const list = await readWishlist();
-    const ready = list.filter((i) => i.digestPending && PSEAlerts.isReady(i));
+    // a target met and still met, or a pre-order whose price dropped this week
+    const ready = list.filter((i) => i.digestPending && (i.digestPreOrder || PSEAlerts.isReady(i)));
     if (!ready.length) return;
     try {
       const names = ready.slice(0, 3).map((i) => i.name).join(", ");
@@ -1335,7 +1351,7 @@ async function sendWishlistDigest() {
         message: (chrome.i18n.getMessage("wishlistDigestBody", [String(ready.length), names]) || `${ready.length}: ${names}`).substring(0, 200)
       });
     } catch (e) { console.warn("[PSE] digest notification failed:", e); }
-    for (const i of ready) i.digestPending = false;
+    for (const i of ready) Object.assign(i, { digestPending: false, digestPreOrder: false });
     await chrome.storage.local.set({ wishlist: list });
   });
 }

@@ -124,7 +124,8 @@
   function cleanBudget(b) {
     const amount = Number(b && b.amount);
     const currency = String((b && b.currency) || "").toUpperCase();
-    if (!/^[A-Z]{3}$/.test(currency) || !(amount > 0) || !H.isPlausiblePrice(amount, currency)) return null;
+    // A month's budget may be many games' worth: ten times the cap on a single price
+    if (!/^[A-Z]{3}$/.test(currency) || !(amount > 0) || !H.isPlausiblePrice(amount / 10, currency)) return null;
     return { amount: round2(amount), currency };
   }
 
