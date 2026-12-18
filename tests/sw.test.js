@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { createEnv, fixture, jsonResponse } = require("./support/sw-env");
+const { createEnv, fixture, jsonResponse, hostOf } = require("./support/sw-env");
 
 const SONY = "https://ca.account.sony.com";
 // What Sony's own PlayStation app sends (reference: the open-source psn-api project). The fake Sony
@@ -604,7 +604,7 @@ describe("PSN", () => {
     const env = createEnv().loadServiceWorker();
     fakeSony(env);
     await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD });
-    env.route((url) => (url.includes("m.np.playstation.com") ? jsonResponse({}, 401) : undefined));
+    env.route((url) => (hostOf(url) === "m.np.playstation.com" ? jsonResponse({}, 401) : undefined));
     const lib = await env.send({ type: "PSN_FETCH_LIBRARY" });
     expect(lib).toEqual({ success: false, error: "psnErrAuthExpired" });
   });

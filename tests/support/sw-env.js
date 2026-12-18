@@ -9,6 +9,33 @@ const { createIndexedDB } = require("./fake-idb.js");
 const EXT = path.join(__dirname, "..", "..", "extension");
 const FIX = path.join(__dirname, "..", "fixtures");
 
+/*
+ * Every test loads a fresh worker, but the worker's code finds `chrome` through the global object, which
+ * points at the newest test's chrome. A timer an earlier worker left running (the 300 ms "tell the store
+ * tabs" delay, say, after a slow start-up) would act on a later test's chrome and break that test. A real
+ * browser runs one worker, so a new test cancels the timers that are still waiting from the tests before it.
+ */
+const realSetTimeout = global.setTimeout;
+const realClearTimeout = global.clearTimeout;
+const workerTimers = new Set();
+// Installed once, before any test's own timer mocks (jest.spyOn or fake timers wrap or replace it, and give it back)
+global.setTimeout = (fn, ms, ...args) => {
+  const id = realSetTimeout(() => {
+    workerTimers.delete(id);
+    if (typeof fn === "function") fn(...args);
+  }, ms);
+  workerTimers.add(id);
+  return id;
+};
+global.clearTimeout = (id) => {
+  workerTimers.delete(id);
+  realClearTimeout(id);
+};
+function cancelEarlierWorkerTimers() {
+  for (const id of workerTimers) realClearTimeout(id);
+  workerTimers.clear();
+}
+
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIX, name), "utf8"));
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
 /** Host name of a URL ("" when it is not one): tests compare hosts exactly instead of searching the URL text. */
@@ -60,6 +87,7 @@ function cheapSharkRoute(url) {
  * @param {object[]} [opts.alarms]  alarms that already exist
  */
 function createEnv(opts = {}) {
+  cancelEarlierWorkerTimers();
   jest.resetModules();
   const stores = { local: { ...(opts.local || {}) }, sync: { ...(opts.sync || {}) }, session: { ...(opts.session || {}) } };
   const changeListeners = [];

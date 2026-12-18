@@ -28,7 +28,7 @@ test.each(LOCALES)("%s: every link, a New-in section for this version, privacy, 
   const s = read(l);
   for (const u of LINKS) expect(s).toContain(u);
   expect(s).toContain(l === "he" ? "https://solvaris-website.pages.dev/he/projects/ps-store-enhancer/" : "https://solvaris-website.pages.dev/projects/ps-store-enhancer/");
-  expect(s).toMatch(new RegExp(`^🆕 .*${version.replace(/\./g, "\\.")}`, "m"));
+  expect(s).toMatch(new RegExp(`^🆕 .*${version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`, "m"));
   expect(s).toMatch(/^🔒 /m);
   expect(s).not.toMatch(/^#{1,6}\s|\*\*|__|\[[^\]]+\]\([^)]+\)|^\s*[-*]\s|`/m);
   expect(s).not.toMatch(/ko-fi\.com\/(?!solvaris1)|C:[\\/]|@gmail/i);

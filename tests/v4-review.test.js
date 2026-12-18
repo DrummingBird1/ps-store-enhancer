@@ -1,5 +1,5 @@
 /** Defects found by the review of 4.0.0, each driven through the real service worker files. */
-const { createEnv, jsonResponse } = require("./support/sw-env");
+const { createEnv, jsonResponse, hostOf } = require("./support/sw-env");
 const { loadExtensionPage, closePages, until: seen } = require("./support/page-env");
 const V = require("../extension/data/verdict.js");
 
@@ -14,7 +14,7 @@ const ld = (name, price, priceCurrency) => `<script type="application/ld+json">$
 const gate = () => { let open; const p = new Promise((r) => { open = r; }); p.open = open; return p; };
 const until = async (ok) => { while (!ok()) await new Promise((r) => setTimeout(r, 5)); };
 const fast = () => jest.spyOn(global, "setTimeout").mockImplementation((fn) => { Promise.resolve().then(fn); return 0; });
-const isStore = (u) => u.startsWith("https://store.playstation.com");
+const isStore = (u) => u.startsWith("https://") && hostOf(u) === "store.playstation.com";
 afterEach(() => { jest.restoreAllMocks(); closePages(); });
 
 describe("erase all my data", () => {

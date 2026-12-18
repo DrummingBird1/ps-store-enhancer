@@ -19,7 +19,15 @@ async function launch(o = {}) {
     const logs = []; subs.push((d) => { if (d.sessionId !== sessionId) return; if (d.method === "Runtime.exceptionThrown") logs.push("EXC " + (d.params.exceptionDetails.exception?.description || d.params.exceptionDetails.text)); if (d.method === "Runtime.consoleAPICalled" && d.params.type === "error") logs.push("ERR " + d.params.args.map((a) => a.value || a.description).join(" ")); });
     await S("Runtime.enable");
     const ev = async (expression) => { const r = await S("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
-    return { targetId, sessionId, S, ev, logs, on: (f) => subs.push((d) => d.sessionId === sessionId && f(d)),
+    // A function and its arguments: data goes in as values, never pasted into code
+    const call = async (fn, ...args) => {
+      const g = await S("Runtime.evaluate", { expression: "globalThis" });
+      const r = await S("Runtime.callFunctionOn", { objectId: g.result.objectId, functionDeclaration: String(fn), arguments: args.map((value) => ({ value })), awaitPromise: true, returnByValue: true, userGesture: true });
+      if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+      return r.result.value;
+    };
+    const callUntil = async (ms, fn, ...args) => { const e = Date.now() + ms; while (Date.now() < e) { try { const v = await call(fn, ...args); if (v) return v; } catch {} await sleep(150); } throw new Error("timeout: " + String(fn).slice(0, 80)); };
+    return { targetId, sessionId, S, ev, call, callUntil, logs, on: (f) => subs.push((d) => d.sessionId === sessionId && f(d)),
       goto: async (url, wait = 1500) => { await S("Page.enable"); await S("Page.navigate", { url }); await sleep(wait); },
       until: async (expr, ms = 15000) => { const e = Date.now() + ms; while (Date.now() < e) { try { const v = await ev(expr); if (v) return v; } catch {} await sleep(150); } throw new Error("timeout: " + expr); },
       shot: async (file, extra = {}) => { const r = await S("Page.captureScreenshot", { format: "png", ...extra }); fs.writeFileSync(file, Buffer.from(r.data, "base64")); } };

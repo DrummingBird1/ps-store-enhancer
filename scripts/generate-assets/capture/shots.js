@@ -19,30 +19,30 @@ const SCALE = 1.5, VP = { width: 1280, height: 800 };
   const id = new URL(t.url).host; const U = (f) => `chrome-extension://${id}/${f}`;
   const o = await b.page(); await o.goto(U("options.html"));
   await o.ev(`chrome.storage.local.remove("pse_tour_pending")`);
-  await o.ev(`chrome.storage.sync.set({theme:"dark",displayCurrency:"${C.cur}",regionAutoSet:true,userLanguage:"${L}"})`);
+  await o.call((cur, lang) => chrome.storage.sync.set({ theme: "dark", displayCurrency: cur, regionAutoSet: true, userLanguage: lang }), C.cur, L);
   await o.ev(`chrome.storage.local.set({pse_daily_asked:true})`);
   const p = await b.page(); await p.S("Emulation.setDeviceMetricsOverride", { ...VP, deviceScaleFactor: SCALE, mobile: false });
   const shot = async (pg, name) => { await pg.shot(path.join(out, `${L}-${name}.png`)); console.log("shot", name); };
   const tidy = `(()=>{document.querySelectorAll('#onetrust-consent-sdk,[class*="cookie" i]').forEach(e=>e.remove());document.documentElement.style.scrollbarWidth="none";})()`;
-  const open = async (url, sel) => { await p.goto(url, 3000); await p.until(`!!document.querySelector("${sel}")`, 30000); await sleep(3500); await p.ev(tidy); };
+  const open = async (url, sel) => { await p.goto(url, 3000); await p.callUntil(30000, (s) => !!document.querySelector(s), sel); await sleep(3500); await p.ev(tidy); };
 
   if (!process.env.ONLY_POPUP) {
   // the game: first full-game result for the name
   const NAME = process.argv[5] || "Stray";
   await p.goto(`https://store.playstation.com/${C.loc}/search/${encodeURIComponent(NAME)}`, 5000);
-  const href = await p.until(`[...document.querySelectorAll('a[href*="/product/"],a[href*="/concept/"]')].find(a=>a.innerText.trim().split("\\n").some(x=>{const t=x.trim().toLowerCase(),n=${JSON.stringify(NAME.toLowerCase())};return t===n||t.startsWith(n+" (")}))?.href`, 40000);
+  const href = await p.callUntil(40000, (n) => [...document.querySelectorAll('a[href*="/product/"],a[href*="/concept/"]')].find((a) => a.innerText.trim().split("\n").some((x) => { const t = x.trim().toLowerCase(); return t === n || t.startsWith(n + " ("); }))?.href, NAME.toLowerCase());
   console.log("page", href);
   await open(href, ".pse-verdict");
   const rec = await o.ev(`(async()=>{const q=indexedDB.open("pse");await new Promise(r=>q.onsuccess=r);const a=q.result.transaction("series").objectStore("series").getAll();await new Promise(r=>a.onsuccess=r);return a.result})()`);
   console.log(JSON.stringify(rec).slice(0, 900));
   // sample history: full price, two sales, over about 200 days, for every edition recorded
-  await o.ev(`(async()=>{const q=indexedDB.open("pse");await new Promise(r=>q.onsuccess=r);const db=q.result;const tx=db.transaction("series","readwrite");const s=tx.objectStore("series");
-    for(const r of ${JSON.stringify(rec)}){ if(!/\\|/.test(r.series)||/^pc/i.test(r.series))continue; const b=r.rows[r.rows.length-1];const full=b.orig||b.price;const c=(x)=>Math.round(full*x*100)/100;
+  await o.call(async (rec) => {const q=indexedDB.open("pse");await new Promise(r=>q.onsuccess=r);const db=q.result;const tx=db.transaction("series","readwrite");const s=tx.objectStore("series");
+    for(const r of rec){ if(!/\|/.test(r.series)||/^pc/i.test(r.series))continue; const b=r.rows[r.rows.length-1];const full=b.orig||b.price;const c=(x)=>Math.round(full*x*100)/100;
       const old=[];for(let k=200;k>0;k-=3){const sale=(k>150&&k<163)?c(.6):(k>64&&k<78)?c(.5):null;old.push({...b,day:b.day-k,price:sale||full,orig:sale?full:null,plus:null,ends:null});}
       s.put({...r,rows:[...old,b]});}
-    await new Promise(r=>tx.oncomplete=r);})()`);
+    await new Promise(r=>tx.oncomplete=r);}, rec);
   await open(href, ".pse-verdict");
-  const at = (sel, top) => p.ev(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});window.scrollTo(0,e.getBoundingClientRect().top+scrollY-${top});return e.innerText})()`);
+  const at = (sel, top) => p.call((s, t) => { const e = document.querySelector(s); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - t); return e.innerText; }, sel, top);
   await p.ev(`document.querySelector(".pse-verdict details").open=true`);
   console.log(await at(".pse-verdict", 330)); await sleep(1500); await shot(p, "1-verdict");
 
@@ -60,7 +60,7 @@ const SCALE = 1.5, VP = { width: 1280, height: 800 };
   await p.ev(`document.querySelector(".pse-wishlist-btn").click()`); await p.until(`!!document.querySelector(".pse-target-open,.pse-target-form")`,8000).catch((e)=>console.log(e.message)); await sleep(700);
   await p.ev(`(()=>{const b=document.querySelector(".pse-target-open");b&&b.click()})()`); await sleep(1200);
   console.log("editor", await p.ev(`!!document.querySelector(".pse-target-form")`));
-  await p.ev(`(()=>{const i=document.querySelector('.pse-target-form input[type=number],.pse-target-form input[inputmode]');if(i){i.value="${Math.round(15 * mult)}";i.dispatchEvent(new Event("input",{bubbles:true}))}})()`);
+  await p.call((v) => { const i = document.querySelector('.pse-target-form input[type=number],.pse-target-form input[inputmode]'); if (i) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); } }, String(Math.round(15 * mult)));
   await at(".pse-target-form", 330).catch(() => {}); await sleep(900); await shot(p, "2-target");
 
   // PC comparison
@@ -71,11 +71,11 @@ const SCALE = 1.5, VP = { width: 1280, height: 800 };
   const Q = "elden ring";
   // the names as this store writes them (some regions add the languages in brackets)
   await p.goto(`https://store.playstation.com/${C.loc}/search/${encodeURIComponent(Q)}`, 5000);
-  const tile = (re) => p.until(`(()=>{for(const a of document.querySelectorAll('a[href*="/product/"],a[href*="/concept/"]'))for(const x of a.innerText.split("\\n"))if(${re}.test(x.trim()))return {name:x.trim(),href:a.href};})()`, 40000);
-  const base = await tile("/^(ELDEN RING|艾尔登法环|艾爾登法環) PS4/i");
-  const night = await tile("/^(ELDEN RING|艾尔登法环|艾爾登法環) (NIGHTREIGN|밤의 통치자|黑夜君)/i").catch(() => ({ name: "ELDEN RING NIGHTREIGN", href: "" }));
-  await o.ev(`chrome.runtime.sendMessage({type:"ADD_MANUAL_OWNED",gameName:${JSON.stringify(base.name)}})`);
-  await o.ev(`chrome.runtime.sendMessage({type:"ADD_WISHLIST",gameName:${JSON.stringify(night.name)},storeUrl:${JSON.stringify(night.href)}})`);
+  const tile = (re) => p.callUntil(40000, (src, flags) => { const r = new RegExp(src, flags); for (const a of document.querySelectorAll('a[href*="/product/"],a[href*="/concept/"]')) for (const x of a.innerText.split("\n")) if (r.test(x.trim())) return { name: x.trim(), href: a.href }; }, re.source, re.flags);
+  const base = await tile(/^(ELDEN RING|艾尔登法环|艾爾登法環) PS4/i);
+  const night = await tile(/^(ELDEN RING|艾尔登法环|艾爾登法環) (NIGHTREIGN|밤의 통치자|黑夜君)/i).catch(() => ({ name: "ELDEN RING NIGHTREIGN", href: "" }));
+  await o.call((name) => chrome.runtime.sendMessage({ type: "ADD_MANUAL_OWNED", gameName: name }), base.name);
+  await o.call((name, url) => chrome.runtime.sendMessage({ type: "ADD_WISHLIST", gameName: name, storeUrl: url }), night.name, night.href);
   console.log("tiles", base.name, "|", night.name);
   await open(`https://store.playstation.com/${C.loc}/search/${encodeURIComponent(Q)}`, ".pse-tile-badge");
   console.log("badges", await p.ev(`[...document.querySelectorAll(".pse-tile-badge")].map(b=>b.textContent).join(", ")`));
@@ -83,12 +83,12 @@ const SCALE = 1.5, VP = { width: 1280, height: 800 };
 
   }
   // the list page with sample data
-  await o.ev(`(async()=>{const now=Date.now();const day=Math.floor(now/864e5);const cur="${C.cur}",r="${C.loc.split("-").pop().toUpperCase()}",m=${mult};const v=(x)=>m>=1000?Math.round(x*m/100)*100:m>=100?Math.round(x*m/10)*10:Math.round(x*m)-(m>1?0:.01);const ps=(a,o)=>({amount:v(a),currency:cur,orig:o?v(o):null,seenAt:now-36e5});const T=(kind,value)=>[{platform:"ps",kind,value,currency:cur}];
-    const G=${JSON.stringify(WORDS.slice(0, 2))};
+  await o.call(async (cur, loc, m, WORDS) => {const now=Date.now();const day=Math.floor(now/864e5);const r=loc.split("-").pop().toUpperCase();const v=(x)=>m>=1000?Math.round(x*m/100)*100:m>=100?Math.round(x*m/10)*10:Math.round(x*m)-(m>1?0:.01);const ps=(a,o)=>({amount:v(a),currency:cur,orig:o?v(o):null,seenAt:now-36e5});const T=(kind,value)=>[{platform:"ps",kind,value,currency:cur}];
+    const G=WORDS.slice(0, 2);
     const A=[["Stray",ps(13,25),T("price",v(15)),"must",[G[0]]],["Hades II",ps(25),T("percent",30),"maybe",[G[0]]],["Hollow Knight: Silksong",ps(17),T("sale"),null,[G[0]]],["ELDEN RING NIGHTREIGN",ps(30,35),T("low"),"must",[G[1]]],["Marvel's Spider-Man 2",ps(40,70),T("price",v(35)),null,[]],["Celeste",ps(17),[],"maybe",[G[0]]],["Ghost of Yotei",ps(70),T("percent",20),"must",[],{day:day+24,preOrder:true}]];
-    await chrome.storage.local.set({wishlist:A.map(([name,psPrice,targets,priority,groups,release],i)=>({name,psPrice,targets,priority:priority||undefined,groups,release:release||undefined,addedAt:now-i*864e5,note:i===1?${JSON.stringify(WORDS[2])}:"",armed:{},storeUrl:"https://store.playstation.com/${C.loc}/concept/"+(10000000+i),productId:null,region:r})),manual_owned:["Astro Bot","Journey","ELDEN RING","Returnal"],
+    await chrome.storage.local.set({wishlist:A.map(([name,psPrice,targets,priority,groups,release],i)=>({name,psPrice,targets,priority:priority||undefined,groups,release:release||undefined,addedAt:now-i*864e5,note:i===1?WORDS[2]:"",armed:{},storeUrl:"https://store.playstation.com/"+loc+"/concept/"+(10000000+i),productId:null,region:r})),manual_owned:["Astro Bot","Journey","ELDEN RING","Returnal"],
       budget:{amount:v(60),currency:cur},
-      purchases:[{id:"a1",name:"Astro Bot",region:r,productId:null,conceptId:null,price:v(35),full:v(60),currency:cur,day:day-3},{id:"a2",name:"Returnal",region:r,productId:null,conceptId:null,price:v(20),full:v(70),currency:cur,day:day-40}]});})()`);
+      purchases:[{id:"a1",name:"Astro Bot",region:r,productId:null,conceptId:null,price:v(35),full:v(60),currency:cur,day:day-3},{id:"a2",name:"Returnal",region:r,productId:null,conceptId:null,price:v(20),full:v(70),currency:cur,day:day-40}]});}, C.cur, C.loc, mult, WORDS);
   await o.S("Emulation.setDeviceMetricsOverride", { ...VP, deviceScaleFactor: SCALE, mobile: false });
   await o.goto(U("dashboard.html"), 2500); await o.ev(tidy); await shot(o, "3-list");
   // popup for the promo tile
