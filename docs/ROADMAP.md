@@ -2,7 +2,7 @@
 
 > 🇮🇱 מפת הדרכים של הפרויקט (באנגלית). רעיונות והצעות יתקבלו בשמחה ב-[Discussions](https://github.com/DrummingBird1/ps-store-enhancer/discussions) או ב-[Issues](https://github.com/DrummingBird1/ps-store-enhancer/issues).
 
-What has shipped in **PS Store Enhancer**, what is partly done, and what is only an idea. This is a status list, not a commitment: there are no dates, and items can change or be dropped. The detailed history is in the [CHANGELOG](CHANGELOG.md).
+What has shipped in **PS Store Enhancer**, what is partly done, and what is only an idea. This is a status list, not a commitment: there are no dates, and items can change or be dropped. The detailed history is in the [CHANGELOG](../CHANGELOG.md).
 
 ## Shipped
 
@@ -40,7 +40,7 @@ What has shipped in **PS Store Enhancer**, what is partly done, and what is only
 - High-contrast theme, reduced-motion support, screen-reader announcements, visible keyboard focus.
 - Six new languages, 16 in total: Italiano, Polski, Türkçe, Nederlands, 简体中文, 繁體中文.
 - Community-editable trophy data in `extension/data/trophies.json`.
-- Developer tooling: type check, inline-script guard and nightly API health check in CI, a mock-Chrome test harness, and a documented message API ([`.github/MESSAGING.md`](.github/MESSAGING.md)).
+- Developer tooling: type check, inline-script guard and nightly API health check in CI, a mock-Chrome test harness, and a documented message API ([`.github/MESSAGING.md`](../.github/MESSAGING.md)).
 
 ## Partly done
 
@@ -65,4 +65,4 @@ What has shipped in **PS Store Enhancer**, what is partly done, and what is only
 - "Similar games" recommendations (needs genre data).
 - Opt-in supporters list on the website.
 
-Contributions are welcome: see [CONTRIBUTING](.github/CONTRIBUTING.md).
+Contributions are welcome: see [CONTRIBUTING](../.github/CONTRIBUTING.md).

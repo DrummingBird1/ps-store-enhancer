@@ -16,10 +16,10 @@
 🌐 <a href="https://drummingbird1.github.io/ps-store-enhancer/"><b>Landing page</b></a> ·
 📝 <a href="CHANGELOG.md">Changelog</a> ·
 🔒 <a href="https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html">Privacy policy</a> ·
-📖 <a href="README.he.md">README בעברית</a>
+📖 <a href="docs/readme/README.he.md">README בעברית</a>
 </p>
 
-<p align="center">🗺️ <a href="ROADMAP.md">Roadmap</a> — what shipped and what is planned</p>
+<p align="center">🗺️ <a href="docs/ROADMAP.md">Roadmap</a> — what shipped and what is planned</p>
 
 <p align="center">🤖 This extension was built with the help of AI and reviewed by the developer.</p>
 
@@ -120,6 +120,8 @@ gamedeals-plus/
 │   ├── check-apis.py           Live check of CheapShark/Frankfurter (nightly in CI)
 │   ├── check-csp.py            MV3 CSP guard (no inline scripts/handlers/eval)
 │   └── generate-assets/        Pillow scripts for the promo tiles, icon and version badges (see its README)
+│
+├── docs/                       ROADMAP.md, SECURITY.md, CONTRIBUTORS.md; readme/ holds the translated READMEs
 │
 ├── tests/                      Jest suites (matching, helpers, service worker, content script on saved store pages, network layer, i18n, theme contrast, trophy data) + fixtures
 │   └── harness/                Browser harness: real pages + mocked chrome.* (see its README)

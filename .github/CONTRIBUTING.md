@@ -55,6 +55,7 @@ ps-store-enhancer/
 ├── build/                  Unpacked builds and asset drafts — git-ignored scratch output
 ├── archive/                Older versions (archive/<version>/), kept locally and ignored by git
 ├── scripts/                build.py (Chrome, Firefox and Edge packages), check-apis.py, check-csp.py, generate-assets/
+├── docs/                   ROADMAP.md, SECURITY.md, CONTRIBUTORS.md; readme/ = translated READMEs
 ├── tests/                  Jest suites + fixtures; harness/ = browser harness with mocked chrome.*
 ├── .github/
 │   ├── workflows/          CI (lint+tests on PR) + Release (build + publish on tag)
@@ -98,7 +99,7 @@ If you need a new Chrome permission (or `host_permissions`):
 `extension/data/trophies.json` is community-maintained. Add or fix a game by editing that file
 (keep keys lower-case and sorted; `difficulty` 1-10, `hours` like `"40-60"` or `"100+"`,
 `playthroughs` like `"2"` or `"2-3"`) — `tests/trophies.test.js` checks the format. Say where the
-numbers come from in the PR and you'll be credited in [CONTRIBUTORS.md](../CONTRIBUTORS.md).
+numbers come from in the PR and you'll be credited in [CONTRIBUTORS.md](../docs/CONTRIBUTORS.md).
 
 ### Translations
 The extension supports 16 languages. To add a new key:
@@ -145,7 +146,7 @@ Release with:
 
 Before tagging: bump the version in `extension/manifest.json` **and** `package.json`, update both
 version strings in `extension/popup.html` (header *and* footer — easy to miss one), the version
-badges in `README.md`/`README.he.md`, add the release's badge
+badges in `README.md`/`docs/readme/README.he.md`, add the release's badge
 (`python scripts/generate-assets/gen_badges.py`, copy it to `store-assets/badges/`), and add the release's
 section to `CHANGELOG.md` + `extension/changelog.html` + `extension/changelog-data.js` (all three,
 kept in sync by hand; the popup's highlights come from `chl_*` keys in every locale).

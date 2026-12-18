@@ -21,6 +21,8 @@ Chrome extension (Manifest V3, 16 languages) that adds lowest-ever prices and cr
 - `store-assets/`: everything for the store listings (screenshots and promo tiles per language, icons, listing texts, reviewer notes, version badges). `site/`: the GitHub Pages website.
 - `dist/<browser>/` (`chrome/`, `edge/`, `firefox/`) holds only the packages to upload; `build/` is scratch (unpacked builds, asset drafts). Both are git-ignored. Replaced assets and older packages go to `archive/<version>/` (local, git-ignored); never delete or overwrite them.
 - `scripts/build.py` builds `dist/<browser>/`. `tests/` holds the Jest suites. `CHANGELOG.md` records user-visible changes.
+- `docs/`: every document except `README.md`, `CHANGELOG.md`, `LICENSE` and the agent files (`ROADMAP.md`, `SECURITY.md`, `CONTRIBUTORS.md`); translated READMEs are in `docs/readme/`. `.github/` keeps `CONTRIBUTING.md`, `TESTING.md` and `MESSAGING.md`.
+- The root keeps only `README.md`, `LICENSE`, `CHANGELOG.md`, the agent files, `package.json` with its lockfile and the tool configs that must sit there. Local working files go to `.artifacts/` (git-ignored).
 - `.github/workflows`: `ci.yml` (lint + tests on pull requests), `release.yml` (build and publish on a tag), `pages.yml` (landing page), `api-health.yml`.
 
 ## Commands

@@ -22,5 +22,8 @@ __pycache__/
 
 # Node (if adding build tools later)
 node_modules/
+
+# Local working files
+.artifacts/
 package-lock.json
 pnpm-lock.yaml
