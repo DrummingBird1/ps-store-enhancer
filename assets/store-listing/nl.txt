@@ -83,6 +83,20 @@ Ingebouwde taalkeuze — overschrijf de browsertaal in de instellingen.
 • Lokale diagnose- en netwerklogboeken (alleen host en pad) die nooit tokens of wachtwoorden vastleggen
 • Open source (MIT) op GitHub; volledig privacybeleid beschikbaar
 
+🆕 NIEUW IN 4.0.0
+• Prijsdoelen in de valuta van je store, met een antwoord kopen of wachten en een prijsgeschiedenis per editie
+• Aankopen en besparingen: wat je uitgaf en bespaarde, maand per maand
+• Must-haves, eigen groepen en een maandbudget
+• Releasedata en pre-orders, met een melding op de releasedag en wanneer een pre-order goedkoper wordt
+• Een volledige pagina voor je verlanglijst, eigen games en geschiedenis, en een back-up in één bestand
+
+🔗 LINKS
+• Pagina van de extensie: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Privacybeleid: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Hulp en foutmeldingen: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Steun het project: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ DISCLAIMER
 Deze extensie is niet verbonden met, goedgekeurd door of gelieerd aan Sony Interactive Entertainment, PlayStation of hun dochterondernemingen. PlayStation is een gedeponeerd handelsmerk van Sony Interactive Entertainment. Alle productnamen, logo's en merken zijn eigendom van hun respectieve eigenaren.
 

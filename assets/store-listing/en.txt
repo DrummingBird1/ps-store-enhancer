@@ -83,6 +83,20 @@ Built-in language selector — override your browser language in Settings.
 • A local diagnostics log and network log (host and path only) that never record tokens or passwords
 • Open source (MIT) on GitHub; full privacy policy available
 
+🆕 NEW IN 4.0.0
+• Price targets in your store's own currency, with a buy-or-wait answer and a price history for every edition
+• Purchases and savings: what you spent and saved, month by month
+• Must-haves, your own groups and a monthly budget
+• Release dates and pre-orders, with an alert on release day and when a pre-order gets cheaper
+• A full page for your wishlist, owned games and history, and a backup in one file
+
+🔗 LINKS
+• Extension page: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Privacy policy: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Support and bug reports: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Support the project: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ DISCLAIMER
 This extension is not affiliated with, endorsed by, or connected to Sony Interactive Entertainment, PlayStation, or any of their subsidiaries. PlayStation is a registered trademark of Sony Interactive Entertainment. All product names, logos, and brands are property of their respective owners.
 

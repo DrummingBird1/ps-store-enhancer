@@ -6,29 +6,48 @@ language in the store dashboard. The files are named like the folders in `extens
 
 | File | Store language | Characters |
 |------|----------------|-----------:|
-| `en.txt` | English | 6,697 |
-| `he.txt` | Hebrew | 5,761 |
-| `ar.txt` | Arabic | 6,107 |
-| `de.txt` | German | 7,903 |
-| `es.txt` | Spanish | 7,872 |
-| `fr.txt` | French | 8,280 |
-| `it.txt` | Italian | 7,852 |
-| `ja.txt` | Japanese | 3,672 |
-| `ko.txt` | Korean | 3,895 |
-| `nl.txt` | Dutch | 7,625 |
-| `pl.txt` | Polish | 7,565 |
-| `pt_BR.txt` | Portuguese (Brazil) | 7,679 |
-| `ru.txt` | Russian | 7,616 |
-| `tr.txt` | Turkish | 7,356 |
-| `zh_CN.txt` | Chinese (Simplified) | 2,874 |
-| `zh_TW.txt` | Chinese (Traditional) | 2,895 |
+| `en.txt` | English | 7,555 |
+| `he.txt` | Hebrew | 6,544 |
+| `ar.txt` | Arabic | 6,903 |
+| `de.txt` | German | 8,844 |
+| `es.txt` | Spanish | 8,805 |
+| `fr.txt` | French | 9,238 |
+| `it.txt` | Italian | 8,781 |
+| `ja.txt` | Japanese | 4,254 |
+| `ko.txt` | Korean | 4,483 |
+| `nl.txt` | Dutch | 8,519 |
+| `pl.txt` | Polish | 8,456 |
+| `pt_BR.txt` | Portuguese (Brazil) | 8,595 |
+| `ru.txt` | Russian | 8,501 |
+| `tr.txt` | Turkish | 8,232 |
+| `zh_CN.txt` | Chinese (Simplified) | 3,413 |
+| `zh_TW.txt` | Chinese (Traditional) | 3,437 |
 
 Characters are counted the way the dashboards count them (an emoji is two). Chrome Web Store allows
 up to 16,000 characters and Microsoft Edge Add-ons up to 10,000; the longest file here is
-8,280. Check the dashboards if those limits change.
+9,238. Firefox Add-ons (AMO) takes the same plain text: it keeps the line breaks and turns the
+addresses into links. No Markdown anywhere (`#`, `**`, `[]()`): the stores show it as typed.
+Check the dashboards if those limits change.
 
 Every file ends with one line, marked 🤖, that discloses that the extension was built with the help of
 AI and reviewed by the developer. Keep it when a description changes.
+
+## What every description holds (rule R-AI-39)
+
+One opening line saying what it does and for whom; emoji-headed sections with `•` bullets; then
+🔒 privacy, 🆕 "New in <version>" (3 to 5 lines), 🔗 links, the disclaimer and the 🤖 line. The links
+block names, in every language: the extension's page on the Solvaris site (`/he/` for Hebrew), the
+Solvaris site, the privacy policy, support (GitHub issues), and Ko-fi, Buy Me a Coffee and Patreon.
+`tests/store-listing.test.js` fails when a language lacks its file, a link is missing, or Markdown
+appears.
+
+## Store form fields (Chrome Web Store, Microsoft Edge Add-ons, Firefox AMO)
+
+| Field | URL |
+|---|---|
+| Website / homepage | https://solvaris-website.pages.dev/projects/ps-store-enhancer/ |
+| Support | https://github.com/DrummingBird1/ps-store-enhancer/issues |
+| Privacy policy | https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html |
 
 ## Where the other listing fields come from
 
@@ -43,7 +62,7 @@ AI and reviewed by the developer. Keep it when a description changes.
 1. Change `en.txt` first and keep `../STORE-LISTING.txt` in sync (its detailed description is a copy
    of `en.txt`).
 2. Apply the same change to every other file. All files share one structure: an intro paragraph,
-   13 emoji-headed sections and 54 bullets, in the same order — keep it that way so a diff between
+   15 emoji-headed sections and 67 bullets, in the same order — keep it that way so a diff between
    two languages stays readable.
 3. Reuse the wording of the extension's own UI (button, theme and setting names) from
    `extension/_locales/<lang>/messages.json`.

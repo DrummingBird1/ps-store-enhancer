@@ -83,6 +83,20 @@ Wbudowany wybór języka — zmień język przeglądarki w ustawieniach.
 • Lokalne dzienniki diagnostyczne i sieciowe (tylko host i ścieżka), które nigdy nie zapisują tokenów ani haseł
 • Otwarte oprogramowanie (MIT) na GitHubie; dostępna pełna polityka prywatności
 
+🆕 NOWOŚCI W 4.0.0
+• Cele cenowe w walucie Twojego sklepu, z odpowiedzią kupić czy czekać i historią cen każdej edycji
+• Zakupy i oszczędności: ile wydałeś i zaoszczędziłeś, miesiąc po miesiącu
+• Obowiązkowe gry, własne grupy i miesięczny budżet
+• Daty premier i zamówienia przedpremierowe, z powiadomieniem w dniu premiery i gdy przedsprzedaż tanieje
+• Pełna strona listy życzeń, posiadanych gier i historii oraz kopia zapasowa w jednym pliku
+
+🔗 LINKI
+• Strona rozszerzenia: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Polityka prywatności: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Pomoc i zgłaszanie błędów: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Wesprzyj projekt: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ ZASTRZEŻENIE
 To rozszerzenie nie jest powiązane z firmą Sony Interactive Entertainment, marką PlayStation ani ich spółkami zależnymi, nie jest przez nie zatwierdzone ani z nimi połączone. PlayStation jest zastrzeżonym znakiem towarowym Sony Interactive Entertainment. Wszystkie nazwy produktów, logo i marki są własnością ich odpowiednich właścicieli.
 

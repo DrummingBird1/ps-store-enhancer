@@ -83,6 +83,20 @@ Yerleşik dil seçici — tarayıcı dilini Ayarlar'dan değiştirebilirsiniz.
 • Belirteçleri veya parolaları asla kaydetmeyen yerel tanılama günlüğü ve ağ günlüğü (yalnızca ana makine adı ve yol)
 • GitHub'da açık kaynak (MIT); tam gizlilik politikası mevcut
 
+🆕 4.0.0'DAKİ YENİLİKLER
+• Mağazanızın para biriminde hedef fiyatlar, şimdi al ya da bekle yanıtı ve her sürüm için fiyat geçmişi
+• Satın almalar ve tasarruf: ne harcadığınız ve ne kazandığınız, ay ay
+• Mutlaka alınacaklar, kendi gruplarınız ve aylık bütçe
+• Çıkış tarihleri ve ön siparişler; çıkış gününde ve ön sipariş ucuzladığında bildirim
+• İstek listesi, sahip olunan oyunlar ve geçmiş için tam sayfa, tek dosyada yedek
+
+🔗 BAĞLANTILAR
+• Eklenti sayfası: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Gizlilik politikası: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Destek ve hata bildirimi: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Projeyi destekleyin: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ SORUMLULUK REDDİ
 Bu eklenti Sony Interactive Entertainment, PlayStation veya bağlı kuruluşlarıyla ilişkili değildir, onlar tarafından onaylanmamıştır ve onlarla bağlı değildir. PlayStation, Sony Interactive Entertainment'ın tescilli ticari markasıdır. Tüm ürün adları, logolar ve markalar ilgili sahiplerine aittir.
 

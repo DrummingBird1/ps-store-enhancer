@@ -83,6 +83,20 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 • 토큰이나 비밀번호를 절대 기록하지 않는 로컬 진단 로그와 네트워크 로그(호스트와 경로만)
 • GitHub의 오픈 소스(MIT), 전체 개인정보 처리방침 제공
 
+🆕 4.0.0의 새로운 기능
+• 스토어 통화로 목표 가격 설정, 지금 살지 기다릴지 답과 에디션별 가격 기록
+• 구매와 절약: 쓴 금액과 아낀 금액을 월별로
+• 꼭 살 게임, 나만의 그룹, 월 예산
+• 출시일과 예약 구매, 출시일과 예약 가격이 내려갈 때 알림
+• 위시리스트, 보유 게임, 기록을 위한 전체 페이지와 파일 하나로 백업
+
+🔗 링크
+• 확장 프로그램 페이지: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• 개인정보처리방침: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• 지원 및 버그 신고: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• 프로젝트 후원: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ 면책 조항
 이 확장 프로그램은 Sony Interactive Entertainment, PlayStation 또는 그 계열사와 제휴, 승인, 연결 관계가 없습니다. PlayStation은 Sony Interactive Entertainment의 등록 상표입니다. 모든 제품명, 로고, 브랜드는 각 소유자의 자산입니다.
 

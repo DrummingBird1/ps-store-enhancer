@@ -83,6 +83,20 @@ Sélecteur de langue intégré — remplacez la langue du navigateur dans les R�
 • Journaux de diagnostic et de réseau locaux (hôte et chemin uniquement) qui n’enregistrent jamais de jetons ni de mots de passe
 • Open source (MIT) sur GitHub ; politique de confidentialité complète disponible
 
+🆕 NOUVEAU DANS LA 4.0.0
+• Prix cibles dans la devise de ta boutique, avec une réponse acheter ou attendre et un historique des prix pour chaque édition
+• Achats et économies : ce que tu as dépensé et économisé, mois par mois
+• Indispensables, tes propres groupes et un budget mensuel
+• Dates de sortie et précommandes, avec une alerte le jour de la sortie et quand une précommande baisse
+• Une page complète pour ta liste de souhaits, tes jeux et l'historique, et une sauvegarde en un seul fichier
+
+🔗 LIENS
+• Page de l'extension: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Politique de confidentialité: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Aide et signalement de bugs: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Soutenir le projet: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ AVERTISSEMENT
 Cette extension n’est ni affiliée à Sony Interactive Entertainment, PlayStation ou leurs filiales, ni approuvée ou liée par celles-ci. PlayStation est une marque déposée de Sony Interactive Entertainment. Tous les noms de produits, logos et marques appartiennent à leurs propriétaires respectifs.
 

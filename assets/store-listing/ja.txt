@@ -83,6 +83,20 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 • トークンやパスワードを一切記録しないローカル診断ログとネットワークログ（ホストとパスのみ）
 • GitHub で公開されたオープンソース（MIT）。プライバシーポリシー全文あり
 
+🆕 4.0.0 の新機能
+• ストアの通貨で目標価格を設定。今買うか待つかの答えと、エディションごとの価格履歴
+• 購入と節約：使った金額と節約した金額を月ごとに表示
+• 必須ゲーム、自分のグループ、月の予算
+• 発売日と予約注文。発売日と予約価格が下がったときに通知
+• ウィッシュリスト、所有ゲーム、履歴の専用ページと、1 つのファイルでのバックアップ
+
+🔗 リンク
+• 拡張機能のページ: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• プライバシーポリシー: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• サポートと不具合報告: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• プロジェクトを支援: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ 免責事項
 この拡張機能は、Sony Interactive Entertainment、PlayStation、およびそれらの関連会社とは無関係であり、承認や提携を受けたものではありません。PlayStation は Sony Interactive Entertainment の登録商標です。すべての製品名、ロゴ、ブランドはそれぞれの所有者に帰属します。
 

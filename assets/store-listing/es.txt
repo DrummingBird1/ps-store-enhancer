@@ -83,6 +83,20 @@ Selector de idioma integrado: cambia el idioma del navegador desde Ajustes.
 • Registros de diagnóstico y de red locales (solo host y ruta) que nunca guardan tokens ni contraseñas
 • Código abierto (MIT) en GitHub; política de privacidad completa disponible
 
+🆕 NOVEDADES EN 4.0.0
+• Precios objetivo en la moneda de tu tienda, con una respuesta de comprar o esperar y un historial de precios por edición
+• Compras y ahorro: lo que gastaste y ahorraste, mes a mes
+• Imprescindibles, tus propios grupos y un presupuesto mensual
+• Fechas de lanzamiento y reservas, con un aviso el día del lanzamiento y cuando una reserva baja de precio
+• Una página completa para tu lista de deseos, tus juegos y el historial, y una copia de seguridad en un archivo
+
+🔗 ENLACES
+• Página de la extensión: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Política de privacidad: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Ayuda y errores: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Apoya el proyecto: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ AVISO LEGAL
 Esta extensión no está afiliada a Sony Interactive Entertainment, PlayStation ni a ninguna de sus filiales, ni cuenta con su respaldo ni conexión con ellas. PlayStation es una marca registrada de Sony Interactive Entertainment. Todos los nombres de productos, logotipos y marcas pertenecen a sus respectivos propietarios.
 

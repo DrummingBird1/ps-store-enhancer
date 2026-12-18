@@ -83,6 +83,20 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 • 本機診斷記錄和網路記錄（僅主機與路徑），絕不記錄權杖或密碼
 • 於 GitHub 開放原始碼（MIT）；提供完整隱私權政策
 
+🆕 4.0.0 新功能
+• 以你所在商店的貨幣設定目標價，給出「現在買還是再等等」的答案，並記錄每個版本的價格歷史
+• 購買與節省：按月查看花了多少、省了多少
+• 必買遊戲、自訂群組和每月預算
+• 發售日期與預購：發售當天和預購降價時提醒你
+• 願望清單、已擁有遊戲和歷史紀錄的完整頁面，以及單一檔案的備份
+
+🔗 連結
+• 擴充功能頁面: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• 隱私權政策: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• 支援與問題回報: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• 支持本專案: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ 免責聲明
 本擴充功能與 Sony Interactive Entertainment、PlayStation 及其子公司無關聯，亦未獲其認可或授權。PlayStation 為 Sony Interactive Entertainment 的註冊商標。所有產品名稱、標誌與品牌均歸各自所有者所有。
 

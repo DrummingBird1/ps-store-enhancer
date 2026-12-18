@@ -83,6 +83,20 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 • 本地诊断日志和网络日志（仅主机和路径），绝不记录令牌或密码
 • 在 GitHub 开源（MIT）；提供完整隐私政策
 
+🆕 4.0.0 新功能
+• 以你所在商店的货币设定目标价，给出“现在买还是再等等”的答案，并记录每个版本的价格历史
+• 购买与节省：按月查看花了多少、省了多少
+• 必买游戏、自定义分组和每月预算
+• 发售日期与预购：发售当天和预购降价时提醒你
+• 愿望单、已拥有游戏和历史记录的完整页面，以及单个文件的备份
+
+🔗 链接
+• 扩展页面: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• 隐私政策: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• 支持与问题反馈: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• 支持本项目: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ 免责声明
 本扩展与 Sony Interactive Entertainment、PlayStation 及其子公司无关联，也未获其认可或授权。PlayStation 是 Sony Interactive Entertainment 的注册商标。所有产品名称、徽标和品牌均归各自所有者所有。
 

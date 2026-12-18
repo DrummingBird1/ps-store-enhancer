@@ -83,6 +83,20 @@ English, עברית, العربية, Español, Français, Deutsch, Italiano, Por
 • سجل تشخيص محلي وسجل شبكة (المضيف والمسار فقط) لا يسجّلان الرموز أو كلمات المرور أبدًا
 • مفتوحة المصدر (MIT) على GitHub؛ سياسة الخصوصية الكاملة متاحة
 
+🆕 الجديد في 4.0.0
+• أهداف أسعار بعملة متجرك، مع إجابة: اشترِ الآن أو انتظر، وسجل أسعار لكل إصدار
+• المشتريات والتوفير: ما أنفقته وما وفّرته، شهرًا بشهر
+• ألعاب ضرورية ومجموعاتك الخاصة وميزانية شهرية
+• تواريخ الإصدار والطلبات المسبقة، مع تنبيه يوم الإصدار وعند انخفاض سعر الطلب المسبق
+• صفحة كاملة لقائمة الرغبات والألعاب المملوكة والسجل، ونسخة احتياطية في ملف واحد
+
+🔗 روابط
+• صفحة الإضافة: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• سياسة الخصوصية: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• الدعم والإبلاغ عن الأخطاء: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• ادعم المشروع: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
+
 ⚠️ إخلاء مسؤولية
 هذه الإضافة غير تابعة لـ Sony Interactive Entertainment أو PlayStation أو أي من الشركات التابعة لهما، وليست معتمدة منها أو مرتبطة بها. PlayStation علامة تجارية مسجّلة لشركة Sony Interactive Entertainment. جميع أسماء المنتجات والشعارات والعلامات التجارية ملك لأصحابها.
 
