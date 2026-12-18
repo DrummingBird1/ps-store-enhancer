@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "수정 사항"
+  },
+  "dashTabPurchases": {
+    "message": "구매"
+  },
+  "filterMust": {
+    "message": "필수"
+  },
+  "filterUpcoming": {
+    "message": "출시 예정"
+  },
+  "groupAll": {
+    "message": "모든 그룹"
+  },
+  "groupsLabel": {
+    "message": "그룹"
+  },
+  "sortPriority": {
+    "message": "우선순위"
+  },
+  "sortRelease": {
+    "message": "출시일"
+  },
+  "budgetTitle": {
+    "message": "월 예산"
+  },
+  "budgetAmount": {
+    "message": "월 금액"
+  },
+  "budgetCurrency": {
+    "message": "통화"
+  },
+  "budgetHelp": {
+    "message": "이 통화로 가격이 표시된 게임만 계산합니다. 여기에 저장한 구매는 지출로 계산됩니다."
+  },
+  "metaSave": {
+    "message": "저장"
+  },
+  "budgetRemove": {
+    "message": "예산 삭제"
+  },
+  "purchSummary": {
+    "message": "지출과 절약"
+  },
+  "purchAdd": {
+    "message": "구매 추가"
+  },
+  "purchEmpty": {
+    "message": "아직 구매가 없습니다. 위시리스트 게임을 구매함으로 표시하거나 여기에서 구매를 추가하세요."
+  },
+  "actBought": {
+    "message": "구매함"
+  },
+  "boughtTitle": {
+    "message": "구매함으로 표시"
+  },
+  "metaEdit": {
+    "message": "우선순위와 그룹"
+  },
+  "purchSavedRow": {
+    "message": "$1 절약 ($2)"
+  },
+  "purchNoFull": {
+    "message": "정가 미입력"
+  },
+  "purchFree": {
+    "message": "무료"
+  },
+  "prioMust": {
+    "message": "필수"
+  },
+  "prioMaybe": {
+    "message": "고려 중"
+  },
+  "prioNone": {
+    "message": "없음"
+  },
+  "prioLabel": {
+    "message": "우선순위"
+  },
+  "relPreOrder": {
+    "message": "예약 구매"
+  },
+  "relOn": {
+    "message": "$1 출시"
+  },
+  "relToday": {
+    "message": "오늘 출시"
+  },
+  "relOut": {
+    "message": "$1 출시됨"
+  },
+  "purchName": {
+    "message": "게임"
+  },
+  "boughtPaid": {
+    "message": "지불한 가격"
+  },
+  "boughtFull": {
+    "message": "정가 (할인 없음)"
+  },
+  "boughtDate": {
+    "message": "날짜"
+  },
+  "boughtOwned": {
+    "message": "내 게임에도 추가"
+  },
+  "boughtSave": {
+    "message": "구매 저장"
+  },
+  "boughtInvalid": {
+    "message": "이름, 가격, 통화, 날짜를 확인하세요. 지불한 가격이 필요하며 정가는 그보다 낮을 수 없습니다."
+  },
+  "boughtDone": {
+    "message": "구매를 저장했습니다. 게임이 위시리스트에서 빠졌습니다."
+  },
+  "groupsHelp": {
+    "message": "그룹은 쉼표로 구분하세요. 예: RPG, 친구와 함께"
+  },
+  "budgetEdit": {
+    "message": "변경"
+  },
+  "budgetSet": {
+    "message": "예산 설정"
+  },
+  "budgetNone": {
+    "message": "월 예산을 설정하면 위시리스트 비용과 예산에 맞는 게임을 볼 수 있습니다."
+  },
+  "budgetLine": {
+    "message": "$1: $2 지출, $3 남음"
+  },
+  "budgetFits": {
+    "message": "남은 예산에 맞는 게임: $1"
+  },
+  "budgetFitsNone": {
+    "message": "이번 달 남은 예산에 맞는 위시리스트 게임이 없습니다."
+  },
+  "budgetList": {
+    "message": "위시리스트는 현재 $1, 목표 가격으로는 $2입니다."
+  },
+  "budgetOther": {
+    "message": "계산하지 않음: $1 (아직 가격이 없거나 다른 통화)."
+  },
+  "budgetInvalid": {
+    "message": "0보다 큰 금액과 KRW 같은 세 글자 통화 코드를 입력하세요."
+  },
+  "purchSpent": {
+    "message": "지출 (구매: $1)"
+  },
+  "purchSaved": {
+    "message": "정가 대비 절약 ($1)"
+  },
+  "purchAvgOff": {
+    "message": "할인 구매 평균 할인율 (구매: $1)"
+  },
+  "purchMonths": {
+    "message": "월별 지출 (최근 12개월)"
+  },
+  "preOrderDropTitle": {
+    "message": "예약 구매 가격 인하"
+  },
+  "preOrderDropText": {
+    "message": "$1: 이제 예약 구매 $3 (이전 $2)"
+  },
+  "releaseOutTitle": {
+    "message": "지금 PlayStation에서 출시"
+  },
+  "releaseOutText": {
+    "message": "위시리스트의 $1이(가) 출시되었습니다."
+  },
+  "backupPreviewPurchases": {
+    "message": "구매: $1."
+  },
+  "chl_4_0_5": {
+    "message": "구매 계획: 게임을 구매함으로 표시해 절약한 금액을 보고, 필수 게임·그룹·월 예산을 정하고, 출시일과 예약 구매 가격이 내려갈 때 알림을 받으세요"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 지출, 예산보다 $3 초과"
   }
 }

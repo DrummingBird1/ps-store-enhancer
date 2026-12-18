@@ -60,18 +60,22 @@ All writes are serialized, so a running price check never overwrites an edit.
 | `REMOVE_WISHLIST` **P** | `gameName` | `{ ok, list }` |
 | `GET_WISHLIST` **P** | – | `{ list }` |
 | `OPEN_DASHBOARD` | `games?` (offered in the "Add games" panel) | `{ ok }` — opens `dashboard.html` |
-| `GET_LIBRARY` | – | `{ ok, wishlist, owned: [{ name, manual }], history, hasPlus, dailyCheck }` — wishlist entries with `series`, `low`, `ready` and `check`; `history` is `PSELibrary.summarise` plus a name per series |
+| `GET_LIBRARY` | – | `{ ok, wishlist, owned: [{ name, manual }], history, hasPlus, dailyCheck, purchases, budget }` — wishlist entries with `series`, `low`, `ready` and `check` (and `priority`, `groups`, `release` when set); `history` is `PSELibrary.summarise` plus a name per series |
 | `GET_SERIES` | `series` | `{ ok, points }` — one recorded price series |
 | `TAKE_IMPORT` | – | `{ ok, games }` — the games passed to `OPEN_DASHBOARD`, once |
 | `NAME_LINKS` | `games` (≤ 20, each with `storeUrl`) | `{ ok, games }` — names and prices read from those store pages, without cookies |
 | `ADD_WISHES` | `games` (≤ 2,000) | `{ ok, added, known }` — no price lookup |
 | `REMOVE_MANY` | `from` (`"wishlist"` or `"owned"`), `games` (`name`, `productId?`) | `{ ok, removed }` |
-| `UNDO_REMOVE` | – | `{ ok }` — brings back what the last `REMOVE_MANY` removed, in its old place |
+| `UNDO_REMOVE` | – | `{ ok }` — brings back what the last `REMOVE_MANY` or `ADD_PURCHASE` took off the wishlist, in its old place (and drops that purchase) |
+| `ADD_PURCHASE` | `purchase` (`name`, `price` ≥ 0, `full?` ≥ `price`, `currency`, `day?`, `region?`, `productId?`, `conceptId?`), `fromWishlist?` (`name`, `productId?`, `region?`), `markOwned?` | `{ ok, purchase, removed }` or `{ ok: false, error: "purchaseInvalid" }` — kept locally; `fromWishlist` takes the entry off the wishlist (undoable), `markOwned` adds the name to the owned games |
+| `REMOVE_PURCHASE` | `id` | `{ ok, removed }` |
+| `SET_WISH_META` | `gameName`, `game?` + `priority?` (`"must"`, `"maybe"` or null), `groups?` (≤ 12 names of ≤ 40 chars) | `{ ok, priority, groups }` — only the fields in the message change |
+| `SET_BUDGET` | `budget` (`amount`, `currency`) or null to remove it | `{ ok, budget }` |
 | `SET_WISHLIST_TARGET` **P** | `gameName`, `game?` + any of `targets` (replaces all), `targetPrice`, `targetPercent` (that PC target only), `note` (≤ 200 chars) | `{ ok, list, met?, askDaily? }`: `met` is the price when a PlayStation target is already reached, `askDaily` says the daily-check question was never answered |
 | `SET_DAILY_CHECK` **P** | `on` | `{ ok }`. The answer to the daily-check question; it is asked once |
 | `IS_IN_WISHLIST` **P** | `gameName`, `game?` | `{ inWishlist, targets?, region?, hasPlus? }` |
 | `CHECK_WISHLIST_NOW` | – | `{ ok }`. PC prices for the whole list, plus PlayStation pages within the 20-a-day limit |
-| `RECORD_PS_PRICE` **P** | `gameName`, `game`, `amount`, `currency` (ISO), optional `orig`, `pct`, `ends` (UTC day number), `plus`, `editions` (the other editions on the page) | `{ ok }` — the price shown on the PS Store page (and its sale details), stored in the price history and on the wishlist item |
+| `RECORD_PS_PRICE` **P** | `gameName`, `game`, `amount`, `currency` (ISO), optional `orig`, `pct`, `ends` (UTC day number), `plus`, `editions` (the other editions on the page), `release` (`{ day, preOrder }` from the page's own data) | `{ ok }` — the price shown on the PS Store page (and its sale details), stored in the price history and on the wishlist item |
 | `RECORD_PS_PRICES` **P** | `items: [{ gameName, id?, amount, currency, orig?, pct? }]` (max 60), `region`, `locale` | `{ ok, recorded }` — prices read from a search/category grid; only games whose history already exists or that are on the wishlist get a point |
 | `TILE_BADGES` **P** | `items` (≤ 100: `gameName`, `id`, `amount`, `currency`, `orig?`, `pct?`), `region`, `locale` | `{ ok, badges }`: per item `"target"`, `"owned"`, `"low"`, `"wish"` or `null`. Local data only |
 | `EXPORT_BACKUP` | — | `{ ok, backup }` — the backup file's content (format 2): settings, wishlist, owned games and price history; nothing about the PlayStation sign-in |

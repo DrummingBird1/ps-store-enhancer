@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "修复"
+  },
+  "dashTabPurchases": {
+    "message": "购买记录"
+  },
+  "filterMust": {
+    "message": "必买"
+  },
+  "filterUpcoming": {
+    "message": "即将发售"
+  },
+  "groupAll": {
+    "message": "所有分组"
+  },
+  "groupsLabel": {
+    "message": "分组"
+  },
+  "sortPriority": {
+    "message": "优先级"
+  },
+  "sortRelease": {
+    "message": "发售日期"
+  },
+  "budgetTitle": {
+    "message": "每月预算"
+  },
+  "budgetAmount": {
+    "message": "每月金额"
+  },
+  "budgetCurrency": {
+    "message": "货币"
+  },
+  "budgetHelp": {
+    "message": "只计算以此货币标价的游戏。在这里保存的购买计为支出。"
+  },
+  "metaSave": {
+    "message": "保存"
+  },
+  "budgetRemove": {
+    "message": "移除预算"
+  },
+  "purchSummary": {
+    "message": "支出与节省"
+  },
+  "purchAdd": {
+    "message": "添加购买"
+  },
+  "purchEmpty": {
+    "message": "还没有购买记录。将愿望单中的游戏标记为已购买，或在此添加购买。"
+  },
+  "actBought": {
+    "message": "已购买"
+  },
+  "boughtTitle": {
+    "message": "标记为已购买"
+  },
+  "metaEdit": {
+    "message": "优先级与分组"
+  },
+  "purchSavedRow": {
+    "message": "节省 $1（$2）"
+  },
+  "purchNoFull": {
+    "message": "未填写原价"
+  },
+  "purchFree": {
+    "message": "免费"
+  },
+  "prioMust": {
+    "message": "必买"
+  },
+  "prioMaybe": {
+    "message": "也许"
+  },
+  "prioNone": {
+    "message": "无"
+  },
+  "prioLabel": {
+    "message": "优先级"
+  },
+  "relPreOrder": {
+    "message": "预购"
+  },
+  "relOn": {
+    "message": "$1 发售"
+  },
+  "relToday": {
+    "message": "今天发售"
+  },
+  "relOut": {
+    "message": "已于 $1 发售"
+  },
+  "purchName": {
+    "message": "游戏"
+  },
+  "boughtPaid": {
+    "message": "实付价格"
+  },
+  "boughtFull": {
+    "message": "原价（无折扣）"
+  },
+  "boughtDate": {
+    "message": "日期"
+  },
+  "boughtOwned": {
+    "message": "同时加入我的游戏"
+  },
+  "boughtSave": {
+    "message": "保存购买"
+  },
+  "boughtInvalid": {
+    "message": "请检查名称、价格、货币和日期：需要填写实付价格，且原价不能低于实付价格。"
+  },
+  "boughtDone": {
+    "message": "购买已保存。该游戏已移出愿望单。"
+  },
+  "groupsHelp": {
+    "message": "用逗号分隔分组，例如：RPG, 和朋友一起"
+  },
+  "budgetEdit": {
+    "message": "更改"
+  },
+  "budgetSet": {
+    "message": "设置预算"
+  },
+  "budgetNone": {
+    "message": "设置每月预算，查看愿望单的总价以及哪些游戏在预算之内。"
+  },
+  "budgetLine": {
+    "message": "$1：已花 $2，剩余 $3"
+  },
+  "budgetFits": {
+    "message": "剩余预算可以买：$1"
+  },
+  "budgetFitsNone": {
+    "message": "本月剩余预算买不了愿望单中的任何游戏。"
+  },
+  "budgetList": {
+    "message": "你的愿望单今天共 $1，按目标价共 $2。"
+  },
+  "budgetOther": {
+    "message": "未计入：$1（尚无价格，或为其他货币）。"
+  },
+  "budgetInvalid": {
+    "message": "请输入大于零的金额和三个字母的货币代码，例如 CNY。"
+  },
+  "purchSpent": {
+    "message": "支出（购买：$1）"
+  },
+  "purchSaved": {
+    "message": "相比原价节省（$1）"
+  },
+  "purchAvgOff": {
+    "message": "打折购买的平均折扣（购买：$1）"
+  },
+  "purchMonths": {
+    "message": "每月支出（最近 12 个月）"
+  },
+  "preOrderDropTitle": {
+    "message": "预购降价"
+  },
+  "preOrderDropText": {
+    "message": "$1：预购现价 $3（原为 $2）"
+  },
+  "releaseOutTitle": {
+    "message": "现已在 PlayStation 发售"
+  },
+  "releaseOutText": {
+    "message": "你愿望单中的 $1 已发售。"
+  },
+  "backupPreviewPurchases": {
+    "message": "购买记录：$1。"
+  },
+  "chl_4_0_5": {
+    "message": "规划购买：将游戏标记为已购买以查看节省了多少，设置必买、分组和每月预算，并在发售当天和预购降价时收到提醒"
+  },
+  "budgetOverLine": {
+    "message": "$1：已支出 $2，超出预算 $3"
   }
 }

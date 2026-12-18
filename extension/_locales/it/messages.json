@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Correzioni"
+  },
+  "dashTabPurchases": {
+    "message": "Acquisti"
+  },
+  "filterMust": {
+    "message": "Imperdibili"
+  },
+  "filterUpcoming": {
+    "message": "In uscita"
+  },
+  "groupAll": {
+    "message": "Tutti i gruppi"
+  },
+  "groupsLabel": {
+    "message": "Gruppi"
+  },
+  "sortPriority": {
+    "message": "Priorità"
+  },
+  "sortRelease": {
+    "message": "Data di uscita"
+  },
+  "budgetTitle": {
+    "message": "Budget mensile"
+  },
+  "budgetAmount": {
+    "message": "Importo al mese"
+  },
+  "budgetCurrency": {
+    "message": "Valuta"
+  },
+  "budgetHelp": {
+    "message": "Contano solo i giochi con prezzo in questa valuta. Gli acquisti salvati qui contano come spesa."
+  },
+  "metaSave": {
+    "message": "Salva"
+  },
+  "budgetRemove": {
+    "message": "Rimuovi il budget"
+  },
+  "purchSummary": {
+    "message": "Spese e risparmi"
+  },
+  "purchAdd": {
+    "message": "Aggiungi un acquisto"
+  },
+  "purchEmpty": {
+    "message": "Ancora nessun acquisto. Segna un gioco della lista dei desideri come acquistato o aggiungi un acquisto qui."
+  },
+  "actBought": {
+    "message": "Acquistato"
+  },
+  "boughtTitle": {
+    "message": "Segna come acquistato"
+  },
+  "metaEdit": {
+    "message": "Priorità e gruppi"
+  },
+  "purchSavedRow": {
+    "message": "risparmiati $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "prezzo pieno non indicato"
+  },
+  "purchFree": {
+    "message": "Gratis"
+  },
+  "prioMust": {
+    "message": "Imperdibile"
+  },
+  "prioMaybe": {
+    "message": "Forse"
+  },
+  "prioNone": {
+    "message": "Nessuna"
+  },
+  "prioLabel": {
+    "message": "Priorità"
+  },
+  "relPreOrder": {
+    "message": "Preordine"
+  },
+  "relOn": {
+    "message": "Esce il $1"
+  },
+  "relToday": {
+    "message": "Esce oggi"
+  },
+  "relOut": {
+    "message": "Uscito il $1"
+  },
+  "purchName": {
+    "message": "Gioco"
+  },
+  "boughtPaid": {
+    "message": "Prezzo pagato"
+  },
+  "boughtFull": {
+    "message": "Prezzo pieno (senza offerta)"
+  },
+  "boughtDate": {
+    "message": "Data"
+  },
+  "boughtOwned": {
+    "message": "Aggiungilo anche ai miei giochi"
+  },
+  "boughtSave": {
+    "message": "Salva l'acquisto"
+  },
+  "boughtInvalid": {
+    "message": "Controlla nome, prezzi, valuta e data: serve il prezzo pagato e il prezzo pieno non può essere inferiore."
+  },
+  "boughtDone": {
+    "message": "Acquisto salvato. Il gioco è uscito dalla lista dei desideri."
+  },
+  "groupsHelp": {
+    "message": "Separa i gruppi con virgole, per esempio: RPG, Con amici"
+  },
+  "budgetEdit": {
+    "message": "Modifica"
+  },
+  "budgetSet": {
+    "message": "Imposta un budget"
+  },
+  "budgetNone": {
+    "message": "Imposta un budget mensile per vedere quanto costa la lista dei desideri e quali giochi ci stanno."
+  },
+  "budgetLine": {
+    "message": "$1: spesi $2, restano $3"
+  },
+  "budgetFits": {
+    "message": "Ci sta in ciò che resta: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Nulla della lista dei desideri ci sta in ciò che resta questo mese."
+  },
+  "budgetList": {
+    "message": "La tua lista dei desideri costa $1 oggi e $2 ai tuoi obiettivi."
+  },
+  "budgetOther": {
+    "message": "Non contati: $1 (ancora senza prezzo o in un’altra valuta)."
+  },
+  "budgetInvalid": {
+    "message": "Inserisci un importo maggiore di zero e un codice valuta di tre lettere, come EUR."
+  },
+  "purchSpent": {
+    "message": "Speso (acquisti: $1)"
+  },
+  "purchSaved": {
+    "message": "Risparmiati rispetto al prezzo pieno ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Sconto medio in offerta (acquisti: $1)"
+  },
+  "purchMonths": {
+    "message": "Spesa per mese (ultimi 12 mesi)"
+  },
+  "preOrderDropTitle": {
+    "message": "Prezzo di un preordine in calo"
+  },
+  "preOrderDropText": {
+    "message": "$1: ora $3 in preordine (prima $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Ora disponibile su PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1, dalla tua lista dei desideri, è uscito."
+  },
+  "backupPreviewPurchases": {
+    "message": "Acquisti: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Pianifica gli acquisti: segna i giochi come acquistati per vedere quanto hai risparmiato, imposta imperdibili, gruppi e un budget mensile e ricevi un avviso il giorno di uscita e quando un preordine cala"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 spesi, $3 oltre il budget"
   }
 }

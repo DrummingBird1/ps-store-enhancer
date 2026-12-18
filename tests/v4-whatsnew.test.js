@@ -20,7 +20,7 @@ const VERSION = JSON.parse(fs.readFileSync(path.join(EXT, "manifest.json"), "utf
 
 const LINKS = [
   "https://solvaris-website.pages.dev/projects/ps-store-enhancer/",
-  "https://ko-fi.com/idanlights",
+  "https://ko-fi.com/solvaris1",
   "https://buymeacoffee.com/solvaris",
   "https://www.patreon.com/c/Solvaris"
 ];
@@ -87,7 +87,7 @@ describe("the what's-new page", () => {
     const heads = [...page.doc.querySelectorAll("#wnGroups h3")].map((h) => h.textContent);
     expect(heads).toEqual([he.wnAdded.message, he.wnChanged.message, he.wnFixed.message]);
     const items = [...page.doc.querySelectorAll("#wnGroups li")].map((li) => li.textContent);
-    expect(items).toEqual(expect.arrayContaining([he.chl_4_0_1.message, he.chl_4_0_2.message, he.chl_4_0_3.message, he.chl_4_0_4.message]));
+    expect(items).toEqual(expect.arrayContaining([he.chl_4_0_1.message, he.chl_4_0_2.message, he.chl_4_0_3.message, he.chl_4_0_4.message, he.chl_4_0_5.message]));
     // Only the translated section turns right-to-left; the English history below stays English, left to right
     expect(page.$("whats-new").dir).toBe("rtl");
     expect(page.$("whats-new").lang).toBe("he");

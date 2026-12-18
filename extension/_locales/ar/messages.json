@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "تم إصلاحه"
+  },
+  "dashTabPurchases": {
+    "message": "المشتريات"
+  },
+  "filterMust": {
+    "message": "الأساسية"
+  },
+  "filterUpcoming": {
+    "message": "قريبًا"
+  },
+  "groupAll": {
+    "message": "كل المجموعات"
+  },
+  "groupsLabel": {
+    "message": "المجموعات"
+  },
+  "sortPriority": {
+    "message": "الأولوية"
+  },
+  "sortRelease": {
+    "message": "تاريخ الإصدار"
+  },
+  "budgetTitle": {
+    "message": "الميزانية الشهرية"
+  },
+  "budgetAmount": {
+    "message": "المبلغ في الشهر"
+  },
+  "budgetCurrency": {
+    "message": "العملة"
+  },
+  "budgetHelp": {
+    "message": "تُحتسب الألعاب المسعّرة بهذه العملة فقط. المشتريات التي تحفظها هنا تُحتسب كمصروف."
+  },
+  "metaSave": {
+    "message": "حفظ"
+  },
+  "budgetRemove": {
+    "message": "إزالة الميزانية"
+  },
+  "purchSummary": {
+    "message": "الإنفاق والتوفير"
+  },
+  "purchAdd": {
+    "message": "إضافة عملية شراء"
+  },
+  "purchEmpty": {
+    "message": "لا توجد مشتريات بعد. ضع علامة «تم الشراء» على لعبة من قائمة الأمنيات، أو أضف عملية شراء هنا."
+  },
+  "actBought": {
+    "message": "تم الشراء"
+  },
+  "boughtTitle": {
+    "message": "وضع علامة «تم الشراء»"
+  },
+  "metaEdit": {
+    "message": "الأولوية والمجموعات"
+  },
+  "purchSavedRow": {
+    "message": "وفّرت $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "السعر الكامل غير مذكور"
+  },
+  "purchFree": {
+    "message": "مجاني"
+  },
+  "prioMust": {
+    "message": "أساسية"
+  },
+  "prioMaybe": {
+    "message": "ربما"
+  },
+  "prioNone": {
+    "message": "بلا"
+  },
+  "prioLabel": {
+    "message": "الأولوية"
+  },
+  "relPreOrder": {
+    "message": "طلب مسبق"
+  },
+  "relOn": {
+    "message": "تصدر في $1"
+  },
+  "relToday": {
+    "message": "تصدر اليوم"
+  },
+  "relOut": {
+    "message": "صدرت في $1"
+  },
+  "purchName": {
+    "message": "اللعبة"
+  },
+  "boughtPaid": {
+    "message": "السعر المدفوع"
+  },
+  "boughtFull": {
+    "message": "السعر الكامل (بدون تخفيض)"
+  },
+  "boughtDate": {
+    "message": "التاريخ"
+  },
+  "boughtOwned": {
+    "message": "أضفها أيضًا إلى ألعابي"
+  },
+  "boughtSave": {
+    "message": "حفظ عملية الشراء"
+  },
+  "boughtInvalid": {
+    "message": "تحقق من الاسم والأسعار والعملة والتاريخ: السعر المدفوع مطلوب، ولا يمكن أن يكون السعر الكامل أقل منه."
+  },
+  "boughtDone": {
+    "message": "تم حفظ عملية الشراء. خرجت اللعبة من قائمة الأمنيات."
+  },
+  "groupsHelp": {
+    "message": "افصل بين المجموعات بفواصل، مثل: RPG، مع الأصدقاء"
+  },
+  "budgetEdit": {
+    "message": "تغيير"
+  },
+  "budgetSet": {
+    "message": "تعيين ميزانية"
+  },
+  "budgetNone": {
+    "message": "عيّن ميزانية شهرية لترى تكلفة قائمة أمنياتك والألعاب التي تتسع لها."
+  },
+  "budgetLine": {
+    "message": "$1: أُنفق $2، وتبقّى $3"
+  },
+  "budgetFits": {
+    "message": "يتسع لما تبقّى الآن: $1"
+  },
+  "budgetFitsNone": {
+    "message": "لا شيء في قائمة الأمنيات يتسع لما تبقّى هذا الشهر."
+  },
+  "budgetList": {
+    "message": "تكلّف قائمة أمنياتك $1 اليوم و$2 بأسعارك المستهدفة."
+  },
+  "budgetOther": {
+    "message": "غير محتسبة: $1 (لا سعر بعد، أو بعملة أخرى)."
+  },
+  "budgetInvalid": {
+    "message": "أدخل مبلغًا أكبر من صفر ورمز عملة من ثلاثة أحرف، مثل USD."
+  },
+  "purchSpent": {
+    "message": "الإنفاق (المشتريات: $1)"
+  },
+  "purchSaved": {
+    "message": "التوفير مقارنة بالأسعار الكاملة ($1)"
+  },
+  "purchAvgOff": {
+    "message": "متوسط الخصم في التخفيضات (المشتريات: $1)"
+  },
+  "purchMonths": {
+    "message": "الإنفاق حسب الشهر (آخر 12 شهرًا)"
+  },
+  "preOrderDropTitle": {
+    "message": "انخفاض سعر الطلب المسبق"
+  },
+  "preOrderDropText": {
+    "message": "$1: الآن $3 للطلب المسبق (كان $2)"
+  },
+  "releaseOutTitle": {
+    "message": "صدرت الآن على PlayStation"
+  },
+  "releaseOutText": {
+    "message": "صدرت $1 من قائمة أمنياتك."
+  },
+  "backupPreviewPurchases": {
+    "message": "المشتريات: $1."
+  },
+  "chl_4_0_5": {
+    "message": "خطّط لمشترياتك: ضع علامة «تم الشراء» على الألعاب لترى ما وفّرته، وحدّد الألعاب الأساسية والمجموعات وميزانية شهرية، واحصل على تنبيه يوم الإصدار وعند انخفاض سعر الطلب المسبق"
+  },
+  "budgetOverLine": {
+    "message": "$1: أُنفق $2، أي $3 فوق الميزانية"
   }
 }

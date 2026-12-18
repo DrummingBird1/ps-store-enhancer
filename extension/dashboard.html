@@ -44,21 +44,58 @@
     <button type="button" role="tab" id="tab-wishlist" aria-controls="panel" aria-selected="true"><span data-i18n="wishlistTitle">Wishlist</span> <span class="num" id="n-wishlist"></span></button>
     <button type="button" role="tab" id="tab-owned" aria-controls="panel" aria-selected="false" tabindex="-1"><span data-i18n="dashTabOwned">Owned</span> <span class="num" id="n-owned"></span></button>
     <button type="button" role="tab" id="tab-history" aria-controls="panel" aria-selected="false" tabindex="-1"><span data-i18n="dashTabHistory">Price history</span> <span class="num" id="n-history"></span></button>
+    <button type="button" role="tab" id="tab-purchases" aria-controls="panel" aria-selected="false" tabindex="-1"><span data-i18n="dashTabPurchases">Purchases</span> <span class="num" id="n-purchases"></span></button>
   </div>
 
   <section id="panel" role="tabpanel" aria-labelledby="tab-wishlist">
+    <section class="card budget" id="budget" aria-labelledby="budgetHead">
+      <div class="budget-head">
+        <h2 class="card-title" id="budgetHead" data-i18n="budgetTitle">Monthly budget</h2>
+        <button type="button" class="linkish" id="budgetEdit" aria-expanded="false" aria-controls="budgetForm"></button>
+      </div>
+      <div id="budgetBody"></div>
+      <form id="budgetForm" class="plan-form" hidden>
+        <div class="plan-fields">
+          <label><span data-i18n="budgetAmount">Amount per month</span> <input id="budgetAmount" type="number" min="0" step="0.01" inputmode="decimal" required></label>
+          <label><span data-i18n="budgetCurrency">Currency</span> <input id="budgetCurrency" class="cur" list="budgetCurrencies" maxlength="3" required autocomplete="off"></label>
+          <datalist id="budgetCurrencies"></datalist>
+        </div>
+        <p class="card-desc" data-i18n="budgetHelp">Only games priced in this currency are counted. Purchases you save here count as spent.</p>
+        <p class="plan-error" id="budgetError" role="alert" hidden></p>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-p" data-i18n="metaSave">Save</button>
+          <button type="button" class="btn btn-g" id="budgetRemove" data-i18n="budgetRemove">Remove the budget</button>
+          <button type="button" class="btn btn-g" id="budgetCancel" data-i18n="backupCancel">Cancel</button>
+        </div>
+      </form>
+    </section>
+    <section class="card spend" id="spend" aria-labelledby="spendHead" hidden>
+      <div class="budget-head">
+        <h2 class="card-title" id="spendHead" data-i18n="purchSummary">Spending and savings</h2>
+        <button type="button" class="btn btn-g" id="purchAddBtn" aria-expanded="false" data-i18n="purchAdd">Add a purchase</button>
+      </div>
+      <div id="purchAddBox"></div>
+      <div id="spendBody"></div>
+    </section>
     <div class="wl-tools">
       <input type="search" id="filter" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
       <select id="show" data-i18n-aria="filterTitle" aria-label="Filter">
         <option value="all" data-i18n="dashFilterAll">All</option>
         <option value="ready" data-i18n="badgeTarget">Target reached</option>
         <option value="sale" data-i18n="dashFilterSale">On sale</option>
+        <option value="must" data-i18n="filterMust">Must-haves</option>
+        <option value="upcoming" data-i18n="filterUpcoming">Coming out</option>
+      </select>
+      <select id="group" data-i18n-aria="groupsLabel" aria-label="Groups" hidden>
+        <option value="" data-i18n="groupAll">All groups</option>
       </select>
       <select id="sort" data-i18n-aria="wishlistSortLabel" aria-label="Sort">
         <option value="added" data-i18n="sortAdded">Newest first</option>
         <option value="name" data-i18n="sortName">Name</option>
         <option value="price" data-i18n="sortPrice">Lowest price</option>
         <option value="discount" data-i18n="sortDiscount">Biggest discount</option>
+        <option value="priority" data-i18n="sortPriority">Priority</option>
+        <option value="release" data-i18n="sortRelease">Release date</option>
       </select>
     </div>
     <div class="bulk" id="bulk">
@@ -79,6 +116,7 @@
 <script src="helpers.js"></script>
 <script src="alerts/engine.js"></script>
 <script src="data/library.js"></script>
+<script src="data/plans.js"></script>
 <script src="ui/target-editor.js"></script>
 <script src="ui/price-graph.js"></script>
 <script src="dashboard.js"></script>

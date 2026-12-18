@@ -537,7 +537,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const r = await send({ type: "IMPORT_BACKUP", backup });
       if (!r?.ok) throw new Error("not a backup");
       pendingBackup = backup;
-      el.importSummary.textContent = t("backupPreview", String(r.counts.wishlist), String(r.counts.owned), String(r.counts.prices));
+      el.importSummary.textContent = [t("backupPreview", String(r.counts.wishlist), String(r.counts.owned), String(r.counts.prices)), r.counts.purchases ? t("backupPreviewPurchases", String(r.counts.purchases)) : ""].filter(Boolean).join(" ");
       el.importSettingsRow.hidden = !r.counts.settings;
       el.importPreview.hidden = false;
       el.importPreview.focus();
@@ -559,7 +559,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     manualOwned = (await chrome.storage.local.get(["manual_owned"])).manual_owned || [];
     renderOwnedList();
     await renderWishlist();
-    toast(t("importSuccess", String(r.counts.wishlist + r.counts.owned + r.counts.prices)));
+    toast(t("importSuccess", String(r.counts.wishlist + r.counts.owned + r.counts.prices + (r.counts.purchases || 0))));
     el.importBtn.focus();
   });
 

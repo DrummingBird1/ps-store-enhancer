@@ -38,6 +38,8 @@ PS Store Enhancer (früher GameDeals+) sagt dir, wann ein Spiel im PlayStation�
 • Optionale tägliche Prüfung: bis zu 20 PlayStation-Store-Seiten deiner Wunschliste pro Tag, solange der Browser offen ist. Aus, bis du zustimmst
 • Das Symbol in der Symbolleiste zählt die Wunschlisten-Angebote, die dein Ziel erreicht oder unterschritten haben
 • Eine eigene Seite für Wunschliste, Besitz und Preisverlauf; Store-Links oder Namen einfügen oder eine CSV- oder JSON-Datei wählen, um viele Spiele auf einmal hinzuzufügen
+• Markiere ein Spiel als gekauft und behalte den bezahlten Preis: Sieh, was du ausgegeben und gegenüber dem Vollpreis gespart hast, und deine Ausgaben pro Monat
+• Pflichtspiele, eigene Gruppen und ein Monatsbudget, das zeigt, welche Spiele hineinpassen; Erscheinungstermine und Vorbestellungen von der Spielseite, mit Hinweis am Erscheinungstag und wenn eine Vorbestellung günstiger wird
 
 💱 WÄHRUNGSUMRECHNUNG
 • Plattformpreise werden automatisch von USD in deine Landeswährung umgerechnet

@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Opgelost"
+  },
+  "dashTabPurchases": {
+    "message": "Aankopen"
+  },
+  "filterMust": {
+    "message": "Moet ik hebben"
+  },
+  "filterUpcoming": {
+    "message": "Binnenkort"
+  },
+  "groupAll": {
+    "message": "Alle groepen"
+  },
+  "groupsLabel": {
+    "message": "Groepen"
+  },
+  "sortPriority": {
+    "message": "Prioriteit"
+  },
+  "sortRelease": {
+    "message": "Releasedatum"
+  },
+  "budgetTitle": {
+    "message": "Maandbudget"
+  },
+  "budgetAmount": {
+    "message": "Bedrag per maand"
+  },
+  "budgetCurrency": {
+    "message": "Valuta"
+  },
+  "budgetHelp": {
+    "message": "Alleen games met een prijs in deze valuta tellen mee. Aankopen die je hier opslaat tellen als uitgegeven."
+  },
+  "metaSave": {
+    "message": "Opslaan"
+  },
+  "budgetRemove": {
+    "message": "Budget verwijderen"
+  },
+  "purchSummary": {
+    "message": "Uitgaven en besparing"
+  },
+  "purchAdd": {
+    "message": "Aankoop toevoegen"
+  },
+  "purchEmpty": {
+    "message": "Nog geen aankopen. Markeer een game op je verlanglijst als gekocht, of voeg hier een aankoop toe."
+  },
+  "actBought": {
+    "message": "Gekocht"
+  },
+  "boughtTitle": {
+    "message": "Markeren als gekocht"
+  },
+  "metaEdit": {
+    "message": "Prioriteit en groepen"
+  },
+  "purchSavedRow": {
+    "message": "$1 bespaard ($2)"
+  },
+  "purchNoFull": {
+    "message": "volle prijs niet opgegeven"
+  },
+  "purchFree": {
+    "message": "Gratis"
+  },
+  "prioMust": {
+    "message": "Moet ik hebben"
+  },
+  "prioMaybe": {
+    "message": "Misschien"
+  },
+  "prioNone": {
+    "message": "Geen"
+  },
+  "prioLabel": {
+    "message": "Prioriteit"
+  },
+  "relPreOrder": {
+    "message": "Pre-order"
+  },
+  "relOn": {
+    "message": "Verschijnt op $1"
+  },
+  "relToday": {
+    "message": "Verschijnt vandaag"
+  },
+  "relOut": {
+    "message": "Verschenen op $1"
+  },
+  "purchName": {
+    "message": "Spel"
+  },
+  "boughtPaid": {
+    "message": "Betaalde prijs"
+  },
+  "boughtFull": {
+    "message": "Volle prijs (zonder aanbieding)"
+  },
+  "boughtDate": {
+    "message": "Datum"
+  },
+  "boughtOwned": {
+    "message": "Ook toevoegen aan mijn games"
+  },
+  "boughtSave": {
+    "message": "Aankoop opslaan"
+  },
+  "boughtInvalid": {
+    "message": "Controleer de naam, de prijzen, de valuta en de datum: de betaalde prijs is nodig en de volle prijs kan niet lager zijn."
+  },
+  "boughtDone": {
+    "message": "Aankoop opgeslagen. De game staat niet meer op de verlanglijst."
+  },
+  "groupsHelp": {
+    "message": "Scheid groepen met komma's, bijvoorbeeld: RPG, Met vrienden"
+  },
+  "budgetEdit": {
+    "message": "Wijzigen"
+  },
+  "budgetSet": {
+    "message": "Budget instellen"
+  },
+  "budgetNone": {
+    "message": "Stel een maandbudget in om te zien wat je verlanglijst kost en welke games erin passen."
+  },
+  "budgetLine": {
+    "message": "$1: $2 uitgegeven, $3 over"
+  },
+  "budgetFits": {
+    "message": "Past in wat over is: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Niets op de verlanglijst past deze maand in wat over is."
+  },
+  "budgetList": {
+    "message": "Je verlanglijst kost vandaag $1 en $2 tegen je doelprijzen."
+  },
+  "budgetOther": {
+    "message": "Niet meegeteld: $1 (nog geen prijs, of een andere valuta)."
+  },
+  "budgetInvalid": {
+    "message": "Vul een bedrag boven nul in en een valutacode van drie letters, zoals EUR."
+  },
+  "purchSpent": {
+    "message": "Uitgegeven (aankopen: $1)"
+  },
+  "purchSaved": {
+    "message": "Bespaard ten opzichte van de volle prijs ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Gemiddelde korting in de aanbieding (aankopen: $1)"
+  },
+  "purchMonths": {
+    "message": "Uitgaven per maand (laatste 12 maanden)"
+  },
+  "preOrderDropTitle": {
+    "message": "Pre-order goedkoper"
+  },
+  "preOrderDropText": {
+    "message": "$1: nu $3 als pre-order (was $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Nu op PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 van je verlanglijst is verschenen."
+  },
+  "backupPreviewPurchases": {
+    "message": "Aankopen: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Plan je aankopen: markeer games als gekocht om te zien wat je bespaarde, stel must-haves, groepen en een maandbudget in, en krijg bericht op de releasedag en als een pre-order goedkoper wordt"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 uitgegeven, $3 boven het budget"
   }
 }

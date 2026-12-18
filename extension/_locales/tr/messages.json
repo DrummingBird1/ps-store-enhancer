@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Düzeltilenler"
+  },
+  "dashTabPurchases": {
+    "message": "Satın alımlar"
+  },
+  "filterMust": {
+    "message": "Mutlaka"
+  },
+  "filterUpcoming": {
+    "message": "Yakında"
+  },
+  "groupAll": {
+    "message": "Tüm gruplar"
+  },
+  "groupsLabel": {
+    "message": "Gruplar"
+  },
+  "sortPriority": {
+    "message": "Öncelik"
+  },
+  "sortRelease": {
+    "message": "Çıkış tarihi"
+  },
+  "budgetTitle": {
+    "message": "Aylık bütçe"
+  },
+  "budgetAmount": {
+    "message": "Aylık tutar"
+  },
+  "budgetCurrency": {
+    "message": "Para birimi"
+  },
+  "budgetHelp": {
+    "message": "Yalnızca bu para birimindeki oyunlar sayılır. Buraya kaydettiğin satın alımlar harcama sayılır."
+  },
+  "metaSave": {
+    "message": "Kaydet"
+  },
+  "budgetRemove": {
+    "message": "Bütçeyi kaldır"
+  },
+  "purchSummary": {
+    "message": "Harcama ve tasarruf"
+  },
+  "purchAdd": {
+    "message": "Satın alım ekle"
+  },
+  "purchEmpty": {
+    "message": "Henüz satın alım yok. İstek listesindeki bir oyunu satın alındı olarak işaretle ya da buradan ekle."
+  },
+  "actBought": {
+    "message": "Satın alındı"
+  },
+  "boughtTitle": {
+    "message": "Satın alındı olarak işaretle"
+  },
+  "metaEdit": {
+    "message": "Öncelik ve gruplar"
+  },
+  "purchSavedRow": {
+    "message": "$1 tasarruf ($2)"
+  },
+  "purchNoFull": {
+    "message": "tam fiyat girilmedi"
+  },
+  "purchFree": {
+    "message": "Ücretsiz"
+  },
+  "prioMust": {
+    "message": "Mutlaka"
+  },
+  "prioMaybe": {
+    "message": "Belki"
+  },
+  "prioNone": {
+    "message": "Yok"
+  },
+  "prioLabel": {
+    "message": "Öncelik"
+  },
+  "relPreOrder": {
+    "message": "Ön sipariş"
+  },
+  "relOn": {
+    "message": "Çıkış: $1"
+  },
+  "relToday": {
+    "message": "Bugün çıkıyor"
+  },
+  "relOut": {
+    "message": "Çıktı: $1"
+  },
+  "purchName": {
+    "message": "Oyun"
+  },
+  "boughtPaid": {
+    "message": "Ödenen fiyat"
+  },
+  "boughtFull": {
+    "message": "Tam fiyat (indirimsiz)"
+  },
+  "boughtDate": {
+    "message": "Tarih"
+  },
+  "boughtOwned": {
+    "message": "Oyunlarıma da ekle"
+  },
+  "boughtSave": {
+    "message": "Satın alımı kaydet"
+  },
+  "boughtInvalid": {
+    "message": "Adı, fiyatları, para birimini ve tarihi kontrol et: ödenen fiyat gerekli ve tam fiyat ondan düşük olamaz."
+  },
+  "boughtDone": {
+    "message": "Satın alım kaydedildi. Oyun istek listesinden çıktı."
+  },
+  "groupsHelp": {
+    "message": "Grupları virgülle ayır, örneğin: RPG, Arkadaşlarla"
+  },
+  "budgetEdit": {
+    "message": "Değiştir"
+  },
+  "budgetSet": {
+    "message": "Bütçe belirle"
+  },
+  "budgetNone": {
+    "message": "İstek listenin ne kadar tuttuğunu ve hangi oyunların sığdığını görmek için aylık bütçe belirle."
+  },
+  "budgetLine": {
+    "message": "$1: $2 harcandı, $3 kaldı"
+  },
+  "budgetFits": {
+    "message": "Kalan tutara sığanlar: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Bu ay kalan tutara istek listesinden hiçbir şey sığmıyor."
+  },
+  "budgetList": {
+    "message": "İstek listen bugün $1, hedeflerinle $2 tutuyor."
+  },
+  "budgetOther": {
+    "message": "Sayılmayan: $1 (henüz fiyat yok ya da başka para birimi)."
+  },
+  "budgetInvalid": {
+    "message": "Sıfırdan büyük bir tutar ve USD gibi üç harfli bir para birimi kodu gir."
+  },
+  "purchSpent": {
+    "message": "Harcanan (satın alım: $1)"
+  },
+  "purchSaved": {
+    "message": "Tam fiyatlara göre tasarruf ($1)"
+  },
+  "purchAvgOff": {
+    "message": "İndirimdeki ortalama indirim (satın alım: $1)"
+  },
+  "purchMonths": {
+    "message": "Aylara göre harcama (son 12 ay)"
+  },
+  "preOrderDropTitle": {
+    "message": "Ön sipariş fiyatı düştü"
+  },
+  "preOrderDropText": {
+    "message": "$1: ön sipariş artık $3 (önce $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Şimdi PlayStation'da"
+  },
+  "releaseOutText": {
+    "message": "İstek listendeki $1 çıktı."
+  },
+  "backupPreviewPurchases": {
+    "message": "Satın alımlar: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Alışverişini planla: oyunları satın alındı olarak işaretleyip ne kadar tasarruf ettiğini gör, mutlaka alınacakları, grupları ve aylık bütçeyi belirle; çıkış gününde ve ön sipariş ucuzladığında haber al"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 harcandı, bütçenin $3 üzerinde"
   }
 }

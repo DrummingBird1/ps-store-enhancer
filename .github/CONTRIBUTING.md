@@ -51,7 +51,7 @@ ps-store-enhancer/
 │   └── docs/               GitHub Pages site (landing + privacy policy) — deployed via
 │                           .github/workflows/pages.yml, self-contained (own assets/ inside)
 ├── dist/                   Latest build output — git-ignored, made by scripts/build.py
-├── archive/                Superseded assets kept for reference, not deleted
+├── archive/                Older versions (archive/<version>/), kept locally and ignored by git
 ├── scripts/                build.py (Chrome, Firefox and Edge packages), check-apis.py, check-csp.py, generate-assets/
 ├── tests/                  Jest suites + fixtures; harness/ = browser harness with mocked chrome.*
 ├── .github/

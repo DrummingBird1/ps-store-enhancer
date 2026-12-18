@@ -12,7 +12,8 @@ const { JSDOM } = require("jsdom");
 const ROOT = path.join(__dirname, "..");
 // The list the browser itself uses
 const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8")).content_scripts[0].js;
-const fixtureHtml = (name) => fs.readFileSync(path.join(__dirname, "fixtures", "ps-store", name), "utf8");
+/** One saved page, or several joined: a page's markup and its data were cut on different days. */
+const fixtureHtml = (name) => [].concat(name).map((n) => fs.readFileSync(path.join(__dirname, "fixtures", "ps-store", n), "utf8")).join("\n");
 const source = Object.fromEntries(SCRIPTS.map((f) => [f, fs.readFileSync(path.join(ROOT, "extension", f), "utf8")]));
 
 jest.setTimeout(20000);
@@ -161,6 +162,12 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     await until(() => page.of("RECORD_PS_PRICE").length, "RECORD_PS_PRICE");
     expect(page.of("RECORD_PS_PRICE")[0]).toMatchObject({ gameName: "Grand Theft Auto VI: Ultimate Edition", amount: 99.99, currency: "USD" });
     expect(page.of("RECORD_PS_PRICE")).toHaveLength(1);
+  });
+
+  test("sends the release day and the pre-order flag from the page's own data with the price", async () => {
+    const page = loadPage(["gta6-concept-en-us.html", "data-concept-en-us-release.html"], PATH);
+    await until(() => page.of("RECORD_PS_PRICE").length, "RECORD_PS_PRICE");
+    expect(page.of("RECORD_PS_PRICE")[0].release).toEqual({ day: Math.floor(Date.UTC(2026, 10, 19) / 86400000), preOrder: false }); // the page says 11/19/2026
   });
 
   test("the cards go right after the buy box and never inside the editions list", async () => {

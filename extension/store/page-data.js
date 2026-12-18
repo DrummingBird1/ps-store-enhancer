@@ -78,6 +78,24 @@
     return Math.floor(ts / DAY);
   }
 
+  /**
+   * A release day from the page: the edition's own `releaseDate` (an ISO time), else the concept's when the store gives
+   * a whole date (type DAY_MONTH_YEAR; a month or a year alone is not a day). Seen on real pages on 2026-12-18.
+   */
+  function releaseDay(product, concept, now) {
+    const iso = (v) => (typeof v === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(v) ? Date.parse(v) : NaN);
+    let ts = iso(product && product.releaseDate);
+    const c = concept && concept.releaseDate;
+    if (!Number.isFinite(ts) && c && typeof c === "object" && c.type === "DAY_MONTH_YEAR") ts = iso(c.value);
+    if (!Number.isFinite(ts) || ts < now - 3 * 366 * DAY || ts > now + 5 * 366 * DAY) return null;
+    // The store gives the release as midnight in its own country, as a UTC time (05:00Z for the US, 15:00Z the day
+    // before for Japan). Half a day later is inside that same calendar day for every time zone within ±12 hours.
+    return Math.floor((ts + DAY / 2) / DAY);
+  }
+
+  /** The store marks a pre-order on the edition's button: webctas[].meta.preOrder. */
+  const isPreOrder = (product) => [].concat((product && product.webctas) || []).some((c) => c && c.meta && c.meta.preOrder === true);
+
   /** The offers of every product: { productId → { price, orig, plus, ends, currency, free } }. */
   function readOffers(entities, now) {
     const offers = new Map();
@@ -145,6 +163,8 @@
         englishName: cleanName(p.invariantName),
         edition: cleanName(p.edition && p.edition.name),
         kind: p.storeDisplayClassification ? String(p.storeDisplayClassification) : null,
+        release: releaseDay(p, concept, now),
+        preOrder: isPreOrder(p),
         ...(offers.get(id) || { price: null, orig: null, plus: null, ends: null, currency: null, free: false })
       });
     }
@@ -160,6 +180,9 @@
         englishName: main ? main.englishName : cleanName(concept.invariantName),
         main,
         editions,
+        // The release of the edition the page is about; for a concept page without one, the concept's
+        release: main ? main.release : releaseDay(null, concept, now),
+        preOrder: main ? main.preOrder : false,
         // null: the page says nothing. Only ever "some" or "none": which titles they are is not read.
         ownedTitles: Array.isArray(concept.ownedTitles) ? (concept.ownedTitles.length ? "some" : "none") : null,
         cta: cta ? (cta.split(":")[1].match(/^[A-Z_]{2,40}$/) || [null])[0] : null,

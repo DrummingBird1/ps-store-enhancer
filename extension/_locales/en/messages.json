@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Fixed"
+  },
+  "dashTabPurchases": {
+    "message": "Purchases"
+  },
+  "filterMust": {
+    "message": "Must-haves"
+  },
+  "filterUpcoming": {
+    "message": "Coming out"
+  },
+  "groupAll": {
+    "message": "All groups"
+  },
+  "groupsLabel": {
+    "message": "Groups"
+  },
+  "sortPriority": {
+    "message": "Priority"
+  },
+  "sortRelease": {
+    "message": "Release date"
+  },
+  "budgetTitle": {
+    "message": "Monthly budget"
+  },
+  "budgetAmount": {
+    "message": "Amount per month"
+  },
+  "budgetCurrency": {
+    "message": "Currency"
+  },
+  "budgetHelp": {
+    "message": "Only games priced in this currency are counted. Purchases you save here count as spent."
+  },
+  "metaSave": {
+    "message": "Save"
+  },
+  "budgetRemove": {
+    "message": "Remove the budget"
+  },
+  "purchSummary": {
+    "message": "Spending and savings"
+  },
+  "purchAdd": {
+    "message": "Add a purchase"
+  },
+  "purchEmpty": {
+    "message": "No purchases yet. Mark a wishlist game as bought, or add a purchase here."
+  },
+  "actBought": {
+    "message": "Bought"
+  },
+  "boughtTitle": {
+    "message": "Mark as bought"
+  },
+  "metaEdit": {
+    "message": "Priority and groups"
+  },
+  "purchSavedRow": {
+    "message": "saved $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "full price not given"
+  },
+  "purchFree": {
+    "message": "Free"
+  },
+  "prioMust": {
+    "message": "Must-have"
+  },
+  "prioMaybe": {
+    "message": "Maybe"
+  },
+  "prioNone": {
+    "message": "None"
+  },
+  "prioLabel": {
+    "message": "Priority"
+  },
+  "relPreOrder": {
+    "message": "Pre-order"
+  },
+  "relOn": {
+    "message": "Out $1"
+  },
+  "relToday": {
+    "message": "Out today"
+  },
+  "relOut": {
+    "message": "Out since $1"
+  },
+  "purchName": {
+    "message": "Game"
+  },
+  "boughtPaid": {
+    "message": "Price paid"
+  },
+  "boughtFull": {
+    "message": "Full price (without a sale)"
+  },
+  "boughtDate": {
+    "message": "Date"
+  },
+  "boughtOwned": {
+    "message": "Also add it to my owned games"
+  },
+  "boughtSave": {
+    "message": "Save the purchase"
+  },
+  "boughtInvalid": {
+    "message": "Check the name, the prices, the currency and the date: the price paid is needed, and the full price cannot be lower than it."
+  },
+  "boughtDone": {
+    "message": "Purchase saved. The game left the wishlist."
+  },
+  "groupsHelp": {
+    "message": "Separate groups with commas, for example: RPG, With friends"
+  },
+  "budgetEdit": {
+    "message": "Change"
+  },
+  "budgetSet": {
+    "message": "Set a budget"
+  },
+  "budgetNone": {
+    "message": "Set a monthly budget to see what your wishlist costs and which games fit it."
+  },
+  "budgetLine": {
+    "message": "$1: $2 spent, $3 left"
+  },
+  "budgetFits": {
+    "message": "Fits what is left now: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Nothing on the wishlist fits what is left this month."
+  },
+  "budgetList": {
+    "message": "Your wishlist costs $1 today and $2 at your targets."
+  },
+  "budgetOther": {
+    "message": "Not counted: $1 (no price yet, or priced in another currency)."
+  },
+  "budgetInvalid": {
+    "message": "Enter an amount above zero and a three-letter currency code, such as USD."
+  },
+  "purchSpent": {
+    "message": "Spent (purchases: $1)"
+  },
+  "purchSaved": {
+    "message": "Saved against full prices ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Average discount on sale (purchases: $1)"
+  },
+  "purchMonths": {
+    "message": "Spending by month (last 12 months)"
+  },
+  "preOrderDropTitle": {
+    "message": "Pre-order price drop"
+  },
+  "preOrderDropText": {
+    "message": "$1: now $3 to pre-order (was $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Out now on PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 from your wishlist is out."
+  },
+  "backupPreviewPurchases": {
+    "message": "Purchases: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Plan what you buy: mark games as bought to see what you saved, set must-haves, groups and a monthly budget, and get told on release day and when a pre-order gets cheaper"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 spent, $3 over the budget"
   }
 }

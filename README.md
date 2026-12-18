@@ -24,7 +24,7 @@
 <p align="center">🤖 This extension was built with the help of AI and reviewed by the developer.</p>
 
 <p align="center">
-❤️ Support this project — <a href="https://ko-fi.com/idanlights">Ko-fi</a> · <a href="https://buymeacoffee.com/solvaris">Buy Me a Coffee</a> · <a href="https://www.patreon.com/c/Solvaris">Patreon</a>
+❤️ Support this project — <a href="https://ko-fi.com/solvaris1">Ko-fi</a> · <a href="https://buymeacoffee.com/solvaris">Buy Me a Coffee</a> · <a href="https://www.patreon.com/c/Solvaris">Patreon</a>
 </p>
 
 ---
@@ -47,6 +47,8 @@
 | 🔔 **Toolbar Badge** | Live count of wishlist deals at/below target price on the extension icon |
 | ⭐ **Wishlist** | Targets on the PlayStation price in your store's currency (an amount, % off, lowest recorded, any sale) or on the PC price; notes, weekly digest, read-only share link, and an optional daily check (off until you agree) |
 | 🗂️ **Full list page** | Wishlist, owned games and price history in one page: sort, filter, totals, price graph, and adding many games at once from links, names, CSV or JSON |
+| 🧾 **Purchases & budget** | Mark a game as bought to see what you spent and saved against full prices, month by month; must-haves, your own groups, and a monthly budget that shows which wishlist games fit |
+| 📅 **Release dates & pre-orders** | The release date and pre-order mark from the game's own store page, shown in the list, with an alert on release day and when a pre-order's price drops |
 | 🛠 **Diagnostics & privacy** | Local diagnostics log (no secrets), a local **network log** of every request the extension sends (host and path only), a **Check this page** button in the popup that tests every lookup on the current store page, and a one-click "Erase all my data" |
 | 🧹 **Smart Filters** | Hide add-ons, DLC, currency packs, and owned games |
 | 🗣️ **16 Languages** | EN, HE, AR, ES, FR, DE, IT, PT-BR, NL, PL, TR, RU, JA, KO, ZH-CN, ZH-TW + manual selector |
@@ -78,7 +80,7 @@ gamedeals-plus/
 │   │                           product types, and trophies.json (community-maintained)
 │   ├── store/page-data.js      Reads the store page's own data: ids, editions, prices
 │   ├── ui/                     Price graph and target editor, shared by the pages and the cards
-│   ├── dashboard.html / .js    Full page: wishlist, owned games, price history, adding many games
+│   ├── dashboard.html / .js    Full page: wishlist, owned games, price history, purchases, budget, adding many games
 │   ├── i18n.js                 Multi-language support with manual override
 │   ├── popup.html / .js        Quick controls popup (Auto / Dark / Light switch, Report a problem)
 │   ├── options.html / .js      Full settings page + Library & Wishlist stats
@@ -96,8 +98,8 @@ gamedeals-plus/
 │   ├── REVIEWER-NOTES.md       Notes for Chrome Web Store reviewers
 │   ├── icon.png, store-icon-128.png   Logo / store listing icon
 │   ├── badges/                 One graphic per released version, used in CHANGELOG.md
-│   ├── promo/                  Promotional tiles (440×280 small, 1400×560 marquee); promo/src = the two real captures they are built from
-│   ├── screenshots/en, /he     Five store screenshots (real 1280×800 captures), per language
+│   ├── promo/<lang>/           Promotional tiles (440×280 small, 1400×560 marquee), one folder per language
+│   ├── screenshots/<lang>/     Five store screenshots (real 1280×800 captures) in each of the 16 languages
 │   └── docs/                   GitHub Pages site — self-contained (own assets/ subfolder)
 │       ├── index.html          Landing page (feature tour + screenshots)
 │       ├── wishlist.html       Read-only viewer for shared wishlist links (list lives in the URL #fragment)
@@ -108,7 +110,7 @@ gamedeals-plus/
 │   ├── ps-store-enhancer-vX.Y.Z-<target>.zip   One per store: chrome, firefox, edge
 │   └── extension/              Same thing, unpacked (for quick "Load unpacked" testing)
 │
-├── archive/                    ← Superseded assets kept for reference (old icons, old docs, etc.)
+├── archive/                    ← Older versions (archive/<version>/), kept locally and not in git
 │
 ├── scripts/
 │   ├── build.py                Builds and checks the packages (`--target chrome|firefox|edge|all`)
@@ -209,8 +211,8 @@ Pictures are the one thing the browser loads straight from other servers: the li
 2. `assets/docs/privacy-policy.html` is already hosted via GitHub Pages
 3. Run `python scripts/build.py` → upload `dist/ps-store-enhancer-vX.Y.Z-chrome.zip`
 4. Fill listing using `assets/STORE-LISTING.txt`
-5. Upload screenshots from `assets/screenshots/`
-6. Upload promo images from `assets/promo/`
+5. Upload screenshots from `assets/screenshots/<lang>/` (en is the default set; add each other language under it)
+6. Upload promo images from `assets/promo/<lang>/`
 7. Set privacy policy URL → submit for review
 
 ---

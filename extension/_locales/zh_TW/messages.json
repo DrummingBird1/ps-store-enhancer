@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "修正"
+  },
+  "dashTabPurchases": {
+    "message": "購買紀錄"
+  },
+  "filterMust": {
+    "message": "必買"
+  },
+  "filterUpcoming": {
+    "message": "即將發售"
+  },
+  "groupAll": {
+    "message": "所有群組"
+  },
+  "groupsLabel": {
+    "message": "群組"
+  },
+  "sortPriority": {
+    "message": "優先順序"
+  },
+  "sortRelease": {
+    "message": "發售日期"
+  },
+  "budgetTitle": {
+    "message": "每月預算"
+  },
+  "budgetAmount": {
+    "message": "每月金額"
+  },
+  "budgetCurrency": {
+    "message": "貨幣"
+  },
+  "budgetHelp": {
+    "message": "只計算以此貨幣標價的遊戲。在這裡儲存的購買會計入支出。"
+  },
+  "metaSave": {
+    "message": "儲存"
+  },
+  "budgetRemove": {
+    "message": "移除預算"
+  },
+  "purchSummary": {
+    "message": "支出與節省"
+  },
+  "purchAdd": {
+    "message": "新增購買"
+  },
+  "purchEmpty": {
+    "message": "還沒有購買紀錄。將願望清單中的遊戲標示為已購買，或在此新增購買。"
+  },
+  "actBought": {
+    "message": "已購買"
+  },
+  "boughtTitle": {
+    "message": "標示為已購買"
+  },
+  "metaEdit": {
+    "message": "優先順序與群組"
+  },
+  "purchSavedRow": {
+    "message": "節省 $1（$2）"
+  },
+  "purchNoFull": {
+    "message": "未填原價"
+  },
+  "purchFree": {
+    "message": "免費"
+  },
+  "prioMust": {
+    "message": "必買"
+  },
+  "prioMaybe": {
+    "message": "也許"
+  },
+  "prioNone": {
+    "message": "無"
+  },
+  "prioLabel": {
+    "message": "優先順序"
+  },
+  "relPreOrder": {
+    "message": "預購"
+  },
+  "relOn": {
+    "message": "$1 發售"
+  },
+  "relToday": {
+    "message": "今天發售"
+  },
+  "relOut": {
+    "message": "已於 $1 發售"
+  },
+  "purchName": {
+    "message": "遊戲"
+  },
+  "boughtPaid": {
+    "message": "實付價格"
+  },
+  "boughtFull": {
+    "message": "原價（無折扣）"
+  },
+  "boughtDate": {
+    "message": "日期"
+  },
+  "boughtOwned": {
+    "message": "同時加入我的遊戲"
+  },
+  "boughtSave": {
+    "message": "儲存購買"
+  },
+  "boughtInvalid": {
+    "message": "請檢查名稱、價格、貨幣和日期：需要填寫實付價格，且原價不能低於實付價格。"
+  },
+  "boughtDone": {
+    "message": "購買已儲存。該遊戲已移出願望清單。"
+  },
+  "groupsHelp": {
+    "message": "用逗號分隔群組，例如：RPG, 和朋友一起"
+  },
+  "budgetEdit": {
+    "message": "變更"
+  },
+  "budgetSet": {
+    "message": "設定預算"
+  },
+  "budgetNone": {
+    "message": "設定每月預算，查看願望清單的總價以及哪些遊戲在預算之內。"
+  },
+  "budgetLine": {
+    "message": "$1：已花 $2，剩下 $3"
+  },
+  "budgetFits": {
+    "message": "剩餘預算可以買：$1"
+  },
+  "budgetFitsNone": {
+    "message": "本月剩餘預算買不了願望清單中的任何遊戲。"
+  },
+  "budgetList": {
+    "message": "你的願望清單今天共 $1，按目標價共 $2。"
+  },
+  "budgetOther": {
+    "message": "未計入：$1（尚無價格，或為其他貨幣）。"
+  },
+  "budgetInvalid": {
+    "message": "請輸入大於零的金額和三個字母的貨幣代碼，例如 TWD。"
+  },
+  "purchSpent": {
+    "message": "支出（購買：$1）"
+  },
+  "purchSaved": {
+    "message": "相比原價節省（$1）"
+  },
+  "purchAvgOff": {
+    "message": "特價購買的平均折扣（購買：$1）"
+  },
+  "purchMonths": {
+    "message": "每月支出（最近 12 個月）"
+  },
+  "preOrderDropTitle": {
+    "message": "預購降價"
+  },
+  "preOrderDropText": {
+    "message": "$1：預購現價 $3（原為 $2）"
+  },
+  "releaseOutTitle": {
+    "message": "現已在 PlayStation 發售"
+  },
+  "releaseOutText": {
+    "message": "你願望清單中的 $1 已發售。"
+  },
+  "backupPreviewPurchases": {
+    "message": "購買紀錄：$1。"
+  },
+  "chl_4_0_5": {
+    "message": "規劃購買：將遊戲標示為已購買以查看省了多少，設定必買、群組和每月預算，並在發售當天和預購降價時收到通知"
+  },
+  "budgetOverLine": {
+    "message": "$1：已支出 $2，超出預算 $3"
   }
 }

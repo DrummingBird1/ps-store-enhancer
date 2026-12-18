@@ -38,6 +38,8 @@ PS Store Enhancer (anciennement GameDeals+) vous prévient quand un jeu atteint 
 • Vérification quotidienne facultative : jusqu'à 20 pages du PlayStation Store de votre liste de souhaits par jour, navigateur ouvert. Désactivée tant que vous n'avez pas accepté
 • Le badge de la barre d’outils compte les offres de votre liste qui ont atteint ou dépassé votre cible
 • Une page complète pour votre liste de souhaits, vos jeux et l'historique des prix ; collez des liens ou des noms, ou choisissez un fichier CSV ou JSON, pour ajouter plusieurs jeux à la fois
+• Marquez un jeu comme acheté pour garder ce que vous avez payé : voyez vos dépenses et vos économies par rapport au prix plein, et vos dépenses par mois
+• Incontournables, vos propres groupes et un budget mensuel qui montre quels jeux y entrent ; dates de sortie et précommandes depuis la page du jeu, avec une alerte le jour de la sortie et quand une précommande baisse
 
 💱 CONVERSION DE DEVISES
 • Les prix multiplateformes sont convertis automatiquement des USD vers votre devise locale

@@ -1,7 +1,7 @@
 /**
  * PS Store Enhancer — the backup file. Service worker only.
  *
- * Format 2 (from 4.0): settings, wishlist, owned games and the price history. Never anything about the PlayStation
+ * Format 2 (from 4.0): settings, wishlist, owned games, purchases, the monthly budget and the price history. Never anything about the PlayStation
  * sign-in. Files from every older version are read too. A file is data from outside: each field is checked, whatever
  * does not fit is left out and counted, and nothing the user has now is changed or removed by a merge.
  */
@@ -13,6 +13,7 @@
   const Match = root.PSEMatch || (node ? require("../match.js") : null);
   const Alerts = root.PSEAlerts || (node ? require("../alerts/engine.js") : null);
   const Migrations = root.PSEMigrations || (node ? require("./migrations.js") : null);
+  const Plans = root.PSEPlans || (node ? require("./plans.js") : null);
 
   const FORMAT = 2;
   const APPS = ["PS Store Enhancer", "PS Store Insight", "GameDeals+ for PS Store"]; // the project was renamed twice
@@ -96,15 +97,25 @@
       lastCheckedAt: positive(w.lastCheckedAt),
       armed: {}
     };
+    const priority = Plans.cleanPriority(w.priority);
+    const groups = Plans.cleanGroups(w.groups);
+    const release = Plans.cleanRelease(w.release, helpers.now);
+    if (priority) item.priority = priority;
+    if (groups.length) item.groups = groups;
+    if (release) item.release = release;
+    // What was told already stays told: release day, and the lowest pre-order price announced
+    if (release && w.releaseTold === release.day) item.releaseTold = release.day;
+    const pre = w.armed && w.armed.preorder;
+    if (pre && /^[A-Z]{3}$/.test(String(pre.currency)) && pre.amount > 0 && Number.isFinite(pre.amount)) item.armed.preorder = { amount: pre.amount, currency: pre.currency };
     const seenAt = positive(w.psPrice && w.psPrice.seenAt);
     if (item.psPrice) item.psPrice.seenAt = seenAt && seenAt <= helpers.now ? seenAt : item.addedAt; // not "seen just now"
     return item;
   }
 
-  function build({ version, settings, wishlist, owned, games, points, now = Date.now() }) {
+  function build({ version, settings, wishlist, owned, purchases = [], budget = null, games, points, now = Date.now() }) {
     return {
       app: APPS[0], format: FORMAT, version, exportedAt: new Date(now).toISOString(),
-      settings, wishlist, manual_owned: owned, history: { games, points }
+      settings, wishlist, manual_owned: owned, purchases, budget, history: { games, points }
     };
   }
 
@@ -131,6 +142,9 @@
     };
     const wishlist = pick(raw.wishlist, (w) => cleanWish(w, helpers), MAX_LIST);
     const owned = pick(raw.manual_owned, (n) => text(n, 200) || null, MAX_LIST);
+    const purchases = raw.purchases == null ? [] : pick(raw.purchases, (p) => Plans.cleanPurchase(p, now), Plans.MAX_PURCHASES);
+    const budget = raw.budget == null ? null : Plans.cleanBudget(raw.budget);
+    if (raw.budget != null && !budget) skipped++;
     let games = [];
     let points = [];
     if (raw.history && typeof raw.history === "object") {
@@ -148,7 +162,7 @@
       const id = p.gameId;
       games.push({ id, conceptId: id.startsWith("c:") ? id.slice(2) : null, names: {}, englishName: null, productIds: [], titleKey: id.startsWith("n:") ? id.slice(2) : "", seen: p.day });
     }
-    return { settings: cleanSettings(raw.settings, env.defaults), wishlist, owned, games, points, skipped };
+    return { settings: cleanSettings(raw.settings, env.defaults), wishlist, owned, purchases, budget, games, points, skipped };
   }
 
   /** One entry per country and product; by name when one of the two has no product id. */
@@ -171,13 +185,27 @@
       return true;
     });
     owned.sort((a, b) => a.localeCompare(b));
+    // A purchase already here is skipped: the same id (a file read twice), or the same game, country, day, price and
+    // currency (the same purchase recorded on another computer). Two purchases inside one file are both kept.
+    const purchaseKey = (p) => `${Match.titleKey(p.name)}|${p.region || ""}|${p.day}|${p.price}|${p.currency}`;
+    const purchases = [...(current.purchases || [])];
+    const haveIds = new Set(purchases.map((p) => p.id));
+    const haveKeys = new Set(purchases.map(purchaseKey));
+    const newPurchases = (data.purchases || []).filter((p) => {
+      if (haveIds.has(p.id) || haveKeys.has(purchaseKey(p))) return false;
+      haveIds.add(p.id);
+      purchases.push(p);
+      return true;
+    });
     const newPoints = data.points.filter((p) => !current.pointKeys.has(`${p.series}\n${p.day}`));
     const usedGames = new Set(newPoints.map((p) => p.gameId));
     return {
-      wishlist, owned,
+      wishlist, owned, purchases: purchases.slice(-Plans.MAX_PURCHASES),
+      // The budget here now stays; the file's is used only when there is none
+      budget: current.budget || data.budget || null,
       games: data.games.filter((g) => usedGames.has(g.id)),
       points: newPoints,
-      counts: { wishlist: newWishes.length, owned: newOwned.length, prices: newPoints.length, settings: Object.keys(data.settings).length, skipped: data.skipped }
+      counts: { wishlist: newWishes.length, owned: newOwned.length, purchases: newPurchases.length, prices: newPoints.length, settings: Object.keys(data.settings).length, skipped: data.skipped }
     };
   }
 

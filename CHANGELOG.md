@@ -40,6 +40,14 @@ own currency.
 - **Add many games at once** from pasted store links or names, a CSV or JSON file, or the store page that is
   open.
 - A price history for every edition on a game's page, and one small badge per game in the store's lists.
+- **Purchases and savings**: mark a wishlist game as bought, or add a purchase by hand. The full page shows
+  what you spent, what you saved against full prices, the average discount when you bought on sale, and your
+  spending month by month. Each currency is counted on its own.
+- **Must-haves, groups and a monthly budget**: give a wishlist game a priority and your own groups, then
+  filter and sort by them. A monthly budget shows what is left this month, what the list costs today and at
+  your targets, and which games fit, must-haves first.
+- **Release dates and pre-orders**: the game's own store page says when it comes out and whether it is a
+  pre-order. The list shows it, and you get an alert on release day and when a pre-order's price drops.
 - The popup shows which wishlist games reached their target or are on sale, and has a search.
 - First-run choices: store region, PlayStation Plus, the daily check, and what is sent to CheapShark.
 - A "Compare with PC prices" switch. When it is off, nothing is sent to CheapShark.
@@ -53,8 +61,16 @@ own currency.
 - Buttons that the store removed while the page was still loading come back.
 - Installing on a second computer no longer overwrites settings that were already synced.
 - The update banner's link opens the changelog. Every update, a small fix too, opens the "What's new" page in a new tab and shows a short summary in the popup, with the support links and the Solvaris page.
-- The backup file holds the settings, wishlist, owned games and recorded prices, shows what is inside before
+- The backup file holds the settings, wishlist, owned games, purchases, budget and recorded prices, shows what is inside before
   anything is added, and never holds your PlayStation sign-in.
+
+**Maintenance**
+- Store pictures for all 16 languages: five screenshots and both promo tiles each, taken with the extension and the
+  store in that language (Arabic and Hebrew right to left). The sample text in them is machine translated except in
+  English and Hebrew. A test now fails if a language has no full set.
+- Older versions' packages and pictures moved out of the repository: `archive/` is now ignored by git and kept on
+  the maintainer's machine, one folder per version. Past commits are unchanged.
+- The Ko-fi link (extension pages, website, READMEs) now goes to ko-fi.com/solvaris1, like the Solvaris site.
 
 ## v3.0.1 — More from Solvaris, and Firefox fixes
 

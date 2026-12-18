@@ -1249,6 +1249,12 @@
     };
   }
 
+  /** When this edition comes out and whether it is a pre-order, from the page's own data; null when it does not say. */
+  function pageRelease() {
+    const d = pageData();
+    return d && Number.isInteger(d.release) ? { day: d.release, preOrder: d.preOrder === true } : null;
+  }
+
   function readPsPrice() {
     const seen = PSEStore.readPrice(document, {
       hint: PSEHelpers.currencyFromStorePath(location.pathname),
@@ -1283,6 +1289,7 @@
     await ask("RECORD_PS_PRICE", {
       gameName, game: pageGame(), storeUrl: location.origin + location.pathname, amount: p.amount, currency: p.currency, source: p.source,
       orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount,
+      release: pageRelease(),
       editions: pageEditions(p.currency).map((e) => ({ productId: e.productId, name: e.name, englishName: e.englishName, amount: e.price, orig: e.orig, ends: e.ends, plus: e.plus }))
     });
   }

@@ -38,6 +38,8 @@ PS Store Enhancer (dawniej GameDeals+) powie Ci, kiedy gra osiągnie Twoją cen�
 • Opcjonalne codzienne sprawdzanie: do 20 stron PlayStation Store z Twojej listy życzeń dziennie, gdy przeglądarka jest otwarta. Wyłączone, dopóki się nie zgodzisz
 • Plakietka na pasku narzędzi pokazuje liczbę ofert z listy życzeń, które osiągnęły Twój cel lub są poniżej niego
 • Pełna strona listy życzeń, posiadanych gier i historii cen; wklej linki lub nazwy albo wybierz plik CSV lub JSON, aby dodać wiele gier naraz
+• Oznacz grę jako kupioną i zachowaj zapłaconą cenę: zobacz, ile wydano i zaoszczędzono względem pełnej ceny, oraz wydatki według miesięcy
+• Gry obowiązkowe, własne grupy i budżet miesięczny pokazujący, które gry się mieszczą; daty premier i przedsprzedaże ze strony gry, z powiadomieniem w dniu premiery i gdy przedsprzedaż tanieje
 
 💱 PRZELICZANIE WALUT
 • Ceny z różnych platform są automatycznie przeliczane z USD na Twoją walutę

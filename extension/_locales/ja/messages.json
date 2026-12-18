@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "修正"
+  },
+  "dashTabPurchases": {
+    "message": "購入"
+  },
+  "filterMust": {
+    "message": "必須"
+  },
+  "filterUpcoming": {
+    "message": "近日発売"
+  },
+  "groupAll": {
+    "message": "すべてのグループ"
+  },
+  "groupsLabel": {
+    "message": "グループ"
+  },
+  "sortPriority": {
+    "message": "優先度"
+  },
+  "sortRelease": {
+    "message": "発売日"
+  },
+  "budgetTitle": {
+    "message": "月の予算"
+  },
+  "budgetAmount": {
+    "message": "1か月の金額"
+  },
+  "budgetCurrency": {
+    "message": "通貨"
+  },
+  "budgetHelp": {
+    "message": "この通貨で価格が付いたゲームだけを数えます。ここで保存した購入は支出として数えます。"
+  },
+  "metaSave": {
+    "message": "保存"
+  },
+  "budgetRemove": {
+    "message": "予算を削除"
+  },
+  "purchSummary": {
+    "message": "支出と節約"
+  },
+  "purchAdd": {
+    "message": "購入を追加"
+  },
+  "purchEmpty": {
+    "message": "まだ購入はありません。ウィッシュリストのゲームを購入済みにするか、ここで購入を追加してください。"
+  },
+  "actBought": {
+    "message": "購入済み"
+  },
+  "boughtTitle": {
+    "message": "購入済みにする"
+  },
+  "metaEdit": {
+    "message": "優先度とグループ"
+  },
+  "purchSavedRow": {
+    "message": "$1 節約 ($2)"
+  },
+  "purchNoFull": {
+    "message": "通常価格は未入力"
+  },
+  "purchFree": {
+    "message": "無料"
+  },
+  "prioMust": {
+    "message": "必須"
+  },
+  "prioMaybe": {
+    "message": "たぶん"
+  },
+  "prioNone": {
+    "message": "なし"
+  },
+  "prioLabel": {
+    "message": "優先度"
+  },
+  "relPreOrder": {
+    "message": "予約"
+  },
+  "relOn": {
+    "message": "$1 発売"
+  },
+  "relToday": {
+    "message": "本日発売"
+  },
+  "relOut": {
+    "message": "$1 に発売"
+  },
+  "purchName": {
+    "message": "ゲーム"
+  },
+  "boughtPaid": {
+    "message": "支払った価格"
+  },
+  "boughtFull": {
+    "message": "通常価格 (セールなし)"
+  },
+  "boughtDate": {
+    "message": "日付"
+  },
+  "boughtOwned": {
+    "message": "所有ゲームにも追加する"
+  },
+  "boughtSave": {
+    "message": "購入を保存"
+  },
+  "boughtInvalid": {
+    "message": "名前、価格、通貨、日付を確認してください。支払額は必須で、通常価格はそれより低くできません。"
+  },
+  "boughtDone": {
+    "message": "購入を保存しました。ゲームはウィッシュリストから外れました。"
+  },
+  "groupsHelp": {
+    "message": "グループはカンマで区切ります。例: RPG, 友だちと"
+  },
+  "budgetEdit": {
+    "message": "変更"
+  },
+  "budgetSet": {
+    "message": "予算を設定"
+  },
+  "budgetNone": {
+    "message": "月の予算を設定すると、ウィッシュリストの合計と予算に収まるゲームがわかります。"
+  },
+  "budgetLine": {
+    "message": "$1: $2 使用、残り $3"
+  },
+  "budgetFits": {
+    "message": "残りに収まるもの: $1"
+  },
+  "budgetFitsNone": {
+    "message": "今月の残りに収まるゲームはありません。"
+  },
+  "budgetList": {
+    "message": "ウィッシュリストは現在 $1、目標価格なら $2 です。"
+  },
+  "budgetOther": {
+    "message": "数えていないもの: $1 (価格がまだないか、別の通貨)。"
+  },
+  "budgetInvalid": {
+    "message": "0 より大きい金額と、JPY のような 3 文字の通貨コードを入力してください。"
+  },
+  "purchSpent": {
+    "message": "支出 (購入: $1)"
+  },
+  "purchSaved": {
+    "message": "通常価格との差額 ($1)"
+  },
+  "purchAvgOff": {
+    "message": "セール時の平均割引率 (購入: $1)"
+  },
+  "purchMonths": {
+    "message": "月別の支出 (直近 12 か月)"
+  },
+  "preOrderDropTitle": {
+    "message": "予約価格が下がりました"
+  },
+  "preOrderDropText": {
+    "message": "$1: 予約価格が $3 に (以前は $2)"
+  },
+  "releaseOutTitle": {
+    "message": "PlayStation で発売中"
+  },
+  "releaseOutText": {
+    "message": "ウィッシュリストの $1 が発売されました。"
+  },
+  "backupPreviewPurchases": {
+    "message": "購入: $1。"
+  },
+  "chl_4_0_5": {
+    "message": "購入を計画: ゲームを購入済みにして節約額を確認し、必須・グループ・月の予算を設定。発売日と予約価格が下がったときに通知します"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 使用、予算を $3 超過"
   }
 }

@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Naprawione"
+  },
+  "dashTabPurchases": {
+    "message": "Zakupy"
+  },
+  "filterMust": {
+    "message": "Obowiązkowe"
+  },
+  "filterUpcoming": {
+    "message": "Wkrótce"
+  },
+  "groupAll": {
+    "message": "Wszystkie grupy"
+  },
+  "groupsLabel": {
+    "message": "Grupy"
+  },
+  "sortPriority": {
+    "message": "Priorytet"
+  },
+  "sortRelease": {
+    "message": "Data premiery"
+  },
+  "budgetTitle": {
+    "message": "Budżet miesięczny"
+  },
+  "budgetAmount": {
+    "message": "Kwota na miesiąc"
+  },
+  "budgetCurrency": {
+    "message": "Waluta"
+  },
+  "budgetHelp": {
+    "message": "Liczą się tylko gry z ceną w tej walucie. Zakupy zapisane tutaj liczą się jako wydatki."
+  },
+  "metaSave": {
+    "message": "Zapisz"
+  },
+  "budgetRemove": {
+    "message": "Usuń budżet"
+  },
+  "purchSummary": {
+    "message": "Wydatki i oszczędności"
+  },
+  "purchAdd": {
+    "message": "Dodaj zakup"
+  },
+  "purchEmpty": {
+    "message": "Brak zakupów. Oznacz grę z listy życzeń jako kupioną albo dodaj zakup tutaj."
+  },
+  "actBought": {
+    "message": "Kupione"
+  },
+  "boughtTitle": {
+    "message": "Oznacz jako kupione"
+  },
+  "metaEdit": {
+    "message": "Priorytet i grupy"
+  },
+  "purchSavedRow": {
+    "message": "zaoszczędzono $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "nie podano pełnej ceny"
+  },
+  "purchFree": {
+    "message": "Za darmo"
+  },
+  "prioMust": {
+    "message": "Obowiązkowa"
+  },
+  "prioMaybe": {
+    "message": "Może"
+  },
+  "prioNone": {
+    "message": "Brak"
+  },
+  "prioLabel": {
+    "message": "Priorytet"
+  },
+  "relPreOrder": {
+    "message": "Przedsprzedaż"
+  },
+  "relOn": {
+    "message": "Premiera $1"
+  },
+  "relToday": {
+    "message": "Premiera dziś"
+  },
+  "relOut": {
+    "message": "Premiera była $1"
+  },
+  "purchName": {
+    "message": "Gra"
+  },
+  "boughtPaid": {
+    "message": "Zapłacona cena"
+  },
+  "boughtFull": {
+    "message": "Pełna cena (bez promocji)"
+  },
+  "boughtDate": {
+    "message": "Data"
+  },
+  "boughtOwned": {
+    "message": "Dodaj też do moich gier"
+  },
+  "boughtSave": {
+    "message": "Zapisz zakup"
+  },
+  "boughtInvalid": {
+    "message": "Sprawdź nazwę, ceny, walutę i datę: potrzebna jest zapłacona cena, a pełna cena nie może być niższa."
+  },
+  "boughtDone": {
+    "message": "Zakup zapisany. Gra zniknęła z listy życzeń."
+  },
+  "groupsHelp": {
+    "message": "Oddziel grupy przecinkami, na przykład: RPG, Ze znajomymi"
+  },
+  "budgetEdit": {
+    "message": "Zmień"
+  },
+  "budgetSet": {
+    "message": "Ustaw budżet"
+  },
+  "budgetNone": {
+    "message": "Ustaw budżet miesięczny, aby zobaczyć, ile kosztuje lista życzeń i które gry się w nim mieszczą."
+  },
+  "budgetLine": {
+    "message": "$1: wydano $2, zostało $3"
+  },
+  "budgetFits": {
+    "message": "Mieści się w tym, co zostało: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Nic z listy życzeń nie mieści się w tym, co zostało w tym miesiącu."
+  },
+  "budgetList": {
+    "message": "Twoja lista życzeń kosztuje dziś $1, a $2 według twoich celów."
+  },
+  "budgetOther": {
+    "message": "Nie liczono: $1 (brak ceny albo inna waluta)."
+  },
+  "budgetInvalid": {
+    "message": "Wpisz kwotę większą od zera i trzyliterowy kod waluty, np. PLN."
+  },
+  "purchSpent": {
+    "message": "Wydano (zakupy: $1)"
+  },
+  "purchSaved": {
+    "message": "Zaoszczędzono względem pełnych cen ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Średni rabat w promocji (zakupy: $1)"
+  },
+  "purchMonths": {
+    "message": "Wydatki według miesięcy (ostatnie 12)"
+  },
+  "preOrderDropTitle": {
+    "message": "Spadek ceny w przedsprzedaży"
+  },
+  "preOrderDropText": {
+    "message": "$1: teraz $3 w przedsprzedaży (było $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Już dostępne na PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 z twojej listy życzeń ma już premierę."
+  },
+  "backupPreviewPurchases": {
+    "message": "Zakupy: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Planuj zakupy: oznaczaj gry jako kupione, by widzieć oszczędności, ustaw gry obowiązkowe, grupy i budżet miesięczny, i dostawaj powiadomienie w dniu premiery oraz gdy przedsprzedaż tanieje"
+  },
+  "budgetOverLine": {
+    "message": "$1: wydano $2, $3 ponad budżet"
   }
 }

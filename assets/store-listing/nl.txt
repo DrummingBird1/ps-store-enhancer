@@ -38,6 +38,8 @@ PS Store Enhancer (voorheen GameDeals+) laat je weten wanneer een game in de Pla
 • Optionele dagelijkse controle: tot 20 PlayStation Store-pagina's van je verlanglijst per dag, zolang de browser open is. Uit tot je akkoord gaat
 • De badge in de werkbalk telt de verlanglijstdeals die je doel hebben bereikt of eronder zitten
 • Een volledige pagina voor je verlanglijst, je games en de prijsgeschiedenis; plak winkellinks of namen, of kies een CSV- of JSON-bestand, om veel games tegelijk toe te voegen
+• Markeer een game als gekocht en bewaar wat je betaalde: zie wat je uitgaf en bespaarde ten opzichte van de volle prijs, en je uitgaven per maand
+• Must-haves, je eigen groepen en een maandbudget dat laat zien welke games erin passen; releasedata en pre-orders van de gamepagina, met een melding op de releasedag en als een pre-order goedkoper wordt
 
 💱 VALUTAOMREKENING
 • Prijzen tussen platforms worden automatisch van USD naar je eigen valuta omgerekend

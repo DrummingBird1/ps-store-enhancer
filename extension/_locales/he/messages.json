@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "תיקונים"
+  },
+  "dashTabPurchases": {
+    "message": "רכישות"
+  },
+  "filterMust": {
+    "message": "חובה"
+  },
+  "filterUpcoming": {
+    "message": "בקרוב"
+  },
+  "groupAll": {
+    "message": "כל הקבוצות"
+  },
+  "groupsLabel": {
+    "message": "קבוצות"
+  },
+  "sortPriority": {
+    "message": "עדיפות"
+  },
+  "sortRelease": {
+    "message": "תאריך יציאה"
+  },
+  "budgetTitle": {
+    "message": "תקציב חודשי"
+  },
+  "budgetAmount": {
+    "message": "סכום לחודש"
+  },
+  "budgetCurrency": {
+    "message": "מטבע"
+  },
+  "budgetHelp": {
+    "message": "נספרים רק משחקים במטבע הזה. רכישות שתשמרו כאן נספרות כהוצאה."
+  },
+  "metaSave": {
+    "message": "שמירה"
+  },
+  "budgetRemove": {
+    "message": "הסרת התקציב"
+  },
+  "purchSummary": {
+    "message": "הוצאות וחיסכון"
+  },
+  "purchAdd": {
+    "message": "הוספת רכישה"
+  },
+  "purchEmpty": {
+    "message": "עדיין אין רכישות. סמנו משחק מרשימת המשאלות כנקנה, או הוסיפו רכישה כאן."
+  },
+  "actBought": {
+    "message": "נקנה"
+  },
+  "boughtTitle": {
+    "message": "סימון כנקנה"
+  },
+  "metaEdit": {
+    "message": "עדיפות וקבוצות"
+  },
+  "purchSavedRow": {
+    "message": "נחסכו $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "המחיר המלא לא צוין"
+  },
+  "purchFree": {
+    "message": "חינם"
+  },
+  "prioMust": {
+    "message": "חובה"
+  },
+  "prioMaybe": {
+    "message": "אולי"
+  },
+  "prioNone": {
+    "message": "ללא"
+  },
+  "prioLabel": {
+    "message": "עדיפות"
+  },
+  "relPreOrder": {
+    "message": "הזמנה מוקדמת"
+  },
+  "relOn": {
+    "message": "יוצא ב־$1"
+  },
+  "relToday": {
+    "message": "יוצא היום"
+  },
+  "relOut": {
+    "message": "יצא ב־$1"
+  },
+  "purchName": {
+    "message": "משחק"
+  },
+  "boughtPaid": {
+    "message": "המחיר ששולם"
+  },
+  "boughtFull": {
+    "message": "מחיר מלא (בלי מבצע)"
+  },
+  "boughtDate": {
+    "message": "תאריך"
+  },
+  "boughtOwned": {
+    "message": "להוסיף גם למשחקים שלי"
+  },
+  "boughtSave": {
+    "message": "שמירת הרכישה"
+  },
+  "boughtInvalid": {
+    "message": "בדקו את השם, המחירים, המטבע והתאריך: צריך את המחיר ששולם, והמחיר המלא לא יכול להיות נמוך ממנו."
+  },
+  "boughtDone": {
+    "message": "הרכישה נשמרה. המשחק ירד מרשימת המשאלות."
+  },
+  "groupsHelp": {
+    "message": "הפרידו קבוצות בפסיקים, למשל: RPG, עם חברים"
+  },
+  "budgetEdit": {
+    "message": "שינוי"
+  },
+  "budgetSet": {
+    "message": "הגדרת תקציב"
+  },
+  "budgetNone": {
+    "message": "הגדירו תקציב חודשי כדי לראות כמה עולה רשימת המשאלות ואילו משחקים נכנסים בו."
+  },
+  "budgetLine": {
+    "message": "$1: הוצאו $2, נשארו $3"
+  },
+  "budgetFits": {
+    "message": "נכנס במה שנשאר עכשיו: $1"
+  },
+  "budgetFitsNone": {
+    "message": "שום משחק ברשימת המשאלות לא נכנס במה שנשאר החודש."
+  },
+  "budgetList": {
+    "message": "רשימת המשאלות עולה $1 היום, ו־$2 לפי היעדים שלכם."
+  },
+  "budgetOther": {
+    "message": "לא נספרו: $1 (אין עדיין מחיר, או מחיר במטבע אחר)."
+  },
+  "budgetInvalid": {
+    "message": "הזינו סכום גדול מאפס וקוד מטבע בן שלוש אותיות, למשל USD."
+  },
+  "purchSpent": {
+    "message": "הוצאה (רכישות: $1)"
+  },
+  "purchSaved": {
+    "message": "נחסך לעומת המחיר המלא ($1)"
+  },
+  "purchAvgOff": {
+    "message": "הנחה ממוצעת במבצע (רכישות: $1)"
+  },
+  "purchMonths": {
+    "message": "הוצאות לפי חודש (12 החודשים האחרונים)"
+  },
+  "preOrderDropTitle": {
+    "message": "ירידת מחיר בהזמנה מוקדמת"
+  },
+  "preOrderDropText": {
+    "message": "$1: עכשיו $3 בהזמנה מוקדמת (היה $2)"
+  },
+  "releaseOutTitle": {
+    "message": "יצא עכשיו ב־PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 מרשימת המשאלות שלכם יצא."
+  },
+  "backupPreviewPurchases": {
+    "message": "רכישות: $1."
+  },
+  "chl_4_0_5": {
+    "message": "תכננו מה לקנות: סמנו משחקים כנקנו וראו כמה חסכתם, הגדירו משחקי חובה, קבוצות ותקציב חודשי, וקבלו התראה ביום היציאה וכשמחיר הזמנה מוקדמת יורד"
+  },
+  "budgetOverLine": {
+    "message": "$1: הוצאו $2, $3 מעל התקציב"
   }
 }

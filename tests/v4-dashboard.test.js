@@ -171,7 +171,7 @@ describe("dashboard page", () => {
 
   test("a PC target is only replaced when the user saves a PlayStation one", async () => {
     const page = await dash({ SET_WISHLIST_TARGET: () => ({ ok: true }) });
-    page.doc.querySelector(".linkish").click();
+    page.doc.querySelector(".pc-note .linkish").click();
     await until(() => page.doc.querySelector(".pse-target-form"), "the form");
     expect(page.calls.sent.some((m) => m.type === "SET_WISHLIST_TARGET")).toBe(false);
     const value = page.doc.querySelector(".pse-target-value");
@@ -197,7 +197,7 @@ describe("dashboard page", () => {
   });
 
   test("arrow keys move between the tabs, the other way round in Hebrew", async () => {
-    for (const [lang, id] of [["en", "tab-owned"], ["he", "tab-history"]]) {
+    for (const [lang, id] of [["en", "tab-owned"], ["he", "tab-purchases"]]) {
       const page = await dash({}, { sync: { userLanguage: lang } });
       page.$("tab-wishlist").dispatchEvent(new page.win.KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true }));
       expect(page.doc.activeElement.id).toBe(id);

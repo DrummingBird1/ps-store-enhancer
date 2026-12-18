@@ -38,6 +38,8 @@ PS Store Enhancer (formerly GameDeals+) tells you when a game reaches your price
 • Optional daily check: up to 20 PlayStation Store pages from your wishlist a day, while the browser is open. Off until you say yes
 • Toolbar badge counts the wishlist deals at or below your target
 • A full page for your wishlist, owned games and price history; paste store links or names, or choose a CSV or JSON file, to add many games at once
+• Mark a game as bought to keep what you paid: see what you spent and saved against full prices, and your spending by month
+• Must-haves, your own groups and a monthly budget that shows which games fit; release dates and pre-orders from the game's page, with an alert on release day and when a pre-order gets cheaper
 
 💱 CURRENCY CONVERSION
 • Cross-platform prices convert from USD to your local currency automatically

@@ -7,7 +7,7 @@
 // that use them.
 // (Chrome service worker. A Firefox-style event page lists the same files in its manifest instead.)
 if (typeof importScripts === "function") {
-  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/backup.js");
+  importScripts("match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/plans.js", "data/backup.js");
 }
 
 // webRequest listeners only work for the worker's own requests when they exist from the moment the
@@ -201,7 +201,10 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     const s = await PSN.getStatus();
     if (s.connected && s.needsSync) await PSN.fetchLibrary();
   }
-  if (alarm.name === "pse-wishlist-check") await checkWishlistPrices();
+  if (alarm.name === "pse-wishlist-check") {
+    await notifyReleases();
+    await checkWishlistPrices();
+  }
   if (alarm.name === "pse-wishlist-digest") await sendWishlistDigest();
 });
 
@@ -623,7 +626,78 @@ const HANDLERS = {
     });
     const merged = new Set(await PSN.getMergedOwned());
     const manual = new Set((local.manual_owned || []).map((n) => PSEMatch.titleKey(n)));
-    return { ok: true, wishlist: wishes, history, owned: [...merged].map((name) => ({ name, manual: manual.has(PSEMatch.titleKey(name)) })), hasPlus: !!sync.hasPlus, dailyCheck: !!sync.dailyCheck };
+    const plans = await chrome.storage.local.get(["purchases", "budget"]);
+    return {
+      ok: true, wishlist: wishes, history, owned: [...merged].map((name) => ({ name, manual: manual.has(PSEMatch.titleKey(name)) })), hasPlus: !!sync.hasPlus, dailyCheck: !!sync.dailyCheck,
+      purchases: plans.purchases || [], budget: plans.budget || null
+    };
+  },
+  /* ──── Purchases, priorities, groups and the budget (dashboard.html) ──── */
+  /**
+   * A game bought: kept with its price. `fromWishlist` takes the entry off the wishlist (UNDO_REMOVE brings it back);
+   * `markOwned` adds it to the owned games.
+   */
+  ADD_PURCHASE: (m) =>
+    withWishlistLock(() => withOwnedLock(async () => {
+      const p = PSEPlans.cleanPurchase(m.purchase);
+      if (!p) return { ok: false, error: "purchaseInvalid" };
+      const list = m.fromWishlist ? await readWishlist() : null;
+      const item = list && findWish(list, m.fromWishlist.name, wishRef(m.fromWishlist));
+      // The entry is gone already (a second click on the same form, or another tab): it was recorded the first time
+      if (m.fromWishlist && !item) return { ok: true, purchase: null, removed: false };
+      const d = await chrome.storage.local.get(["purchases", "manual_owned"]);
+      const purchases = [...(d.purchases || []), p].slice(-PSEPlans.MAX_PURCHASES);
+      const set = { purchases };
+      let removed = false;
+      if (m.markOwned) {
+        const owned = d.manual_owned || [];
+        if (!owned.some((n) => PSEMatch.sameGame(n, p.name))) set.manual_owned = [...owned, p.name].sort((a, b) => a.localeCompare(b));
+      }
+      if (item) {
+        set.wishlist = list.filter((w) => w !== item);
+        removed = true;
+      }
+      // Undo takes back all of it: the entry returns, the purchase and the owned game it added go
+      await chrome.storage.session.set({ pse_undo: { wishlist: item ? [{ at: list.indexOf(item), item }] : [], purchase: p.id, owned: set.manual_owned ? p.name : null } });
+      await chrome.storage.local.set(set);
+      updateBadge();
+      return { ok: true, purchase: p, removed };
+    })),
+  REMOVE_PURCHASE: (m) =>
+    withWishlistLock(async () => {
+      const list = (await chrome.storage.local.get(["purchases"])).purchases || [];
+      const next = list.filter((p) => p.id !== m.id);
+      await chrome.storage.local.set({ purchases: next });
+      return { ok: true, removed: list.length - next.length };
+    }),
+  /** `priority` and `groups` of one wishlist entry; only the fields that are in the message change. */
+  SET_WISH_META: (m) =>
+    withWishlistLock(async () => {
+      const list = await readWishlist();
+      const item = findWish(list, m.gameName, wishRef(m.game));
+      if (!item) return { ok: false };
+      if ("priority" in m) {
+        const p = PSEPlans.cleanPriority(m.priority);
+        if (p) item.priority = p;
+        else delete item.priority;
+      }
+      if ("groups" in m) {
+        const g = PSEPlans.cleanGroups(m.groups);
+        if (g.length) item.groups = g;
+        else delete item.groups;
+      }
+      await chrome.storage.local.set({ wishlist: list });
+      return { ok: true, priority: item.priority || null, groups: item.groups || [] };
+    }),
+  SET_BUDGET: async (m) => {
+    const budget = m.budget == null ? null : PSEPlans.cleanBudget(m.budget);
+    if (m.budget != null && !budget) return { ok: false };
+    // Under the same lock as an import, so an import running now cannot write back a budget removed here
+    await withWishlistLock(async () => {
+      if (budget) await chrome.storage.local.set({ budget });
+      else await chrome.storage.local.remove("budget");
+    });
+    return { ok: true, budget };
   },
   GET_SERIES: async (m) => ({ ok: true, points: (await PSEDb.rowsOf(String(m.series || ""))).filter((x) => !x.uncertain).sort((a, b) => a.day - b.day).map(PSEDb.toPoint) }),
   TAKE_IMPORT: async () => {
@@ -726,13 +800,20 @@ const HANDLERS = {
     if (!u) return { ok: false };
     await chrome.storage.session.remove(["pse_undo"]);
     if (u.wishlist) {
-      await withWishlistLock(async () => {
+      await withWishlistLock(() => withOwnedLock(async () => {
+        if (u.purchase) {
+          const d = await chrome.storage.local.get(["purchases", "manual_owned"]);
+          await chrome.storage.local.set({
+            purchases: (d.purchases || []).filter((x) => x.id !== u.purchase),
+            ...(u.owned ? { manual_owned: (d.manual_owned || []).filter((n) => n !== u.owned) } : {})
+          });
+        }
         const list = await readWishlist();
         for (const { at, item } of u.wishlist.slice().sort((a, b) => a.at - b.at)) {
           if (!list.some((w) => (w.region || null) === (item.region || null) && (item.productId ? w.productId === item.productId : w.name === item.name))) list.splice(Math.min(at, list.length), 0, item);
         }
         await chrome.storage.local.set({ wishlist: list });
-      });
+      }));
     } else {
       await withOwnedLock(async () => {
         const d = await chrome.storage.local.get(["manual_owned", "not_owned"]);
@@ -801,14 +882,15 @@ const HANDLERS = {
   RECORD_PS_PRICES: (m) => handleRecordPsPrices(m),
   /* ──── Backup file ──── */
   EXPORT_BACKUP: async () => {
-    const d = await chrome.storage.local.get(["wishlist", "manual_owned", "page_owned", "not_owned"]);
+    const d = await chrome.storage.local.get(["wishlist", "manual_owned", "page_owned", "not_owned", "purchases", "budget"]);
     const notMine = new Set((d.not_owned || []).map((n) => PSEMatch.titleKey(n)));
     const settings = await chrome.storage.sync.get([...Object.keys(PSE_DEFAULTS_SYNC), "userLanguage"]);
     const { games, points } = await withSnapshotLock(() => PSEDb.exportAll());
     return {
       ok: true,
       backup: PSEBackup.build({
-        version: chrome.runtime.getManifest().version, settings, wishlist: d.wishlist || [], owned: [...new Set([...(d.manual_owned || []), ...(d.page_owned || [])])].filter((n) => !notMine.has(PSEMatch.titleKey(n))), games, points
+        version: chrome.runtime.getManifest().version, settings, wishlist: d.wishlist || [], owned: [...new Set([...(d.manual_owned || []), ...(d.page_owned || [])])].filter((n) => !notMine.has(PSEMatch.titleKey(n))),
+        purchases: d.purchases || [], budget: d.budget || null, games, points
       })
     };
   },
@@ -817,13 +899,13 @@ const HANDLERS = {
     const data = PSEBackup.read(m.backup, { defaults: PSE_DEFAULTS_SYNC, cleanRef: PSEHistory.cleanRef, idsOf, cleanStoreUrl, validPsPrice });
     if (!data) return { ok: false };
     const plan = await withWishlistLock(() => withOwnedLock(async () => {
-      const d = await chrome.storage.local.get(["manual_owned"]);
+      const d = await chrome.storage.local.get(["manual_owned", "purchases", "budget"]);
       data.wishlist.forEach(asWish); // the country of an entry without ids is in its address
       const pointKeys = new Set((await PSEDb.exportAll()).points.map((p) => `${p.series}\n${p.day}`));
-      const next = PSEBackup.plan(data, { wishlist: await readWishlist(), owned: d.manual_owned || [], pointKeys });
+      const next = PSEBackup.plan(data, { wishlist: await readWishlist(), owned: d.manual_owned || [], purchases: d.purchases || [], budget: d.budget || null, pointKeys });
       if (m.apply) {
         await withSnapshotLock(() => PSEDb.load({ games: next.games, points: next.points }));
-        await chrome.storage.local.set({ wishlist: next.wishlist, manual_owned: next.owned });
+        await chrome.storage.local.set({ wishlist: next.wishlist, manual_owned: next.owned, purchases: next.purchases, ...(next.budget ? { budget: next.budget } : {}) });
         if (m.settings) await chrome.storage.sync.set(data.settings);
       }
       return next;
@@ -948,6 +1030,50 @@ async function notifyDeal(item, hit) {
   }
 }
 
+/** A pre-order's price went down. Once per new low. */
+async function notifyPreOrder(item, drop) {
+  try {
+    const notifId = `pse-pre-${PSEMatch.slugify(item.name)}-${Date.now()}`;
+    await chrome.notifications.create(notifId, {
+      type: "basic",
+      iconUrl: chrome.runtime.getURL("icons/icon128.png"),
+      title: chrome.i18n.getMessage("preOrderDropTitle") || "Pre-order price drop",
+      message: (chrome.i18n.getMessage("preOrderDropText", [item.name, money(drop.from, drop.currency), money(drop.to, drop.currency)]) || `${item.name}: ${money(drop.to, drop.currency)}`).substring(0, 200)
+    });
+    await rememberNotifTarget(notifId, item.storeUrl);
+    return true;
+  } catch (e) {
+    console.warn("[PSE] notification failed:", e);
+    return false;
+  }
+}
+
+/** Games of the wishlist that come out today (or came out since the last check): one alert each, once. */
+async function notifyReleases(gen = epoch) {
+  await withWishlistLock(async () => {
+    if (gen !== epoch) return;
+    const list = await readWishlist();
+    const due = PSEPlans.dueReleases(list);
+    if (!due.length) return;
+    for (const item of due) {
+      try {
+        const notifId = `pse-rel-${PSEMatch.slugify(item.name)}-${Date.now()}`;
+        await chrome.notifications.create(notifId, {
+          type: "basic",
+          iconUrl: chrome.runtime.getURL("icons/icon128.png"),
+          title: chrome.i18n.getMessage("releaseOutTitle") || "Out now",
+          message: (chrome.i18n.getMessage("releaseOutText", [item.name]) || `${item.name} is out`).substring(0, 200)
+        });
+        await rememberNotifTarget(notifId, item.storeUrl);
+        item.releaseTold = item.release.day;
+      } catch (e) {
+        console.warn("[PSE] notification failed:", e);
+      }
+    }
+    await chrome.storage.local.set({ wishlist: list });
+  });
+}
+
 /** Check one entry's targets on one platform against a price that was just read; alerts when there is news. */
 async function applyReading(item, reading, seen, mode) {
   const targets = item.targets.filter((t) => t.platform === reading.platform);
@@ -1018,9 +1144,14 @@ async function observePsPrices(readings, gen = epoch) {
     const list = await readWishlist();
     const mode = (await chrome.storage.sync.get(["digestMode"])).digestMode || "instant";
     let changed = false;
-    for (const { name, ref, amount, currency, extras, storeUrl } of readings) {
+    for (const { name, ref, amount, currency, extras, storeUrl, release } of readings) {
       const item = wishForPrice(list, name, ref, { currency, region: regionOfUrl(storeUrl) });
       if (!item) continue;
+      // Only the game's own page says when it comes out and whether it is a pre-order
+      const rel = release ? PSEPlans.cleanRelease(release) : null;
+      if (rel) item.release = rel;
+      // A price alert like the others: with the weekly digest chosen, it is not sent on its own (release day still is)
+      const drop = mode === "weekly" ? null : PSEPlans.preOrderDrop(item, { amount, currency }, Date.now());
       if (ref && !item.productId) Object.assign(item, idsOf(ref), ref.englishName ? { englishName: ref.englishName } : {});
       if (!item.storeUrl && storeUrl) item.storeUrl = cleanStoreUrl(storeUrl);
       // A tile in a list shows neither the Plus price nor the end of the sale. What the game's page said stays while the
@@ -1034,6 +1165,7 @@ async function observePsPrices(readings, gen = epoch) {
       item.psPrice = { amount, currency, seenAt: now, orig: extras.orig, pct: extras.pct, plus: plus || null, ...(plus ? { plusAt } : {}), ends };
       item.psCheck = { at: Date.now(), ok: true };
       await applyReading(item, readingOf({ ...item.psPrice, plusKnown: extras.plusKnown }, item.region), await seenPrices(item), mode);
+      if (drop && (await notifyPreOrder(item, drop))) item.armed = { ...(item.armed || {}), preorder: { amount: drop.to, currency: drop.currency } };
       changed = true;
     }
     if (changed) await chrome.storage.local.set({ wishlist: list });
@@ -1167,7 +1299,8 @@ async function readStorePage(item) {
     if (own && own.price != null) {
       const ref = PSEHistory.cleanRef({ ...data, productId: own.productId, englishName: own.englishName, productIds: data.editions.map((e) => e.productId), locale: (path.match(/^\/([a-z-]+)\//i) || [])[1] });
       const extras = psExtras({ orig: own.orig, pct: own.orig ? (1 - own.price / own.orig) * 100 : null, ends: own.ends, plus: own.plus, plusKnown: true }, own.price, own.currency);
-      return { reading: { name: item.name, ref, storeUrl: item.storeUrl, amount: own.price, currency: own.currency, extras, source: "daily" } };
+      const release = own.release != null ? { day: own.release, preOrder: own.preOrder === true } : null;
+      return { reading: { name: item.name, ref, storeUrl: item.storeUrl, amount: own.price, currency: own.currency, extras, source: "daily", release } };
     }
   }
   // The page's data could not be read: its JSON-LD names one price, used only when it names the same game
@@ -1262,7 +1395,7 @@ async function handleRecordPsPrice(m) {
   if (!/^[A-Z]{3}$/.test(currency) || !PSEHelpers.isPlausiblePrice(amount, currency) || !m.gameName) return { ok: false };
   const ref = PSEHistory.cleanRef(m.game);
   if (ref) ref.fromConcept = !!(m.game && m.game.fromConcept);
-  const readings = [{ name: m.gameName, ref, amount, currency, extras: psExtras({ ...m, plusKnown: m.source !== "json-ld" && m.source !== "legacy" }, amount, currency), source: String(m.source || "page").slice(0, 20), storeUrl: m.storeUrl }];
+  const readings = [{ name: m.gameName, ref, amount, currency, extras: psExtras({ ...m, plusKnown: m.source !== "json-ld" && m.source !== "legacy" }, amount, currency), source: String(m.source || "page").slice(0, 20), storeUrl: m.storeUrl, release: m.release || null }];
   // The other editions on the page, each with its own product id, so each gets its own history
   for (const e of ref && Array.isArray(m.editions) ? m.editions.slice(0, 20) : []) {
     const price = Number(e && e.amount);

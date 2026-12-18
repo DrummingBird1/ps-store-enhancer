@@ -14,7 +14,7 @@ differences are needed. This is a manual, parallel store submission.
    `https://github.com/DrummingBird1/ps-store-enhancer`; support URL `…/issues`.
 5. **Store listings**: reuse `assets/STORE-LISTING.txt` (description, ≤132-char short description,
    permission justifications), the logo `assets/edge-logo-300.png`, the screenshots in `assets/screenshots/<lang>/` and the tiles in
-   `assets/promo/`. One listing per language is optional — the 16 UI languages are built in.
+   `assets/promo/<lang>/`. One listing per language is optional — the 16 UI languages are built in.
 6. **Notes for certification**: paste `assets/REVIEWER-NOTES.md`.
 7. Submit. Edge review usually takes a few business days.
 

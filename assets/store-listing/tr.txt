@@ -38,6 +38,8 @@ PS Store Enhancer (eski adıyla GameDeals+), bir oyun PlayStation™ Store'da is
 • İsteğe bağlı günlük denetim: tarayıcı açıkken istek listenizden günde en fazla 20 PlayStation Store sayfası. Siz onaylayana kadar kapalı
 • Araç çubuğundaki rozet, hedefinize ulaşan veya altına düşen istek listesi fırsatlarını sayar
 • İstek listeniz, sahip olduğunuz oyunlar ve fiyat geçmişi için tam sayfa; çok sayıda oyunu birden eklemek için mağaza bağlantılarını veya adları yapıştırın ya da CSV veya JSON dosyası seçin
+• Bir oyunu satın alındı olarak işaretle ve ödediğini sakla: tam fiyata göre ne harcadığını ve ne kadar tasarruf ettiğini, aylara göre harcamanı gör
+• Mutlaka alınacaklar, kendi grupların ve hangi oyunların sığdığını gösteren aylık bütçe; oyun sayfasından çıkış tarihleri ve ön siparişler, çıkış gününde ve ön sipariş ucuzladığında bildirim
 
 💱 PARA BİRİMİ DÖNÜŞTÜRME
 • Platformlar arası fiyatlar USD'den yerel para biriminize otomatik çevrilir

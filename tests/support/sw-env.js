@@ -236,7 +236,7 @@ function createEnv(opts = {}) {
         if (cs) return cs;
         return jsonResponse({ error: `unrouted ${url}` }, 599);
       });
-      for (const f of ["match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/backup.js", "background.js"]) {
+      for (const f of ["match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/plans.js", "data/backup.js", "background.js"]) {
         require(path.join(EXT, f));
       }
       return env;

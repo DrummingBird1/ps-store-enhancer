@@ -82,12 +82,12 @@ Also new in v2.7: the PSN sign-in now **restores the user's previous `npsso` coo
 
 ### Why we use `storage` and `alarms`
 
-- **`storage`** — everything the extension remembers stays on the device: settings, the owned-games list, the wishlist, cached API answers, and the diagnostics and network logs (host and path only). Recorded prices are in the extension's own IndexedDB database. Nothing is synced to a server of ours.
+- **`storage`** — everything the extension remembers stays on the device: settings, the owned-games list, the wishlist (with the priority, groups and release date the user or the game's page gave it), the purchases and monthly budget the user enters, cached API answers, and the diagnostics and network logs (host and path only). Recorded prices are in the extension's own IndexedDB database. Nothing is synced to a server of ours.
 - **`alarms`** — four background timers: the PSN library sync (every 2 hours, only when PSN is connected), expired-cache cleanup (every 6 hours), the weekly digest (only if chosen) and the daily wishlist check. The daily check asks CheapShark only about games with a PC target (the user's own "Check prices now" asks about every wishlisted game), and reads PlayStation Store pages only after the user agreed.
 
 ### Why we added `notifications` and `contextMenus` (new in v2.3)
 
-- **`notifications`** — used solely by the Wishlist feature: when a price the browser reads (on a store page, or in the optional daily check) reaches the target the user set, a single local desktop notification is shown. No remote push, no analytics, no third-party services.
+- **`notifications`** — used solely by the Wishlist feature: when a price the browser reads (on a store page, or in the optional daily check) reaches the target the user set, a single local desktop notification is shown. The same local notification also tells of a wishlisted game's release day and of a drop in a wishlisted pre-order's price; the release date and the pre-order mark are read from the game's own store page. No remote push, no analytics, no third-party services.
 - **`contextMenus`** — adds a single right-click menu item ("Find on PS Store Enhancer price compare") that only appears on `store.playstation.com` and only when text is selected. Selecting it opens CheapShark with the selected text as a search query. The item is hidden while "Compare with PC prices" is off.
 
 ### Bundled font, `web_accessible_resources`, "Report a problem" (v3.0.0)

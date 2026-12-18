@@ -1463,5 +1463,182 @@
   },
   "wnFixed": {
     "message": "Исправлено"
+  },
+  "dashTabPurchases": {
+    "message": "Покупки"
+  },
+  "filterMust": {
+    "message": "Обязательно"
+  },
+  "filterUpcoming": {
+    "message": "Скоро выйдут"
+  },
+  "groupAll": {
+    "message": "Все группы"
+  },
+  "groupsLabel": {
+    "message": "Группы"
+  },
+  "sortPriority": {
+    "message": "Приоритет"
+  },
+  "sortRelease": {
+    "message": "Дата выхода"
+  },
+  "budgetTitle": {
+    "message": "Бюджет на месяц"
+  },
+  "budgetAmount": {
+    "message": "Сумма в месяц"
+  },
+  "budgetCurrency": {
+    "message": "Валюта"
+  },
+  "budgetHelp": {
+    "message": "Учитываются только игры с ценой в этой валюте. Покупки, сохранённые здесь, считаются расходом."
+  },
+  "metaSave": {
+    "message": "Сохранить"
+  },
+  "budgetRemove": {
+    "message": "Убрать бюджет"
+  },
+  "purchSummary": {
+    "message": "Расходы и экономия"
+  },
+  "purchAdd": {
+    "message": "Добавить покупку"
+  },
+  "purchEmpty": {
+    "message": "Покупок пока нет. Отметьте игру из списка желаний как купленную или добавьте покупку здесь."
+  },
+  "actBought": {
+    "message": "Куплено"
+  },
+  "boughtTitle": {
+    "message": "Отметить как купленное"
+  },
+  "metaEdit": {
+    "message": "Приоритет и группы"
+  },
+  "purchSavedRow": {
+    "message": "сэкономлено $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "полная цена не указана"
+  },
+  "purchFree": {
+    "message": "Бесплатно"
+  },
+  "prioMust": {
+    "message": "Обязательно"
+  },
+  "prioMaybe": {
+    "message": "Может быть"
+  },
+  "prioNone": {
+    "message": "Нет"
+  },
+  "prioLabel": {
+    "message": "Приоритет"
+  },
+  "relPreOrder": {
+    "message": "Предзаказ"
+  },
+  "relOn": {
+    "message": "Выходит $1"
+  },
+  "relToday": {
+    "message": "Выходит сегодня"
+  },
+  "relOut": {
+    "message": "Вышла $1"
+  },
+  "purchName": {
+    "message": "Игра"
+  },
+  "boughtPaid": {
+    "message": "Уплаченная цена"
+  },
+  "boughtFull": {
+    "message": "Полная цена (без скидки)"
+  },
+  "boughtDate": {
+    "message": "Дата"
+  },
+  "boughtOwned": {
+    "message": "Добавить также в мои игры"
+  },
+  "boughtSave": {
+    "message": "Сохранить покупку"
+  },
+  "boughtInvalid": {
+    "message": "Проверьте название, цены, валюту и дату: нужна уплаченная цена, а полная цена не может быть ниже неё."
+  },
+  "boughtDone": {
+    "message": "Покупка сохранена. Игра убрана из списка желаний."
+  },
+  "groupsHelp": {
+    "message": "Разделяйте группы запятыми, например: RPG, С друзьями"
+  },
+  "budgetEdit": {
+    "message": "Изменить"
+  },
+  "budgetSet": {
+    "message": "Задать бюджет"
+  },
+  "budgetNone": {
+    "message": "Задайте бюджет на месяц, чтобы видеть, сколько стоит список желаний и какие игры в него укладываются."
+  },
+  "budgetLine": {
+    "message": "$1: потрачено $2, осталось $3"
+  },
+  "budgetFits": {
+    "message": "Укладывается в остаток: $1"
+  },
+  "budgetFitsNone": {
+    "message": "В остаток этого месяца ничего из списка желаний не укладывается."
+  },
+  "budgetList": {
+    "message": "Список желаний стоит $1 сегодня и $2 по вашим целям."
+  },
+  "budgetOther": {
+    "message": "Не учтено: $1 (пока нет цены или другая валюта)."
+  },
+  "budgetInvalid": {
+    "message": "Введите сумму больше нуля и трёхбуквенный код валюты, например RUB."
+  },
+  "purchSpent": {
+    "message": "Потрачено (покупок: $1)"
+  },
+  "purchSaved": {
+    "message": "Сэкономлено относительно полной цены ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Средняя скидка по акции (покупок: $1)"
+  },
+  "purchMonths": {
+    "message": "Расходы по месяцам (последние 12)"
+  },
+  "preOrderDropTitle": {
+    "message": "Предзаказ подешевел"
+  },
+  "preOrderDropText": {
+    "message": "$1: теперь $3 по предзаказу (было $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Уже на PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 из вашего списка желаний вышла."
+  },
+  "backupPreviewPurchases": {
+    "message": "Покупки: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Планируйте покупки: отмечайте игры как купленные и смотрите, сколько сэкономили, задавайте обязательные игры, группы и бюджет на месяц и получайте уведомления в день выхода и при снижении цены предзаказа"
+  },
+  "budgetOverLine": {
+    "message": "$1: потрачено $2, на $3 больше бюджета"
   }
 }
