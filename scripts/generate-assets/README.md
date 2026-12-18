@@ -7,12 +7,12 @@ tiles are made by `capture/` (below), in every language.
 | Script | Writes (into `dist/asset-drafts/`) | Ships as |
 |--------|-----------------------------------|----------|
 | `gen_badges.py` | `badges/vX-Y-Z.png`, one per version | `assets/badges/` |
-| `gen_icon.py` | `icons/icon-master-512.png`, `icon128.png`, `icon48.png`, `icon16.png` | `extension/icons/` (and `assets/icon.png`, `assets/store-icon-128.png`); `assets/edge-logo-300.png` is the master scaled to 300×300 |
+| `capture/icon.js` (Node, Chromium) | the icon at 16, 32, 48, 128, 300 and 512 px, and the 128 px store icon with 96 px of art | `extension/icons/`, `assets/icon.png`, `assets/store-icon-128.png`, `assets/edge-logo-300.png`, `assets/docs/assets/icon.png`; the 512 master to `dist/asset-drafts/icons/` for the tiles |
 
 Run any of them from the **repo root**:
 
 ```bash
-python scripts/generate-assets/gen_icon.py         # extension icon (512 master -> 128/48/16)
+node scripts/generate-assets/capture/icon.js .      # the icon, every size (drawn as SVG)
 python scripts/generate-assets/gen_badges.py       # one badge per released version
 ```
 
@@ -52,7 +52,7 @@ It never signs in and never connects a PSN account; it only opens public store p
 
 ```bash
 python scripts/build.py                                     # builds dist/chrome
-python scripts/generate-assets/gen_icon.py                  # the icon the tiles use
+node scripts/generate-assets/capture/icon.js .               # the icon the tiles use
 node scripts/generate-assets/capture/shots.js dist/chrome <raw dir> <lang> [game title]
 node scripts/generate-assets/capture/tiles.js <raw dir> <tile dir> . <lang> ...
 python scripts/generate-assets/capture/place.py <raw dir> <tile dir> . <lang> ...

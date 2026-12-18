@@ -15,9 +15,11 @@ every language but English and Hebrew; a native speaker has not checked it yet.
 ## Layout
 
 ```
-icon.png, store-icon-128.png    Logo (128×128) — identical files, two names for two purposes:
-                                 icon.png is referenced from the READMEs, store-icon-128.png is
-                                 what the Chrome Web Store dashboard's "Store icon" field expects
+icon.png                        Logo (128×128), referenced from the READMEs
+store-icon-128.png              The Chrome Web Store "Store icon": 96×96 of art with 16 px of
+                                 clear space, as the dashboard asks. Both come from
+                                 scripts/generate-assets/capture/icon.js (no letters and no
+                                 PlayStation logo, shapes or colours)
 edge-logo-300.png               The same logo at 300×300, the size Edge Add-ons asks for
 badges/                         One small graphic per released version — version number + a
                                  category label (RENAMED/SECURITY/MAJOR/…) + a color, used in
