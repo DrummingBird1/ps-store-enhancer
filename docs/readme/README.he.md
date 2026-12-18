@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-<p align="center"><img src="store-assets/icon.png" width="96" height="96" alt="לוגו PS Store Enhancer"></p>
+<p align="center"><img src="../../store-assets/icon.png" width="96" height="96" alt="לוגו PS Store Enhancer"></p>
 
 # 🎮 PS Store Enhancer
 
@@ -11,7 +11,7 @@
 ![Languages](https://img.shields.io/badge/languages-16-orange)
 ![License](https://img.shields.io/badge/license-MIT-brightgreen)
 
-[English README](README.md) · [🌐 Landing page](https://drummingbird1.github.io/ps-store-enhancer/) · [📝 Changelog](CHANGELOG.md) · [🗺️ מפת דרכים](ROADMAP.md) · [🔒 מדיניות פרטיות](https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html)
+[English README](../../README.md) · [🌐 Landing page](https://drummingbird1.github.io/ps-store-enhancer/) · [📝 Changelog](../../CHANGELOG.md) · [🗺️ מפת דרכים](../ROADMAP.md) · [🔒 מדיניות פרטיות](https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html)
 
 ❤️ תמכו בפרויקט — [Ko-fi](https://ko-fi.com/solvaris1) · [Buy Me a Coffee](https://buymeacoffee.com/solvaris) · [Patreon](https://www.patreon.com/c/Solvaris)
 
@@ -144,13 +144,13 @@ python scripts/build.py
 python tests/harness/server.py
 ```
 
-ראה [.github/TESTING.md](.github/TESTING.md) לתוכנית הבדיקות (אוטומטית + ידנית) לפני שחרור.
+ראה [.github/TESTING.md](../../.github/TESTING.md) לתוכנית הבדיקות (אוטומטית + ידנית) לפני שחרור.
 
 ---
 
 ## 🤝 תרומה
 
-נשמח לתרומות! ראה [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
+נשמח לתרומות! ראה [.github/CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
 
 ---
 
@@ -162,7 +162,7 @@ python tests/harness/server.py
 
 ## 📄 רישיון
 
-MIT License — ראה [LICENSE](LICENSE).
+MIT License — ראה [LICENSE](../../LICENSE).
 
 נוצר על ידי Solvaris · [עוד משחקים, תוספים וכלים](https://solvaris-website.pages.dev/he/)
 

@@ -207,7 +207,7 @@ injected cards *look*, and they cannot load the extension itself, so look at the
 - [ ] All of layer 1 passes; layer 3 done on a clean Chrome profile
 - [ ] Bump version in `extension/manifest.json` **and** `package.json`
 - [ ] Update both version strings in `extension/popup.html` (header *and* footer)
-- [ ] Update the version badges in `README.md` and `README.he.md`
+- [ ] Update the version badges in `README.md` and `docs/readme/README.he.md`
 - [ ] Add the release's section to `CHANGELOG.md` (with its badge from
       `python scripts/generate-assets/gen_badges.py`), `extension/changelog.html` and
       `extension/changelog-data.js` (+ the `chl_*` keys in every locale) — kept in sync by hand
