@@ -63,8 +63,8 @@
 
   const DEFAULTS = {
     hideAddons: false, hideDlc: false, hideOwned: false,
-    pspricesRegion: "IL", displayCurrency: "USD", theme: "auto",
-    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true,
+    pspricesRegion: "", displayCurrency: "USD", theme: "auto",
+    enableMetacritic: true, enablePriceHistory: true, enableTrophies: true, tileBadges: true, pcPrices: true,
     enableCrossPlatform: true, enableWishlist: true, enableSearchAutocomplete: true,
     enableSearchShortcut: true, enableTrophyRarity: false,
     cardsCollapsed: false, cardOrder: DEFAULT_ORDER, cardsHidden: [], regionAutoSet: false,
@@ -130,11 +130,27 @@
       .catch((err) => reportFeatureFailure(feature, err));
   }
 
+  /* ──── the few things kept in storage.local (which only the worker can read) ──── */
+  let pageState = { collapsed: {}, tourPending: false, changelogUnseen: null, rate: {} };
+  async function loadPageState() {
+    const r = await ask("GET_PAGE_STATE");
+    if (r && r.collapsed) pageState = r;
+    collapsedMap = pageState.collapsed || {};
+  }
+
+  // The worker says so when the owned list or the wishlist changed (in Settings, or on another tab)
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (!msg || msg.type !== "PSE_DATA_CHANGED") return false;
+    msgCache.clear();
+    if (isSearchOrBrowsePage(location.href)) isolate("searchFilters", applySearchFilters);
+    return false;
+  });
+
   // "Check this page" (popup / settings) asks the page to run every lookup and report which worked.
   chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
     if (!msg || msg.type !== "PSE_CHECK_PAGE") return false;
     try {
-      const result = PSEStore.selfCheck(document, location);
+      const result = PSEStore.selfCheck(document, location, pageData());
       result.features = [...featureHealth].map(([feature, h]) => ({ feature, ok: h.ok, error: h.error || null }));
       respond({ ok: true, result });
     } catch (err) {
@@ -143,10 +159,28 @@
     return false;
   });
 
+  // "Add games from this page" (popup): the games of the list that is open, as the page shows them
+  chrome.runtime.onMessage.addListener((msg, _sender, respond) => {
+    if (!msg || msg.type !== "PSE_PAGE_GAMES") return false;
+    const hint = PSEHelpers.currencyFromStorePath(location.pathname);
+    const game = isProductPage(location.href) ? pageGame() : null;
+    const tiles = game ? [] : PSEStore.readTiles(document, { hint }).filter((x) => {
+      const kind = PSEStore.classifyTile(x);
+      return x.name && !kind.dlc && !kind.addon;
+    });
+    respond({
+      ok: true,
+      games: game
+        ? [{ name: getGameTitle(), ...game, storeUrl: location.origin + location.pathname }]
+        : tiles.map((x) => ({ name: x.name, storeUrl: x.href ? new URL(x.href, location.origin).href : null, amount: x.price, currency: x.currency, orig: x.original }))
+    });
+    return false;
+  });
+
   /* ──── init ──── */
   async function init() {
     await initI18n();
-    await loadSettings();
+    await Promise.all([loadSettings(), loadPageState()]);
     autoDetectRegion();
     ensureRates();
     observePageChanges();
@@ -172,32 +206,29 @@
       const order = Array.isArray(settings.cardOrder) ? settings.cardOrder.filter((k) => DEFAULT_ORDER.includes(k)) : [];
       for (const k of DEFAULT_ORDER) if (!order.includes(k)) order.push(k);
       settings.cardOrder = order;
+      // "Compare with PC prices" off: nothing that needs CheapShark is shown
+      if (!settings.pcPrices) settings.enableMetacritic = settings.enableCrossPlatform = settings.enableSearchAutocomplete = false;
       if (!Array.isArray(settings.cardsHidden)) settings.cardsHidden = [];
-      const local = await chrome.storage.local.get(["pse_collapsed"]);
-      collapsedMap = local.pse_collapsed || {};
     } catch {
       settings = { ...DEFAULTS };
     }
   }
 
   /* ──── Auto-detect PS Store region (and a matching display currency) from the URL ──── */
-  const REGION_CURRENCY = {
-    US: "USD", GB: "GBP", DE: "EUR", FR: "EUR", JP: "JPY", AU: "AUD", CA: "CAD", BR: "BRL",
-    IL: "ILS", TR: "USD", SA: "USD", AE: "USD"
-  };
+  // The regions the "more price history" link can open (the list in Settings)
+  const LINK_REGIONS = ["IL", "US", "GB", "DE", "FR", "JP", "AU", "CA", "BR", "TR", "SA", "AE"];
   function autoDetectRegion() {
-    const m = location.pathname.match(/^\/[a-z]{2}-([a-z]{2})\//i);
-    if (!m) return;
-    const region = m[1].toUpperCase();
-    if (!Object.hasOwn(REGION_CURRENCY, region)) return;
+    const region = PSEHelpers.regionFromStorePath(location.pathname);
+    const currency = PSEHelpers.currencyFromStorePath(location.pathname);
+    if (!region || !currency) return;
     const patch = {};
-    if (!settings.regionAutoSet) {
+    if (!settings.regionAutoSet && LINK_REGIONS.includes(region)) {
       patch.pspricesRegion = region;
       patch.regionAutoSet = true;
     }
     // Only ever fill the currency in once, and only if the user never changed it themselves.
     if (!settings.currencyAutoSet && settings.displayCurrency === "USD") {
-      patch.displayCurrency = REGION_CURRENCY[region];
+      patch.displayCurrency = currency;
       patch.currencyAutoSet = true;
     } else if (!settings.currencyAutoSet) {
       patch.currencyAutoSet = true;
@@ -283,10 +314,10 @@
     setInterval(check, 1000); // one string comparison per second — the safety net for pushState
 
     chrome.storage.onChanged.addListener((changes, area) => {
-      if (area === "sync" || area === "local") {
+      if (area === "sync") {
         loadSettings().then(() => {
           // The popup / Settings theme switch applies to the cards already on this tab, not only to new ones
-          if (area === "sync" && changes.theme) restampTheme();
+          if (changes.theme) restampTheme();
           if (isSearchOrBrowsePage(location.href)) isolate("searchFilters", applySearchFilters);
         });
       }
@@ -306,7 +337,7 @@
      the store's to remove and that pass never touches them, nor repeats their first-view side effects. */
   const OUR_BLOCKS = ".pse-injected.pse-card, .pse-injected.pse-wishlist-btn-wrap, .pse-injected.pse-owned-btn-wrap, .pse-injected.pse-mc-link";
   // Everything a product-page pass puts into the store's own tree, and so everything the store can remove.
-  const PAGE_BOUND = `${OUR_BLOCKS}, .pse-injected.pse-skeleton, .pse-injected.pse-inline-notice`;
+  const PAGE_BOUND = `${OUR_BLOCKS}, .pse-injected.pse-skeleton, .pse-injected.pse-scores, .pse-injected.pse-inline-notice`;
   const PAGE_FEATURES = ["reviewScores", ...DEFAULT_ORDER, "ownedButton", "wishlistButton"];
   const REINJECT_CHECK_MS = 200; // the page may mutate constantly: look at our blocks at most this often
   const REINJECT_DELAY_MS = 400; // let the store finish its re-render before building again
@@ -314,6 +345,7 @@
   let reinjectsLeft = REINJECT_BUDGET;
   let reinjectUrl = "";
   let injectedWatcher = null;
+  let placed = []; // the buttons and scores of this pass: unlike a card, they do not put themselves back
 
   function stopWatchingInjected() {
     if (injectedWatcher) { injectedWatcher.stop(); injectedWatcher = null; }
@@ -329,7 +361,8 @@
       diagLog("store-removed-injected", { left: reinjectsLeft });
       setTimeout(() => reinjectPage(token), REINJECT_DELAY_MS);
     };
-    if (!blocks.length) { gone(); return; }
+    // The store may also have drawn its page again while the cards were loading
+    if (!blocks.length || placed.some((el) => !el.isConnected)) { gone(); return; }
     // Page-wide, but the callback only arms a timer; the check itself is `isConnected` on a handful of nodes.
     let timer = null;
     const mo = new MutationObserver(() => {
@@ -387,6 +420,9 @@
       if (!gameName) return;
       if (!again) psRecorded = isolate("recordPsPrice", () => recordPsPrice(gameName));
       const jobs = [];
+      placed = [];
+      const anyCard = settings.cardOrder.some((key) => !settings.cardsHidden.includes(key) && CARD_DEFS[key] && CARD_DEFS[key].enabled());
+      document.documentElement.classList.toggle("pse-plain", !anyCard);
       if (settings.enableMetacritic) jobs.push(isolate("reviewScores", () => injectReviewScores(gameName)));
       // Skeletons are placed synchronously in the user's chosen order, then filled in parallel.
       for (const key of settings.cardOrder) {
@@ -508,7 +544,7 @@
     el.querySelector(".pse-card-head").addEventListener("click", () => {
       const nowCollapsed = !isCollapsed(key);
       collapsedMap = { ...collapsedMap, [key]: nowCollapsed };
-      chrome.storage.local.set({ pse_collapsed: collapsedMap }).catch(() => {});
+      ask("SET_PAGE_STATE", { collapsed: collapsedMap });
       el.querySelector(".pse-card-head").setAttribute("aria-expanded", String(!nowCollapsed));
       el.querySelector(".pse-card-summary").hidden = !nowCollapsed;
       el.querySelector(".pse-card-body").hidden = nowCollapsed;
@@ -550,12 +586,23 @@
     return link;
   }
 
+  /** "▼ 20% vs 30 days ago"; the unchanged text has no percentage, only the days. */
+  function trendText({ direction, pct, spanDays }) {
+    if (direction === "flat") return t("insightTrendFlat", String(spanDays));
+    return t(direction === "down" ? "insightTrendDown" : "insightTrendUp", Math.abs(pct).toFixed(1), String(spanDays));
+  }
+
   async function injectReviewScores(gameName) {
-    const titleEl = findElement(SEL.titleFallbacks);
-    if (!titleEl || titleEl.querySelector(".pse-mc-link")) return;
+    if (document.querySelector(".pse-scores")) return;
     const token = pageToken;
-    const resp = await ask("FETCH_REVIEW_SCORES", { gameName }, 60000);
-    if (token !== pageToken || !resp?.success || !resp.data?.found) return;
+    // The row takes its place before the scores are known, so that nothing moves when they arrive
+    const row = document.createElement("div");
+    row.className = "pse-injected pse-scores";
+    row.dir = activeDir();
+    row.dataset.pseTheme = resolvedTheme();
+    insertAfterAnchor(row);
+    const resp = await ask("FETCH_REVIEW_SCORES", { gameName, game: pageGame() }, 60000);
+    if (token !== pageToken || !resp?.success || !resp.data?.found) { row.remove(); return; }
     const { metacritic, steam } = resp.data;
     const badges = [];
     if (metacritic) {
@@ -574,12 +621,9 @@
         title: t("steamRatingTitle", String(p), steam.count.toLocaleString(uiLocale()))
       }));
     }
-    if (!badges.length) return;
-    titleEl.style.display = "flex";
-    titleEl.style.alignItems = "center";
-    titleEl.style.gap = "12px";
-    titleEl.style.flexWrap = "wrap";
-    for (const b of badges) titleEl.appendChild(b);
+    if (!badges.length) { row.remove(); return; }
+    row.append(...badges);
+    placed.push(row);
   }
 
   /* ═══════════════════════════════════════════════
@@ -588,11 +632,12 @@
    * ═══════════════════════════════════════════════ */
   /** The PlayStation Store prices this browser recorded for the game, in the page's own currency. */
   async function loadPsHistory(gameName) {
-    const currency = PSEHelpers.currencyFromStorePath(location.pathname);
-    if (!currency) return null;
     await psRecorded; // today's price is written before the history is read back
-    const r = await ask("PS_PRICE_HISTORY", { gameName, currency });
-    return r && r.ok ? { currency, stats: r.stats, points: r.points || [] } : null;
+    const live = readPsPrice(); // what the page really charges; the address decides only when no price is shown
+    const currency = (live && live.currency) || PSEHelpers.currencyFromStorePath(location.pathname);
+    if (!currency) return null;
+    const r = await ask("PS_PRICE_HISTORY", { gameName, currency, game: pageGame() });
+    return r && r.ok ? { currency, stats: r.stats, points: r.points || [], offline: !!r.offline, verdict: r.verdict || null, editionLows: r.editionLows || {} } : null;
   }
 
   async function psToUsd(amount, currency) {
@@ -602,11 +647,58 @@
     return rate ? amount / rate : null;
   }
 
+  const VERDICTS = {
+    owned: ["acOwnedBadge", ""], target: ["verdictTarget", "good"], low: ["verdictLow", "good"], near: ["verdictNear", "good"],
+    sale: ["verdictSale", "warn"], wait: ["verdictWait", "warn"], nosale: ["verdictNoSale", ""], unknown: ["verdictUnknown", ""]
+  };
+
+  /** One line at the top of the card, and a "Why?" that opens the numbers behind it. */
+  function renderVerdict(ps) {
+    const v = ps && ps.verdict;
+    if (!v || !VERDICTS[v.code]) return { html: "", summary: "" };
+    const fmt = (n, cur = ps.currency) => PSEHelpers.formatMoney(n, cur, 1, uiLocale());
+    const dayText = (day) => new Date(day * 86400000).toLocaleDateString(uiLocale(), { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+    const line = {
+      now: (r) => t("whyNow", fmt(r.value)),
+      target: (r) => PSETargetEditor.describe({ t, money: fmt }, r.target),
+      low: (r) => t("whyLow", fmt(r.value), dayText(r.day)),
+      sales: (r) => t("whySales", String(r.value)),
+      days: (r) => t("whyDays", String(r.days), String(r.span))
+    };
+    const [key, tone] = VERDICTS[v.code];
+    const text = t(key);
+    return {
+      summary: text,
+      html: `<div class="pse-verdict${tone ? ` pse-verdict-${tone}` : ""}" data-verdict="${v.code}">
+        <strong class="pse-verdict-text">${escapeHtml(text)}</strong>
+        <details class="pse-verdict-why"><summary>${escapeHtml(t("verdictWhy"))}</summary>
+          <ul>${v.reasons.filter((r) => line[r.code]).map((r) => `<li>${escapeHtml(line[r.code](r))}</li>`).join("")}</ul>
+          <p>${escapeHtml(t("whyNote"))}</p>
+        </details>
+      </div>`
+    };
+  }
+
+  /** What each edition on the page costs, and the lowest price recorded for it. */
+  function renderEditions(ps) {
+    const list = ps ? pageEditions(ps.currency) : [];
+    if (list.length < 2) return "";
+    const fmt = (n) => PSEHelpers.formatMoney(n, ps.currency, 1, uiLocale());
+    const rows = list.slice().sort((a, b) => a.price - b.price).map((e) => {
+      const low = ps.editionLows[e.productId];
+      return `<li><span class="pse-ed-name">${escapeHtml(e.edition || e.name)}</span><span class="pse-ed-price">${escapeHtml(fmt(e.price))}${low ? `<small>${escapeHtml(t("editionLow", fmt(low)))}</small>` : ""}</span></li>`;
+    });
+    return `<div class="pse-ph-heading">${escapeHtml(t("editionsTitle"))}</div><ul class="pse-editions">${rows.join("")}</ul>`;
+  }
+
   /** The PlayStation part of the Price Insight card: only real recorded prices, and it says when there are too few. */
   async function renderPsHistory(ps, d) {
     if (!ps) return { html: "", summary: "" };
     const heading = `<div class="pse-ph-heading">${escapeHtml(t("psHistLabel"))}</div>`;
     const { currency, stats, points } = ps;
+    if (ps.offline) {
+      return { html: `<div class="pse-ps-hist">${heading}<p class="pse-card-note">${escapeHtml(t("historyOffline"))}</p></div>`, summary: "" };
+    }
     if (!stats || !stats.enough) {
       return { html: `<div class="pse-ps-hist">${heading}<p class="pse-card-note">${escapeHtml(t("psNotEnough"))}</p></div>`, summary: "" };
     }
@@ -620,11 +712,10 @@
           <span class="pse-ph-cheapest-label">${escapeHtml(t("psLowest"))} <small>(${escapeHtml(dayText(low.day))})</small></span>
           <span class="pse-ph-cheapest-value">${escapeHtml(fmt(low.price))}</span>
         </div>`);
-    const chip = stats.atLow ? `<div class="pse-chip-row"><span class="pse-chip pse-chip-good">${escapeHtml(t("psAtLow"))}</span></div>` : "";
     parts.push(`<div class="pse-insight-row">
           <span class="pse-insight-label">${escapeHtml(t("psNow"))}</span>
           <span class="pse-insight-value">${escapeHtml(fmt(last.price))}</span>
-        </div>${chip}`);
+        </div>`);
     const notes = [];
     if (last.orig && last.pct) notes.push(t("psSaleLine", fmt(last.orig), String(last.pct)));
     if (last.ends && last.ends >= localToday) {
@@ -645,9 +736,7 @@
     }
     for (const n of notes) parts.push(`<p class="pse-card-note">${escapeHtml(n)}</p>`);
     if (stats.trend) {
-      const pct = Math.abs(stats.trend.pct).toFixed(1);
-      const key = stats.trend.direction === "down" ? "insightTrendDown" : stats.trend.direction === "up" ? "insightTrendUp" : "insightTrendFlat";
-      parts.push(`<div class="pse-trend pse-trend-${stats.trend.direction}">${escapeHtml(t(key, pct, String(stats.trend.spanDays)))}</div>`);
+      parts.push(`<div class="pse-trend pse-trend-${stats.trend.direction}">${escapeHtml(trendText(stats.trend))}</div>`);
     }
     if (points.length >= 4 && stats.spanDays >= 7) {
       // At most 60 dots: with up to 400 recorded days the dots would overlap. Keep the first, the last and the lowest.
@@ -669,10 +758,10 @@
     const token = pageToken;
     const slot = placeSkeleton("pse-price-insight");
     await ensureRates();
-    const [resp, ps] = await Promise.all([ask("FETCH_PRICE_INSIGHT", { gameName }, 60000), loadPsHistory(gameName)]);
+    const [resp, ps] = await Promise.all([ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000), loadPsHistory(gameName)]);
     if (token !== pageToken) return;
     const pcOk = !!(resp && resp.success);
-    if (!pcOk && !(ps && ps.stats && ps.stats.enough)) {
+    if (!pcOk && !(ps && (ps.verdict || (ps.stats && ps.stats.enough)))) {
       slot.remove();
       showInlineNotice("pse-price-insight", t("errorApiDown"));
       return;
@@ -680,13 +769,15 @@
     const d = pcOk ? resp.data : { found: false, failed: true };
     const psSection = await renderPsHistory(ps, d);
     if (token !== pageToken) return;
-    const region = settings.pspricesRegion || "IL";
+    const region = settings.pspricesRegion || PSEHelpers.regionFromStorePath(location.pathname) || "US";
     const pspUrl = `https://psprices.com/search/?q=${encodeURIComponent(gameName)}&platform=PS5&region=${region}`;
     const link = `<a href="${escapeHtml(sanitizeUrl(pspUrl))}" target="_blank" rel="noopener noreferrer" class="pse-ph-link">${escapeHtml(t("viewFullHistory"))}${ic("link")}</a>`;
 
+    const pcOff = settings.pcPrices === false; // nothing was asked, so nothing is said about PC prices
     let body = "";
     let summary = "";
-    if (!d.found) {
+    if (pcOff) body = link;
+    else if (!d.found) {
       body = `<p class="pse-card-note">${escapeHtml(d.failed ? t("errorApiDown") : t("noPcData"))}</p>${link}`;
       summary = d.failed ? t("errorApiDown") : t("noPcData");
     } else {
@@ -710,9 +801,7 @@
         </div>${chips ? `<div class="pse-chip-row">${chips}</div>` : ""}`);
       }
       if (d.trend) {
-        const pct = Math.abs(d.trend.pct).toFixed(1);
-        const key = d.trend.direction === "down" ? "insightTrendDown" : d.trend.direction === "up" ? "insightTrendUp" : "insightTrendFlat";
-        parts.push(`<div class="pse-trend pse-trend-${d.trend.direction}">${escapeHtml(t(key, pct, String(d.trend.spanDays)))}</div>`);
+        parts.push(`<div class="pse-trend pse-trend-${d.trend.direction}">${escapeHtml(trendText(d.trend))}</div>`);
       }
       const pts = d.points || [];
       if (pts.length >= 4 && pts[pts.length - 1][0] - pts[0][0] >= 7) {
@@ -733,14 +822,15 @@
       ].filter(Boolean).join(" · ");
     }
 
+    const verdict = renderVerdict(ps);
     if (psSection.html) {
-      body = psSection.html + `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>` + body;
-      summary = [psSection.summary, summary].filter(Boolean).join(" · ");
+      body = verdict.html + psSection.html + renderEditions(ps) + (pcOff ? "" : `<div class="pse-ph-heading">${escapeHtml(t("insightPcLabel"))}</div>`) + body;
+      summary = [verdict.summary, psSection.summary, summary].filter(Boolean).join(" · ");
     }
     const card = buildCard({
       key: "priceInsight", cls: "pse-price-insight",
       icon: ic("pulse"),
-      title: t("priceHistory"), tag: psSection.html ? "PS + PC" : t("insightPcLabel"), summary, body
+      title: t("priceHistory"), tag: pcOff ? "PS" : psSection.html ? "PS + PC" : t("insightPcLabel"), summary, body
     });
     fillSlot(slot, card);
     announce(t("priceHistory"));
@@ -763,7 +853,7 @@
 
     const pathD = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
     const areaD = pathD + ` L ${coords[coords.length - 1].x.toFixed(1)} ${H} L ${coords[0].x.toFixed(1)} ${H} Z`;
-    const lowest = coords.reduce((m, c) => (c.price < m.price ? c : m), coords[0]);
+    const lowest = coords.reduce((m, c) => (c.price <= m.price ? c : m), coords[0]);
     const labels = [points[0], points[Math.floor(points.length / 2)], points[points.length - 1]];
     const lCoords = [coords[0], coords[Math.floor(coords.length / 2)], coords[coords.length - 1]];
 
@@ -789,7 +879,7 @@
     const token = pageToken;
     const slot = placeSkeleton("pse-xplatform");
     await ensureRates();
-    const resp = await ask("FETCH_CROSS_PLATFORM", { gameName }, 60000);
+    const resp = await ask("FETCH_CROSS_PLATFORM", { gameName, game: pageGame() }, 60000);
     if (token !== pageToken) return;
     if (!resp?.success) {
       slot.remove();
@@ -821,12 +911,12 @@
       </a>`;
     }).join("");
 
-    // Informational only: sales usually happen around these dates; this is not a prediction.
+    // When the sale was held in previous years. Not part of the verdict and not a prediction.
     let saleHTML = "";
     const sale = PSEHelpers.upcomingSales(new Date(), 1)[0];
     if (sale && (sale.underway || sale.daysUntil <= 90)) {
       const dateText = new Date(2000, sale.month - 1, sale.day).toLocaleDateString(uiLocale(), { month: "short", day: "numeric" });
-      const text = sale.underway ? t("saleNow", sale.name) : t("saleSoon", sale.name, dateText, String(sale.daysUntil));
+      const text = sale.underway ? t("saleNow", sale.name) : t("saleSoon", sale.name, dateText);
       saleHTML = `<p class="pse-card-note pse-sale-note">${ic("calendar")}<span>${escapeHtml(text)}</span></p>`;
     }
 
@@ -846,7 +936,7 @@
       const btn = ev.currentTarget;
       btn.disabled = true;
       try {
-        const insight = (await ask("FETCH_PRICE_INSIGHT", { gameName }, 60000))?.data;
+        const insight = (await ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000))?.data;
         const blob = await PSEExtras.drawDealImage({
           title: d.title || gameName,
           deals: d.deals,
@@ -908,7 +998,7 @@
     // Extras that need other data (all best-effort, all cached by the worker)
     const [ownedResp, insightResp, rarityResp] = await Promise.all([
       local ? ask("GET_MERGED_OWNED", {}, 30000) : null,
-      local && hours ? ask("FETCH_PRICE_INSIGHT", { gameName }, 60000) : null,
+      local && hours ? ask("FETCH_PRICE_INSIGHT", { gameName, game: pageGame() }, 60000) : null,
       settings.enableTrophyRarity && psnTrophy ? ask("FETCH_TROPHY_RARITY", { gameName }, 60000) : null
     ]);
     if (token !== pageToken) return;
@@ -1007,7 +1097,9 @@
     btn.textContent = "…";
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
+    placed.push(wrap);
 
+    if (PSEStore.OWNED_FROM_PAGE && (pageData() || {}).ownedTitles === "some") await ask("PAGE_SAYS_OWNED", { gameName });
     const resp = await ask("IS_GAME_OWNED", { gameName });
     if (token !== pageToken) return;
     let isOwned = resp?.owned || false;
@@ -1040,24 +1132,85 @@
     btn.textContent = "…";
     wrap.appendChild(btn);
     insertAfterAnchor(wrap);
+    placed.push(wrap);
 
-    const r = await ask("IS_IN_WISHLIST", { gameName });
+    const r = await ask("IS_IN_WISHLIST", { gameName, game: pageGame() });
     if (token !== pageToken) return;
     let inList = r?.inWishlist || false;
+    let state = r || {};
+    const panel = document.createElement("div");
+    panel.className = "pse-target";
+    wrap.appendChild(panel);
     const paint = () => {
       btn.className = "pse-wishlist-btn" + (inList ? " pse-wishlist-active" : "");
       btn.innerHTML = `${ic("star")}<span>${escapeHtml(inList ? t("wishlistInBtn") : t("wishlistAddBtn"))}</span>`;
       btn.disabled = false;
+      paintTarget();
+    };
+
+    const note = (text) => {
+      const p = document.createElement("p");
+      p.className = "pse-target-note";
+      p.setAttribute("role", "status");
+      p.textContent = text;
+      panel.appendChild(p);
+    };
+
+    /** Under the star: the target as it is now and a button that opens the form. */
+    const paintTarget = () => {
+      panel.replaceChildren();
+      const price = readPsPrice();
+      if (!inList || (!price && !(state.targets || []).length)) return null;
+      const target = (state.targets || []).find((x) => x.platform === "ps") || null;
+      const money = (n, cur) => PSEHelpers.formatMoney(n, cur, 1, uiLocale());
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "pse-target-open";
+      open.textContent = target ? PSETargetEditor.describe({ t, money }, target) : t("targetSet");
+      open.setAttribute("aria-expanded", "false");
+      panel.appendChild(open);
+      open.addEventListener("click", () => {
+        panel.replaceChildren();
+        const back = () => paintTarget()?.focus();
+        const form = PSETargetEditor.create({
+          doc: document, t, target, hasPlus: !!state.hasPlus,
+          currency: price ? price.currency : target.currency,
+          price: price ? price.amount : null,
+          region: PSEStore.regionFromPath(location.pathname),
+          onClose: back,
+          onSave: async (next) => {
+            const others = (state.targets || []).filter((x) => x.platform !== "ps");
+            const res = await ask("SET_WISHLIST_TARGET", { gameName, game: pageGame(), targets: next ? [...others, next] : others });
+            if (!res?.ok) return;
+            state = { ...state, targets: next ? [...others, next] : others, hasPlus: next ? next.includePlus : state.hasPlus };
+            msgCache.clear();
+            back();
+            if (res.met != null) note(t("targetAlreadyMet", money(res.met, next.currency)));
+            if (res.askDaily) {
+              const box = PSETargetEditor.askDaily({
+                doc: document, t,
+                onAnswer: async (on) => { await ask("SET_DAILY_CHECK", { on }); back(); }
+              });
+              panel.appendChild(box);
+              box.focus();
+            }
+          }
+        });
+        panel.appendChild(form);
+        form.querySelector("input:checked")?.focus();
+      });
+      return open;
     };
     paint();
     btn.addEventListener("click", async () => {
       btn.disabled = true;
-      if (inList) await ask("REMOVE_WISHLIST", { gameName });
+      if (inList) await ask("REMOVE_WISHLIST", { gameName, game: pageGame() });
       else {
         const seen = readPsPrice();
-        await ask("ADD_WISHLIST", { gameName, storeUrl: location.origin + location.pathname, psPrice: seen ? { amount: seen.amount, currency: seen.currency } : undefined });
+        await ask("ADD_WISHLIST", { gameName, game: pageGame(), storeUrl: location.origin + location.pathname, psPrice: seen ? { amount: seen.amount, currency: seen.currency } : undefined });
       }
       inList = !inList;
+      state = { ...state, targets: [] };
       msgCache.clear();
       paint();
     });
@@ -1067,13 +1220,57 @@
    * PS Store price shown on the page (best effort — recorded locally as a snapshot)
    * ═══════════════════════════════════════════════ */
   /** What this page itself costs (see PSEStore.readPrice): amount, currency, original, % off, sale end… */
+  /** The page's own data (ids, English name, editions), parsed once per address; null when it has none. */
+  let pageDataFor = { path: null, data: null };
+  function pageData() {
+    const path = location.pathname;
+    if (pageDataFor.path !== path) {
+      const r = PSEPageData.fromDocument(document, { path });
+      pageDataFor = { path, data: r.data };
+      if (r.reason && r.reason !== "missing") diagLog("page-data", { reason: r.reason, damaged: r.damaged });
+    }
+    return pageDataFor.data;
+  }
+
+  /** Which game and edition this page is about, for the worker. After an in-page navigation only the address is left. */
+  function pageGame() {
+    const path = location.pathname;
+    const id = (path.match(/\/(?:concept|product)\/([^/?#]+)/i) || [])[1] || "";
+    const d = pageData();
+    const fromConcept = /\/concept\//i.test(path);
+    return {
+      region: PSEHelpers.regionFromStorePath(path),
+      locale: (path.match(/^\/([a-z-]+)\//i) || [])[1] || null,
+      conceptId: d ? d.conceptId : fromConcept ? id : null,
+      productId: d ? d.productId : fromConcept ? null : id,
+      englishName: d ? d.englishName : null,
+      productIds: d ? d.editions.map((e) => e.productId) : [],
+      fromConcept
+    };
+  }
+
+  /** When this edition comes out and whether it is a pre-order, from the page's own data; null when it does not say. */
+  function pageRelease() {
+    const d = pageData();
+    return d && Number.isInteger(d.release) ? { day: d.release, preOrder: d.preOrder === true } : null;
+  }
+
   function readPsPrice() {
-    return PSEStore.readPrice(document, {
+    const seen = PSEStore.readPrice(document, {
       hint: PSEHelpers.currencyFromStorePath(location.pathname),
       region: PSEStore.regionFromPath(location.pathname),
       title: getGameTitle()
     });
+    const own = (pageData() || {}).main;
+    if (!own || own.price == null) return seen;
+    if (!seen) return { amount: own.price, currency: own.currency, original: own.orig, pct: own.orig ? Math.round((1 - own.price / own.orig) * 100) : null, ends: own.ends, endsText: "", lowest30: null, plusAmount: own.plus, source: "page-json", mismatch: false };
+    // What the user sees wins; the page's data only fills in details of that same price
+    if (seen.amount !== own.price || seen.currency !== own.currency) return seen;
+    return { ...seen, original: seen.original ?? own.orig, ends: seen.ends ?? own.ends, plusAmount: seen.plusAmount ?? own.plus };
   }
+
+  /** The page's editions of the game itself (not add-ons), with a price in the page's currency. */
+  const pageEditions = (currency) => ((pageData() || {}).editions || []).filter((e) => e.price != null && e.price > 0 && e.currency === currency && (!e.kind || e.kind === "game"));
 
   async function recordPsPrice(gameName) {
     const token = pageToken;
@@ -1090,8 +1287,10 @@
     }
     if (p.mismatch) diagLog("price-differs-from-json-ld", { amount: p.amount, currency: p.currency });
     await ask("RECORD_PS_PRICE", {
-      gameName, amount: p.amount, currency: p.currency,
-      orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount
+      gameName, game: pageGame(), storeUrl: location.origin + location.pathname, amount: p.amount, currency: p.currency, source: p.source,
+      orig: p.original, pct: p.pct, ends: p.ends, plus: p.plusAmount,
+      release: pageRelease(),
+      editions: pageEditions(p.currency).map((e) => ({ productId: e.productId, name: e.name, englishName: e.englishName, amount: e.price, orig: e.orig, ends: e.ends, plus: e.plus }))
     });
   }
 
@@ -1099,21 +1298,21 @@
    * First-run tour and one-time review nudge
    * ═══════════════════════════════════════════════ */
   async function maybeShowTour() {
-    try {
-      const d = await chrome.storage.local.get(["pse_tour_pending"]);
-      if (!d.pse_tour_pending) return;
-      PSEExtras.showTour({
-        t, dir: activeDir, theme: resolvedTheme,
-        onDone: () => chrome.storage.local.remove("pse_tour_pending").catch(() => {})
-      });
-    } catch { /* storage unavailable */ }
+    if (!pageState.tourPending) return;
+    PSEExtras.showTour({
+      t, dir: activeDir, theme: resolvedTheme,
+      onDone: () => { pageState.tourPending = false; ask("SET_PAGE_STATE", { tourPending: false }); }
+    });
   }
 
   function maybeRateNudge() {
     PSEExtras.maybeRateNudge({
       t, dir: activeDir, theme: resolvedTheme,
       reviewUrl: PSEHelpers.reviewUrl(chrome.runtime.getURL(""), chrome.runtime.id),
-      storage: chrome.storage.local
+      storage: {
+        get: async () => ({ pse_rate: ((await ask("GET_PAGE_STATE")) || {}).rate }),
+        set: (o) => ask("SET_PAGE_STATE", { rate: o.pse_rate })
+      }
     });
   }
 
@@ -1137,8 +1336,47 @@
       ownedKeys, baseKey: PSEMatch.baseKey
     };
     // Hide the grid cell (li), not the tile inside it, so the next tiles move up instead of leaving a gap.
+    logUnknownTypes(tiles);
     for (const tile of tiles) tile.unit.classList.toggle("pse-hidden-addon", !!PSEStore.shouldHideTile(tile, opts));
     recordGridPrices(tiles);
+    if (settings.tileBadges) await paintTileBadges(tiles, token);
+  }
+
+  const BADGES = { target: "badgeTarget", owned: "acOwnedBadge", low: "badgeLow", wish: "acWishlistBadge" };
+  /** At most one badge per tile, over its picture, so nothing on the page moves. */
+  async function paintTileBadges(tiles, token) {
+    const items = tiles.map((x) => ({ gameName: x.name, id: x.id, amount: x.price, currency: x.currency, orig: x.original, pct: x.pct }));
+    const codes = [];
+    for (let i = 0; i < items.length; i += 100) {
+      const r = await ask("TILE_BADGES", { items: items.slice(i, i + 100), region: PSEStore.regionFromPath(location.pathname), locale: (location.pathname.match(/^\/([a-z-]+)\//i) || [])[1] || null }, 5000);
+      if (token !== pageToken || !r || !r.ok) return;
+      codes.push(...r.badges);
+    }
+    tiles.forEach((tile, i) => {
+      const old = tile.el.querySelector(":scope > .pse-tile-badge");
+      if ((old ? old.dataset.code : undefined) === (codes[i] || undefined)) return;
+      if (old) old.remove();
+      if (!codes[i]) return;
+      const b = document.createElement("span");
+      b.className = `pse-injected pse-tile-badge pse-tile-${codes[i]}`;
+      b.dataset.code = codes[i];
+      b.dataset.pseTheme = resolvedTheme();
+      b.dir = activeDir();
+      b.textContent = t(BADGES[codes[i]]);
+      tile.el.classList.add("pse-tile-host");
+      tile.el.appendChild(b);
+    });
+  }
+
+  /** A type label we have no meaning for is left visible; the log says which, once per page load. */
+  const unknownTypes = new Set();
+  function logUnknownTypes(tiles) {
+    for (const tile of tiles) {
+      const label = PSEStore.classifyTile(tile).unknown;
+      if (!label || unknownTypes.has(label) || unknownTypes.size >= 5) continue;
+      unknownTypes.add(label);
+      diagLog("unknown-product-type", { label: label.slice(0, 40), region: PSEStore.regionFromPath(location.pathname) });
+    }
   }
 
   /** Prices already sent for this page view, so infinite scroll does not re-send the same tiles. */
@@ -1153,10 +1391,12 @@
       const mark = `${t.id || t.name}|${t.price}`;
       if (sentGridPrices.has(mark)) continue;
       sentGridPrices.add(mark);
-      items.push({ gameName: t.name, amount: t.price, currency: t.currency, orig: t.original, pct: t.pct });
+      items.push({ gameName: t.name, id: t.id, amount: t.price, currency: t.currency, orig: t.original, pct: t.pct });
     }
     // The worker only adds points to games whose history already exists or that are on the wishlist.
-    for (let i = 0; i < items.length; i += 50) ask("RECORD_PS_PRICES", { items: items.slice(i, i + 50) });
+    for (let i = 0; i < items.length; i += 50) {
+      ask("RECORD_PS_PRICES", { items: items.slice(i, i + 50), region: PSEStore.regionFromPath(location.pathname), locale: (location.pathname.match(/^\/([a-z-]+)\//i) || [])[1] || null });
+    }
   }
 
   // Debounce grid observer (500ms + idle callback to reduce CPU)
@@ -1350,13 +1590,9 @@
   let whatsNewShown = false;
   async function initChangelogBanner() {
     if (whatsNewShown) return;
-    try {
-      const d = await chrome.storage.local.get(["pse_changelog_unseen"]);
-      const version = d.pse_changelog_unseen;
-      if (!version) return;
-      whatsNewShown = true;
-      showChangelogBanner(version);
-    } catch {}
+    if (!pageState.changelogUnseen) return;
+    whatsNewShown = true;
+    showChangelogBanner(pageState.changelogUnseen);
   }
 
   function showChangelogBanner(version) {
@@ -1373,13 +1609,15 @@
     const actions = document.createElement("div");
     actions.className = "pse-wn-actions";
 
-    const link = document.createElement("a");
-    link.href = chrome.runtime.getURL("changelog.html");
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
+    // Not a link: the browser refuses to open the extension's own pages from a web page, so the worker opens it
+    const link = document.createElement("button");
+    link.type = "button";
     link.className = "pse-wn-link";
     link.textContent = t("viewChangelog");
-    link.addEventListener("click", () => dismissChangelogBanner(banner));
+    link.addEventListener("click", () => {
+      chrome.runtime.sendMessage({ type: "OPEN_CHANGELOG" }).catch(() => {});
+      dismissChangelogBanner(banner);
+    });
     actions.appendChild(link);
 
     const close = document.createElement("button");

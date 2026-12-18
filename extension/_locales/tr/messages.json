@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "PlayStation Store için en düşük fiyatlar, platform karşılaştırması, puanlar, kupalar ve filtreler. İsteğe bağlı PSN eşitleme."
+    "message": "PlayStation Store fiyatına hedef koyun, kendi fiyat geçmişiniz, al ya da bekle önerisi, PC karşılaştırması, puanlar, filtreler."
   },
   "psnAccount": {
     "message": "PSN Hesabı"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Oyunları takip edin ve fiyatı hedefinizin altına düştüğünde bildirim alın."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Not: Uyarılar, CheapShark'taki en düşük PC fiyatını (Steam/Epic/GOG, USD) kullanır. PS Store fiyatları yalnızca oyun sayfasını ziyaret ettiğinizde gösterilir."
-  },
   "hltbLink": {
     "message": "HowLongToBeat'te hikâye / tamamlama süreleri →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 Fiyat düştü!"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ artık PC'de $NEW$ (önceden $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "Son kontrol:"
@@ -466,7 +449,7 @@
     "message": "Yedekleme ve Geri Yükleme"
   },
   "exportImportDesc": {
-    "message": "Elle işaretlediğiniz sahip olunan oyunları bir JSON dosyasına aktarın veya önceki bir yedekten geri yükleyin."
+    "message": "Dosyada ayarların, istek listen, sahip olduğun oyunlar ve kaydedilen fiyatlar bulunur. PlayStation oturum bilgilerin asla yer almaz."
   },
   "exportBtn": {
     "message": "JSON olarak dışa aktar"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ genellikle bu sıralarda yapılır",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "Önceki yıllarda $1 bu sıralarda yapılıyordu"
   },
   "saleSoon": {
-    "message": "$SALE$ genellikle $DATE$ civarında başlar ($DAYS$ gün sonra)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "Önceki yıllarda $1 $2 civarında başladı"
   },
   "shareDealBtn": {
     "message": "Bu fırsatı görsel olarak paylaş"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "Şu an mağazada"
   },
-  "psAtLow": {
-    "message": "Gördüğünüz en düşük fiyatta"
-  },
   "psSaleLine": {
     "message": "Önceden $ORIGINAL$ · %$PCT$ indirim",
     "placeholders": {
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "PlayStation bağlantının yenilenmesi gerekiyor. Aşağıdan yeniden bağlan. Eşitlenen oyunlar hâlâ burada."
+  },
+  "psnSessionOnly": {
+    "message": "Bu tarayıcı, oturumun kaydedildiği yeri kilitleyemiyor. Bu yüzden oturum yalnızca tarayıcı kapanana kadar saklanır."
+  },
+  "backupPreview": {
+    "message": "Bu dosyanın ekledikleri: istek listesi $1, sahip olunan oyunlar $2, kaydedilen fiyatlar $3. Şu an sahip olduğun hiçbir şey silinmez."
+  },
+  "backupSettings": {
+    "message": "Ayarlarımı da dosyadakilerle değiştir"
+  },
+  "backupMerge": {
+    "message": "Verilerime ekle"
+  },
+  "backupCancel": {
+    "message": "İptal"
+  },
+  "historyOffline": {
+    "message": "Tarayıcı fiyat geçmişini açamadı, bu yüzden bugünün fiyatı kaydedilmiyor. Tarayıcıyı yeniden başlatmak genellikle sorunu çözer."
+  },
+  "targetTitle": {
+    "message": "Şu olduğunda haber ver"
+  },
+  "targetKindPrice": {
+    "message": "fiyat şuna ulaştığında"
+  },
+  "targetKindPercent": {
+    "message": "indirim en az şu kadar olduğunda"
+  },
+  "targetKindLow": {
+    "message": "burada kaydedilen en düşük fiyatta olduğunda"
+  },
+  "targetKindSale": {
+    "message": "fiyatı ne olursa olsun indirime girdiğinde"
+  },
+  "targetHasPlus": {
+    "message": "PlayStation Plus üyesiyim: Plus fiyatlarını da say"
+  },
+  "targetSave": {
+    "message": "Hedefi kaydet"
+  },
+  "targetRemove": {
+    "message": "Hedefi kaldır"
+  },
+  "targetInvalid": {
+    "message": "Sıfırdan büyük bir sayı gir. İndirim en fazla %100 olabilir."
+  },
+  "targetSet": {
+    "message": "Hedef fiyat belirle"
+  },
+  "targetIsPrice": {
+    "message": "Hedef: $1 veya altı"
+  },
+  "targetIsPercent": {
+    "message": "Hedef: $1 veya daha fazla indirim"
+  },
+  "targetIsLow": {
+    "message": "Hedef: kaydedilen en düşük fiyat"
+  },
+  "targetIsSale": {
+    "message": "Hedef: herhangi bir indirim"
+  },
+  "targetWithPlus": {
+    "message": "Plus fiyatları dahil"
+  },
+  "targetAlreadyMet": {
+    "message": "Zaten ulaşıldı: şimdi $1. Daha da düşerse haber veririz."
+  },
+  "dailyAskTitle": {
+    "message": "İstek listendeki sayfalar günde bir kez kontrol edilsin mi?"
+  },
+  "dailyAskBody": {
+    "message": "Tarayıcı açıkken eklenti, listendeki günde en fazla 20 PlayStation Store sayfasını çerezlerin ve hesabın olmadan okur. Bu olmadan yalnızca gezinirken bir fiyat gördüğünde haber verilir. Ayarlardan değiştirebilirsin."
+  },
+  "dailyAskYes": {
+    "message": "Evet, günde bir kez"
+  },
+  "dailyAskNo": {
+    "message": "Hayır, yalnızca gezinirken"
+  },
+  "dailyToggle": {
+    "message": "Liste sayfalarını günde bir kez kontrol et"
+  },
+  "alertTitle": {
+    "message": "Hedef fiyata ulaşıldı"
+  },
+  "alertPrice": {
+    "message": "$1 şu anda PlayStation Store'da $2. Hedefin: $3."
+  },
+  "alertLow": {
+    "message": "$1 şu anda PlayStation Store'da $2, burada kaydedilen en düşük fiyat."
+  },
+  "alertSale": {
+    "message": "$1 PlayStation Store'da indirimde: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation fiyatı bugün okundu"
+  },
+  "checkDays": {
+    "message": "PlayStation fiyatı son okunma: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation fiyatı henüz okunmadı. Oyunun sayfasını bir kez aç."
+  },
+  "checkFailed": {
+    "message": "Son kontrolde mağaza sayfası okunamadı"
+  },
+  "alertPcPrice": {
+    "message": "$1 şu anda PC'de $2. Hedefin: $3."
+  },
+  "verdictTarget": {
+    "message": "Hedefine ulaşıldı"
+  },
+  "verdictLow": {
+    "message": "Burada kaydedilen en düşük fiyat"
+  },
+  "verdictNear": {
+    "message": "Burada kaydedilen en düşük fiyata yakın"
+  },
+  "verdictSale": {
+    "message": "İndirimde, ama daha ucuz olmuştu"
+  },
+  "verdictWait": {
+    "message": "Tam fiyat. Bekleyebilir: daha önce indirime girdi"
+  },
+  "verdictUnknown": {
+    "message": "Henüz yeterli veri yok"
+  },
+  "verdictNoSale": {
+    "message": "Tam fiyat. Burada şimdiye kadar indirim kaydedilmedi"
+  },
+  "verdictWhy": {
+    "message": "Neden?"
+  },
+  "whyNow": {
+    "message": "Şimdiki fiyat: $1"
+  },
+  "whyLow": {
+    "message": "Burada kaydedilen en düşük: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Fiyat kaydedilen gün: $1, toplam $2 günlük sürede. Bir fiyata en düşük demek için 90 günde en az 30 gün gerekir."
+  },
+  "whySales": {
+    "message": "Son 12 ayda kaydedilen indirim: $1"
+  },
+  "whyNote": {
+    "message": "Yalnızca bu tarayıcının kaydettiği fiyatlara dayanır. Sonraki indirimi tahmin etmez."
+  },
+  "editionsTitle": {
+    "message": "Bu sayfadaki sürümler"
+  },
+  "editionLow": {
+    "message": "kaydedilen en düşük $1"
+  },
+  "badgeTarget": {
+    "message": "Hedefe ulaştı"
+  },
+  "badgeLow": {
+    "message": "Kaydedilen en düşük"
+  },
+  "badgesToggle": {
+    "message": "Oyun listelerinde rozetler"
+  },
+  "badgesDesc": {
+    "message": "Oyun başına tek küçük rozet: hedefe ulaştı, sahipsin, kaydedilen en düşük, istek listende"
+  },
+  "chk_owned": {
+    "message": "Mağazadaki sahiplik işareti"
+  },
+  "psnRemember": {
+    "message": "Tarayıcı kapandıktan sonra bağlı kal"
+  },
+  "psnRememberDesc": {
+    "message": "Yenileme anahtarı o zaman bu cihazda saklanır. Aksi halde tarayıcı kapanınca bağlantı sona erer. Bu bağlantı resmî değildir ve Sony'nin koşulları buna izin vermeyebilir."
+  },
+  "dashTitle": {
+    "message": "Oyunlarım ve fiyatlar"
+  },
+  "dashOpen": {
+    "message": "Tam listeyi aç"
+  },
+  "dashTabOwned": {
+    "message": "Sahip olduklarım"
+  },
+  "dashTabHistory": {
+    "message": "Fiyat geçmişi"
+  },
+  "dashTotal": {
+    "message": "Liste toplamı: $1"
+  },
+  "dashNoPrice": {
+    "message": "Henüz PlayStation fiyatı olmayan oyun: $1"
+  },
+  "dashSelected": {
+    "message": "Seçilen: $1"
+  },
+  "dashSelectAll": {
+    "message": "Gösterilenlerin tümünü seç"
+  },
+  "dashRemoved": {
+    "message": "Kaldırıldı: $1"
+  },
+  "dashUndo": {
+    "message": "Geri al"
+  },
+  "dashGraph": {
+    "message": "Fiyat grafiğini göster"
+  },
+  "dashPcTarget": {
+    "message": "Daha önce belirlediğin hedef PC fiyatı için."
+  },
+  "dashMakePs": {
+    "message": "Bunun yerine PlayStation hedefi belirle"
+  },
+  "dashFilterAll": {
+    "message": "Tümü"
+  },
+  "dashFilterSale": {
+    "message": "İndirimde"
+  },
+  "dashEmptyHistory": {
+    "message": "Henüz fiyat kaydedilmedi. Bir oyunun sayfasını açtığın her gün bir fiyat kaydedilir."
+  },
+  "addTitle": {
+    "message": "Oyun ekle"
+  },
+  "addHelp": {
+    "message": "PlayStation Store bağlantılarını veya oyun adlarını her satıra bir tane gelecek şekilde yapıştır ya da bir CSV veya JSON dosyası seç."
+  },
+  "addFile": {
+    "message": "Dosya seç"
+  },
+  "addRead": {
+    "message": "Bulunanları göster"
+  },
+  "addFound": {
+    "message": "Bulunan oyun: $1. Hangilerinin ekleneceğini seç."
+  },
+  "addNone": {
+    "message": "Oyun bulunamadı"
+  },
+  "addToWishlist": {
+    "message": "İstek listesine ekle"
+  },
+  "addToOwned": {
+    "message": "Sahip olunan olarak ekle"
+  },
+  "addDone": {
+    "message": "Eklendi: $1. Zaten vardı: $2."
+  },
+  "addFromPage": {
+    "message": "Bu sayfadaki oyunları ekle"
+  },
+  "popNothing": {
+    "message": "Son kontrole göre listende indirimde olan ya da hedefine ulaşan oyun yok."
+  },
+  "setupTitle": {
+    "message": "Üç kısa seçim"
+  },
+  "setupRegion": {
+    "message": "Açtığın mağaza sayfasına göre belirlenir. Yanlışsa buradan değiştir."
+  },
+  "setupPrivacyTitle": {
+    "message": "Bu cihazdan ne çıkar"
+  },
+  "setupPrivacyBody": {
+    "message": "Açtığın her oyunun adı ve mağaza aramasına yazdıkların, PC fiyatlarını ve inceleme puanlarını bulmak için CheapShark.com'a gönderilir. “Fiyatları şimdi kontrol et” istek listendeki oyunların adlarını da gönderir. Analiz yoktur. İstemiyorsan aşağıdan kapat."
+  },
+  "pcToggle": {
+    "message": "PC fiyatlarıyla karşılaştır"
+  },
+  "pcToggleDesc": {
+    "message": "Kapalıyken CheapShark'a hiçbir şey gönderilmez. PC fiyatları, inceleme puanları ve arama önerileri gösterilmez."
+  },
+  "setupStart": {
+    "message": "PlayStation Store'u aç"
+  },
+  "noAccess": {
+    "message": "Tarayıcı bu uzantıya PlayStation Store erişimi vermedi, bu yüzden orada hiçbir şey gösterilmiyor."
+  },
+  "allowAccess": {
+    "message": "Erişime izin ver"
+  },
+  "addUnnamed": {
+    "message": "Oyun adı okunamayan bağlantı: $1. Adı olmayan en fazla 20 bağlantı bir seferde okunur."
+  },
+  "chl_4_0_1": {
+    "message": "Fiyat hedefleri artık mağazanızın para biriminde PlayStation Store fiyatını izliyor"
+  },
+  "chl_4_0_2": {
+    "message": "Şimdi al ya da bekle: tarayıcınızın kaydettiği fiyatlardan, nedenleriyle net bir yanıt"
+  },
+  "chl_4_0_3": {
+    "message": "İstek listeniz, sahip olduğunuz oyunlar ve fiyat geçmişi için tam sayfa ve tek seferde çok sayıda oyun ekleme"
+  },
+  "chl_4_0_4": {
+    "message": "Fiyat geçmişi artık 400 günden sonra kesilmiyor ve aynı adlı oyunlar ayrı tutuluyor"
+  },
+  "whatsNewOpen": {
+    "message": "Tüm yenilikleri gör"
+  },
+  "wnHistory": {
+    "message": "Tam sürüm geçmişi"
+  },
+  "wnAdded": {
+    "message": "Yeni"
+  },
+  "wnChanged": {
+    "message": "Değişenler"
+  },
+  "wnFixed": {
+    "message": "Düzeltilenler"
+  },
+  "dashTabPurchases": {
+    "message": "Satın alımlar"
+  },
+  "filterMust": {
+    "message": "Mutlaka"
+  },
+  "filterUpcoming": {
+    "message": "Yakında"
+  },
+  "groupAll": {
+    "message": "Tüm gruplar"
+  },
+  "groupsLabel": {
+    "message": "Gruplar"
+  },
+  "sortPriority": {
+    "message": "Öncelik"
+  },
+  "sortRelease": {
+    "message": "Çıkış tarihi"
+  },
+  "budgetTitle": {
+    "message": "Aylık bütçe"
+  },
+  "budgetAmount": {
+    "message": "Aylık tutar"
+  },
+  "budgetCurrency": {
+    "message": "Para birimi"
+  },
+  "budgetHelp": {
+    "message": "Yalnızca bu para birimindeki oyunlar sayılır. Buraya kaydettiğin satın alımlar harcama sayılır."
+  },
+  "metaSave": {
+    "message": "Kaydet"
+  },
+  "budgetRemove": {
+    "message": "Bütçeyi kaldır"
+  },
+  "purchSummary": {
+    "message": "Harcama ve tasarruf"
+  },
+  "purchAdd": {
+    "message": "Satın alım ekle"
+  },
+  "purchEmpty": {
+    "message": "Henüz satın alım yok. İstek listesindeki bir oyunu satın alındı olarak işaretle ya da buradan ekle."
+  },
+  "actBought": {
+    "message": "Satın alındı"
+  },
+  "boughtTitle": {
+    "message": "Satın alındı olarak işaretle"
+  },
+  "metaEdit": {
+    "message": "Öncelik ve gruplar"
+  },
+  "purchSavedRow": {
+    "message": "$1 tasarruf ($2)"
+  },
+  "purchNoFull": {
+    "message": "tam fiyat girilmedi"
+  },
+  "purchFree": {
+    "message": "Ücretsiz"
+  },
+  "prioMust": {
+    "message": "Mutlaka"
+  },
+  "prioMaybe": {
+    "message": "Belki"
+  },
+  "prioNone": {
+    "message": "Yok"
+  },
+  "prioLabel": {
+    "message": "Öncelik"
+  },
+  "relPreOrder": {
+    "message": "Ön sipariş"
+  },
+  "relOn": {
+    "message": "Çıkış: $1"
+  },
+  "relToday": {
+    "message": "Bugün çıkıyor"
+  },
+  "relOut": {
+    "message": "Çıktı: $1"
+  },
+  "purchName": {
+    "message": "Oyun"
+  },
+  "boughtPaid": {
+    "message": "Ödenen fiyat"
+  },
+  "boughtFull": {
+    "message": "Tam fiyat (indirimsiz)"
+  },
+  "boughtDate": {
+    "message": "Tarih"
+  },
+  "boughtOwned": {
+    "message": "Oyunlarıma da ekle"
+  },
+  "boughtSave": {
+    "message": "Satın alımı kaydet"
+  },
+  "boughtInvalid": {
+    "message": "Adı, fiyatları, para birimini ve tarihi kontrol et: ödenen fiyat gerekli ve tam fiyat ondan düşük olamaz."
+  },
+  "boughtDone": {
+    "message": "Satın alım kaydedildi. Oyun istek listesinden çıktı."
+  },
+  "groupsHelp": {
+    "message": "Grupları virgülle ayır, örneğin: RPG, Arkadaşlarla"
+  },
+  "budgetEdit": {
+    "message": "Değiştir"
+  },
+  "budgetSet": {
+    "message": "Bütçe belirle"
+  },
+  "budgetNone": {
+    "message": "İstek listenin ne kadar tuttuğunu ve hangi oyunların sığdığını görmek için aylık bütçe belirle."
+  },
+  "budgetLine": {
+    "message": "$1: $2 harcandı, $3 kaldı"
+  },
+  "budgetFits": {
+    "message": "Kalan tutara sığanlar: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Bu ay kalan tutara istek listesinden hiçbir şey sığmıyor."
+  },
+  "budgetList": {
+    "message": "İstek listen bugün $1, hedeflerinle $2 tutuyor."
+  },
+  "budgetOther": {
+    "message": "Sayılmayan: $1 (henüz fiyat yok ya da başka para birimi)."
+  },
+  "budgetInvalid": {
+    "message": "Sıfırdan büyük bir tutar ve USD gibi üç harfli bir para birimi kodu gir."
+  },
+  "purchSpent": {
+    "message": "Harcanan (satın alım: $1)"
+  },
+  "purchSaved": {
+    "message": "Tam fiyatlara göre tasarruf ($1)"
+  },
+  "purchAvgOff": {
+    "message": "İndirimdeki ortalama indirim (satın alım: $1)"
+  },
+  "purchMonths": {
+    "message": "Aylara göre harcama (son 12 ay)"
+  },
+  "preOrderDropTitle": {
+    "message": "Ön sipariş fiyatı düştü"
+  },
+  "preOrderDropText": {
+    "message": "$1: ön sipariş artık $3 (önce $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Şimdi PlayStation'da"
+  },
+  "releaseOutText": {
+    "message": "İstek listendeki $1 çıktı."
+  },
+  "backupPreviewPurchases": {
+    "message": "Satın alımlar: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Alışverişini planla: oyunları satın alındı olarak işaretleyip ne kadar tasarruf ettiğini gör, mutlaka alınacakları, grupları ve aylık bütçeyi belirle; çıkış gününde ve ön sipariş ucuzladığında haber al"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 harcandı, bütçenin $3 üzerinde"
   }
 }

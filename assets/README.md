@@ -1,31 +1,36 @@
 # Assets
 
-Everything used for the Chrome Web Store listing and social/community posts. The four screenshots per
+Everything used for the Chrome Web Store listing and social/community posts. The five screenshots per
 language (and the website's copies) are real captures of the extension running in Chrome on the real
 PlayStation Store (taken from the "Midnight Glass" build, scaled to 1280×800; the wishlist and the price
-history in them are sample data). The promo tiles are composed by `scripts/generate-assets/gen_promo.py` around
-two more real captures kept in `promo/src/`; the icon and the version badges are drawn by the other scripts in
-`scripts/generate-assets/`, from the extension's own colour palette.
+history in them are sample data). There is a full set for each of the 16 languages the extension speaks, each
+taken with the extension and the store in that language. The promo tiles are composed per language around two more
+captures in that language (the Price Insight card and the popup) by `scripts/generate-assets/capture/`; the icon and
+the version badges are drawn by the other scripts in `scripts/generate-assets/`, from the extension's own colour
+palette.
+
+The sample text in the pictures (the wishlist's group names and note, the tile wording) is a machine translation in
+every language but English and Hebrew; a native speaker has not checked it yet.
 
 ## Layout
 
 ```
-icon.png, store-icon-128.png    Logo (128×128) — identical files, two names for two purposes:
-                                 icon.png is referenced from the READMEs, store-icon-128.png is
-                                 what the Chrome Web Store dashboard's "Store icon" field expects
+icon.png                        Logo (128×128), referenced from the READMEs
+store-icon-128.png              The Chrome Web Store "Store icon": 96×96 of art with 16 px of
+                                 clear space, as the dashboard asks. Both come from
+                                 scripts/generate-assets/capture/icon.js (no letters and no
+                                 PlayStation logo, shapes or colours)
+edge-logo-300.png               The same logo at 300×300, the size Edge Add-ons asks for
 badges/                         One small graphic per released version — version number + a
                                  category label (RENAMED/SECURITY/MAJOR/…) + a color, used in
                                  CHANGELOG.md and the GitHub Release body
-promo/
+promo/<lang>/                   One folder per language code (en, he, ar, de, …, zh_TW), each with:
   small-tile-440x280.png        Small promo tile (optional, shown in search/category results)
   marquee-tile-1400x560.png     Marquee promo tile (optional, used only if featured)
-  src/card-en.png, popup-en.png Real captures (the Price Insight card on a store page, the popup)
-                                 that gen_promo.py places in the two tiles — retake them when the UI
-                                 changes, then regenerate the tiles
-screenshots/
-  en/                           English screenshots (upload these as the default set)
-  he/                           Hebrew screenshots (upload under the Hebrew locale in the
-                                 dashboard: Store Listing → language dropdown → Hebrew)
+promo/src/                      The older English-only captures used by the legacy gen_promo.py
+screenshots/<lang>/             One folder per language code, the same 16 as `extension/_locales/`.
+                                 Upload en/ as the default set and each other folder under its
+                                 language in the dashboard (Store Listing → language dropdown)
 docs/                           The GitHub Pages website (index.html, privacy-policy.html, wishlist.html,
                                  site.css, site.js, fonts/) — self-contained, see below
 STORE-LISTING.txt               English description + permission justifications, copy-paste ready
@@ -33,22 +38,21 @@ store-listing/                  The detailed description in all 16 languages, on
 REVIEWER-NOTES.md               Notes for the Chrome Web Store review team
 ```
 
-Each screenshot language folder has the same four shots, same order:
+Each screenshot language folder has the same five shots, same order:
 
-1. `1-product-page.png` (1280×800) — a product page with the review-score badges next to the title and the Price
-   Insight card below the buy box (lowest price seen, the sale and its countdown, the store's 30-day low, the gap
-   to the cheapest PC price, the price chart)
-2. `2-live-search.png` (1280×800) — the live search-suggestions dropdown
-3. `3-stats-dashboard.png` (1280×800) — the Library & Wishlist stats card in settings
-4. `4-popup.png` (1280×800) — the toolbar popup on the extension's own backdrop
+1. `1-buy-or-wait.png` — a product page with the "buy now or wait" answer and its "Why?" open
+2. `2-price-target.png` — setting a target on the PlayStation price, in the store's currency
+3. `3-full-list.png` — the full list page with the wishlist
+4. `4-search-badges.png` — a store search page with the badges on the games
+5. `5-pc-comparison.png` — the PC price comparison on a product page
 
-Chrome Web Store accepts 1280×800 or 640×400 for screenshots; all eight here are 1280×800.
+Chrome Web Store accepts 1280×800 or 640×400 for screenshots; all 80 here are 1280×800. Arabic and Hebrew are
+right to left, as the extension shows them. Never put one language's picture in another language's folder: when a
+screen changes, retake it in every language.
 
-To retake them: load `extension/` unpacked in Chrome (the `chrome-devtools` tooling can do it), set the
-language in Settings, sample data in storage (a wishlist, a few owned games and a short PlayStation price
-history), open a store product page / the search box / Settings / the popup page, capture at 1.5× and
-scale to 1280×800. Hide the signed-in account avatar/menu before capturing, and do not connect a real PSN
-account. The steps are in `scripts/generate-assets/README.md`.
+To retake them, use `scripts/generate-assets/capture/` (see its README): it loads the built extension in a fresh
+Chromium profile, sets the language, opens the store in the matching region, adds the sample data and takes every
+picture at 1.5×, then scales them to 1280×800. It never signs in and never connects a PSN account.
 
 ## Why `docs/assets/` has its own copies of a few images
 
@@ -63,7 +67,7 @@ copy the update into `docs/assets/` too.
 
 ## Regenerating
 
-Only the promo tiles (`gen_promo.py`, from `promo/src/`), the version badges (`gen_badges.py`) and the icon
+Only the promo tiles (`capture/tiles.js`, from each language's captures), the version badges (`gen_badges.py`) and the icon
 (`gen_icon.py`) are generated: see `scripts/generate-assets/README.md`. Output lands in `dist/asset-drafts/`
 (git-ignored) for review before you copy anything into this folder.
 
@@ -71,7 +75,8 @@ The screenshots are **not** generated. `gen_screenshots*.py` and `gen_popup.py` 
 look, the popup at 640×400); running them and copying their output here would replace the real captures with
 outdated drawings. Retake the screenshots as described above.
 
-## Adding more screenshot languages
+## Adding a language
 
-Take the four captures in the new language the way "To retake them" describes (set the language in
-Settings first), and save them in a new `screenshots/<lang>/` folder using the same four filenames.
+When a language is added to `extension/_locales/`, add it to the capture script's language table and to
+`capture/strings.json` (the tile wording), then take its full set: the five screenshots in `screenshots/<lang>/`
+and the two tiles in `promo/<lang>/`.

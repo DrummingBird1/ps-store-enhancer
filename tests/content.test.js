@@ -10,8 +10,10 @@ const vm = require("vm");
 const { JSDOM } = require("jsdom");
 
 const ROOT = path.join(__dirname, "..");
-const SCRIPTS = ["i18n.js", "cache.js", "match.js", "helpers.js", "store-adapter.js", "content-extras.js", "content.js"];
-const fixtureHtml = (name) => fs.readFileSync(path.join(__dirname, "fixtures", "ps-store", name), "utf8");
+// The list the browser itself uses
+const SCRIPTS = JSON.parse(fs.readFileSync(path.join(ROOT, "extension", "manifest.json"), "utf8")).content_scripts[0].js;
+/** One saved page, or several joined: a page's markup and its data were cut on different days. */
+const fixtureHtml = (name) => [].concat(name).map((n) => fs.readFileSync(path.join(__dirname, "fixtures", "ps-store", n), "utf8")).join("\n");
 const source = Object.fromEntries(SCRIPTS.map((f) => [f, fs.readFileSync(path.join(ROOT, "extension", f), "utf8")]));
 
 jest.setTimeout(20000);
@@ -40,6 +42,14 @@ function loadPage(fixture, pathname, opts = {}) {
     RECORD_PS_PRICE: () => ({ ok: true }),
     RECORD_PS_PRICES: () => ({ ok: true, recorded: 0 }),
     DIAG_LOG: () => ({ ok: true }),
+    // what the worker keeps in storage.local on the page's behalf
+    GET_PAGE_STATE: () => ({ collapsed: local.pse_collapsed || {}, tourPending: !!local.pse_tour_pending, changelogUnseen: local.pse_changelog_unseen || null, rate: local.pse_rate || {} }),
+    SET_PAGE_STATE: (m) => {
+      if (m.collapsed) local.pse_collapsed = m.collapsed;
+      if (m.rate) local.pse_rate = m.rate;
+      if (m.tourPending === false) delete local.pse_tour_pending;
+      return { ok: true };
+    },
     ...(opts.respond || {})
   };
   const sync = { ...(opts.sync || {}) };
@@ -53,8 +63,11 @@ function loadPage(fixture, pathname, opts = {}) {
     set: async (o) => Object.assign(store, o),
     remove: async (keys) => { for (const k of [].concat(keys)) delete store[k]; }
   });
+  // The worker closes storage.local to content scripts (setAccessLevel), so any use of it here is a bug
+  const refuse = async () => { throw new Error("Access to storage is not allowed from this context."); };
+  const lockedArea = { get: refuse, set: refuse, remove: refuse };
   w.chrome = {
-    storage: { sync: area(sync), local: area(local), onChanged: { addListener: (fn) => changeListeners.push(fn) } },
+    storage: { sync: area(sync), local: lockedArea, onChanged: { addListener: (fn) => changeListeners.push(fn) } },
     runtime: {
       id: "testextensionid",
       getURL: (p) => `chrome-extension://test/${p}`,
@@ -151,6 +164,12 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     expect(page.of("RECORD_PS_PRICE")).toHaveLength(1);
   });
 
+  test("sends the release day and the pre-order flag from the page's own data with the price", async () => {
+    const page = loadPage(["gta6-concept-en-us.html", "data-concept-en-us-release.html"], PATH);
+    await until(() => page.of("RECORD_PS_PRICE").length, "RECORD_PS_PRICE");
+    expect(page.of("RECORD_PS_PRICE")[0].release).toEqual({ day: Math.floor(Date.UTC(2026, 10, 19) / 86400000), preOrder: false }); // the page says 11/19/2026
+  });
+
   test("the cards go right after the buy box and never inside the editions list", async () => {
     const page = loadPage("gta6-concept-en-us.html", PATH);
     await until(() => page.doc.querySelector(".pse-injected"), "first injected element");
@@ -221,6 +240,55 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     for (const sel of [".pse-price-insight.pse-card", ".pse-wishlist-btn-wrap", ".pse-owned-btn-wrap", ".pse-mc-link"]) {
       expect(page.doc.querySelectorAll(sel)).toHaveLength(1);
     }
+  });
+
+  test("the score row takes its place before the scores are known, leaves the title alone, and goes when there are none", async () => {
+    let answer;
+    const page = loadPage("gta6-concept-en-us.html", PATH, { respond: { FETCH_REVIEW_SCORES: () => new Promise((r) => { answer = r; }) } });
+    await until(() => answer && page.doc.querySelector(".pse-scores"), "the empty row");
+    const before = [...page.doc.querySelectorAll(".pse-injected")].indexOf(page.doc.querySelector(".pse-scores"));
+    answer(REVIEW_FOUND);
+    await until(() => page.doc.querySelector(".pse-scores .pse-mc-link"), "the score");
+    expect([...page.doc.querySelectorAll(".pse-injected")].indexOf(page.doc.querySelector(".pse-scores"))).toBe(before);
+    expect(page.doc.querySelector("h1 .pse-injected, h1[style]")).toBeNull();
+    const none = loadPage("gta6-concept-en-us.html", PATH, { respond: { FETCH_REVIEW_SCORES: () => ({ success: true, data: { found: false } }) } });
+    await settled(none);
+    expect(none.doc.querySelector(".pse-scores")).toBeNull();
+  });
+
+  test('"Compare with PC prices" off: no PC card, no scores, and the page asks for neither', async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH, { sync: { pcPrices: false }, respond: { FETCH_REVIEW_SCORES: () => REVIEW_FOUND } });
+    await settled(page);
+    expect(page.doc.querySelector(".pse-xplatform, .pse-scores, .pse-mc-link")).toBeNull();
+    expect(page.of("FETCH_REVIEW_SCORES").concat(page.of("FETCH_CROSS_PLATFORM"))).toEqual([]);
+  });
+
+  test('"Compare with PC prices" off: the price card says nothing about PC prices', async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH, { sync: { pcPrices: false }, respond: { FETCH_PRICE_INSIGHT: () => ({ success: true, data: { found: false } }) } });
+    await settled(page);
+    const card = page.doc.querySelector(".pse-price-insight");
+    expect(card).not.toBeNull();
+    expect(card.textContent).not.toMatch(/PC/);
+  });
+
+  test("the popup can ask which games the page shows", async () => {
+    const page = loadPage("gta6-concept-en-us.html", PATH);
+    await settled(page);
+    const r = await page.ask({ type: "PSE_PAGE_GAMES" });
+    expect(r.games).toEqual([expect.objectContaining({ name: expect.stringMatching(/Grand Theft Auto/), region: "US", storeUrl: `https://store.playstation.com${PATH}` })]);
+  });
+
+  test("buttons and scores the store removes while a card is still loading come back too", async () => {
+    let finish;
+    const page = loadPage("gta6-concept-en-us.html", PATH, { respond: {
+      FETCH_REVIEW_SCORES: () => REVIEW_FOUND,
+      FETCH_CROSS_PLATFORM: () => (finish ? { success: false } : new Promise((r) => { finish = r; }))
+    } });
+    await until(() => finish && page.doc.querySelector(".pse-mc-link") && blocksBack(page), "everything but the slow card");
+    storeRemoves(page, ".pse-injected:not(.pse-price-insight)"); // a card that arrives late puts itself back; the store draws its page again before the pass has ended
+    finish({ success: false });
+    await until(() => reinjections(page) === 1 && page.doc.querySelector(".pse-mc-link"), "blocks built again");
+    for (const sel of [".pse-wishlist-btn-wrap", ".pse-owned-btn-wrap", ".pse-mc-link"]) expect(page.doc.querySelectorAll(sel)).toHaveLength(1);
   });
 
   test("when the store swaps the container for a new one, the blocks are built again in the new one", async () => {
@@ -320,7 +388,7 @@ describe("product page: GTA VI (an edition upsell sits above the real price in t
     await until(() => page.listeners.length > 0, "message listener");
     const r = await page.ask({ type: "PSE_CHECK_PAGE" });
     expect(r.ok).toBe(true);
-    expect(r.result.checks.map((c) => [c.id, c.status])).toEqual([["title", "ok"], ["price", "ok"], ["anchor", "ok"]]);
+    expect(r.result.checks.map((c) => [c.id, c.status])).toEqual([["title", "ok"], ["price", "ok"], ["anchor", "ok"], ["owned", "warn"]]);
   });
 });
 
@@ -349,7 +417,7 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
       last: { day, price: 95.2, orig: 119, pct: 20, ends, plus: null },
       trend: { direction: "down", pct: -20, spanDays: 30, from: 119, to: 95.2 }
     };
-    return loadPage("valheim-product-en-il.html", PATH, { now: NOW, ...opts, respond: { PS_PRICE_HISTORY: () => ({ ok: true, points, stats }) } });
+    return loadPage("valheim-product-en-il.html", PATH, { now: NOW, ...opts, respond: { PS_PRICE_HISTORY: () => ({ ok: true, points, stats }), ...opts.respond } });
   }
   const insightText = async (page) => {
     await until(() => page.doc.querySelector(".pse-price-insight.pse-card"), "price insight card");
@@ -360,7 +428,7 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
     const page = saleEndingIn(14);
     const text = await insightText(page);
     // ILS 95.20 is about $25.7 at the faked rate, below the fake cheapest PC price of $49.99
-    for (const expected of ["psLowest", "psNow", "psAtLow", "psSaleLine:", "psSaleEnds:", "psStoreLow30:", "psGapBelow:", "insightTrendDown:"]) {
+    for (const expected of ["psLowest", "psNow", "psSaleLine:", "psSaleEnds:", "psStoreLow30:", "psGapBelow:", "insightTrendDown:"]) {
       expect(text).toContain(expected);
     }
     expect(text).not.toContain("psGapAbove");
@@ -368,6 +436,16 @@ describe("product page: Valheim on the Israeli store (PlayStation Plus trial fir
     expect(text).toContain("₪95.20"); // formatted in the store's own currency (Intl), not converted to USD
     expect(page.of("PS_PRICE_HISTORY")[0].currency).toBe("ILS");
     expect(page.of("GET_RATES").some((m) => m.target === "ILS")).toBe(true); // used for the PS-vs-PC gap
+  });
+
+  test("an unchanged price says how many days ago, not the percentage", async () => {
+    const day = localDayOf(NOW);
+    const stats = {
+      count: 2, enough: true, firstDay: day - 30, spanDays: 30, atLow: true, low: { price: 119, day }, last: { day, price: 119, orig: null, pct: null, ends: null, plus: null },
+      trend: { direction: "flat", pct: 0, spanDays: 30, from: 119, to: 119 }
+    };
+    const text = await insightText(saleEndingIn(14, { respond: { PS_PRICE_HISTORY: () => ({ ok: true, points: [[day - 30, 119], [day, 119]], stats }) } }));
+    expect(text).toMatch(/insightTrendFlat:\s*30(?!\d)/);
   });
 
   test.each([
@@ -456,7 +534,7 @@ describe("search page: the filters on the real grid", () => {
     for (const never of ["God of War - Digital Comic Book Bundle", "LittleBigPlanet™ 3 God of War™ Kratos Costume", "God of War Ragnarök: Valhalla PS4", "God of War Laufey™ Digital Deluxe Upgrade"]) {
       expect(names).not.toContain(never);
     }
-    expect(items.find((i) => i.gameName === "God of War")).toEqual({ gameName: "God of War", amount: 9.99, currency: "USD", orig: 19.99, pct: 50 });
+    expect(items.find((i) => i.gameName === "God of War")).toEqual({ gameName: "God of War", id: "UP9000-CUSA07408_00-00000000GODOFWAR", amount: 9.99, currency: "USD", orig: 19.99, pct: 50 });
     expect(items.every((i) => i.amount > 0)).toBe(true);
   });
 
@@ -554,4 +632,88 @@ describe("live search suggestions in a right-to-left language", () => {
     expect(price.textContent).toBe("autocompletePcFrom $12.50");
     expect(price.querySelector("bdi").getAttribute("dir")).toBe("ltr");
   });
+});
+
+test("the update banner opens the changelog through the worker: a web page may not link to an extension page", async () => {
+  const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", { local: { pse_changelog_unseen: "4.0.0" } });
+  await until(() => page.doc.querySelector(".pse-wn-link"), "the banner");
+  expect(page.doc.querySelector('.pse-injected a[href^="chrome-extension:"]')).toBe(null);
+  page.doc.querySelector(".pse-wn-link").click();
+  expect(page.of("OPEN_CHANGELOG")).toHaveLength(1);
+  expect(page.doc.querySelector(".pse-wn-banner")).toBe(null);
+});
+
+describe("a price target on the product page", () => {
+  const visit = async (reply) => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", {
+      respond: { IS_IN_WISHLIST: () => ({ inWishlist: true, targets: [], hasPlus: false }), SET_WISHLIST_TARGET: () => reply, SET_DAILY_CHECK: () => ({ ok: true }) }
+    });
+    await until(() => page.doc.querySelector(".pse-target-open"), "the target button");
+    page.doc.querySelector(".pse-target-open").click();
+    page.doc.querySelector('.pse-target-form input[value="sale"]').checked = true;
+    page.doc.querySelector(".pse-target-form").dispatchEvent(new page.win.Event("submit", { cancelable: true, bubbles: true }));
+    await until(() => page.of("SET_WISHLIST_TARGET").length && !page.doc.querySelector(".pse-target-form"), "the saved target");
+    return page;
+  };
+
+  test("saved with the store's currency and country; the question is asked once and its answer sent", async () => {
+    const page = await visit({ ok: true, askDaily: true });
+    const { targets, game } = page.of("SET_WISHLIST_TARGET")[0];
+    expect(targets).toHaveLength(1);
+    expect(targets[0]).toMatchObject({ platform: "ps", kind: "sale", includePlus: false });
+    expect(targets[0].currency).toMatch(/^[A-Z]{3}$/);
+    expect(targets[0].region).toBe(page.win.PSEStore.regionFromPath("/en-us/concept/10000730"));
+    expect(game).toBeTruthy();
+    expect(page.of("SET_DAILY_CHECK")).toEqual([]); // nothing is switched on by itself
+    page.doc.querySelector(".pse-target-ask .pse-target-close").click();
+    await until(() => page.of("SET_DAILY_CHECK").length, "the answer");
+    expect(page.of("SET_DAILY_CHECK")[0].on).toBe(false);
+    expect(page.doc.querySelector(".pse-target-ask")).toBe(null);
+    expect(page.doc.querySelector(".pse-target-open").textContent).toContain("targetIsSale");
+  });
+
+  test("a target that is already met is said next to the button", async () => {
+    const page = await visit({ ok: true, met: 10, askDaily: false });
+    expect(page.doc.querySelector(".pse-target-note").textContent).toMatch(/^targetAlreadyMet/);
+    expect(page.doc.querySelector(".pse-target-ask")).toBe(null);
+  });
+});
+
+describe("verdict on the product page", () => {
+  const T = Math.floor(Date.now() / 86400000);
+  const history = (verdict) => ({ ok: true, currency: "USD", points: [[T, 99.99]], stats: null, editionLows: {}, verdict });
+
+  test("one line at the top of the card; the numbers are behind a keyboard-operable Why", async () => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", {
+      respond: { PS_PRICE_HISTORY: () => history({ code: "wait", confidence: "low", reasons: [{ code: "now", value: 99.99 }, { code: "low", value: 49.99, day: T - 30 }, { code: "sales", value: 1 }, { code: "days", days: 12, span: 60 }] }) }
+    });
+    await until(() => page.doc.querySelector(".pse-verdict"), "the verdict");
+    const v = page.doc.querySelector(".pse-price-insight .pse-card-body").firstElementChild;
+    expect(v.className).toContain("pse-verdict-warn");
+    expect(v.querySelector(".pse-verdict-text").textContent).toBe("verdictWait");
+    expect(v.querySelector("details > summary").textContent).toBe("verdictWhy");
+    expect([...v.querySelectorAll("li")].map((l) => l.textContent.split(":")[0])).toEqual(["whyNow", "whyLow", "whySales", "whyDays"]);
+    expect(v.querySelector("details").open).toBe(false);
+  });
+
+  test("a verdict this version does not know is left out", async () => {
+    const page = loadPage("gta6-concept-en-us.html", "/en-us/concept/10000730", { respond: { PS_PRICE_HISTORY: () => history({ code: "buy!", reasons: [] }) } });
+    await until(() => page.doc.querySelector(".pse-price-insight.pse-card"), "the card");
+    expect(page.doc.querySelector(".pse-verdict")).toBe(null);
+  });
+});
+
+test("list badges sit inside the tile, one each, and are not added twice", async () => {
+  const codes = ["owned", "wish", "target", null];
+  const page = loadPage("search-god-of-war-en-us.html", "/en-us/search/god%20of%20war", {
+    respond: { TILE_BADGES: (m) => ({ ok: true, badges: m.items.map((_, i) => codes[i % 4]) }) }
+  });
+  await until(() => page.doc.querySelector(".pse-tile-badge"), "the badges");
+  const tiles = page.win.PSEStore.readTiles(page.doc, { hint: "USD" });
+  expect(page.doc.querySelectorAll(".pse-tile-badge")).toHaveLength(tiles.filter((_, i) => codes[i % 4]).length);
+  expect(tiles[0].el.querySelector(".pse-tile-badge").textContent).toBe("acOwnedBadge");
+  const before = page.doc.querySelectorAll(".pse-tile-badge").length;
+  tiles[0].el.parentElement.appendChild(page.doc.createElement("i")); // the grid changes: everything is looked at again
+  await wait(900);
+  expect(page.doc.querySelectorAll(".pse-tile-badge")).toHaveLength(before);
 });

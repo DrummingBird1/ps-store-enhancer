@@ -43,6 +43,77 @@ const PSN = (() => {
   const NPSSO_OK = /^[A-Za-z0-9_-]{40,128}$/;
 
   let lastSyncTime = 0;
+  let generation = 0; // goes up on disconnect: work that started before it must not write afterwards
+
+  /* ════════════════════════════════════════════
+   * WHAT IS KEPT, AND WHERE
+   *  - NPSSO: nowhere. It is used once, in memory, to connect.
+   *  - access token: storage.session (memory only, gone when the browser closes).
+   *  - refresh token: storage.session too, unless the user chose to stay connected after the browser closes.
+   *    Then storage.local, and only where content scripts can be locked out of it.
+   * ════════════════════════════════════════════ */
+
+  let localLocked = false;
+  let remember = false; // the user's choice when connecting (kept as psn_remember)
+  const refreshArea = () => (localLocked && remember ? chrome.storage.local : chrome.storage.session);
+
+  /** Keep page-side code out of storage.local. Not every browser can; then the refresh token is not written to disk. */
+  async function lockStorage() {
+    try {
+      await chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
+      localLocked = true;
+    } catch {
+      localLocked = false;
+    }
+  }
+
+  async function readTokens() {
+    const s = await chrome.storage.session.get(["psn_access_token", "psn_token_expiry"]);
+    const r = await refreshArea().get(["psn_refresh_token"]);
+    return { access: s.psn_access_token || null, expiry: Number(s.psn_token_expiry) || 0, refresh: r.psn_refresh_token || null };
+  }
+
+  /** @returns {Promise<boolean>} false when the user disconnected since `gen` was read (nothing is written then) */
+  async function saveTokens(gen, t) {
+    if (gen !== generation) return false;
+    await Promise.all([
+      chrome.storage.session.set({ psn_access_token: t.access_token, psn_token_expiry: Date.now() + (t.expires_in || 3600) * 1000 }),
+      t.refresh_token ? refreshArea().set({ psn_refresh_token: t.refresh_token }) : null
+    ]);
+    return gen === generation;
+  }
+
+  async function dropTokens() {
+    await Promise.all([
+      chrome.storage.session.remove(["psn_access_token", "psn_token_expiry", "psn_refresh_token"]),
+      chrome.storage.local.remove(["psn_refresh_token"])
+    ]);
+  }
+
+  /** Versions up to 3.0.1 kept everything in storage.local: delete the NPSSO, move the rest to where it belongs now. */
+  async function migrateStoredTokens() {
+    const old = await chrome.storage.local.get(["psn_npsso", "psn_access_token", "psn_token_expiry", "psn_refresh_token", "psn_remember"]);
+    // Connected before the choice existed: stays connected, as it was
+    remember = old.psn_remember === undefined ? !!old.psn_refresh_token : !!old.psn_remember;
+    // An access token alone lasts an hour at most: without a refresh token it is not worth keeping
+    if (old.psn_access_token && old.psn_refresh_token) {
+      await chrome.storage.session.set({ psn_access_token: old.psn_access_token, psn_token_expiry: Number(old.psn_token_expiry) || 0 });
+    }
+    if (old.psn_refresh_token && !localLocked) {
+      await chrome.storage.session.set({ psn_refresh_token: old.psn_refresh_token });
+      await chrome.storage.local.remove(["psn_refresh_token"]);
+    }
+    if (["psn_npsso", "psn_access_token", "psn_token_expiry"].some((k) => k in old)) {
+      await chrome.storage.local.remove(["psn_npsso", "psn_access_token", "psn_token_expiry"]);
+    }
+  }
+
+  /** Runs once per worker start, before any message is answered. */
+  async function start() {
+    await lockStorage();
+    try { await finishInterruptedRestore(); } catch (e) { log("cookie-restore-failed", { message: e && e.message }); }
+    try { await migrateStoredTokens(); } catch (e) { log("token-migration-failed", { message: e && e.message }); }
+  }
   const log = (event, details) => PSEDiag.log("psn", event, details);
 
   /**
@@ -105,11 +176,38 @@ const PSN = (() => {
     }
   }
 
+  // While a connect is running, the user's own cookie is remembered in memory-only storage, so a worker that the
+  // browser stops half-way can put it back when it starts again.
+  const RESTORE_KEY = "pse_cookie_restore";
+
+  async function finishInterruptedRestore() {
+    const rec = (await chrome.storage.session.get([RESTORE_KEY]))[RESTORE_KEY];
+    if (!rec) return;
+    await restoreSonyCookie(rec.previous);
+    await chrome.storage.session.remove([RESTORE_KEY]);
+    log("cookie-restored-after-restart", { hadPrevious: !!rec.previous });
+  }
+
   /* ════════════════════════════════════════════
    * AUTH
    * ════════════════════════════════════════════ */
 
-  async function authenticate(npsso) {
+  // One sign-in at a time: it borrows the browser's Sony cookie, so two at once would mix them up.
+  let authRunning = null; // { npsso, promise }
+
+  function authenticate(npsso, { stay = false } = {}) {
+    if (authRunning && authRunning.npsso === npsso) return authRunning.promise;
+    const before = authRunning ? authRunning.promise : Promise.resolve();
+    const mine = { npsso, promise: null };
+    mine.promise = before
+      .then(() => authenticateNow(npsso, stay))
+      .finally(() => { if (authRunning === mine) authRunning = null; });
+    authRunning = mine;
+    return mine.promise;
+  }
+
+  async function authenticateNow(npsso, stay) {
+    const gen = generation;
     if (!npsso || npsso.length < 30) {
       log("auth-rejected", { reason: "too-short" });
       return { success: false, error: "psnErrTokenShort" };
@@ -128,6 +226,7 @@ const PSN = (() => {
     const previous = await readSonyCookie();
     try {
       log("auth-start", { hadPrevious: !!previous });
+      await chrome.storage.session.set({ [RESTORE_KEY]: { previous } });
       await chrome.cookies.set({
         url: SONY_URL,
         name: "npsso",
@@ -159,15 +258,15 @@ const PSN = (() => {
         return { success: false, error: "psnErrAccessToken", detail: `token/${reason}` };
       }
 
-      await chrome.storage.local.set({
-        psn_npsso: npsso,
-        psn_access_token: tokens.access_token,
-        psn_refresh_token: tokens.refresh_token || null,
-        psn_token_expiry: Date.now() + (tokens.expires_in || 3600) * 1000
-      });
+      if (gen !== generation) return { success: false, error: "psnErrNotConnected" };
+      await chrome.storage.local.remove(["psn_refresh_token"]);
+      remember = !!stay;
+      await chrome.storage.local.set({ psn_remember: remember });
+      if (!(await saveTokens(gen, tokens))) return { success: false, error: "psnErrNotConnected" };
 
       // Step C — profile
       const profile = await fetchProfile(tokens.access_token);
+      if (gen !== generation) return { success: false, error: "psnErrNotConnected" };
       if (profile) await chrome.storage.local.set({ psn_profile: profile });
       log("auth-ok", { profile: !!profile, expiresIn: tokens.expires_in });
       return { success: true, profile };
@@ -176,6 +275,7 @@ const PSN = (() => {
       return { success: false, error: err.message, detail: "network" };
     } finally {
       await restoreSonyCookie(previous);
+      try { await chrome.storage.session.remove([RESTORE_KEY]); } catch { /* the next start restores it again */ }
     }
   }
 
@@ -370,27 +470,20 @@ const PSN = (() => {
    * ════════════════════════════════════════════ */
 
   async function getAccessToken() {
-    const d = await chrome.storage.local.get([
-      "psn_access_token", "psn_refresh_token", "psn_token_expiry", "psn_npsso"
-    ]);
-    if (!d.psn_access_token || (await consentMissing())) return null;
-    if (d.psn_token_expiry && Date.now() < d.psn_token_expiry - 60000) return d.psn_access_token;
-
-    if (d.psn_refresh_token) {
-      const r = await refreshAccessToken(d.psn_refresh_token);
-      if (r) return r;
-    }
-    if (d.psn_npsso) {
-      const result = await authenticate(d.psn_npsso);
-      if (result.success) {
-        const nd = await chrome.storage.local.get(["psn_access_token"]);
-        return nd.psn_access_token;
-      }
-    }
-    return null;
+    const t = await readTokens();
+    if ((!t.access && !t.refresh) || (await consentMissing())) return null;
+    if (t.access && Date.now() < t.expiry - 60000) return t.access;
+    return t.refresh ? refreshAccessToken(t.refresh) : null;
   }
 
-  async function refreshAccessToken(refreshToken) {
+  let refreshRunning = null;
+  function refreshAccessToken(refreshToken) {
+    if (!refreshRunning) refreshRunning = refreshNow(refreshToken).finally(() => { refreshRunning = null; });
+    return refreshRunning;
+  }
+
+  async function refreshNow(refreshToken) {
+    const gen = generation;
     try {
       const resp = await tokenRequest({
         refresh_token: refreshToken,
@@ -398,16 +491,14 @@ const PSN = (() => {
         scope: SCOPE
       });
       if (!resp.ok) {
-        log("refresh-failed", { status: resp.status });
+        const errorCode = await sonyErrorCode(resp);
+        log("refresh-failed", { status: resp.status, error: errorCode });
+        // Sony says this sign-in is over: forget it, so the settings page offers to connect again
+        if (errorCode === "invalid_grant" && gen === generation) await dropTokens();
         return null;
       }
       const t = await resp.json();
-      if (t.access_token) {
-        await chrome.storage.local.set({
-          psn_access_token: t.access_token,
-          psn_refresh_token: t.refresh_token || refreshToken,
-          psn_token_expiry: Date.now() + (t.expires_in || 3600) * 1000
-        });
+      if (t.access_token && (await saveTokens(gen, { ...t, refresh_token: t.refresh_token || refreshToken }))) {
         log("refresh-ok", {});
         return t.access_token;
       }
@@ -427,7 +518,7 @@ const PSN = (() => {
     const resp = await PSENet.fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (resp.status === 401 && !retried) {
       log("401-retry", { url: PSEDiag.urlInfo(url) });
-      await chrome.storage.local.set({ psn_token_expiry: 0 }); // force the refresh path
+      await chrome.storage.session.set({ psn_token_expiry: 0 }); // force the refresh path
       return authedFetch(url, true);
     }
     return resp;
@@ -443,6 +534,7 @@ const PSN = (() => {
       return { success: false, error: "psnWait30" };
     }
     lastSyncTime = Date.now();
+    const gen = generation;
 
     try {
       const allGames = [];
@@ -480,6 +572,7 @@ const PSN = (() => {
         if (offset >= 5000) break;
       }
 
+      if (gen !== generation) return { success: false, error: "psnErrNotConnected" };
       // Only "game" type counts as owned for filtering — DLC names too easily match unrelated games
       await chrome.storage.local.set({
         psn_library: allGames,
@@ -615,12 +708,16 @@ const PSN = (() => {
 
   async function getStatus() {
     const d = await chrome.storage.local.get([
-      "psn_access_token", "psn_token_expiry", "psn_profile", "psn_library", "psn_library_updated"
+      "psn_profile", "psn_library", "psn_library_updated"
     ]);
-    const connected = !!d.psn_access_token;
+    const tokens = await readTokens();
+    const connected = !!(tokens.access || tokens.refresh);
     return {
       connected,
-      tokenValid: d.psn_token_expiry ? Date.now() < d.psn_token_expiry : false,
+      needsReconnect: !connected && !!d.psn_profile, // connected once, but nothing is left to continue with
+      staysConnected: connected && localLocked && remember,
+      sessionOnly: connected && !localLocked, // this browser cannot lock its storage: the sign-in ends with the browser
+      tokenValid: tokens.expiry ? Date.now() < tokens.expiry : false,
       profile: d.psn_profile || null,
       libraryCount: (d.psn_library || []).length,
       gameCount: (d.psn_library || []).filter((g) => g.type === "game").length,
@@ -630,12 +727,12 @@ const PSN = (() => {
     };
   }
 
-  /** Merged owned list (PSN + manual), deduplicated by normalized title. */
+  /** Merged owned list (PSN + the store's pages + manual), one per title, without what the user said is not theirs. */
   async function getMergedOwned() {
-    const d = await chrome.storage.local.get(["psn_owned", "manual_owned"]);
-    const seen = new Set();
+    const d = await chrome.storage.local.get(["psn_owned", "page_owned", "manual_owned", "not_owned"]);
+    const seen = new Set((d.not_owned || []).map((n) => PSEMatch.titleKey(n)));
     const merged = [];
-    for (const name of [...(d.psn_owned || []), ...(d.manual_owned || [])]) {
+    for (const name of [...(d.psn_owned || []), ...(d.page_owned || []), ...(d.manual_owned || [])]) {
       const key = PSEMatch.titleKey(name);
       if (key && !seen.has(key)) {
         seen.add(key);
@@ -645,33 +742,61 @@ const PSN = (() => {
     return merged;
   }
 
-  /** Disconnect removes ONLY PSN data, keeps manual_owned intact. */
+  /** Remembers which of the names the user took off the list came from PSN, for as long as PSN is connected. */
+  async function noteRemoved(names) {
+    const d = await chrome.storage.local.get(["psn_owned", "psn_removed"]);
+    const mine = new Set(d.psn_owned || []);
+    const add = names.filter((n) => mine.has(n));
+    if (add.length) await chrome.storage.local.set({ psn_removed: [...new Set([...(d.psn_removed || []), ...add])] });
+  }
+
+  /** Disconnect removes everything that came from PSN (tokens, library, cached trophies) and keeps manual_owned. */
   async function disconnect() {
-    await chrome.storage.local.remove([
-      "psn_access_token", "psn_refresh_token", "psn_token_expiry",
-      "psn_npsso", "psn_profile", "psn_library", "psn_library_updated",
-      "psn_owned"
-    ]);
+    generation++;
+    lastSyncTime = 0;
+    // The names the user took off the list are PSN data too when they came from there
+    const d = await chrome.storage.local.get(["psn_owned", "psn_removed", "page_owned", "not_owned"]);
+    const fromPsn = [...(d.psn_owned || []), ...(d.psn_removed || [])]; // a later sync may no longer list a removed game
+    if ((d.not_owned || []).length && fromPsn.length) {
+      const keys = (list) => new Set((list || []).map((n) => PSEMatch.titleKey(n)));
+      const [psn, page] = [keys(fromPsn), keys(d.page_owned)];
+      await chrome.storage.local.set({ not_owned: d.not_owned.filter((n) => { const k = PSEMatch.titleKey(n); return !psn.has(k) || page.has(k); }) });
+    }
+    const ofPsn = (k) => /^(psn_|pse_cache_psn_)/.test(k);
+    for (const area of [chrome.storage.local, chrome.storage.session]) {
+      const keys = Object.keys(await area.get(null)).filter(ofPsn);
+      if (keys.length) await area.remove(keys);
+    }
     log("disconnected", {});
     return { success: true };
   }
 
-  async function tryAutoDetectNpsso() {
+  async function findNpsso() {
+    for (const domain of [SONY_URL, "https://store.playstation.com"]) {
+      const c = await chrome.cookies.get({ url: domain, name: "npsso" });
+      if (c && c.value) return c.value;
+    }
+    return null;
+  }
+
+  /** Is there a Sony sign-in in this browser? The token itself never leaves the worker. */
+  async function detect() {
     try {
-      for (const domain of [SONY_URL, "https://store.playstation.com"]) {
-        const c = await chrome.cookies.get({ url: domain, name: "npsso" });
-        if (c && c.value) return { found: true, npsso: c.value };
-      }
-      return { found: false };
+      return { found: !!(await findNpsso()) };
     } catch (e) {
       return { found: false, error: e.message };
     }
   }
 
+  async function connectDetected(opts) {
+    const npsso = await findNpsso().catch(() => null);
+    return npsso ? authenticate(npsso, opts) : { success: false, error: "psnTokenNotFound" };
+  }
+
   return {
     authenticate, getAccessToken, fetchLibrary, fetchProfile,
-    fetchTrophyInfo, fetchTrophyRarity, getStatus, getMergedOwned, disconnect,
-    tryAutoDetectNpsso, installRedirectObserver, installNoOriginRule, SYNC_INTERVAL
+    fetchTrophyInfo, fetchTrophyRarity, getStatus, getMergedOwned, noteRemoved, disconnect,
+    detect, connectDetected, start, generation: () => generation, installRedirectObserver, installNoOriginRule, SYNC_INTERVAL
   };
 })();
 

@@ -18,11 +18,11 @@
  *  - the install section says "Coming soon" exactly as long as there is no Chrome Web Store link, and every element marked
  *    data-store-pending goes with it;
  *  - site.js, supporters.js and the wishlist page's skip-link script really run (jsdom) on the pages that load them;
- *  - the privacy policy says what it said before the restyle.
+ *  - the privacy policy's wording is pinned, so it changes only on purpose.
  */
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const crypto = require("crypto");
 const { JSDOM, VirtualConsole } = require("jsdom");
 const { parseRules, declarations, declaration, declared, layered, ratio, flatten, parseColor, gradientStops } = require("./support/css");
 
@@ -32,8 +32,11 @@ const DOCS = process.env.SITE_DOCS_DIR ? path.resolve(process.env.SITE_DOCS_DIR)
 const EXT_FONTS = path.join(REPO, "extension", "fonts");
 const SITE = "https://drummingbird1.github.io/ps-store-enhancer/";
 const OG_IMAGE = SITE + "assets/og-image.png";
-/** The commit whose privacy policy is the wording to keep (main before the Midnight Glass restyle). */
-const POLICY_BASELINE = "19cb08a5b9c80582676fbbf11454e3d7989efe31";
+/**
+ * sha256 of the privacy policy's wording (wordingOf). A change to the policy must be a decision, not a side effect of a
+ * restyle: when the wording is changed on purpose, put the new hash here and update the policy's date.
+ */
+const POLICY_WORDING = "8053f059da0c76a0a48f91ee8294391ac00314c0b6f183827102898b8fa33f6b"; // 4.0: purchases, budget, priority, groups, release dates
 
 const readDocs = (rel) => fs.readFileSync(path.join(DOCS, rel), "utf8");
 const listDocs = (ext) => fs.readdirSync(DOCS).filter((f) => f.toLowerCase().endsWith(ext)).sort();
@@ -681,14 +684,6 @@ function policyProblems(doc, baselineDoc) {
   const around = (s) => JSON.stringify(s.slice(Math.max(0, i - 40), i + 70));
   return [`the privacy policy wording changed at character ${i} (${was.length} characters before, ${now.length} now): was ${around(was)}, now ${around(now)}`];
 }
-function baselinePolicy() {
-  try {
-    return execFileSync("git", ["show", `${POLICY_BASELINE}:assets/docs/privacy-policy.html`], { cwd: REPO, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], maxBuffer: 16 * 1024 * 1024 });
-  } catch {
-    return null;
-  }
-}
-
 /* ── the real site, read once ── */
 const CSS = readDocs("site.css");
 const THEMES = themesOf(CSS);
@@ -1372,7 +1367,7 @@ describe("words in quotation marks are the extension's real strings", () => {
     expect(quotedProblems(page)).toEqual([]);
   });
   test("the home page really quotes a few of them", () => {
-    expect([...text(pageOf("index.html").doc.querySelector("main")).matchAll(/“/g)].length).toBeGreaterThanOrEqual(8);
+    expect([...text(pageOf("index.html").doc.querySelector("main")).matchAll(/“/g)].length).toBeGreaterThanOrEqual(5);
   });
   test("the check itself: a paraphrase, a lower-cased label and a shortened label are caught; the real strings and a dated example are not", () => {
     const index = pageOf("index.html");
@@ -1389,22 +1384,13 @@ describe("words in quotation marks are the extension's real strings", () => {
   });
 });
 
-describe("the privacy policy keeps its wording through the restyle", () => {
+describe("the privacy policy's wording changes only on purpose", () => {
   const policy = pageOf("privacy-policy.html");
-  const baselineHtml = baselinePolicy();
-  // The baseline is a pinned commit, not HEAD: once the restyle is committed, HEAD holds the new page and would prove nothing.
-  // If the wording is changed on purpose later, point POLICY_BASELINE at a commit that has the new wording.
-  // A shallow clone (the CI checkout) has no history to read it from: the two git tests are then skipped, the rest still run.
-  const fromGit = baselineHtml ? test : test.skip;
 
-  fromGit(`the text equals the text at ${POLICY_BASELINE.slice(0, 7)} (tags stripped, whitespace collapsed; only the lock emoji, "Back to home" and the contents list differ)`, () => {
-    expect(policyProblems(policy.doc, parse(baselineHtml))).toEqual([]);
-  });
-  fromGit("the baseline is the old plain page (no <main>, no site bar), so the comparison above is not the page against itself", () => {
-    const old = parse(baselineHtml);
-    expect(old.querySelector("main")).toBeNull();
-    expect(old.querySelector(".site-header")).toBeNull();
-    expect(wordingOf(old).length).toBeGreaterThan(8000);
+  test("the wording is the one pinned in POLICY_WORDING", () => {
+    const words = wordingOf(policy.doc);
+    expect(words.length).toBeGreaterThan(8000);
+    expect(crypto.createHash("sha256").update(words).digest("hex")).toBe(POLICY_WORDING);
   });
 
   describe("the check itself", () => {

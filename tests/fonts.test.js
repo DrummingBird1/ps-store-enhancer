@@ -105,7 +105,7 @@ describe("manifest", () => {
 describe("the extension's pages", () => {
   const pages = fs.readdirSync(EXT).filter((f) => f.endsWith(".html"));
 
-  test.each(["popup.html", "options.html", "welcome.html", "changelog.html"])("%s loads fonts.css", (page) => {
+  test.each(["popup.html", "options.html", "welcome.html", "changelog.html", "dashboard.html"])("%s loads fonts.css", (page) => {
     expect(read(page)).toMatch(/<link rel="stylesheet" href="fonts\.css">/);
   });
 

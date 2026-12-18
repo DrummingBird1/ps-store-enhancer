@@ -1,6 +1,6 @@
 {
   "name": "gamedeals-plus",
-  "version": "3.0.1",
+  "version": "4.0.0",
   "private": true,
   "description": "Chrome extension that enhances the PlayStation Store with real lowest-ever prices, cross-platform comparison, review scores, trophy info, wishlist alerts, and smart filters.",
   "scripts": {
@@ -14,7 +14,6 @@
     "typecheck": "tsc -p tsconfig.json",
     "check:csp": "python scripts/check-csp.py",
     "check:apis": "python scripts/check-apis.py",
-    "build:firefox": "python scripts/build.py --target firefox",
     "hooks:install": "git config core.hooksPath .githooks"
   },
   "devDependencies": {

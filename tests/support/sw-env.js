@@ -4,9 +4,37 @@
  */
 const fs = require("fs");
 const path = require("path");
+const { createIndexedDB } = require("./fake-idb.js");
 
 const EXT = path.join(__dirname, "..", "..", "extension");
 const FIX = path.join(__dirname, "..", "fixtures");
+
+/*
+ * Every test loads a fresh worker, but the worker's code finds `chrome` through the global object, which
+ * points at the newest test's chrome. A timer an earlier worker left running (the 300 ms "tell the store
+ * tabs" delay, say, after a slow start-up) would act on a later test's chrome and break that test. A real
+ * browser runs one worker, so a new test cancels the timers that are still waiting from the tests before it.
+ */
+const realSetTimeout = global.setTimeout;
+const realClearTimeout = global.clearTimeout;
+const workerTimers = new Set();
+// Installed once, before any test's own timer mocks (jest.spyOn or fake timers wrap or replace it, and give it back)
+global.setTimeout = (fn, ms, ...args) => {
+  const id = realSetTimeout(() => {
+    workerTimers.delete(id);
+    if (typeof fn === "function") fn(...args);
+  }, ms);
+  workerTimers.add(id);
+  return id;
+};
+global.clearTimeout = (id) => {
+  workerTimers.delete(id);
+  realClearTimeout(id);
+};
+function cancelEarlierWorkerTimers() {
+  for (const id of workerTimers) realClearTimeout(id);
+  workerTimers.clear();
+}
 
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(FIX, name), "utf8"));
 const clone = (o) => (o === undefined ? undefined : JSON.parse(JSON.stringify(o)));
@@ -52,12 +80,27 @@ function cheapSharkRoute(url) {
   return jsonResponse({ error: "no fixture" }, 404);
 }
 
-function createEnv() {
+/**
+ * @param {object} [opts]
+ * @param {object} [opts.local] / [opts.sync] / [opts.session]  what storage holds before the worker starts
+ * @param {boolean} [opts.noAccessLevel]  a browser without storage.setAccessLevel (Firefox)
+ * @param {object[]} [opts.alarms]  alarms that already exist
+ */
+function createEnv(opts = {}) {
+  cancelEarlierWorkerTimers();
   jest.resetModules();
-  const stores = { local: {}, sync: {}, session: {} };
+  const stores = { local: { ...(opts.local || {}) }, sync: { ...(opts.sync || {}) }, session: { ...(opts.session || {}) } };
   const changeListeners = [];
+  const notifyChange = (name, before, after) => {
+    const changes = {};
+    for (const k of new Set([...Object.keys(before), ...Object.keys(after)])) {
+      if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) changes[k] = { oldValue: before[k], newValue: after[k] };
+    }
+    if (Object.keys(changes).length) changeListeners.forEach((l) => l(changes, name));
+  };
 
   const area = (name) => ({
+    ...(opts.noAccessLevel ? {} : { setAccessLevel: async ({ accessLevel }) => { calls.accessLevel[name] = accessLevel; } }),
     async get(keys) {
       const all = stores[name];
       if (keys == null) return clone(all);
@@ -70,40 +113,56 @@ function createEnv() {
       return out;
     },
     async set(items) {
+      const before = { ...stores[name] };
       for (const [k, v] of Object.entries(items)) stores[name][k] = clone(v);
-      changeListeners.forEach((l) => l({}, name));
+      notifyChange(name, before, stores[name]);
     },
     async remove(keys) {
+      const before = { ...stores[name] };
       for (const k of [].concat(keys)) delete stores[name][k];
+      notifyChange(name, before, stores[name]);
     },
     async clear() {
+      const before = { ...stores[name] };
       for (const k of Object.keys(stores[name])) delete stores[name][k];
+      notifyChange(name, before, stores[name]);
     }
   });
 
   const ev = { message: null, installed: null, alarm: null, ctx: null, notif: null };
-  const calls = { notifications: [], badge: [], alarms: [], tabs: [], cookiesSet: [], cookiesRemoved: [] };
+  const calls = { notifications: [], badge: [], alarms: [], tabs: [], tabMessages: [], cookiesSet: [], cookiesRemoved: [], accessLevel: {} };
+  const alarms = new Map((opts.alarms || []).map((a) => [a.name, a]));
   const cookies = new Map();
   const webRequestListeners = [];
 
   const chrome = {
     storage: { local: area("local"), sync: area("sync"), session: area("session"), onChanged: { addListener: (fn) => changeListeners.push(fn) } },
     runtime: {
+      id: "testextensionid",
       getURL: (p) => `chrome-extension://test/${p}`,
       getManifest: () => ({ version: "9.9.9" }),
       onMessage: { addListener: (fn) => (ev.message = fn) },
       onInstalled: { addListener: (fn) => (ev.installed = fn) },
-      onStartup: { addListener: () => {} }
+      onStartup: { addListener: (fn) => (ev.startup = fn) }
     },
-    alarms: { create: (n) => calls.alarms.push(n), onAlarm: { addListener: (fn) => (ev.alarm = fn) } },
-    contextMenus: { removeAll: (cb) => cb && cb(), create: () => {}, onClicked: { addListener: () => {} } },
+    alarms: {
+      create: (n, o) => { calls.alarms.push(n); alarms.set(n, { name: n, ...o }); },
+      get: async (n) => alarms.get(n),
+      clear: async (n) => alarms.delete(n),
+      onAlarm: { addListener: (fn) => (ev.alarm = fn) }
+    },
+    contextMenus: { removeAll: (cb) => cb && cb(), create: () => {}, onClicked: { addListener: (fn) => (ev.menu = fn) } },
     notifications: {
       create: async (id, o) => { calls.notifications.push({ id, ...o }); return id; },
       clear: () => {},
       onClicked: { addListener: (fn) => (ev.notif = fn) }
     },
     action: { setBadgeText: ({ text }) => calls.badge.push(text), setBadgeBackgroundColor: () => {} },
-    tabs: { create: (o) => calls.tabs.push(o.url) },
+    tabs: {
+      create: async (o) => { if (env.noWindow) throw new Error("No current window"); calls.tabs.push(o.url); },
+      query: async () => env.storeTabs,
+      sendMessage: async (id, msg) => { calls.tabMessages.push({ id, msg }); }
+    },
     i18n: { getMessage: (k, subs) => `${k}:${[].concat(subs || []).join("|")}` },
     cookies: {
       get: async ({ url, name }) => cookies.get(`${url}|${name}`) || null,
@@ -123,6 +182,13 @@ function createEnv() {
     chrome, stores, calls, cookies, webRequestListeners,
     setNow: (t) => { now = t; },
     advanceDays: (d) => { now += d * 86400000; },
+    idb: createIndexedDB(),
+    /** Every recorded price: { series: [[day, price], …] }. */
+    async history() {
+      const out = {};
+      for (const row of (await self.PSEDb.exportAll()).points.sort((a, b) => a.day - b.day)) (out[row.series] = out[row.series] || []).push([row.day, row.price]);
+      return out;
+    },
     fetchLog: [],
     routes: [],
     /** Register a fetch route: fn(url, init) → response | undefined (first match wins). */
@@ -162,20 +228,32 @@ function createEnv() {
     },
     setCookie(url, name, value) { cookies.set(`${url}|${name}`, { name, value, path: "/", secure: true, httpOnly: true, hostOnly: true }); },
     getCookie(url, name) { return cookies.get(`${url}|${name}`) || null; },
-    send(msg) {
+    /** Open store tabs, as chrome.tabs.query reports them. */
+    storeTabs: [],
+    /** A message from one of the extension's own pages (popup, Settings). */
+    send(msg, sender) {
       return new Promise((resolve) => {
-        const ret = ev.message(msg, {}, resolve);
+        const ret = ev.message(msg, sender || { id: "testextensionid", url: chrome.runtime.getURL("options.html") }, resolve);
         if (ret !== true) resolve(undefined);
       });
     },
+    /** The same message from the content script on a store page. */
+    sendFromStore(msg, url = "https://store.playstation.com/en-us/concept/1") {
+      return env.send(msg, { id: "testextensionid", tab: { id: 7 }, frameId: 0, url });
+    },
+    /** Let everything the worker started on its own (start-up, storage events) finish. */
+    async settle(ms = 0) { for (let i = 0; i < 5; i++) await new Promise((r) => setTimeout(r, ms)); },
     fireAlarm(name) { return ev.alarm({ name }); },
     fireInstalled(details) { return ev.installed(details); },
+    fireStartup() { return ev.startup && ev.startup(); },
     fireNotifClick(id) { return ev.notif(id); },
+    menuClick: (info) => ev.menu(info),
     /** Evaluate the real extension files in service-worker order. */
     loadServiceWorker() {
       global.self = global;
       global.chrome = chrome;
       global.importScripts = () => {};
+      global.indexedDB = env.idb;
       global.fetch = jest.fn(async (url, init) => {
         env.fetchLog.push(String(url));
         for (const r of env.routes) {
@@ -186,7 +264,7 @@ function createEnv() {
         if (cs) return cs;
         return jsonResponse({ error: `unrouted ${url}` }, 599);
       });
-      for (const f of ["match.js", "helpers.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "background.js"]) {
+      for (const f of ["match.js", "helpers.js", "data/product-types.js", "store-adapter.js", "cache.js", "diag.js", "net.js", "cheapshark.js", "psn.js", "store/page-data.js", "data/db.js", "data/migrations.js", "data/history.js", "alerts/engine.js", "data/verdict.js", "data/library.js", "data/plans.js", "data/backup.js", "background.js"]) {
         require(path.join(EXT, f));
       }
       return env;

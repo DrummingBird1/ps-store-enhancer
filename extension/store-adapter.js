@@ -17,6 +17,7 @@
   "use strict";
 
   const H = root.PSEHelpers || (typeof require === "function" ? require("./helpers.js") : null);
+  const Types = root.PSETypes || (typeof require === "function" ? require("./data/product-types.js") : null);
   const DAY = 86400000;
 
   const text = (el) => (el && el.textContent ? el.textContent.replace(/\s+/g, " ").trim() : "");
@@ -27,10 +28,7 @@
 
   const isProductPath = (path) => /\/(concept|product)\/[A-Z0-9_-]+/i.test(String(path || ""));
   const isListingPath = (path) => /\/(search|category|deals|collection)/i.test(String(path || ""));
-  const regionFromPath = (path) => {
-    const m = String(path || "").match(/^\/[a-z]{2}-([a-z]{2})\//i);
-    return m ? m[1].toUpperCase() : null;
-  };
+  const regionFromPath = (path) => H.regionFromStorePath(path);
 
   /* ───────────── JSON-LD ───────────── */
 
@@ -272,6 +270,16 @@
 
   const TILE_QA = /#productTile\d+$/;
 
+  function subscribersOnly(tile) {
+    const el = tile.matches("[data-telemetry-meta]") ? tile : tile.querySelector("[data-telemetry-meta]");
+    try {
+      const brands = [].concat(JSON.parse(el.getAttribute("data-telemetry-meta")).price.serviceBrand || []);
+      return brands.length > 0 && !brands.includes("NONE");
+    } catch {
+      return false; // no such data on the tile
+    }
+  }
+
   /** Tile elements on a listing page, outermost per tile (the store nests the same data-qa twice). */
   function readTiles(doc, opts) {
     const hint = (opts && opts.hint) || null;
@@ -290,7 +298,8 @@
       const badge = text(q("#discount-badge#text"));
       const link = tile.querySelector('a[href*="/product/"], a[href*="/concept/"]');
       const href = link ? link.getAttribute("href") || "" : "";
-      const price = parsePrice(display, hint);
+      // The tile says when the price it shows is only for subscribers: that is not what the game costs
+      const price = subscribersOnly(tile) ? null : parsePrice(display, hint);
       const original = strike ? parsePrice(strike, hint) : null;
       const pct = (badge.match(/(\d{1,3})\s*%/) || [])[1];
       tiles.push({
@@ -312,8 +321,6 @@
 
   // The store's own label first, then the wording of the name. Matching is done on the clean name and
   // label, never on a tile's concatenated textContent ("…PS4Add-On Pack$6.99" has no word boundaries).
-  const ADDON_LABELS = /^(add-?on(?: pack)?|virtual currency|avatar|theme)$/i;
-  const DLC_LABELS = /^(level|episode|season pass|expansion|dlc)$/i;
   const MICRO_NAME = [
     /\bcurrency\b/i, /\bcoins?\b/i, /\btokens?\b/i, /\bcredits?\b/i, /\bpoints?\s*pack/i, /\bv[\s-]?bucks\b/i,
     /\bgold\s*(bars?|pack)/i, /\bstarter\s*pack\b/i, /\bboost(er)?\s*pack\b/i,
@@ -326,16 +333,17 @@
 
   /**
    * What a listing tile is, for the "hide add-ons" and "hide DLC" filters.
-   * addon: store label Add-on / Add-On Pack / Virtual Currency, or currency/starter/booster wording.
-   * dlc: store label Level / Episode / Season Pass, or DLC / expansion / season pass / upgrade wording.
-   * A "Game Bundle" (a full game) is neither.
+   * The store's own label decides when it is a known one (data/product-types.js, every store language); the wording of
+   * the name is only read besides it. `unknown` carries a label nobody has listed: it hides nothing.
    */
   function classifyTile(tile) {
     const type = String((tile && tile.type) || "").trim();
     const name = String((tile && tile.name) || "");
+    const kind = type ? Types.kindOf(type) : null;
     return {
-      addon: ADDON_LABELS.test(type) || MICRO_NAME.some((re) => re.test(name)),
-      dlc: DLC_LABELS.test(type) || DLC_NAME.some((re) => re.test(name))
+      addon: kind === "addon" || MICRO_NAME.some((re) => re.test(name)),
+      dlc: kind === "dlc" || DLC_NAME.some((re) => re.test(name)),
+      unknown: type && !kind ? type : null
     };
   }
 
@@ -361,7 +369,13 @@
    * Run every lookup the extension relies on against this page and say which strategy answered.
    * Each check: { id, status: "ok"|"warn"|"fail", strategy?, detail? }.
    */
-  function selfCheck(doc, loc) {
+  /**
+   * Off until someone with a real account confirmed, with "Check this page", that the store fills `ownedTitles` for a
+   * game they have and leaves it empty for one they do not. While it is off, nothing is marked as owned from a page.
+   */
+  const OWNED_FROM_PAGE = false;
+
+  function selfCheck(doc, loc, data) {
     const path = (loc && loc.pathname) || "";
     const hint = H.currencyFromStorePath(path);
     const region = regionFromPath(path);
@@ -390,6 +404,15 @@
         status: anchor ? (anchor.strategy === "buy-box" ? "ok" : "warn") : "fail",
         strategy: anchor && anchor.strategy
       });
+      if (data !== undefined) {
+        const said = data && data.ownedTitles;
+        checks.push({
+          id: "owned",
+          status: said ? "ok" : "warn",
+          strategy: data && data.cta ? `button ${data.cta}` : null,
+          detail: said === "some" ? "ownedTitles: filled" : said === "none" ? "ownedTitles: empty" : "ownedTitles: missing"
+        });
+      }
     } else if (isListingPath(path)) {
       page = "listing";
       const tiles = readTiles(doc, { hint });
@@ -425,6 +448,7 @@
     readTiles,
     classifyTile,
     shouldHideTile,
+    OWNED_FROM_PAGE,
     selfCheck
   };
 

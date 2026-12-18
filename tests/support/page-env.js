@@ -29,7 +29,7 @@ const closePages = () => {
  */
 function loadExtensionPage(file, opts = {}) {
   const html = read(file);
-  const dom = new JSDOM(html, { url: `chrome-extension://testextensionid/${file}`, runScripts: "outside-only", pretendToBeVisual: true });
+  const dom = new JSDOM(html, { url: `chrome-extension://testextensionid/${file}${opts.query || ""}`, runScripts: "outside-only", pretendToBeVisual: true });
   open.push(dom);
   const w = dom.window;
   const manifest = JSON.parse(read("manifest.json"));
@@ -69,10 +69,10 @@ function loadExtensionPage(file, opts = {}) {
       create: async (o) => {
         calls.tabs.push(o);
       },
-      query: async () => [],
-      sendMessage: async () => undefined
+      query: async () => opts.tabs || [],
+      sendMessage: async (_id, msg) => (opts.page ? opts.page(msg) : undefined)
     },
-    permissions: { contains: async () => false, request: async () => false },
+    permissions: { contains: async (p) => /store\.playstation/.test(String(p && p.origins)) && opts.access !== false, request: async () => false },
     i18n: { getMessage: (k) => k, getUILanguage: () => "en" }
   };
   // the shipped locale files, for a page whose language is chosen manually

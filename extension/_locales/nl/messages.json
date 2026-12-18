@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Laagste prijzen ooit, platformvergelijking, beoordelingen, trofeeën en slimme filters voor de PlayStation Store. Optionele PSN-sync."
+    "message": "Prijsdoelen op de PlayStation Store-prijs, je eigen prijsgeschiedenis, koopadvies, vergelijking met pc, scores en filters."
   },
   "psnAccount": {
     "message": "PSN-account"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Volg games en ontvang een melding als de prijs onder je doel zakt."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Let op: meldingen gebruiken de laagste pc-prijs van CheapShark (Steam/Epic/GOG, in USD). PS Store-prijzen worden alleen getoond als je de pagina van een game bezoekt."
-  },
   "hltbLink": {
     "message": "Verhaal- / uitspeeltijden op HowLongToBeat →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 Prijsdaling!"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ kost nu $NEW$ op pc (was $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "Laatst gecontroleerd:"
@@ -466,7 +449,7 @@
     "message": "Back-up en herstel"
   },
   "exportImportDesc": {
-    "message": "Exporteer je handmatig gemarkeerde games naar een JSON-bestand of herstel vanaf een eerdere back-up."
+    "message": "Het bestand bevat je instellingen, verlanglijst, games in je bezit en vastgelegde prijzen. Nooit je PlayStation-aanmelding."
   },
   "exportBtn": {
     "message": "JSON exporteren"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ vindt meestal rond deze tijd plaats",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "In eerdere jaren was $1 rond deze tijd"
   },
   "saleSoon": {
-    "message": "$SALE$ begint meestal rond $DATE$ (over $DAYS$ dagen)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "In eerdere jaren begon $1 rond $2"
   },
   "shareDealBtn": {
     "message": "Deel deze deal als afbeelding"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "Nu in de store"
   },
-  "psAtLow": {
-    "message": "Op de laagste prijs die je hebt gezien"
-  },
   "psSaleLine": {
     "message": "Was $ORIGINAL$ · $PCT$% korting",
     "placeholders": {
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "Je PlayStation-verbinding moet worden vernieuwd. Maak hieronder opnieuw verbinding. De al gesynchroniseerde games staan er nog."
+  },
+  "psnSessionOnly": {
+    "message": "Deze browser kan de plek waar de aanmelding wordt bewaard niet vergrendelen. Die blijft daarom alleen bewaard tot je de browser sluit."
+  },
+  "backupPreview": {
+    "message": "Dit bestand voegt toe: verlanglijst $1, games in bezit $2, vastgelegde prijzen $3. Niets wat je nu hebt wordt verwijderd."
+  },
+  "backupSettings": {
+    "message": "Ook mijn instellingen vervangen door die in het bestand"
+  },
+  "backupMerge": {
+    "message": "Aan mijn gegevens toevoegen"
+  },
+  "backupCancel": {
+    "message": "Annuleren"
+  },
+  "historyOffline": {
+    "message": "De browser kon de prijsgeschiedenis niet openen, dus de prijs van vandaag wordt niet vastgelegd. De browser herstarten helpt meestal."
+  },
+  "targetTitle": {
+    "message": "Laat het me weten als"
+  },
+  "targetKindPrice": {
+    "message": "de prijs dit bereikt"
+  },
+  "targetKindPercent": {
+    "message": "de korting minstens zo hoog is"
+  },
+  "targetKindLow": {
+    "message": "het de laagste hier vastgelegde prijs heeft"
+  },
+  "targetKindSale": {
+    "message": "het in de aanbieding is, voor welke prijs dan ook"
+  },
+  "targetHasPlus": {
+    "message": "Ik heb PlayStation Plus: tel Plus-prijzen ook mee"
+  },
+  "targetSave": {
+    "message": "Doel opslaan"
+  },
+  "targetRemove": {
+    "message": "Doel verwijderen"
+  },
+  "targetInvalid": {
+    "message": "Vul een getal boven nul in. Een korting is maximaal 100%."
+  },
+  "targetSet": {
+    "message": "Prijsdoel instellen"
+  },
+  "targetIsPrice": {
+    "message": "Doel: $1 of minder"
+  },
+  "targetIsPercent": {
+    "message": "Doel: $1 korting of meer"
+  },
+  "targetIsLow": {
+    "message": "Doel: laagste vastgelegde prijs"
+  },
+  "targetIsSale": {
+    "message": "Doel: elke aanbieding"
+  },
+  "targetWithPlus": {
+    "message": "met Plus-prijzen"
+  },
+  "targetAlreadyMet": {
+    "message": "Al bereikt: nu $1. Je krijgt bericht als de prijs verder daalt."
+  },
+  "dailyAskTitle": {
+    "message": "De pagina's op je verlanglijst één keer per dag controleren?"
+  },
+  "dailyAskBody": {
+    "message": "Als de browser open is, leest de extensie per dag maximaal 20 PlayStation Store-pagina's van je lijst, zonder je cookies of account. Anders krijg je alleen bericht als je een prijs tijdens het browsen ziet. Aan te passen in Instellingen."
+  },
+  "dailyAskYes": {
+    "message": "Ja, één keer per dag"
+  },
+  "dailyAskNo": {
+    "message": "Nee, alleen tijdens het browsen"
+  },
+  "dailyToggle": {
+    "message": "Verlanglijstpagina's één keer per dag controleren"
+  },
+  "alertTitle": {
+    "message": "Prijsdoel bereikt"
+  },
+  "alertPrice": {
+    "message": "$1 kost nu $2 in de PlayStation Store. Je doel: $3."
+  },
+  "alertLow": {
+    "message": "$1 kost nu $2 in de PlayStation Store, de laagste hier vastgelegde prijs."
+  },
+  "alertSale": {
+    "message": "$1 is in de aanbieding in de PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation-prijs vandaag gelezen"
+  },
+  "checkDays": {
+    "message": "PlayStation-prijs laatst gelezen: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation-prijs nog niet gelezen. Open de gamepagina één keer."
+  },
+  "checkFailed": {
+    "message": "De storepagina kon bij de laatste controle niet worden gelezen"
+  },
+  "alertPcPrice": {
+    "message": "$1 kost nu $2 op pc. Je doel: $3."
+  },
+  "verdictTarget": {
+    "message": "Je doel is bereikt"
+  },
+  "verdictLow": {
+    "message": "De laagste hier vastgelegde prijs"
+  },
+  "verdictNear": {
+    "message": "Dicht bij de laagste hier vastgelegde prijs"
+  },
+  "verdictSale": {
+    "message": "In de aanbieding, maar is goedkoper geweest"
+  },
+  "verdictWait": {
+    "message": "Volle prijs. Kan wachten: het is eerder in de aanbieding geweest"
+  },
+  "verdictUnknown": {
+    "message": "Nog niet genoeg gegevens"
+  },
+  "verdictNoSale": {
+    "message": "Volle prijs. Hier is nog geen aanbieding vastgelegd"
+  },
+  "verdictWhy": {
+    "message": "Waarom?"
+  },
+  "whyNow": {
+    "message": "Prijs nu: $1"
+  },
+  "whyLow": {
+    "message": "Laagste hier vastgelegd: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Dagen met een vastgelegde prijs: $1, over $2 dagen. Er zijn minstens 30 dagen over 90 dagen nodig om een prijs de laagste te noemen."
+  },
+  "whySales": {
+    "message": "Vastgelegde aanbiedingen in de afgelopen 12 maanden: $1"
+  },
+  "whyNote": {
+    "message": "Alleen gebaseerd op prijzen die deze browser heeft vastgelegd. Voorspelt de volgende aanbieding niet."
+  },
+  "editionsTitle": {
+    "message": "Edities op deze pagina"
+  },
+  "editionLow": {
+    "message": "laagst vastgelegd $1"
+  },
+  "badgeTarget": {
+    "message": "Doel bereikt"
+  },
+  "badgeLow": {
+    "message": "Laagst vastgelegd"
+  },
+  "badgesToggle": {
+    "message": "Labels in gamelijsten"
+  },
+  "badgesDesc": {
+    "message": "Eén klein label per game: doel bereikt, in bezit, laagst vastgelegd, op je verlanglijst"
+  },
+  "chk_owned": {
+    "message": "Bezit-aanduiding van de store"
+  },
+  "psnRemember": {
+    "message": "Verbonden blijven nadat de browser is gesloten"
+  },
+  "psnRememberDesc": {
+    "message": "De vernieuwingssleutel wordt dan op dit apparaat bewaard. Anders eindigt de verbinding als de browser sluit. Deze verbinding is onofficieel en is volgens de voorwaarden van Sony misschien niet toegestaan."
+  },
+  "dashTitle": {
+    "message": "Mijn games en prijzen"
+  },
+  "dashOpen": {
+    "message": "Volledige lijst openen"
+  },
+  "dashTabOwned": {
+    "message": "In bezit"
+  },
+  "dashTabHistory": {
+    "message": "Prijsgeschiedenis"
+  },
+  "dashTotal": {
+    "message": "Totaal van de lijst: $1"
+  },
+  "dashNoPrice": {
+    "message": "Games nog zonder PlayStation-prijs: $1"
+  },
+  "dashSelected": {
+    "message": "Geselecteerd: $1"
+  },
+  "dashSelectAll": {
+    "message": "Alles wat getoond wordt selecteren"
+  },
+  "dashRemoved": {
+    "message": "Verwijderd: $1"
+  },
+  "dashUndo": {
+    "message": "Ongedaan maken"
+  },
+  "dashGraph": {
+    "message": "Prijsgrafiek tonen"
+  },
+  "dashPcTarget": {
+    "message": "Je eerder ingestelde doel geldt voor de pc-prijs."
+  },
+  "dashMakePs": {
+    "message": "In plaats daarvan een PlayStation-doel instellen"
+  },
+  "dashFilterAll": {
+    "message": "Alle"
+  },
+  "dashFilterSale": {
+    "message": "In de aanbieding"
+  },
+  "dashEmptyHistory": {
+    "message": "Nog geen prijzen vastgelegd. Elke dag dat je een gamepagina opent, wordt een prijs vastgelegd."
+  },
+  "addTitle": {
+    "message": "Games toevoegen"
+  },
+  "addHelp": {
+    "message": "Plak links van de PlayStation Store of gamenamen, één per regel, of kies een CSV- of JSON-bestand."
+  },
+  "addFile": {
+    "message": "Bestand kiezen"
+  },
+  "addRead": {
+    "message": "Gevonden games tonen"
+  },
+  "addFound": {
+    "message": "Gevonden games: $1. Kies welke je toevoegt."
+  },
+  "addNone": {
+    "message": "Geen games gevonden"
+  },
+  "addToWishlist": {
+    "message": "Aan verlanglijst toevoegen"
+  },
+  "addToOwned": {
+    "message": "Als in bezit toevoegen"
+  },
+  "addDone": {
+    "message": "Toegevoegd: $1. Stond er al: $2."
+  },
+  "addFromPage": {
+    "message": "Games van deze pagina toevoegen"
+  },
+  "popNothing": {
+    "message": "Volgens de laatste controle is niets op je lijst in de aanbieding of op zijn doel."
+  },
+  "setupTitle": {
+    "message": "Drie snelle keuzes"
+  },
+  "setupRegion": {
+    "message": "Volgt de storepagina die je opent. Klopt het niet, wijzig het dan hier."
+  },
+  "setupPrivacyTitle": {
+    "message": "Wat dit apparaat verlaat"
+  },
+  "setupPrivacyBody": {
+    "message": "De naam van elke game die je opent en wat je in het zoekvak van de store typt, gaan naar CheapShark.com om pc-prijzen en scores te vinden. “Prijzen nu controleren” stuurt ook de namen van de games op je verlanglijst. Er zijn geen statistieken. Hieronder kun je dit uitzetten."
+  },
+  "pcToggle": {
+    "message": "Vergelijken met pc-prijzen"
+  },
+  "pcToggleDesc": {
+    "message": "Uit: er gaat niets naar CheapShark. Pc-prijzen, scores en zoeksuggesties worden niet getoond."
+  },
+  "setupStart": {
+    "message": "PlayStation Store openen"
+  },
+  "noAccess": {
+    "message": "De browser heeft deze extensie geen toegang tot de PlayStation Store gegeven. Daarom verschijnt daar niets."
+  },
+  "allowAccess": {
+    "message": "Toegang geven"
+  },
+  "addUnnamed": {
+    "message": "Links waarvan de gamenaam niet kon worden gelezen: $1. Per keer worden hoogstens 20 links zonder naam gelezen."
+  },
+  "chl_4_0_1": {
+    "message": "Prijsdoelen volgen nu de prijs in de PlayStation Store, in de valuta van jouw winkel"
+  },
+  "chl_4_0_2": {
+    "message": "Nu kopen of wachten: een duidelijk antwoord met redenen, op basis van de prijzen die je browser heeft vastgelegd"
+  },
+  "chl_4_0_3": {
+    "message": "Een volledige pagina voor je verlanglijst, je games en de prijsgeschiedenis, en veel games tegelijk toevoegen"
+  },
+  "chl_4_0_4": {
+    "message": "De prijsgeschiedenis wordt niet meer ingekort na 400 dagen, en games met dezelfde naam blijven gescheiden"
+  },
+  "whatsNewOpen": {
+    "message": "Bekijk alles wat nieuw is"
+  },
+  "wnHistory": {
+    "message": "Volledige versiegeschiedenis"
+  },
+  "wnAdded": {
+    "message": "Nieuw"
+  },
+  "wnChanged": {
+    "message": "Gewijzigd"
+  },
+  "wnFixed": {
+    "message": "Opgelost"
+  },
+  "dashTabPurchases": {
+    "message": "Aankopen"
+  },
+  "filterMust": {
+    "message": "Moet ik hebben"
+  },
+  "filterUpcoming": {
+    "message": "Binnenkort"
+  },
+  "groupAll": {
+    "message": "Alle groepen"
+  },
+  "groupsLabel": {
+    "message": "Groepen"
+  },
+  "sortPriority": {
+    "message": "Prioriteit"
+  },
+  "sortRelease": {
+    "message": "Releasedatum"
+  },
+  "budgetTitle": {
+    "message": "Maandbudget"
+  },
+  "budgetAmount": {
+    "message": "Bedrag per maand"
+  },
+  "budgetCurrency": {
+    "message": "Valuta"
+  },
+  "budgetHelp": {
+    "message": "Alleen games met een prijs in deze valuta tellen mee. Aankopen die je hier opslaat tellen als uitgegeven."
+  },
+  "metaSave": {
+    "message": "Opslaan"
+  },
+  "budgetRemove": {
+    "message": "Budget verwijderen"
+  },
+  "purchSummary": {
+    "message": "Uitgaven en besparing"
+  },
+  "purchAdd": {
+    "message": "Aankoop toevoegen"
+  },
+  "purchEmpty": {
+    "message": "Nog geen aankopen. Markeer een game op je verlanglijst als gekocht, of voeg hier een aankoop toe."
+  },
+  "actBought": {
+    "message": "Gekocht"
+  },
+  "boughtTitle": {
+    "message": "Markeren als gekocht"
+  },
+  "metaEdit": {
+    "message": "Prioriteit en groepen"
+  },
+  "purchSavedRow": {
+    "message": "$1 bespaard ($2)"
+  },
+  "purchNoFull": {
+    "message": "volle prijs niet opgegeven"
+  },
+  "purchFree": {
+    "message": "Gratis"
+  },
+  "prioMust": {
+    "message": "Moet ik hebben"
+  },
+  "prioMaybe": {
+    "message": "Misschien"
+  },
+  "prioNone": {
+    "message": "Geen"
+  },
+  "prioLabel": {
+    "message": "Prioriteit"
+  },
+  "relPreOrder": {
+    "message": "Pre-order"
+  },
+  "relOn": {
+    "message": "Verschijnt op $1"
+  },
+  "relToday": {
+    "message": "Verschijnt vandaag"
+  },
+  "relOut": {
+    "message": "Verschenen op $1"
+  },
+  "purchName": {
+    "message": "Spel"
+  },
+  "boughtPaid": {
+    "message": "Betaalde prijs"
+  },
+  "boughtFull": {
+    "message": "Volle prijs (zonder aanbieding)"
+  },
+  "boughtDate": {
+    "message": "Datum"
+  },
+  "boughtOwned": {
+    "message": "Ook toevoegen aan mijn games"
+  },
+  "boughtSave": {
+    "message": "Aankoop opslaan"
+  },
+  "boughtInvalid": {
+    "message": "Controleer de naam, de prijzen, de valuta en de datum: de betaalde prijs is nodig en de volle prijs kan niet lager zijn."
+  },
+  "boughtDone": {
+    "message": "Aankoop opgeslagen. De game staat niet meer op de verlanglijst."
+  },
+  "groupsHelp": {
+    "message": "Scheid groepen met komma's, bijvoorbeeld: RPG, Met vrienden"
+  },
+  "budgetEdit": {
+    "message": "Wijzigen"
+  },
+  "budgetSet": {
+    "message": "Budget instellen"
+  },
+  "budgetNone": {
+    "message": "Stel een maandbudget in om te zien wat je verlanglijst kost en welke games erin passen."
+  },
+  "budgetLine": {
+    "message": "$1: $2 uitgegeven, $3 over"
+  },
+  "budgetFits": {
+    "message": "Past in wat over is: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Niets op de verlanglijst past deze maand in wat over is."
+  },
+  "budgetList": {
+    "message": "Je verlanglijst kost vandaag $1 en $2 tegen je doelprijzen."
+  },
+  "budgetOther": {
+    "message": "Niet meegeteld: $1 (nog geen prijs, of een andere valuta)."
+  },
+  "budgetInvalid": {
+    "message": "Vul een bedrag boven nul in en een valutacode van drie letters, zoals EUR."
+  },
+  "purchSpent": {
+    "message": "Uitgegeven (aankopen: $1)"
+  },
+  "purchSaved": {
+    "message": "Bespaard ten opzichte van de volle prijs ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Gemiddelde korting in de aanbieding (aankopen: $1)"
+  },
+  "purchMonths": {
+    "message": "Uitgaven per maand (laatste 12 maanden)"
+  },
+  "preOrderDropTitle": {
+    "message": "Pre-order goedkoper"
+  },
+  "preOrderDropText": {
+    "message": "$1: nu $3 als pre-order (was $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Nu op PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1 van je verlanglijst is verschenen."
+  },
+  "backupPreviewPurchases": {
+    "message": "Aankopen: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Plan je aankopen: markeer games als gekocht om te zien wat je bespaarde, stel must-haves, groepen en een maandbudget in, en krijg bericht op de releasedag en als een pre-order goedkoper wordt"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 uitgegeven, $3 boven het budget"
   }
 }

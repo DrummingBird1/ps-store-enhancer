@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     enableMetacritic: true, enablePriceHistory: true, enableCrossPlatform: true,
     enableTrophies: true, enableTrophyRarity: false, enableSearchAutocomplete: true,
     enableSearchShortcut: true, hideAddons: false, hideDlc: false, hideOwned: false,
-    cardsCollapsed: false
+    cardsCollapsed: false, dailyCheck: false, tileBadges: true, pcPrices: true
   };
   const CARD_KEYS = ["priceInsight", "crossPlatform", "trophies"];
   const CARD_LABELS = { priceInsight: "cardPriceInsight", crossPlatform: "cardCrossPlatform", trophies: "cardTrophies" };
@@ -22,6 +22,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     userLanguage: $("userLanguage"), digestMode: $("digestMode"),
     newGame: $("newGame"), addGameBtn: $("addGameBtn"), ownList: $("ownList"), ownCount: $("ownCount"),
     exportBtn: $("exportBtn"), importBtn: $("importBtn"), importFile: $("importFile"),
+    importPreview: $("importPreview"), importSummary: $("importSummary"), importSettings: $("importSettings"),
+    importSettingsRow: $("importSettingsRow"), importApply: $("importApply"), importCancel: $("importCancel"),
     wlList: $("wlList"), wlCount: $("wlCount"), wlCheckBtn: $("wlCheckBtn"), wlShareBtn: $("wlShareBtn"),
     wlFilter: $("wlFilter"), wlSort: $("wlSort"),
     statOwned: $("statOwned"), statWishlist: $("statWishlist"), statWishlistValue: $("statWishlistValue"), statReady: $("statReady"),
@@ -42,7 +44,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     "digestMode", "cardOrder", "cardsHidden"
   ]);
   for (const [k, dflt] of Object.entries(TOGGLE_DEFAULTS)) $(k).checked = sync[k] ?? dflt;
-  el.region.value = sync.pspricesRegion ?? "IL";
+  el.region.value = sync.pspricesRegion || "US";
   el.displayCurrency.value = sync.displayCurrency ?? "USD";
   el.themeSel.value = sync.theme ?? "auto";
   el.userLanguage.value = sync.userLanguage ?? "auto";
@@ -54,6 +56,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   for (const k of Object.keys(TOGGLE_DEFAULTS)) {
     $(k).addEventListener("change", () => { chrome.storage.sync.set({ [k]: $(k).checked }); toast(t("saved")); });
   }
+  // Set here, the question on the store page has been answered
+  $("dailyCheck").addEventListener("change", () => send({ type: "SET_DAILY_CHECK", on: $("dailyCheck").checked }));
   el.region.addEventListener("change", () => { chrome.storage.sync.set({ pspricesRegion: el.region.value, regionAutoSet: true }); toast(t("saved")); });
   el.displayCurrency.addEventListener("change", () => { chrome.storage.sync.set({ displayCurrency: el.displayCurrency.value, currencyAutoSet: true }); toast(t("saved")); });
   el.digestMode.addEventListener("change", () => { chrome.storage.sync.set({ digestMode: el.digestMode.value }); toast(t("saved")); });
@@ -206,11 +210,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     el.statOwned.textContent = String(ownedTotal);
     el.statWishlist.textContent = String(wishlistCache.length);
     el.statWishlistValue.textContent = `$${value.toFixed(2)}`;
-    el.statReady.textContent = String(wishlistCache.filter((i) => PSEHelpers.isDealReady(i)).length);
+    el.statReady.textContent = String(wishlistCache.filter((i) => PSEAlerts.isReady(i)).length);
   }
 
   /* ═══ PSN ═══ */
-  let pendingNpsso = null; // held in memory only, while waiting for the optional permission
+  let pendingConnect = null; // the connect message to repeat once the optional permission is there (memory only)
   await refreshPsnUI();
 
   function psnMsg(text, type = "info") {
@@ -236,6 +240,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   async function refreshPsnUI() {
     try {
       const s = await send({ type: "PSN_STATUS" });
+      const note = s?.needsReconnect ? t("psnReconnect") : s?.sessionOnly ? t("psnSessionOnly") : "";
+      $("psnNote").textContent = note;
+      $("psnNote").hidden = !note;
       if (s?.connected) {
         el.psnConnUI.style.display = "block"; el.psnDiscUI.style.display = "none";
         el.psnName.textContent = s.profile?.onlineId || "PSN User";
@@ -263,10 +270,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   /** Shared by manual connect, auto-detect and the "allow access and retry" button. */
-  async function connectWith(npsso) {
-    const r = await send({ type: "PSN_AUTHENTICATE", npsso });
+  async function connectWith(msg) {
+    const r = await send(msg);
     if (r?.success) {
-      pendingNpsso = null;
+      pendingConnect = null;
       el.grantBtn.style.display = "none";
       psnMsg(t("psnConnectedSync"), "success");
       await send({ type: "PSN_FETCH_LIBRARY" });
@@ -276,7 +283,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       return true;
     }
     if (r?.error === "psnErrNeedsRedirectAccess") {
-      pendingNpsso = npsso;
+      pendingConnect = msg;
       el.grantBtn.style.display = "inline-block";
     } else {
       el.grantBtn.style.display = "none";
@@ -321,7 +328,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       if (r?.found) {
         psnMsg(t("psnTokenFound"), "info");
         if (!FIREFOX) await ensureRedirectAccess();
-        await connectWith(r.npsso);
+        await connectWith({ type: "PSN_CONNECT_DETECTED", stay: $("psnStay").checked }); // the worker uses the token itself; this page never sees it
       } else psnMsg(t("psnTokenNotFound"), "error");
     } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.autoBtn.disabled = false; el.autoBtn.innerHTML = `<svg class="i"><use href="#i-scan"/></svg> ${esc(t("psnAutoDetect"))}`;
@@ -333,7 +340,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const asked = askFirefoxAccess();
     if (await refused(asked)) return;
     el.connBtn.disabled = true; el.connBtn.innerHTML = `<span class="spinner"></span>`;
-    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith(npsso); } catch (e) { psnMsg(errMsg(e.message), "error"); }
+    try { if (!FIREFOX) await ensureRedirectAccess(); await connectWith({ type: "PSN_AUTHENTICATE", npsso, stay: $("psnStay").checked }); } catch (e) { psnMsg(errMsg(e.message), "error"); }
     el.connBtn.disabled = false; el.connBtn.textContent = t("psnConnect");
   });
 
@@ -341,10 +348,10 @@ document.addEventListener("DOMContentLoaded", async () => {
   el.grantBtn.addEventListener("click", async () => {
     try {
       const granted = await (askFirefoxAccess() || chrome.permissions.request({ permissions: ["webRequest"] }));
-      if (granted && pendingNpsso) {
+      if (granted && pendingConnect) {
         psnMsg(t("psnAccessGranted"), "info");
         el.grantBtn.style.display = "none";
-        await connectWith(pendingNpsso);
+        await connectWith(pendingConnect);
       } else if (!granted) {
         psnMsg(t("psnAccessDenied"), "error");
       }
@@ -385,6 +392,18 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
   }
 
+  /** How fresh the PlayStation price is, in words: a page that was not read must not look like "no sale". */
+  function checkText(item) {
+    const s = PSEAlerts.checkStatus(item, Date.now());
+    const seen = item.psPrice ? fmtDate(item.psPrice.seenAt) : "";
+    if (s.code === "never") return t("checkNever");
+    if (s.code === "today") return t("checkToday");
+    if (s.code === "failed") return [t("checkFailed"), seen && t("checkDays", seen)].filter(Boolean).join(" · ");
+    return t("checkDays", seen);
+  }
+  /** The entry itself, not just its name: two editions of a game can both be on the list. */
+  const entryRef = (i) => ({ conceptId: i.conceptId, productId: i.productId, region: i.region });
+
   function paintWishlist() {
     const list = PSEHelpers.sortWishlist(wishlistCache, el.wlSort.value, el.wlFilter.value);
     if (!wishlistCache.length) {
@@ -393,20 +412,27 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
     const fmt = (p) => (p == null ? "—" : `$${Number(p).toFixed(2)}`);
-    el.wlList.innerHTML = list.map((item) => {
+    el.wlList.innerHTML = list.map((item, i) => {
       const lastDate = item.lastCheckedAt ? fmtDate(item.lastCheckedAt) : "—";
-      const percentMode = item.targetPercent != null;
-      const val = percentMode ? Number(item.targetPercent) : item.targetPrice != null ? Number(item.targetPrice).toFixed(2) : "";
+      const pc = item.targets.find((x) => x.platform === "pc");
+      const percentMode = !!pc && pc.kind === "percent";
+      const val = !pc ? "" : percentMode ? pc.value : pc.value.toFixed(2);
       const ps = item.psPrice
         ? ` · ${esc(t("psPriceSeen", `${Number(item.psPrice.amount).toFixed(2)} ${item.psPrice.currency}`, fmtDate(item.psPrice.seenAt)))}`
         : "";
+      const psTarget = item.targets.find((x) => x.platform === "ps");
+      const status = [
+        psTarget && PSETargetEditor.describe({ t, money: (n, cur) => PSEHelpers.formatMoney(n, cur) }, psTarget),
+        checkText(item)
+      ].filter(Boolean).join(" · ");
       const store = item.lastCheapestStore ? ` (${esc(item.lastCheapestStore)})` : "";
       const nm = esc(item.name);
-      return `<div class="own-item wl-item" data-name="${nm}">
+      return `<div class="own-item wl-item" data-i="${i}" data-name="${nm}">
         <div class="wl-row">
           <div class="wl-main">
             <div class="wl-name">${nm}</div>
             <div class="wl-meta">${esc(t("wishlistLastChecked"))} ${esc(lastDate)} · ${esc(t("wishlistColLast"))} ${esc(fmt(item.lastCheckedPrice))}${store}${ps}</div>
+            <div class="wl-meta">${esc(status)}</div>
           </div>
           <div class="wl-target-wrap">
             <select class="wl-mode" data-name="${nm}" aria-label="${esc(t("wishlistColTarget"))}: ${nm}">
@@ -422,25 +448,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }).join("");
     el.wlCount.textContent = t("wlCountFmt", String(list.length));
 
-    const saveTarget = async (name) => {
-      const row = [...el.wlList.querySelectorAll(".wl-item")].find((r) => r.dataset.name === name);
+    const itemOf = (field) => list[Number(field.closest(".wl-item").dataset.i)];
+    const saveTarget = async (field) => {
+      const row = field.closest(".wl-item");
+      const item = itemOf(field);
       const mode = row.querySelector(".wl-mode").value;
       const raw = row.querySelector(".wl-target").value;
       const num = raw === "" ? null : Number(raw);
-      const msg = { type: "SET_WISHLIST_TARGET", gameName: name, targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
+      const msg = { type: "SET_WISHLIST_TARGET", gameName: item.name, game: entryRef(item), targetPrice: mode === "price" ? num : null, targetPercent: mode === "percent" ? num : null };
       const resp = await send(msg);
       if (resp?.list) { wishlistCache = resp.list; renderStats(); paintWishlist(); }
       toast(t("saved"));
     };
-    el.wlList.querySelectorAll(".wl-target").forEach((i) => i.addEventListener("change", () => saveTarget(i.dataset.name)));
-    el.wlList.querySelectorAll(".wl-mode").forEach((s) => s.addEventListener("change", () => saveTarget(s.dataset.name)));
+    el.wlList.querySelectorAll(".wl-target").forEach((i) => i.addEventListener("change", () => saveTarget(i)));
+    el.wlList.querySelectorAll(".wl-mode").forEach((s) => s.addEventListener("change", () => saveTarget(s)));
     el.wlList.querySelectorAll(".wl-note").forEach((i) => i.addEventListener("change", async () => {
-      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: i.dataset.name, note: i.value });
+      const resp = await send({ type: "SET_WISHLIST_TARGET", gameName: itemOf(i).name, game: entryRef(itemOf(i)), note: i.value });
       if (resp?.list) wishlistCache = resp.list;
       toast(t("saved"));
     }));
     el.wlList.querySelectorAll(".wl-rm").forEach((b) => b.addEventListener("click", async () => {
-      await send({ type: "REMOVE_WISHLIST", gameName: b.dataset.name });
+      await send({ type: "REMOVE_WISHLIST", gameName: itemOf(b).name, game: entryRef(itemOf(b)) });
       await renderWishlist();
       toast(t("wishlistRemoved"));
     }));
@@ -476,15 +504,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   /* ═══ Export / Import ═══ */
   el.exportBtn.addEventListener("click", async () => {
-    const data = await chrome.storage.local.get(["manual_owned", "wishlist", "pse_snapshots"]);
-    const payload = {
-      app: "PS Store Enhancer",
-      version: chrome.runtime.getManifest().version,
-      exportedAt: new Date().toISOString(),
-      manual_owned: data.manual_owned || [],
-      wishlist: data.wishlist || [],
-      pse_snapshots: data.pse_snapshots || {} // prices recorded by this browser (PC and PlayStation)
-    };
+    const r = await send({ type: "EXPORT_BACKUP" });
+    if (!r?.ok) { toast(t("historyOffline")); return; }
+    const payload = r.backup;
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -497,66 +519,48 @@ document.addEventListener("DOMContentLoaded", async () => {
     toast(t("exportSuccess"));
   });
 
+  /* A chosen file is first shown as "this is what it adds"; nothing changes until the user agrees. */
+  let pendingBackup = null;
+  function closeImport() {
+    pendingBackup = null;
+    el.importPreview.hidden = true;
+    el.importSettings.checked = false;
+    el.importFile.value = ""; // the same file can be chosen again
+  }
+
   el.importBtn.addEventListener("click", () => el.importFile.click());
-  el.importFile.addEventListener("change", async (ev) => {
-    const file = ev.target.files?.[0];
+  el.importFile.addEventListener("change", async () => {
+    const file = el.importFile.files?.[0];
     if (!file) return;
-    const origLabel = el.importBtn.innerHTML;
-    el.importBtn.disabled = true;
-    el.importBtn.innerHTML = `<span class="spinner"></span>`;
     try {
-      const data = JSON.parse(await file.text());
-      // Accept backups from every past app name (the project has been renamed twice).
-      const validApp = ["PS Store Enhancer", "PS Store Insight", "GameDeals+ for PS Store"].includes(data?.app);
-      if (!data || typeof data !== "object" || !validApp) throw new Error("invalid format");
-      const cur = await chrome.storage.local.get(["manual_owned", "wishlist"]);
-      let count = 0;
-      if (Array.isArray(data.manual_owned)) {
-        const merged = [...(cur.manual_owned || [])];
-        for (const name of data.manual_owned) {
-          const s = String(name || "");
-          if (s.trim() && !merged.some((g) => PSEMatch.sameGame(g, s))) { merged.push(s); count++; }
-        }
-        merged.sort((a, b) => a.localeCompare(b));
-        await chrome.storage.local.set({ manual_owned: merged });
-      }
-      if (Array.isArray(data.wishlist)) {
-        const merged = [...(cur.wishlist || [])];
-        for (const item of data.wishlist) {
-          const nm = String(item?.name || "");
-          if (nm.trim() && !merged.some((g) => PSEMatch.sameGame(g.name, nm))) {
-            merged.push({
-              name: nm,
-              storeUrl: item.storeUrl || null,
-              addedAt: item.addedAt || Date.now(),
-              targetPrice: item.targetPrice != null ? Number(item.targetPrice) : null,
-              targetPercent: item.targetPercent != null ? Number(item.targetPercent) : null,
-              note: String(item.note || "").slice(0, 200),
-              lastCheckedPrice: item.lastCheckedPrice != null ? Number(item.lastCheckedPrice) : null,
-              lastSavings: item.lastSavings != null ? Number(item.lastSavings) : null,
-              lastCheckedAt: item.lastCheckedAt || null,
-              notified: false
-            });
-            count++;
-          }
-        }
-        await chrome.storage.local.set({ wishlist: merged });
-      }
-      if (data.pse_snapshots && typeof data.pse_snapshots === "object") {
-        await send({ type: "MERGE_SNAPSHOTS", snapshots: data.pse_snapshots }); // validated and merged by the worker
-      }
-      const after = await chrome.storage.local.get(["manual_owned"]);
-      manualOwned = after.manual_owned || [];
-      renderOwnedList();
-      await renderWishlist();
-      toast(t("importSuccess", String(count)));
+      const backup = JSON.parse(await file.text());
+      const r = await send({ type: "IMPORT_BACKUP", backup });
+      if (!r?.ok) throw new Error("not a backup");
+      pendingBackup = backup;
+      el.importSummary.textContent = [t("backupPreview", String(r.counts.wishlist), String(r.counts.owned), String(r.counts.prices)), r.counts.purchases ? t("backupPreviewPurchases", String(r.counts.purchases)) : ""].filter(Boolean).join(" ");
+      el.importSettingsRow.hidden = !r.counts.settings;
+      el.importPreview.hidden = false;
+      el.importPreview.focus();
     } catch {
+      closeImport();
       toast(t("importFailed"));
-    } finally {
-      ev.target.value = ""; // allow re-import of the same file
-      el.importBtn.disabled = false;
-      el.importBtn.innerHTML = origLabel;
     }
+  });
+  el.importCancel.addEventListener("click", () => { closeImport(); el.importBtn.focus(); });
+  el.importApply.addEventListener("click", async () => {
+    if (!pendingBackup) return;
+    el.importApply.disabled = true;
+    const withSettings = el.importSettings.checked;
+    const r = await send({ type: "IMPORT_BACKUP", backup: pendingBackup, apply: true, settings: withSettings });
+    el.importApply.disabled = false;
+    if (!r?.ok) { toast(t("importFailed")); return; }
+    closeImport();
+    if (withSettings) { location.reload(); return; }
+    manualOwned = (await chrome.storage.local.get(["manual_owned"])).manual_owned || [];
+    renderOwnedList();
+    await renderWishlist();
+    toast(t("importSuccess", String(r.counts.wishlist + r.counts.owned + r.counts.prices + (r.counts.purchases || 0))));
+    el.importBtn.focus();
   });
 
   /* ═══ Cache ═══ */
@@ -610,7 +614,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* ═══ Privacy: erase everything ═══ */
   el.wipeBtn.addEventListener("click", async () => {
     if (!confirm(t("wipeConfirm"))) return;
-    await send({ type: "WIPE_ALL_DATA" });
+    const r = await send({ type: "WIPE_ALL_DATA" }).catch(() => null);
+    if (!r?.ok) { toast(t("genericError")); return; }
     toast(t("wipeDone"));
     setTimeout(() => location.reload(), 600);
   });

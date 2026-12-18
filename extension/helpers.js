@@ -41,10 +41,19 @@
     return "#";
   }
 
+  /** "/en-il/…" and the three-part "/zh-hant-tw/…": [1] the language, [2] the country. */
+  const STORE_LOCALE = /^\/([a-z]{2}(?:-[a-z]{4})?)-([a-z]{2})\//i;
+
+  /** The store country of a PS Store path ("IL"), or null. */
+  function regionFromStorePath(pathname) {
+    const m = String(pathname || "").match(STORE_LOCALE);
+    return m ? m[2].toUpperCase() : null;
+  }
+
   /** PS Store search URL in the same locale as the current page (e.g. /en-il/). */
   function buildStoreSearchUrl(pathname, title) {
-    const m = String(pathname || "").match(/^\/([a-z]{2}-[a-z]{2})\//i);
-    const locale = m ? m[1] : "en-us";
+    const m = String(pathname || "").match(STORE_LOCALE);
+    const locale = m ? `${m[1]}-${m[2]}` : "en-us";
     return `https://store.playstation.com/${locale}/search/${encodeURIComponent(title)}`;
   }
 
@@ -198,7 +207,7 @@
     if (!Array.isArray(points) || !points.length) return null;
     const days = new Set(points.map((pt) => pt[0]));
     let low = points[0];
-    for (const pt of points) if (pt[1] < low[1]) low = pt;
+    for (const pt of points) if (pt[1] <= low[1]) low = pt; // the latest day at that price, as the buy-or-wait reasons say
     const last = points[points.length - 1];
     return {
       count: points.length,
@@ -230,16 +239,6 @@
   }
 
   /* ───────────── wishlist ───────────── */
-
-  /** A wishlist item is "ready to buy" when its last price meets its price OR percent target. */
-  function isDealReady(item) {
-    if (!item || item.lastCheckedPrice == null) return false;
-    if (item.targetPrice != null && item.lastCheckedPrice <= item.targetPrice) return true;
-    if (item.targetPercent != null && item.lastSavings != null && item.lastSavings >= item.targetPercent) {
-      return true;
-    }
-    return false;
-  }
 
   /** Sort/filter the options-page wishlist. `mode`: added | name | price | discount. */
   function sortWishlist(list, mode, filterText) {
@@ -372,21 +371,46 @@
 
   /* ───────────── PS Store price read from the page ───────────── */
 
+  // What each store country charges, read from the stores themselves (JSON-LD priceCurrency, 2026-12-16). Many
+  // Latin American and Gulf stores charge US dollars, not their own currency.
+  /** @type {Object<string, string>} */
   const LOCALE_CURRENCY = {
-    US: "USD", GB: "GBP", IE: "EUR", DE: "EUR", FR: "EUR", ES: "EUR", IT: "EUR", NL: "EUR",
-    PT: "EUR", AT: "EUR", BE: "EUR", FI: "EUR", GR: "EUR", IL: "ILS", JP: "JPY", KR: "KRW",
-    BR: "BRL", CA: "CAD", AU: "AUD", NZ: "NZD", TR: "TRY", AE: "AED", SA: "SAR", RU: "RUB",
-    PL: "PLN", SE: "SEK", NO: "NOK", DK: "DKK", CZ: "CZK", CH: "CHF", IN: "INR", MX: "MXN",
-    ZA: "ZAR", HK: "HKD", TW: "TWD", SG: "SGD", MY: "MYR", TH: "THB", HU: "HUF", RO: "RON",
-    CL: "CLP", CO: "COP", PE: "PEN", SK: "EUR", SI: "EUR", EE: "EUR", LV: "EUR", LT: "EUR",
-    LU: "EUR", MT: "EUR", CY: "EUR", HR: "EUR"
+    US: "USD", GB: "GBP", IL: "ILS", JP: "JPY", KR: "KRW", BR: "BRL", CA: "CAD", AU: "AUD", NZ: "NZD", TR: "TRY",
+    AE: "AED", SA: "SAR", UA: "UAH", RU: "RUB", PL: "PLN", SE: "SEK", NO: "NOK", DK: "DKK", CZ: "CZK", CH: "CHF",
+    IN: "INR", MX: "MXN", ZA: "ZAR", HK: "HKD", TW: "TWD", SG: "SGD", MY: "MYR", TH: "THB", ID: "IDR", HU: "HUF", RO: "RON"
   };
-  const SYMBOL_CURRENCY = { "€": "EUR", "£": "GBP", "₪": "ILS", "¥": "JPY", "₩": "KRW", "₺": "TRY", "₹": "INR", "zł": "PLN", "kr": "SEK" };
+  for (const c of "IE DE FR ES IT NL PT AT BE FI GR SK SI EE LV LT LU MT CY HR BG IS".split(" ")) LOCALE_CURRENCY[c] = "EUR";
+  for (const c of "AR BO CL CO CR EC SV GT HN NI PA PY PE UY BH KW LB OM QA".split(" ")) LOCALE_CURRENCY[c] = "USD";
 
-  /** Currency implied by a PS Store URL path like "/en-il/…" (null when unknown). */
+  const ISO_IN_TEXT = new RegExp(`\\b(${[...new Set([...Object.values(LOCALE_CURRENCY), "CLP", "COP", "PEN", "BGN", "CNY", "VND", "PHP"])].join("|")})(?![A-Z])`);
+
+  // Signs that name one currency. Order matters: "NT$" before "$".
+  /** @type {Array<[RegExp, string]>} */
+  const SIGNS = [
+    [/R\$/, "BRL"], [/CA\$|C\$/, "CAD"], [/AU\$|A\$/, "AUD"], [/US\$/, "USD"], [/NT\$/, "TWD"], [/HK\$/, "HKD"], [/NZ\$/, "NZD"], [/MX\$/, "MXN"],
+    [/€/, "EUR"], [/£/, "GBP"], [/₪/, "ILS"], [/₩|원/, "KRW"], [/₺|\bTL\b/, "TRY"], [/₹|\bRs\b/, "INR"], [/₴/, "UAH"], [/₽/, "RUB"], [/円/, "JPY"],
+    [/z[łl]/i, "PLN"], [/Kč/i, "CZK"], [/\bRp/, "IDR"], [/\bRM/, "MYR"], [/\bFt\b/, "HUF"], [/лв/, "BGN"]
+  ];
+  // Signs several countries share: the store's country decides; without it only "$" and "¥" have a usual meaning.
+  /** @type {Array<[RegExp, string[], string|null]>} */
+  const SHARED_SIGNS = [
+    [/kr/i, ["SEK", "NOK", "DKK", "ISK"], null],
+    [/¥/, ["JPY", "CNY"], "JPY"],
+    [/\$/, ["USD", "CAD", "AUD", "NZD", "MXN", "CLP", "COP", "SGD", "HKD", "TWD"], "USD"]
+  ];
+
+  /** The currency a price text names, given the store country's currency (`hint`); null when it cannot be told. */
+  function currencyOfText(raw, hint) {
+    const iso = raw.match(ISO_IN_TEXT);
+    if (iso) return iso[1];
+    for (const [re, cur] of SIGNS) if (re.test(raw)) return cur;
+    for (const [re, options, usual] of SHARED_SIGNS) if (re.test(raw)) return options.includes(hint) ? hint : usual;
+    return hint || null;
+  }
+
+  /** Currency charged by the store country of a path like "/en-il/…" (null when unknown). */
   function currencyFromStorePath(pathname) {
-    const m = String(pathname || "").match(/^\/[a-z]{2}-([a-z]{2})\//i);
-    return m ? LOCALE_CURRENCY[m[1].toUpperCase()] || null : null;
+    return LOCALE_CURRENCY[regionFromStorePath(pathname) || ""] || null;
   }
 
   /**
@@ -411,25 +435,12 @@
     }
     const amount = parseFloat(num);
     if (!Number.isFinite(amount) || amount <= 0) return null;
-    let currency = null;
-    const iso = raw.match(/\b(USD|EUR|GBP|ILS|JPY|KRW|BRL|CAD|AUD|NZD|TRY|AED|SAR|RUB|PLN|SEK|NOK|DKK|CZK|CHF|INR|MXN|ZAR|HKD|TWD|SGD|MYR|THB|HUF|RON|CLP|COP|PEN)\b/);
-    if (iso) currency = iso[1];
-    else if (/R\$/.test(raw)) currency = "BRL";
-    else if (/CA\$|C\$/.test(raw)) currency = "CAD";
-    else if (/A\$|AU\$/.test(raw)) currency = "AUD";
-    else if (/US\$/.test(raw)) currency = "USD";
-    else {
-      for (const [sym, cur] of Object.entries(SYMBOL_CURRENCY)) {
-        if (raw.includes(sym)) { currency = cur; break; }
-      }
-      if (!currency && raw.includes("$")) currency = hint || "USD";
-    }
-    currency = currency || hint || null;
+    const currency = currencyOfText(raw, hint);
     return currency ? { amount, currency } : null;
   }
 
   const HIGH_UNIT_CURRENCIES = new Set(["JPY", "KRW", "HUF", "CLP", "COP", "IDR", "VND", "TWD"]);
-  const MID_UNIT_CURRENCIES = new Set(["INR", "TRY", "MXN", "CZK", "ZAR", "THB", "PHP"]);
+  const MID_UNIT_CURRENCIES = new Set(["INR", "TRY", "MXN", "CZK", "ZAR", "THB", "PHP", "RUB", "UAH"]);
 
   /**
    * Backstop against mis-parsed prices: no store item costs more than 5,000 in a normal currency, 25,000
@@ -456,7 +467,6 @@
     isPlausiblePrice,
     trendFromSnapshots,
     lowStatus,
-    isDealReady,
     sortWishlist,
     midpointHours,
     completionistScore,
@@ -466,6 +476,7 @@
     SALE_WINDOWS,
     encodeShareList,
     decodeShareList,
+    regionFromStorePath,
     currencyFromStorePath,
     parsePsPrice,
     isFirefox,

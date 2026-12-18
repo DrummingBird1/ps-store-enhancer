@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "PlayStation Store向け：過去最安値、プラットフォーム比較、レビュー、トロフィー情報、スマートフィルター。PSN同期は任意。"
+    "message": "PlayStation Storeの価格に目標を設定。自分の価格履歴、買うか待つかの判断、PC価格との比較、レビュー評価、絞り込みに対応。"
   },
   "psnAccount": {
     "message": "PSNアカウント"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "ゲームを追跡し、価格が目標を下回ったら通知を受け取れます。"
   },
-  "wishlistPcOnlyNote": {
-    "message": "注: 通知にはCheapSharkのPC最安値(Steam/Epic/GOG、USD)を使用します。PS Storeの価格はゲームのページを開いたときのみ表示されます。"
-  },
   "hltbLink": {
     "message": "プレイ時間をHowLongToBeatで見る →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 値下げアラート!"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ がPCで $NEW$ になりました (以前は $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "最終チェック:"
@@ -466,7 +449,7 @@
     "message": "バックアップと復元"
   },
   "exportImportDesc": {
-    "message": "手動で所有マークしたゲームをJSONにエクスポート、または以前のバックアップから復元できます。"
+    "message": "ファイルには設定、ウィッシュリスト、所有ゲーム、記録した価格が入ります。PlayStationのサインイン情報は入りません。"
   },
   "exportBtn": {
     "message": "JSONエクスポート"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ は例年このころ開催されます",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "例年、$1は今ごろ開催されていました"
   },
   "saleSoon": {
-    "message": "$SALE$ は例年 $DATE$ ごろ開始 ($DAYS$日後)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "例年、$1は$2ごろに始まっていました"
   },
   "shareDealBtn": {
     "message": "このお得情報を画像で共有"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "現在のストア価格"
   },
-  "psAtLow": {
-    "message": "これまでに見た最安値と同額"
-  },
   "psSaleLine": {
     "message": "以前は $ORIGINAL$ · $PCT$% オフ",
     "placeholders": {
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "PlayStationとの接続を更新する必要があります。下からもう一度接続してください。同期済みのゲームは残っています。"
+  },
+  "psnSessionOnly": {
+    "message": "このブラウザーではサインイン情報の保存場所を保護できないため、ブラウザーを閉じるまでの間だけ保持されます。"
+  },
+  "backupPreview": {
+    "message": "このファイルで追加される件数：ウィッシュリスト $1、所有ゲーム $2、記録した価格 $3。今あるデータは削除されません。"
+  },
+  "backupSettings": {
+    "message": "設定もファイルの内容に置き換える"
+  },
+  "backupMerge": {
+    "message": "データに追加"
+  },
+  "backupCancel": {
+    "message": "キャンセル"
+  },
+  "historyOffline": {
+    "message": "ブラウザーが価格履歴を開けなかったため、今日の価格は記録されていません。通常はブラウザーを再起動すると直ります。"
+  },
+  "targetTitle": {
+    "message": "通知する条件"
+  },
+  "targetKindPrice": {
+    "message": "価格が次の額になったとき"
+  },
+  "targetKindPercent": {
+    "message": "割引率が次以上のとき"
+  },
+  "targetKindLow": {
+    "message": "ここで記録した最安値のとき"
+  },
+  "targetKindSale": {
+    "message": "価格を問わずセールになったとき"
+  },
+  "targetHasPlus": {
+    "message": "PlayStation Plusに加入中：Plus価格も対象にする"
+  },
+  "targetSave": {
+    "message": "条件を保存"
+  },
+  "targetRemove": {
+    "message": "条件を削除"
+  },
+  "targetInvalid": {
+    "message": "0より大きい数を入力してください。割引率は100%までです。"
+  },
+  "targetSet": {
+    "message": "目標価格を設定"
+  },
+  "targetIsPrice": {
+    "message": "目標：$1以下"
+  },
+  "targetIsPercent": {
+    "message": "目標：$1以上の割引"
+  },
+  "targetIsLow": {
+    "message": "目標：記録した最安値"
+  },
+  "targetIsSale": {
+    "message": "目標：すべてのセール"
+  },
+  "targetWithPlus": {
+    "message": "Plus価格を含む"
+  },
+  "targetAlreadyMet": {
+    "message": "すでに達成：現在$1。さらに下がったら通知します。"
+  },
+  "dailyAskTitle": {
+    "message": "ウィッシュリストのページを1日1回確認しますか？"
+  },
+  "dailyAskBody": {
+    "message": "ブラウザーが開いている間、リストのPlayStation Storeページを1日最大20件読み取ります。Cookieやアカウントは使いません。オフの場合は、閲覧中に価格を見たときだけ通知します。設定で変更できます。"
+  },
+  "dailyAskYes": {
+    "message": "はい、1日1回"
+  },
+  "dailyAskNo": {
+    "message": "いいえ、閲覧中のみ"
+  },
+  "dailyToggle": {
+    "message": "リストのページを1日1回確認"
+  },
+  "alertTitle": {
+    "message": "目標価格に到達しました"
+  },
+  "alertPrice": {
+    "message": "$1がPlayStation Storeで$2になりました。目標：$3。"
+  },
+  "alertLow": {
+    "message": "$1がPlayStation Storeで$2になりました。ここで記録した最安値です。"
+  },
+  "alertSale": {
+    "message": "$1がPlayStation Storeでセール中です：$2。"
+  },
+  "checkToday": {
+    "message": "PlayStation価格は今日確認済み"
+  },
+  "checkDays": {
+    "message": "PlayStation価格の最終確認：$1"
+  },
+  "checkNever": {
+    "message": "PlayStation価格は未確認です。ゲームのページを一度開いてください。"
+  },
+  "checkFailed": {
+    "message": "前回の確認でストアのページを読み取れませんでした"
+  },
+  "alertPcPrice": {
+    "message": "$1のPC価格が$2になりました。目標：$3。"
+  },
+  "verdictTarget": {
+    "message": "目標に到達しました"
+  },
+  "verdictLow": {
+    "message": "ここで記録した最安値です"
+  },
+  "verdictNear": {
+    "message": "ここで記録した最安値に近い価格です"
+  },
+  "verdictSale": {
+    "message": "セール中ですが、もっと安いときがありました"
+  },
+  "verdictWait": {
+    "message": "通常価格です。過去にセールがあったので、待つ手もあります"
+  },
+  "verdictUnknown": {
+    "message": "まだ十分なデータがありません"
+  },
+  "verdictNoSale": {
+    "message": "通常価格です。ここではまだセールを記録していません"
+  },
+  "verdictWhy": {
+    "message": "理由"
+  },
+  "whyNow": {
+    "message": "現在の価格：$1"
+  },
+  "whyLow": {
+    "message": "ここで記録した最安値：$1（$2）"
+  },
+  "whyDays": {
+    "message": "価格を記録した日数：$1日（$2日間）。最安値と判断するには、90日間で30日以上の記録が必要です。"
+  },
+  "whySales": {
+    "message": "過去12か月に記録したセール：$1回"
+  },
+  "whyNote": {
+    "message": "このブラウザーが記録した価格だけに基づきます。次のセールの予測ではありません。"
+  },
+  "editionsTitle": {
+    "message": "このページのエディション"
+  },
+  "editionLow": {
+    "message": "記録した最安値 $1"
+  },
+  "badgeTarget": {
+    "message": "目標到達"
+  },
+  "badgeLow": {
+    "message": "記録した最安値"
+  },
+  "badgesToggle": {
+    "message": "ゲーム一覧のバッジ"
+  },
+  "badgesDesc": {
+    "message": "ゲームごとに1つ：目標到達、所有済み、記録した最安値、ウィッシュリスト"
+  },
+  "chk_owned": {
+    "message": "ストアの所有済み情報"
+  },
+  "psnRemember": {
+    "message": "ブラウザーを閉じた後も接続を維持する"
+  },
+  "psnRememberDesc": {
+    "message": "更新キーがこの端末に保存されます。オフの場合、ブラウザーを閉じると接続が終わります。この接続は非公式で、Sonyの規約で認められない可能性があります。"
+  },
+  "dashTitle": {
+    "message": "マイゲームと価格"
+  },
+  "dashOpen": {
+    "message": "一覧をすべて開く"
+  },
+  "dashTabOwned": {
+    "message": "所有済み"
+  },
+  "dashTabHistory": {
+    "message": "価格履歴"
+  },
+  "dashTotal": {
+    "message": "リストの合計：$1"
+  },
+  "dashNoPrice": {
+    "message": "PlayStation価格がまだないゲーム：$1"
+  },
+  "dashSelected": {
+    "message": "選択中：$1"
+  },
+  "dashSelectAll": {
+    "message": "表示中をすべて選択"
+  },
+  "dashRemoved": {
+    "message": "削除しました：$1"
+  },
+  "dashUndo": {
+    "message": "元に戻す"
+  },
+  "dashGraph": {
+    "message": "価格グラフを表示"
+  },
+  "dashPcTarget": {
+    "message": "以前設定した目標はPC価格が対象です。"
+  },
+  "dashMakePs": {
+    "message": "代わりにPlayStation価格の目標を設定"
+  },
+  "dashFilterAll": {
+    "message": "すべて"
+  },
+  "dashFilterSale": {
+    "message": "セール中"
+  },
+  "dashEmptyHistory": {
+    "message": "価格はまだ記録されていません。ゲームのページを開いた日ごとに記録されます。"
+  },
+  "addTitle": {
+    "message": "ゲームを追加"
+  },
+  "addHelp": {
+    "message": "PlayStation Storeのリンクかゲーム名を1行に1つ貼り付けるか、CSVまたはJSONファイルを選んでください。"
+  },
+  "addFile": {
+    "message": "ファイルを選択"
+  },
+  "addRead": {
+    "message": "見つかったものを表示"
+  },
+  "addFound": {
+    "message": "見つかったゲーム：$1。追加するものを選んでください。"
+  },
+  "addNone": {
+    "message": "ゲームが見つかりませんでした"
+  },
+  "addToWishlist": {
+    "message": "ウィッシュリストに追加"
+  },
+  "addToOwned": {
+    "message": "所有済みとして追加"
+  },
+  "addDone": {
+    "message": "追加：$1。登録済み：$2。"
+  },
+  "addFromPage": {
+    "message": "このページのゲームを追加"
+  },
+  "popNothing": {
+    "message": "前回の確認では、リストにセール中や目標到達のゲームはありません。"
+  },
+  "setupTitle": {
+    "message": "3つの簡単な設定"
+  },
+  "setupRegion": {
+    "message": "開いたストアページに合わせて決まります。違う場合はここで変更できます。"
+  },
+  "setupPrivacyTitle": {
+    "message": "この端末から送信されるもの"
+  },
+  "setupPrivacyBody": {
+    "message": "開いたゲームの名前と、ストアの検索欄に入力した内容は、PC価格とレビュー点数を探すためCheapShark.comに送信されます。「今すぐ価格を確認」を押すと、ウィッシュリストにあるゲームの名前も送信されます。アクセス解析はありません。不要な場合は下でオフにできます。"
+  },
+  "pcToggle": {
+    "message": "PC価格と比較する"
+  },
+  "pcToggleDesc": {
+    "message": "オフの場合、CheapSharkには何も送信されません。PC価格、レビュー点数、検索候補は表示されません。"
+  },
+  "setupStart": {
+    "message": "PlayStation Storeを開く"
+  },
+  "noAccess": {
+    "message": "ブラウザーがこの拡張機能にPlayStation Storeへのアクセスを許可していないため、何も表示されません。"
+  },
+  "allowAccess": {
+    "message": "アクセスを許可"
+  },
+  "addUnnamed": {
+    "message": "ゲーム名を読み取れなかったリンク：$1。名前のないリンクは一度に20件まで読み取ります。"
+  },
+  "chl_4_0_1": {
+    "message": "価格の目標が、PlayStation Storeの価格をストアの通貨で追うようになりました"
+  },
+  "chl_4_0_2": {
+    "message": "今買うか待つか：ブラウザが記録した価格にもとづく、理由つきのわかりやすい答え"
+  },
+  "chl_4_0_3": {
+    "message": "ウィッシュリスト、所持ゲーム、価格履歴の専用ページと、多数のゲームの一括追加"
+  },
+  "chl_4_0_4": {
+    "message": "価格履歴は400日で切り捨てられなくなり、同じ名前のゲームも別々に保存されます"
+  },
+  "whatsNewOpen": {
+    "message": "新機能をすべて見る"
+  },
+  "wnHistory": {
+    "message": "すべてのバージョン履歴"
+  },
+  "wnAdded": {
+    "message": "新機能"
+  },
+  "wnChanged": {
+    "message": "変更点"
+  },
+  "wnFixed": {
+    "message": "修正"
+  },
+  "dashTabPurchases": {
+    "message": "購入"
+  },
+  "filterMust": {
+    "message": "必須"
+  },
+  "filterUpcoming": {
+    "message": "近日発売"
+  },
+  "groupAll": {
+    "message": "すべてのグループ"
+  },
+  "groupsLabel": {
+    "message": "グループ"
+  },
+  "sortPriority": {
+    "message": "優先度"
+  },
+  "sortRelease": {
+    "message": "発売日"
+  },
+  "budgetTitle": {
+    "message": "月の予算"
+  },
+  "budgetAmount": {
+    "message": "1か月の金額"
+  },
+  "budgetCurrency": {
+    "message": "通貨"
+  },
+  "budgetHelp": {
+    "message": "この通貨で価格が付いたゲームだけを数えます。ここで保存した購入は支出として数えます。"
+  },
+  "metaSave": {
+    "message": "保存"
+  },
+  "budgetRemove": {
+    "message": "予算を削除"
+  },
+  "purchSummary": {
+    "message": "支出と節約"
+  },
+  "purchAdd": {
+    "message": "購入を追加"
+  },
+  "purchEmpty": {
+    "message": "まだ購入はありません。ウィッシュリストのゲームを購入済みにするか、ここで購入を追加してください。"
+  },
+  "actBought": {
+    "message": "購入済み"
+  },
+  "boughtTitle": {
+    "message": "購入済みにする"
+  },
+  "metaEdit": {
+    "message": "優先度とグループ"
+  },
+  "purchSavedRow": {
+    "message": "$1 節約 ($2)"
+  },
+  "purchNoFull": {
+    "message": "通常価格は未入力"
+  },
+  "purchFree": {
+    "message": "無料"
+  },
+  "prioMust": {
+    "message": "必須"
+  },
+  "prioMaybe": {
+    "message": "たぶん"
+  },
+  "prioNone": {
+    "message": "なし"
+  },
+  "prioLabel": {
+    "message": "優先度"
+  },
+  "relPreOrder": {
+    "message": "予約"
+  },
+  "relOn": {
+    "message": "$1 発売"
+  },
+  "relToday": {
+    "message": "本日発売"
+  },
+  "relOut": {
+    "message": "$1 に発売"
+  },
+  "purchName": {
+    "message": "ゲーム"
+  },
+  "boughtPaid": {
+    "message": "支払った価格"
+  },
+  "boughtFull": {
+    "message": "通常価格 (セールなし)"
+  },
+  "boughtDate": {
+    "message": "日付"
+  },
+  "boughtOwned": {
+    "message": "所有ゲームにも追加する"
+  },
+  "boughtSave": {
+    "message": "購入を保存"
+  },
+  "boughtInvalid": {
+    "message": "名前、価格、通貨、日付を確認してください。支払額は必須で、通常価格はそれより低くできません。"
+  },
+  "boughtDone": {
+    "message": "購入を保存しました。ゲームはウィッシュリストから外れました。"
+  },
+  "groupsHelp": {
+    "message": "グループはカンマで区切ります。例: RPG, 友だちと"
+  },
+  "budgetEdit": {
+    "message": "変更"
+  },
+  "budgetSet": {
+    "message": "予算を設定"
+  },
+  "budgetNone": {
+    "message": "月の予算を設定すると、ウィッシュリストの合計と予算に収まるゲームがわかります。"
+  },
+  "budgetLine": {
+    "message": "$1: $2 使用、残り $3"
+  },
+  "budgetFits": {
+    "message": "残りに収まるもの: $1"
+  },
+  "budgetFitsNone": {
+    "message": "今月の残りに収まるゲームはありません。"
+  },
+  "budgetList": {
+    "message": "ウィッシュリストは現在 $1、目標価格なら $2 です。"
+  },
+  "budgetOther": {
+    "message": "数えていないもの: $1 (価格がまだないか、別の通貨)。"
+  },
+  "budgetInvalid": {
+    "message": "0 より大きい金額と、JPY のような 3 文字の通貨コードを入力してください。"
+  },
+  "purchSpent": {
+    "message": "支出 (購入: $1)"
+  },
+  "purchSaved": {
+    "message": "通常価格との差額 ($1)"
+  },
+  "purchAvgOff": {
+    "message": "セール時の平均割引率 (購入: $1)"
+  },
+  "purchMonths": {
+    "message": "月別の支出 (直近 12 か月)"
+  },
+  "preOrderDropTitle": {
+    "message": "予約価格が下がりました"
+  },
+  "preOrderDropText": {
+    "message": "$1: 予約価格が $3 に (以前は $2)"
+  },
+  "releaseOutTitle": {
+    "message": "PlayStation で発売中"
+  },
+  "releaseOutText": {
+    "message": "ウィッシュリストの $1 が発売されました。"
+  },
+  "backupPreviewPurchases": {
+    "message": "購入: $1。"
+  },
+  "chl_4_0_5": {
+    "message": "購入を計画: ゲームを購入済みにして節約額を確認し、必須・グループ・月の予算を設定。発売日と予約価格が下がったときに通知します"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 使用、予算を $3 超過"
   }
 }

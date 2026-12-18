@@ -70,11 +70,11 @@ describe("restoring a backup is never destructive", () => {
     expect(merged.pc_new).toBeUndefined();
   });
 
-  test("the worker merges a backup under the snapshot lock (MERGE_SNAPSHOTS)", async () => {
+  test("a backup file from 3.0 adds its prices and changes none that are here", async () => {
     const env = createEnv().loadServiceWorker();
     await env.send({ type: "RECORD_PS_PRICE", gameName: "Valheim", amount: 23.99, currency: "USD" });
-    const r = await env.send({ type: "MERGE_SNAPSHOTS", snapshots: { ps_USD_valheim: { p: [[20000, 29.99]], u: 20000 }, evil: { p: [[20000, 1]] } } });
-    expect(r).toEqual({ ok: true, games: 1 });
+    const r = await env.send({ type: "IMPORT_BACKUP", apply: true, backup: { app: "PS Store Enhancer", pse_snapshots: { ps_USD_valheim: { p: [[20000, 29.99]], u: 20000 }, evil: { p: [[20000, 1]] } } } });
+    expect(r.counts.prices).toBe(1);
     const { points } = await env.send({ type: "PS_PRICE_HISTORY", gameName: "Valheim", currency: "USD" });
     expect(points.map((p) => p[1])).toEqual([29.99, 23.99]);
   });
@@ -182,7 +182,7 @@ describe("the daily wishlist refresh is polite", () => {
     await env.chrome.storage.local.set({ wishlist: LIST(1) });
     env.route((u) => (hostOf(u) === "store.playstation.com" ? { ...jsonResponse(page("Game 0", 5)), redirected: true, url: "https://evil.example/x" } : undefined));
     await env.send({ type: "CHECK_WISHLIST_NOW" });
-    expect(Object.keys(env.stores.local.pse_snapshots || {}).some((k) => k.startsWith("ps_"))).toBe(false);
+    expect(Object.keys(await env.history()).filter((k) => !k.startsWith("pc|"))).toEqual([]);
   });
 });
 
@@ -204,7 +204,7 @@ describe("network layer: redirects", () => {
     expect(policy).toMatch(/store\.playstation\.com\)[\s\S]{0,400}wishlist/i);
     expect(policy).toMatch(/once a day[\s\S]{0,200}saved page of each wishlisted game|saved page of each wishlisted game[\s\S]{0,200}once a day/i);
     expect(notes).toMatch(/`store\.playstation\.com`[^\n]*once a day[^\n]*wishlist/i);
-    expect(listing).toMatch(/the PlayStation Store itself \(the saved page of each wishlisted game, once a day\)/);
+    expect(listing).toMatch(/the PlayStation Store itself \(the saved page of each wishlisted game, once a day, only if [^)]*\)/);
   });
 });
 

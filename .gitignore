@@ -12,7 +12,8 @@ desktop.ini
 # Build
 dist/
 *.zip
-!archive/**/*.zip
+# Older versions' packages and pictures, kept on the maintainer's machine only (archive/<version>/)
+archive/
 *.crx
 *.pem
 __pycache__/

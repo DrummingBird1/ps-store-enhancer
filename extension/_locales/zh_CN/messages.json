@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "为 PlayStation Store 提供历史最低价、跨平台比价、评分、奖杯和智能筛选。可选 PSN 同步。"
+    "message": "为 PlayStation Store 价格设置目标，查看自己的价格历史，获得购买或等待建议，并提供 PC 比价、评分和筛选。"
   },
   "psnAccount": {
     "message": "PSN 账号"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "追踪游戏，价格低于目标时收到通知。"
   },
-  "wishlistPcOnlyNote": {
-    "message": "注意：提醒使用 CheapShark 的最低 PC 价格（Steam/Epic/GOG，美元）。只有访问游戏页面时才会显示 PS Store 价格。"
-  },
   "hltbLink": {
     "message": "在 HowLongToBeat 查看剧情 / 通关时间 →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 降价提醒！"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ 现在 PC 售价 $NEW$（原价 $OLD$）",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "上次检查："
@@ -466,7 +449,7 @@
     "message": "备份与恢复"
   },
   "exportImportDesc": {
-    "message": "将手动标记的已拥有游戏导出为 JSON 文件，或从之前的备份恢复。"
+    "message": "文件包含您的设置、愿望单、已拥有的游戏和记录的价格，绝不包含 PlayStation 登录信息。"
   },
   "exportBtn": {
     "message": "导出 JSON"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ 通常在这段时间举行",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "往年 $1 大约在这个时候举行"
   },
   "saleSoon": {
-    "message": "$SALE$ 通常在 $DATE$ 前后开始（$DAYS$ 天后）",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "往年 $1 大约在 $2 开始"
   },
   "shareDealBtn": {
     "message": "将此优惠分享为图片"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "商店现价"
   },
-  "psAtLow": {
-    "message": "处于您见过的最低价"
-  },
   "psSaleLine": {
     "message": "原价 $ORIGINAL$ · 优惠 $PCT$%",
     "placeholders": {
@@ -1136,7 +1100,7 @@
     "message": "网络日志"
   },
   "netLogDesc": {
-    "message": "扩展发出的每个请求，仅保存在此设备上：主机、路径、状态和时间。绝不保存查询参数、请求头或任何数据。扩展只会连接：$HOSTS$。浏览器自行加载的图片（搜索缩略图、你的 PSN 头像）不会列出。",
+    "message": "扩展发出的每个请求，仅保存在此设备上：主机、路径、状态和时间。绝不保存查询参数、请求头或任何数据。扩展只会连接：$HOSTS$。浏览器自行加载的图片（搜索缩略图、您的 PSN 头像）不会列出。",
     "placeholders": {
       "hosts": {
         "content": "$1"
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "需要更新与 PlayStation 的连接。请在下方重新连接。已同步的游戏仍然保留。"
+  },
+  "psnSessionOnly": {
+    "message": "此浏览器无法锁定登录信息的保存位置，因此登录信息只保留到关闭浏览器为止。"
+  },
+  "backupPreview": {
+    "message": "此文件将添加：愿望单 $1、已拥有的游戏 $2、记录的价格 $3。现有内容不会被删除。"
+  },
+  "backupSettings": {
+    "message": "同时用文件中的设置替换我的设置"
+  },
+  "backupMerge": {
+    "message": "添加到我的数据"
+  },
+  "backupCancel": {
+    "message": "取消"
+  },
+  "historyOffline": {
+    "message": "浏览器无法打开价格历史，因此今天的价格没有被记录。重启浏览器通常可以解决。"
+  },
+  "targetTitle": {
+    "message": "在以下情况通知我"
+  },
+  "targetKindPrice": {
+    "message": "价格达到"
+  },
+  "targetKindPercent": {
+    "message": "折扣至少为"
+  },
+  "targetKindLow": {
+    "message": "达到这里记录的最低价"
+  },
+  "targetKindSale": {
+    "message": "开始促销，不限价格"
+  },
+  "targetHasPlus": {
+    "message": "我有 PlayStation Plus：也计入 Plus 价格"
+  },
+  "targetSave": {
+    "message": "保存目标"
+  },
+  "targetRemove": {
+    "message": "移除目标"
+  },
+  "targetInvalid": {
+    "message": "请输入大于零的数字。折扣最高为 100%。"
+  },
+  "targetSet": {
+    "message": "设置目标价格"
+  },
+  "targetIsPrice": {
+    "message": "目标：$1 或更低"
+  },
+  "targetIsPercent": {
+    "message": "目标：折扣 $1 或以上"
+  },
+  "targetIsLow": {
+    "message": "目标：记录的最低价"
+  },
+  "targetIsSale": {
+    "message": "目标：任意促销"
+  },
+  "targetWithPlus": {
+    "message": "含 Plus 价格"
+  },
+  "targetAlreadyMet": {
+    "message": "已达到：现在 $1。若继续降价会通知您。"
+  },
+  "dailyAskTitle": {
+    "message": "每天检查一次愿望单中的页面？"
+  },
+  "dailyAskBody": {
+    "message": "浏览器打开时，扩展每天最多读取愿望单中的 20 个 PlayStation Store 页面，不使用您的 Cookie 或帐户。否则，只有在您浏览时看到价格才会通知。可在设置中更改。"
+  },
+  "dailyAskYes": {
+    "message": "好，每天一次"
+  },
+  "dailyAskNo": {
+    "message": "不，仅在浏览时"
+  },
+  "dailyToggle": {
+    "message": "每天检查一次愿望单页面"
+  },
+  "alertTitle": {
+    "message": "已达到目标价格"
+  },
+  "alertPrice": {
+    "message": "$1 在 PlayStation Store 现售 $2。您的目标：$3。"
+  },
+  "alertLow": {
+    "message": "$1 在 PlayStation Store 现售 $2，是这里记录的最低价。"
+  },
+  "alertSale": {
+    "message": "$1 正在 PlayStation Store 促销：$2。"
+  },
+  "checkToday": {
+    "message": "PlayStation 价格今天已读取"
+  },
+  "checkDays": {
+    "message": "PlayStation 价格上次读取：$1"
+  },
+  "checkNever": {
+    "message": "尚未读取 PlayStation 价格。请打开一次游戏页面。"
+  },
+  "checkFailed": {
+    "message": "上次检查时无法读取商店页面"
+  },
+  "alertPcPrice": {
+    "message": "$1 的 PC 价格现为 $2。您的目标：$3。"
+  },
+  "verdictTarget": {
+    "message": "已达到您的目标"
+  },
+  "verdictLow": {
+    "message": "这里记录的最低价"
+  },
+  "verdictNear": {
+    "message": "接近这里记录的最低价"
+  },
+  "verdictSale": {
+    "message": "正在促销，但曾经更便宜"
+  },
+  "verdictWait": {
+    "message": "原价。可以等等：以前有过促销"
+  },
+  "verdictUnknown": {
+    "message": "数据还不够"
+  },
+  "verdictNoSale": {
+    "message": "原价。目前这里没有记录到促销"
+  },
+  "verdictWhy": {
+    "message": "为什么？"
+  },
+  "whyNow": {
+    "message": "当前价格：$1"
+  },
+  "whyLow": {
+    "message": "这里记录的最低价：$1（$2）"
+  },
+  "whyDays": {
+    "message": "有价格记录的天数：$1 天，跨度 $2 天。至少需要 90 天内 30 天的记录，才会称为最低价。"
+  },
+  "whySales": {
+    "message": "过去 12 个月记录的促销次数：$1"
+  },
+  "whyNote": {
+    "message": "仅依据此浏览器记录的价格，不预测下一次促销。"
+  },
+  "editionsTitle": {
+    "message": "此页面上的版本"
+  },
+  "editionLow": {
+    "message": "记录最低价 $1"
+  },
+  "badgeTarget": {
+    "message": "达到目标"
+  },
+  "badgeLow": {
+    "message": "记录最低价"
+  },
+  "badgesToggle": {
+    "message": "游戏列表上的标记"
+  },
+  "badgesDesc": {
+    "message": "每款游戏一个小标记：达到目标、已拥有、记录最低价、在愿望单中"
+  },
+  "chk_owned": {
+    "message": "商店的“已拥有”标志"
+  },
+  "psnRemember": {
+    "message": "关闭浏览器后保持连接"
+  },
+  "psnRememberDesc": {
+    "message": "续期密钥将保存在此设备上。否则关闭浏览器后连接即结束。此连接并非官方功能，Sony 的条款可能不允许。"
+  },
+  "dashTitle": {
+    "message": "我的游戏与价格"
+  },
+  "dashOpen": {
+    "message": "打开完整列表"
+  },
+  "dashTabOwned": {
+    "message": "已拥有"
+  },
+  "dashTabHistory": {
+    "message": "价格历史"
+  },
+  "dashTotal": {
+    "message": "列表合计：$1"
+  },
+  "dashNoPrice": {
+    "message": "尚无 PlayStation 价格的游戏：$1"
+  },
+  "dashSelected": {
+    "message": "已选择：$1"
+  },
+  "dashSelectAll": {
+    "message": "全选显示的项目"
+  },
+  "dashRemoved": {
+    "message": "已移除：$1"
+  },
+  "dashUndo": {
+    "message": "撤销"
+  },
+  "dashGraph": {
+    "message": "显示价格图表"
+  },
+  "dashPcTarget": {
+    "message": "您之前设定的目标针对 PC 价格。"
+  },
+  "dashMakePs": {
+    "message": "改为设定 PlayStation 目标"
+  },
+  "dashFilterAll": {
+    "message": "全部"
+  },
+  "dashFilterSale": {
+    "message": "促销中"
+  },
+  "dashEmptyHistory": {
+    "message": "尚未记录价格。每天打开游戏页面时会记录一次价格。"
+  },
+  "addTitle": {
+    "message": "添加游戏"
+  },
+  "addHelp": {
+    "message": "粘贴 PlayStation Store 链接或游戏名称，每行一个，或选择 CSV 或 JSON 文件。"
+  },
+  "addFile": {
+    "message": "选择文件"
+  },
+  "addRead": {
+    "message": "显示找到的内容"
+  },
+  "addFound": {
+    "message": "找到的游戏：$1。请选择要添加的。"
+  },
+  "addNone": {
+    "message": "未找到游戏"
+  },
+  "addToWishlist": {
+    "message": "添加到愿望单"
+  },
+  "addToOwned": {
+    "message": "添加为已拥有"
+  },
+  "addDone": {
+    "message": "已添加：$1。已存在：$2。"
+  },
+  "addFromPage": {
+    "message": "添加此页面上的游戏"
+  },
+  "popNothing": {
+    "message": "根据上次检查，愿望单中没有促销或达到目标的游戏。"
+  },
+  "setupTitle": {
+    "message": "三项快速设置"
+  },
+  "setupRegion": {
+    "message": "跟随您打开的商店页面。如有错误可在此更改。"
+  },
+  "setupPrivacyTitle": {
+    "message": "哪些信息会离开此设备"
+  },
+  "setupPrivacyBody": {
+    "message": "您打开的每款游戏的名称，以及您在商店搜索框中输入的内容，会发送到 CheapShark.com 以查找 PC 价格和评分。点击“立即检查价格”时，还会发送愿望单中游戏的名称。没有任何分析统计。如不需要，可在下方关闭。"
+  },
+  "pcToggle": {
+    "message": "与 PC 价格比较"
+  },
+  "pcToggleDesc": {
+    "message": "关闭后不会向 CheapShark 发送任何内容，也不显示 PC 价格、评分和搜索建议。"
+  },
+  "setupStart": {
+    "message": "打开 PlayStation Store"
+  },
+  "noAccess": {
+    "message": "浏览器未授予此扩展访问 PlayStation Store 的权限，因此那里不会显示任何内容。"
+  },
+  "allowAccess": {
+    "message": "允许访问"
+  },
+  "addUnnamed": {
+    "message": "无法读取游戏名称的链接：$1。每次最多读取 20 个没有名称的链接。"
+  },
+  "chl_4_0_1": {
+    "message": "价格目标现在跟踪 PlayStation Store 的价格，并使用您所在商店的货币"
+  },
+  "chl_4_0_2": {
+    "message": "现在买还是再等等：根据浏览器记录的价格给出明确答案和理由"
+  },
+  "chl_4_0_3": {
+    "message": "愿望单、已拥有游戏和价格历史的完整页面，并可一次添加多款游戏"
+  },
+  "chl_4_0_4": {
+    "message": "价格历史不再在 400 天后被截断，同名游戏也会分开保存"
+  },
+  "whatsNewOpen": {
+    "message": "查看全部新内容"
+  },
+  "wnHistory": {
+    "message": "完整版本历史"
+  },
+  "wnAdded": {
+    "message": "新增"
+  },
+  "wnChanged": {
+    "message": "变更"
+  },
+  "wnFixed": {
+    "message": "修复"
+  },
+  "dashTabPurchases": {
+    "message": "购买记录"
+  },
+  "filterMust": {
+    "message": "必买"
+  },
+  "filterUpcoming": {
+    "message": "即将发售"
+  },
+  "groupAll": {
+    "message": "所有分组"
+  },
+  "groupsLabel": {
+    "message": "分组"
+  },
+  "sortPriority": {
+    "message": "优先级"
+  },
+  "sortRelease": {
+    "message": "发售日期"
+  },
+  "budgetTitle": {
+    "message": "每月预算"
+  },
+  "budgetAmount": {
+    "message": "每月金额"
+  },
+  "budgetCurrency": {
+    "message": "货币"
+  },
+  "budgetHelp": {
+    "message": "只计算以此货币标价的游戏。在这里保存的购买计为支出。"
+  },
+  "metaSave": {
+    "message": "保存"
+  },
+  "budgetRemove": {
+    "message": "移除预算"
+  },
+  "purchSummary": {
+    "message": "支出与节省"
+  },
+  "purchAdd": {
+    "message": "添加购买"
+  },
+  "purchEmpty": {
+    "message": "还没有购买记录。将愿望单中的游戏标记为已购买，或在此添加购买。"
+  },
+  "actBought": {
+    "message": "已购买"
+  },
+  "boughtTitle": {
+    "message": "标记为已购买"
+  },
+  "metaEdit": {
+    "message": "优先级与分组"
+  },
+  "purchSavedRow": {
+    "message": "节省 $1（$2）"
+  },
+  "purchNoFull": {
+    "message": "未填写原价"
+  },
+  "purchFree": {
+    "message": "免费"
+  },
+  "prioMust": {
+    "message": "必买"
+  },
+  "prioMaybe": {
+    "message": "也许"
+  },
+  "prioNone": {
+    "message": "无"
+  },
+  "prioLabel": {
+    "message": "优先级"
+  },
+  "relPreOrder": {
+    "message": "预购"
+  },
+  "relOn": {
+    "message": "$1 发售"
+  },
+  "relToday": {
+    "message": "今天发售"
+  },
+  "relOut": {
+    "message": "已于 $1 发售"
+  },
+  "purchName": {
+    "message": "游戏"
+  },
+  "boughtPaid": {
+    "message": "实付价格"
+  },
+  "boughtFull": {
+    "message": "原价（无折扣）"
+  },
+  "boughtDate": {
+    "message": "日期"
+  },
+  "boughtOwned": {
+    "message": "同时加入我的游戏"
+  },
+  "boughtSave": {
+    "message": "保存购买"
+  },
+  "boughtInvalid": {
+    "message": "请检查名称、价格、货币和日期：需要填写实付价格，且原价不能低于实付价格。"
+  },
+  "boughtDone": {
+    "message": "购买已保存。该游戏已移出愿望单。"
+  },
+  "groupsHelp": {
+    "message": "用逗号分隔分组，例如：RPG, 和朋友一起"
+  },
+  "budgetEdit": {
+    "message": "更改"
+  },
+  "budgetSet": {
+    "message": "设置预算"
+  },
+  "budgetNone": {
+    "message": "设置每月预算，查看愿望单的总价以及哪些游戏在预算之内。"
+  },
+  "budgetLine": {
+    "message": "$1：已花 $2，剩余 $3"
+  },
+  "budgetFits": {
+    "message": "剩余预算可以买：$1"
+  },
+  "budgetFitsNone": {
+    "message": "本月剩余预算买不了愿望单中的任何游戏。"
+  },
+  "budgetList": {
+    "message": "你的愿望单今天共 $1，按目标价共 $2。"
+  },
+  "budgetOther": {
+    "message": "未计入：$1（尚无价格，或为其他货币）。"
+  },
+  "budgetInvalid": {
+    "message": "请输入大于零的金额和三个字母的货币代码，例如 CNY。"
+  },
+  "purchSpent": {
+    "message": "支出（购买：$1）"
+  },
+  "purchSaved": {
+    "message": "相比原价节省（$1）"
+  },
+  "purchAvgOff": {
+    "message": "打折购买的平均折扣（购买：$1）"
+  },
+  "purchMonths": {
+    "message": "每月支出（最近 12 个月）"
+  },
+  "preOrderDropTitle": {
+    "message": "预购降价"
+  },
+  "preOrderDropText": {
+    "message": "$1：预购现价 $3（原为 $2）"
+  },
+  "releaseOutTitle": {
+    "message": "现已在 PlayStation 发售"
+  },
+  "releaseOutText": {
+    "message": "你愿望单中的 $1 已发售。"
+  },
+  "backupPreviewPurchases": {
+    "message": "购买记录：$1。"
+  },
+  "chl_4_0_5": {
+    "message": "规划购买：将游戏标记为已购买以查看节省了多少，设置必买、分组和每月预算，并在发售当天和预购降价时收到提醒"
+  },
+  "budgetOverLine": {
+    "message": "$1：已支出 $2，超出预算 $3"
   }
 }

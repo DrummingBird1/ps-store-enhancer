@@ -35,11 +35,18 @@ document.addEventListener("DOMContentLoaded", async () => {
   psnRow.addEventListener("keydown", (e) => {
     if ((e.key === "Enter" || e.key === " ") && e.target === psnRow) { e.preventDefault(); chrome.runtime.openOptionsPage(); }
   });
-  const changelogLink = $("openChangelog");
-  if (changelogLink) changelogLink.addEventListener("click", (e) => {
+  const openChangelog = (e) => {
     e.preventDefault();
-    chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html") });
-  });
+    chrome.tabs.create({ url: chrome.runtime.getURL("changelog.html#whats-new") });
+  };
+  const changelogLink = $("openChangelog");
+  if (changelogLink) changelogLink.addEventListener("click", openChangelog);
+  const seen = async () => {
+    $("whatsNewCard").style.display = "none";
+    try { await chrome.runtime.sendMessage({ type: "CHANGELOG_SEEN" }); } catch {}
+  };
+  const whatsNewOpen = $("whatsNewOpen");
+  if (whatsNewOpen) whatsNewOpen.addEventListener("click", (e) => { openChangelog(e); seen(); });
 
   /* What's new — highlights are translated when the release shipped i18n keys for them. */
   try {
@@ -59,12 +66,80 @@ document.addEventListener("DOMContentLoaded", async () => {
         ul.appendChild(li);
       });
       $("whatsNewCard").style.display = "block";
-      $("whatsNewClose").addEventListener("click", async () => {
-        $("whatsNewCard").style.display = "none";
-        try { await chrome.runtime.sendMessage({ type: "CHANGELOG_SEEN" }); } catch {}
+      $("whatsNewClose").addEventListener("click", () => {
+        $("openChangelog").focus(); // the closed card took the focus with it; the footer's "What's new" stays
+        seen();
       });
     }
   } catch {}
+
+  /* The quick answer: what reached its target, then what is on sale. Typing searches the whole wishlist. */
+  const currentTab = async () => {
+    try { return (await chrome.tabs.query({ active: true, currentWindow: true }))[0] || null; } catch { return null; }
+  };
+  try {
+    const list = (await chrome.runtime.sendMessage({ type: "GET_WISHLIST" }))?.list || [];
+    const locale = PSEi18n.getActiveLang().replace("_", "-");
+    const rows = list.map((g) => ({ g, ready: PSEAlerts.isReady(g), sale: PSEAlerts.onSale(g, Date.now()) }));
+    const paint = () => {
+      const q = $("quickFind").value.trim().toLocaleLowerCase();
+      const hits = q ? rows.filter((x) => x.g.name.toLocaleLowerCase().includes(q)) : rows.filter((x) => x.ready || x.sale);
+      hits.sort((a, b) => b.ready - a.ready || b.sale - a.sale);
+      $("quickList").replaceChildren(...hits.slice(0, 20).map(({ g, ready, sale }) => {
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        const url = PSEHelpers.sanitizeUrl(g.storeUrl || "");
+        a.href = url === "#" ? "dashboard.html" : url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        const name = document.createElement("span");
+        name.className = "qn";
+        name.dir = "auto";
+        name.textContent = g.name;
+        const price = document.createElement("span");
+        price.className = `qp${ready || sale ? " good" : ""}`;
+        price.textContent = g.psPrice ? PSEHelpers.formatMoney(g.psPrice.amount, g.psPrice.currency, 1, locale) : "";
+        // Why it is shown, or how old the price is
+        const day = g.psPrice && g.psPrice.seenAt ? new Date(g.psPrice.seenAt).toLocaleDateString(locale) : "";
+        if (ready || sale || day) {
+          const why = document.createElement("small");
+          why.textContent = ready || sale ? [t(ready ? "badgeTarget" : "dashFilterSale"), day].filter(Boolean).join(" · ") : day;
+          price.append(why);
+        }
+        a.append(name, price);
+        li.append(a);
+        return li;
+      }));
+      $("quickNone").hidden = hits.length > 0;
+      $("quickNone").textContent = !list.length ? t("wishlistEmpty") : q ? t("addNone") : t("popNothing");
+    };
+    $("quickFind").hidden = list.length < 2;
+    $("quickFind").addEventListener("input", paint);
+    paint();
+  } catch { /* worker asleep or unreachable: the rest of the popup still works */ }
+  $("openDash").addEventListener("click", () => chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD" }));
+  const openTab = await currentTab();
+  try { $("addPage").hidden = new URL(openTab.url).hostname !== "store.playstation.com"; } catch { /* no page, or its address is not ours to see */ }
+  $("addPage").addEventListener("click", async () => {
+    let r = null;
+    try { r = await chrome.tabs.sendMessage(openTab.id, { type: "PSE_PAGE_GAMES" }); } catch { /* the page was open before the extension */ }
+    const games = ((r && r.games) || []).filter((g) => g.name);
+    if (!games.length) {
+      $("quickNone").hidden = false;
+      $("quickNone").textContent = r ? t("addNone") : t("checkPageNotReady");
+      return;
+    }
+    await chrome.runtime.sendMessage({ type: "OPEN_DASHBOARD", games });
+  });
+
+  /* Firefox lets the user take a site's access away at any time: say so instead of showing nothing. */
+  const STORE = { origins: ["https://store.playstation.com/*"] };
+  const access = async () => { try { $("accessCard").hidden = await chrome.permissions.contains(STORE); } catch { /* cannot be asked here */ } };
+  await access();
+  $("accessBtn").addEventListener("click", async () => {
+    try { await chrome.permissions.request(STORE); } catch { /* refused */ }
+    await access();
+  });
 
   /* PSN status: who is connected, how recently the library synced, and a manual refresh. */
   function relativeTime(ts) {
@@ -118,7 +193,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   /* "Check this page": runs every lookup the extension relies on in the active PlayStation Store tab. */
-  const CHECK_LABELS = { title: "chk_title", price: "chk_price", anchor: "chk_anchor", tiles: "chk_tiles", names: "chk_names", prices: "chk_prices" };
+  const CHECK_LABELS = { title: "chk_title", price: "chk_price", anchor: "chk_anchor", tiles: "chk_tiles", names: "chk_names", prices: "chk_prices", owned: "chk_owned" };
   const CHECK_STATUS = { ok: "checkOk", warn: "checkWarn", fail: "checkFail" };
   $("checkPageBtn").addEventListener("click", async () => {
     const list = $("checkList");
@@ -172,8 +247,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* One-click panic button: disconnect PSN and erase everything stored locally. */
   $("wipeBtn").addEventListener("click", async () => {
     if (!confirm(t("wipeConfirm"))) return;
-    await chrome.runtime.sendMessage({ type: "WIPE_ALL_DATA" });
+    const r = await chrome.runtime.sendMessage({ type: "WIPE_ALL_DATA" }).catch(() => null);
     await renderPsn();
-    $("wipeBtn").textContent = t("wipeDone");
+    $("wipeBtn").textContent = t(r?.ok ? "wipeDone" : "genericError");
   });
 });

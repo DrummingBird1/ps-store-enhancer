@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   validate:
     name: Lint, type-check, syntax-check, test
@@ -60,4 +63,3 @@ jobs:
       - name: Build both targets (smoke)
         run: |
           python3 scripts/build.py
-          python3 scripts/build.py --target firefox

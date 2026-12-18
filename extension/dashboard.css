@@ -1,0 +1,113 @@
+/* The full list. Colours and controls come from options.css. */
+body{color-scheme:dark}
+body.theme-light{color-scheme:light}
+.dash{max-width:1080px;margin:0 auto;padding:32px 24px 96px}
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.dash-head .hero{padding:0}
+[hidden]{display:none !important}
+h2.card-title{margin-bottom:8px}
+#addPanel label.card-desc{display:block;margin-bottom:8px}
+#addText{width:100%;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;font-size:13px;line-height:1.5;font-family:inherit;margin-bottom:10px;resize:vertical}
+#addMsg{margin:12px 0}
+.pick{list-style:none;max-height:340px;overflow:auto;margin-bottom:12px;border:1px solid var(--line);border-radius:var(--r-sm)}
+.pick label{display:flex;gap:10px;align-items:center;padding:8px 12px;font-size:14px;cursor:pointer;overflow-wrap:anywhere}
+.pick li+li{border-top:1px solid var(--line)}
+.pick small{color:var(--dim);margin-inline-start:auto;white-space:nowrap}
+input[type="checkbox"]{width:18px;height:18px;flex:none;accent-color:var(--accent-deep)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{display:flex;gap:8px;align-items:center;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--dim);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent);border-color:currentColor}
+.tabs .num{font-weight:400;font-variant-numeric:tabular-nums}
+.bulk{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 12px;font-size:13px;color:var(--dim)}
+.pick-all{display:flex;gap:8px;align-items:center;cursor:pointer}
+.bulk .btn{padding:7px 14px}
+.bulk .btn:disabled{cursor:default}
+#selected{margin-inline-end:auto}
+.games{list-style:none;display:grid;gap:6px}
+/* Rows outside the window are neither laid out nor painted, so a list of 1,000 games opens and scrolls at once */
+.game{content-visibility:auto;contain-intrinsic-size:auto 64px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 14px}
+.game-row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(110px,auto) auto;gap:14px;align-items:center}
+.game-name{font-size:14px;font-weight:600;color:var(--text);text-decoration:none;overflow-wrap:anywhere}
+a.game-name:hover{text-decoration:underline}
+.game-sub{font-size:12px;color:var(--dim);margin-top:2px}
+.game-price{text-align:end;font-variant-numeric:tabular-nums}
+.game-price b{font-size:15px;font-weight:600}
+.game-price s{color:var(--dim);font-size:12px;margin-inline-start:6px}
+.game-price small{display:block;color:var(--dim);font-size:12px}
+.tag-ready,.tag-sale{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--good-soft);color:var(--good)}
+.tag-sale{background:var(--accent-soft);color:var(--accent)}
+body.theme-contrast :is(.tag-ready,.tag-sale){border:1px solid currentColor}
+.game-acts{display:flex;gap:6px}
+.act{display:grid;place-items:center;min-width:36px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer}
+.act svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act[aria-expanded="true"]{background:var(--accent-soft);color:var(--accent)}
+.game-more{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.pc-note{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--dim);margin-top:4px}
+.linkish{background:none;border:0;color:var(--accent);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;text-decoration:underline;padding:2px 0;text-align:start}
+.graph{width:100%;max-width:640px;height:auto;display:block}
+.graph-line{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke}
+.graph-rule{stroke:var(--line);stroke-dasharray:3 4}
+.graph-dot{fill:var(--accent)}
+.graph-low{fill:var(--good)}
+.graph-text{fill:var(--dim);font-size:12px;font-family:inherit}
+.undo{position:fixed;inset-inline:0;bottom:24px;z-index:20;width:fit-content;max-width:calc(100% - 32px);margin-inline:auto;display:flex;gap:16px;align-items:center;padding:10px 12px 10px 20px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:999px;box-shadow:0 10px 34px rgba(0,0,0,.45);font-size:14px}
+.own-empty{font-size:14px;color:var(--dim)}
+
+/* the target form (ui/target-editor.js) in this page's colours */
+.pse-target-form,.pse-target-ask{display:grid;gap:10px;font-size:13px;max-width:460px}
+.pse-target-form fieldset{border:0;display:grid;gap:6px}
+.pse-target-form legend{font-weight:600;margin-bottom:6px}
+.pse-target-kind,.pse-target-plus{display:flex;gap:8px;align-items:center;cursor:pointer}
+.pse-target-valuerow{display:flex;gap:8px;align-items:center}
+.pse-target-value{width:130px;background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit}
+.pse-target-error{color:var(--bad)}
+.pse-target-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.pse-target-buttons button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
+.pse-target-buttons .pse-target-save{background:var(--accent-deep);border-color:transparent;color:#fff}
+body.theme-contrast .pse-target-buttons .pse-target-save{color:#000}
+.pse-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:640px){
+  .dash{padding:20px 14px 96px}
+  .game-row{grid-template-columns:auto minmax(0,1fr);row-gap:8px}
+  .game-price{grid-column:2;text-align:start}
+  .game-acts{grid-column:2}
+}
+/* Priorities, groups, release days, the budget and purchases (4.0) */
+.tag-must,.tag-maybe,.tag-group,.tag-pre{display:inline-block;margin-inline-start:8px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--warn-soft);color:var(--warn)}
+.tag-maybe,.tag-group{background:var(--panel2);color:var(--dim);font-weight:500}
+.tag-pre{background:var(--accent-soft);color:var(--accent)}
+body.theme-contrast :is(.tag-must,.tag-maybe,.tag-group,.tag-pre){border:1px solid currentColor;color:var(--text)}
+.budget,.spend{margin-bottom:14px}
+.budget-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.budget-head h2.card-title{margin-bottom:4px}
+.budget-lines{display:grid;gap:4px;font-size:13px;color:var(--dim)}
+.budget-lines b{color:var(--text);font-weight:600}
+.meter{height:8px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:8px 0 6px}
+.meter>span{display:block;height:100%;inline-size:0;background:var(--good);border-radius:inherit}
+.meter.over>span{background:var(--bad)}
+body.theme-contrast .meter{border:1px solid var(--line)}
+.plan-form{display:grid;gap:10px;margin-top:10px}
+.plan-fields{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.plan-fields label,.plan-form fieldset{display:grid;gap:4px;font-size:12px;color:var(--dim)}
+.plan-form fieldset{border:0;padding:0;margin:0}
+.plan-form legend{font-size:12px;color:var(--dim);margin-bottom:4px;padding:0}
+.plan-form .radios{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--text)}
+.plan-form .radios label{display:flex;gap:6px;align-items:center;cursor:pointer;color:var(--text);font-size:13px}
+.plan-form input:not([type="checkbox"]):not([type="radio"]){background:var(--input);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;font-family:inherit;min-width:0}
+.plan-form input[type="number"]{width:130px}
+.plan-form input.cur{width:72px;text-transform:uppercase}
+.plan-form input.wide{width:min(360px,100%)}
+.plan-form input[type="radio"]{width:16px;height:16px;accent-color:var(--accent-deep)}
+.plan-check{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+.plan-error{color:var(--bad);font-size:13px}
+.spend-cur+.spend-cur{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.spend-big{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--dim);margin:6px 0 10px}
+.spend-big b{display:block;font-size:20px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.spend-big .good b{color:var(--good)}
+.spend h3{font-size:12px;font-weight:600;color:var(--dim);margin:6px 0}
+.bars{list-style:none;display:grid;gap:4px;font-size:12px;color:var(--dim)}
+.bars li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(70px,auto);gap:10px;align-items:center}
+.bars .bar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden}
+.bars .bar>span{display:block;height:100%;inline-size:0;background:var(--accent);border-radius:inherit}
+.bars .val{text-align:end;font-variant-numeric:tabular-nums;color:var(--text)}
+body.theme-contrast .bars .bar{border:1px solid var(--line)}

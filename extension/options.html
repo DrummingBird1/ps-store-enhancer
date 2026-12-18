@@ -69,6 +69,7 @@
         <button class="btn btn-d" id="disconnBtn" data-i18n="psnDisconnect">Disconnect</button>
       </div>
     </div>
+    <p class="card-desc" id="psnNote" hidden></p>
     <div id="psnDiscUI">
       <button class="btn btn-p btn-block" id="autoBtn"><svg class="i"><use href="#i-scan"/></svg> <span data-i18n="psnAutoDetect">Auto-detect (if signed in to PSN)</span></button>
       <p class="card-desc" style="margin:14px 0 8px" data-i18n="psnOrManual">Or enter NPSSO Token manually:</p>
@@ -76,6 +77,7 @@
         <input type="text" id="npssoIn" data-i18n-placeholder="psnPasteToken" placeholder="Paste NPSSO token here..." autocomplete="off" spellcheck="false">
         <button class="btn btn-p" id="connBtn" data-i18n="psnConnect">Connect</button>
       </div>
+      <label class="check-row"><input type="checkbox" id="psnStay"> <span><span data-i18n="psnRemember">Keep me connected after the browser closes</span><small data-i18n="psnRememberDesc">The renewal key is then stored on this device. Without this, the connection ends when the browser closes. This connection is unofficial, and Sony's terms may not allow it.</small></span></label>
       <div class="guide">
         <strong data-i18n="psnGuideTitle">How to get NPSSO Token:</strong><br>
         1. <span data-i18n="psnGuide1">Sign in to</span> <a href="https://store.playstation.com" target="_blank" rel="noopener noreferrer">store.playstation.com</a><br>
@@ -92,7 +94,9 @@
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-bolt"/></svg></span><span data-i18n="featuresTitle">Active Features</span></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="metacriticToggle">Review scores (Metacritic / Steam)</div><div class="sub" data-i18n="metacriticDesc">Score badges next to the game title</div></div><label class="sw"><input type="checkbox" id="enableMetacritic" data-i18n-aria="metacriticToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="priceHistoryToggle">Price insight</div><div class="sub" data-i18n="priceHistoryDesc">Real lowest-ever PC price, near-low flag and your own recorded trend</div></div><label class="sw"><input type="checkbox" id="enablePriceHistory" data-i18n-aria="priceHistoryToggle"><span class="sl"></span></label></div>
+    <div class="tr"><div class="ti"><div class="lb" data-i18n="pcToggle">Compare with PC prices</div><div class="sub" data-i18n="pcToggleDesc">When off, nothing is sent to CheapShark. PC prices, review scores and live search suggestions are not shown.</div></div><label class="sw"><input type="checkbox" id="pcPrices" data-i18n-aria="pcToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="crossPlatformToggle">Cross-Platform Price Comparison</div><div class="sub" data-i18n="crossPlatformDesc">Steam, Epic, GOG and more via CheapShark</div></div><label class="sw"><input type="checkbox" id="enableCrossPlatform" data-i18n-aria="crossPlatformToggle"><span class="sl"></span></label></div>
+    <div class="tr"><div class="ti"><div class="lb" data-i18n="badgesToggle">Badges on game lists</div><div class="sub" data-i18n="badgesDesc">One small badge per game: target reached, owned, lowest recorded, on your wishlist</div></div><label class="sw"><input type="checkbox" id="tileBadges" data-i18n-aria="badgesToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="trophyToggle">Completionist Info (Trophies)</div><div class="sub" data-i18n="trophyDesc">Difficulty, time, playthroughs + PSN progress</div></div><label class="sw"><input type="checkbox" id="enableTrophies" data-i18n-aria="trophyToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="trophyRarityToggle">Trophy rarity (experimental)</div><div class="sub" data-i18n="trophyRarityDesc">Shows your rarest remaining trophy. Needs a connected PSN account and has not been verified on every account yet.</div></div><label class="sw"><input type="checkbox" id="enableTrophyRarity" data-i18n-aria="trophyRarityToggle"><span class="sl"></span></label></div>
     <div class="tr"><div class="ti"><div class="lb" data-i18n="searchAutocompleteToggle">Live Search Suggestions</div><div class="sub" data-i18n="searchAutocompleteDesc">Price preview as you type in the store search box</div></div><label class="sw"><input type="checkbox" id="enableSearchAutocomplete" data-i18n-aria="searchAutocompleteToggle"><span class="sl"></span></label></div>
@@ -197,11 +201,19 @@
     <div class="own-count" id="ownCount"></div>
     <div class="sub-block">
       <div class="sub-title"><span data-i18n="exportImportTitle">Backup & Restore</span></div>
-      <p class="card-desc" style="margin-bottom:10px" data-i18n="exportImportDesc">Export your manually-marked owned games to a JSON file, or restore from a previous backup.</p>
+      <p class="card-desc" style="margin-bottom:10px" data-i18n="exportImportDesc">The file holds your settings, wishlist, owned games and recorded prices. It never holds your PlayStation sign-in.</p>
       <div class="btn-row">
         <button class="btn btn-g" id="exportBtn"><svg class="i"><use href="#i-download"/></svg><span data-i18n="exportBtn">Export JSON</span></button>
         <button class="btn btn-g" id="importBtn"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="importBtn">Import JSON</span></button>
         <input type="file" id="importFile" accept="application/json,.json" style="display:none">
+      </div>
+      <div id="importPreview" role="status" aria-live="polite" tabindex="-1" hidden>
+        <p class="card-desc" id="importSummary" style="margin:12px 0 10px"></p>
+        <label class="card-desc" id="importSettingsRow" style="display:block;margin-bottom:10px"><input type="checkbox" id="importSettings"> <span data-i18n="backupSettings">Also replace my settings with the ones in the file</span></label>
+        <div class="btn-row">
+          <button class="btn btn-p" id="importApply" data-i18n="backupMerge">Add to my data</button>
+          <button class="btn btn-g" id="importCancel" data-i18n="backupCancel">Cancel</button>
+        </div>
       </div>
     </div>
   </div>
@@ -220,10 +232,7 @@
   <div class="card">
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-star"/></svg></span><span data-i18n="wishlistTitle">Wishlist</span></div>
     <p class="card-desc" data-i18n="wishlistDesc">Track games and get notified when their price drops below your target.</p>
-    <div class="note-warn">
-      <svg class="i"><use href="#i-info"/></svg>
-      <span data-i18n="wishlistPcOnlyNote">Note: alerts use the cheapest PC price from CheapShark (Steam/Epic/GOG, in USD). PS Store prices are only shown when you visit a game's page.</span>
-    </div>
+    <p class="card-desc"><a class="more-link" href="dashboard.html" data-i18n="dashOpen">Open the full list</a></p>
     <div class="wl-tools">
       <input type="search" id="wlFilter" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
       <select id="wlSort" data-i18n-aria="wishlistSortLabel">
@@ -235,6 +244,10 @@
     </div>
     <div class="own-list" id="wlList"><div class="own-empty" data-i18n="wishlistEmpty">Your wishlist is empty</div></div>
     <div class="own-count" id="wlCount"></div>
+    <div class="tr" style="margin-top:12px">
+      <div class="ti"><div class="lb" id="dailyCheckLabel" data-i18n="dailyToggle">Check wishlist pages once a day</div><div class="sub" data-i18n="dailyAskBody"></div></div>
+      <label class="sw"><input type="checkbox" id="dailyCheck" aria-labelledby="dailyCheckLabel"><span class="sl"></span></label>
+    </div>
     <div class="sel-row" style="margin-top:12px">
       <div class="ti"><div class="lb" data-i18n="digestTitle">Alert delivery</div><div class="sub" data-i18n="digestDesc">One notification per deal, or a single weekly summary</div></div>
       <select id="digestMode" data-i18n-aria="digestTitle">
@@ -295,7 +308,7 @@
     <div class="card-title"><span class="ico"><svg class="i"><use href="#i-heart"/></svg></span><span data-i18n="supportDev">Support development</span></div>
     <p class="card-desc" data-i18n="supportDevDesc">Enjoying PS Store Enhancer? Support its development on Ko-fi, Buy Me a Coffee, or Patreon.</p>
     <div class="btn-row">
-      <a class="btn btn-support" href="https://ko-fi.com/idanlights" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a class="btn btn-support" href="https://ko-fi.com/solvaris1" target="_blank" rel="noopener noreferrer">Ko-fi</a>
       <a class="btn btn-support" href="https://buymeacoffee.com/solvaris" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
       <a class="btn btn-support" href="https://www.patreon.com/c/Solvaris" target="_blank" rel="noopener noreferrer">Patreon</a>
     </div>
@@ -317,6 +330,8 @@
 <script src="i18n.js"></script>
 <script src="match.js"></script>
 <script src="helpers.js"></script>
+<script src="alerts/engine.js"></script>
+<script src="ui/target-editor.js"></script>
 <script src="diag.js"></script>
 <script src="net.js"></script>
 <script src="options.js"></script>

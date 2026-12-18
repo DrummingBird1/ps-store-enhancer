@@ -1,8 +1,9 @@
-PS Store Enhancer (in precedenza GameDeals+) porta nel PlayStation™ Store informazioni sui prezzi reali, voti e filtri intelligenti, così scegli cosa comprare in base ai fatti. Tutte le funzioni principali funzionano subito: nessun accesso, nessun account.
+PS Store Enhancer (in precedenza GameDeals+) ti avvisa quando un gioco raggiunge il tuo prezzo su PlayStation™ Store: imposta un obiettivo nella valuta del tuo store, guarda i prezzi registrati dal tuo browser e confrontali con il PC. Tutte le funzioni principali sono pronte subito — senza accesso, senza account.
 
 🔍 INTELLIGENZA SUI PREZZI
 • Vero prezzo minimo storico su PC (con la data), prezzo più basso di oggi e segnalazione «vicino al minimo storico»: solo dati reali, nessun grafico stimato
 • Un andamento dei prezzi PC e PlayStation (il prezzo più basso che hai visto, dettagli delle offerte) costruito con i prezzi registrati dal tuo browser
+• Comprare ora o aspettare: una risposta breve, con un “Perché?” che mostra i prezzi e gli sconti registrati — e “Dati non ancora sufficienti” quando è la verità
 • Confronto tra piattaforme per il gioco esatto (mai un DLC, una mappa o un seguito): Steam, Epic Games Store, GOG, Humble Store e altri, con dati di CheapShark convertiti nella tua valuta
 • Trasparenza sulle edizioni: un prezzo di un'altra edizione o bundle (Deluxe, Ultimate, GOTY…) è segnalato chiaramente e mai mescolato di nascosto
 • Indicazioni su quando di solito iniziano i grandi saldi
@@ -10,7 +11,7 @@ PS Store Enhancer (in precedenza GameDeals+) porta nel PlayStation™ Store info
 • Link con un clic a PSPrices per lo storico completo dei prezzi PlayStation
 
 📊 VOTI
-• Badge Metacritic (PC) e voto degli utenti Steam accanto al titolo del gioco (tramite CheapShark)
+• Badge Metacritic (PC) e valutazioni degli utenti Steam nella pagina del gioco (tramite CheapShark)
 • Colori verde, giallo o rosso: compaiono solo se esiste un voto reale
 • Clicca su un badge per aprire tutte le recensioni
 
@@ -30,13 +31,15 @@ PS Store Enhancer (in precedenza GameDeals+) porta nel PlayStation™ Store info
 
 ⭐ LISTA DEI DESIDERI CON AVVISI DI PREZZO
 • Aggiungi un gioco con un clic dalla pagina prodotto
-• Imposta un prezzo obiettivo o una soglia di «% di sconto», aggiungi note, ordina e filtra
-• Ricevi una notifica sul desktop — o un solo riepilogo settimanale — quando il prezzo PC più basso raggiunge il tuo obiettivo
+• Imposta un obiettivo sul prezzo PlayStation: un importo, uno “% di sconto”, il prezzo più basso registrato o qualsiasi offerta. Funzionano anche gli obiettivi sul prezzo PC. Aggiungi note, ordina e filtra
+• Ricevi una notifica sul desktop — o un riepilogo settimanale — quando un prezzo letto dal tuo browser raggiunge il tuo obiettivo
 • Registra il prezzo del PS Store che vedi nella pagina di ogni gioco e ne conserva lo storico sul tuo dispositivo
 • Condividi la lista come link di sola lettura: la lista è contenuta nel link, non viene caricato nulla
-• Controlli giornalieri in background, senza interrogazioni continue
+• Controllo giornaliero facoltativo: fino a 20 pagine di PlayStation Store della tua lista dei desideri al giorno, con il browser aperto. Disattivato finché non accetti
 • Il badge sulla barra degli strumenti conta le offerte della lista che hanno raggiunto o superato il tuo obiettivo
-• Pannello libreria e lista dei desideri: giochi posseduti, dimensione della lista, valore totale e offerte pronte all'acquisto, tutto calcolato con dati presenti sul tuo dispositivo
+• Una pagina completa per lista dei desideri, giochi posseduti e storico dei prezzi; incolla link o nomi, o scegli un file CSV o JSON, per aggiungere molti giochi insieme
+• Segna un gioco come acquistato per tenere ciò che hai pagato: vedi quanto hai speso e risparmiato rispetto al prezzo pieno, e la spesa per mese
+• Imperdibili, gruppi tuoi e un budget mensile che mostra quali giochi ci stanno; date di uscita e preordini dalla pagina del gioco, con un avviso il giorno di uscita e quando un preordine cala
 
 💱 CONVERSIONE DI VALUTA
 • I prezzi tra piattaforme vengono convertiti automaticamente da USD alla tua valuta locale
@@ -48,7 +51,7 @@ PS Store Enhancer (in precedenza GameDeals+) porta nel PlayStation™ Store info
 • Comprimi, riordina o nascondi le schede della pagina prodotto; condividi un'offerta come immagine
 • Clic destro su qualsiasi testo nel PS Store e scegli «Cerca nel confronto prezzi di PS Store Enhancer» per una ricerca immediata su CheapShark
 • Rileva la regione del PS Store dall'URL alla prima visita
-• Backup e ripristino della lista dei giochi posseduti e della lista dei desideri in JSON
+• Backup e ripristino di lista dei desideri, giochi posseduti, impostazioni e prezzi registrati in un unico file
 
 ♿ ACCESSIBILITÀ
 • Rispetta l'impostazione «riduci movimento»
@@ -60,7 +63,7 @@ PS Store Enhancer (in precedenza GameDeals+) porta nel PlayStation™ Store info
 • Clicca su «Collega» e incolla il tuo token NPSSO (guida passo passo nell'estensione), oppure lascia che l'estensione lo rilevi se hai effettuato l'accesso a PlayStation in questo browser
 • I giochi della tua lista «giochi giocati» su PSN contano come posseduti: vengono nascosti nei risultati di ricerca e risincronizzati ogni 2 ore
 • Chrome può chiedere un'autorizzazione facoltativa, solo quando clicchi su «Collega»: serve esclusivamente a leggere il reindirizzamento di Sony durante l'accesso
-• Il tuo cookie Sony viene ripristinato al termine e il token resta sul tuo dispositivo
+• Il tuo cookie Sony viene poi ripristinato. La connessione termina alla chiusura del browser, a meno che tu non scelga di mantenerla. Non è ufficiale, e i termini di Sony potrebbero non consentirla
 • Scollegati quando vuoi; le voci inserite a mano vengono conservate
 
 ⚡ PRESTAZIONI
@@ -74,11 +77,25 @@ Selettore di lingua integrato: cambia la lingua del browser dalle Impostazioni.
 
 🔒 PRIVACY PRIMA DI TUTTO
 • Tutti i tuoi dati restano sul tuo dispositivo
-• Nessuna analisi, nessun tracciamento, nessuna condivisione dei dati
-• Nessun server nostro: l'estensione invia richieste solo a CheapShark (prezzi, voti), Frankfurter (tassi di cambio), allo stesso PlayStation Store (la pagina salvata di ogni gioco della lista dei desideri, una volta al giorno) e — solo se ti colleghi — a Sony. Il tuo browser carica inoltre le immagini dai server che le ospitano: le miniature della ricerca in tempo reale (per lo più dal server di immagini di Steam) e il tuo avatar PSN nelle Impostazioni
+• Nessuna analisi, nessun tracciamento, nessuna pubblicità, nulla viene venduto
+• Nessun server nostro. Per trovare prezzi PC e voti, il nome di ogni gioco che apri e il testo che scrivi nella ricerca dello store vengono inviati a CheapShark; un interruttore lo disattiva. “Controlla i prezzi ora” invia anche i nomi dei giochi nella tua lista dei desideri. Le altre richieste vanno a Frankfurter (tassi di cambio), a PlayStation Store stesso (la pagina salvata di ogni gioco nella lista dei desideri, una volta al giorno, solo se hai accettato) e — solo se ti connetti — a Sony. Il browser carica anche le miniature della ricerca dal vivo (per lo più dal server immagini di Steam) e il tuo avatar PSN
 • Pulsante «Cancella tutti i miei dati» nel popup e nelle Impostazioni
 • Registro diagnostico e registro di rete locali (solo host e percorso) che non memorizzano mai token o password
 • Open source (MIT) su GitHub; informativa sulla privacy completa disponibile
+
+🆕 NOVITÀ DELLA 4.0.0
+• Prezzi obiettivo nella valuta del tuo store, con una risposta compra o aspetta e uno storico dei prezzi per ogni edizione
+• Acquisti e risparmi: quanto hai speso e risparmiato, mese per mese
+• Indispensabili, gruppi tuoi e un budget mensile
+• Date di uscita e preordini, con un avviso il giorno dell'uscita e quando un preordine costa meno
+• Una pagina completa per lista dei desideri, giochi posseduti e storico, e un backup in un unico file
+
+🔗 LINK
+• Pagina dell'estensione: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+• Solvaris: https://solvaris-website.pages.dev/
+• Informativa sulla privacy: https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
+• Assistenza e segnalazione bug: https://github.com/DrummingBird1/ps-store-enhancer/issues
+• Sostieni il progetto: https://ko-fi.com/solvaris1 · https://buymeacoffee.com/solvaris · https://www.patreon.com/c/Solvaris
 
 ⚠️ DISCLAIMER
 Questa estensione non è affiliata a Sony Interactive Entertainment, PlayStation o alle loro società controllate, né da esse approvata o collegata. PlayStation è un marchio registrato di Sony Interactive Entertainment. Tutti i nomi di prodotti, loghi e marchi appartengono ai rispettivi proprietari.

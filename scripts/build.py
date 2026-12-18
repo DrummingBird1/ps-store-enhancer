@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Build dist/ from extension/ — the same logic .github/workflows/release.yml runs on tag push.
+"""Build the store packages from extension/ into dist/ (git-ignored).
 
-Produces (default target: chrome):
-  dist/ps-store-enhancer-vX.Y.Z.zip   ready to upload to the Chrome Web Store (also fine for Edge)
-  dist/extension/                     the same thing, unpacked, for quick "Load unpacked" testing
+  python scripts/build.py                    all three stores
+  python scripts/build.py --target chrome    one of: chrome, firefox, edge, all
 
-EXPERIMENTAL second target:  python scripts/build.py --target firefox
-  dist/ps-store-enhancer-firefox-vX.Y.Z.zip and dist/firefox/ — the same code with a Firefox-style
-  manifest (event-page background, gecko id). It has NOT been tested in Firefox and is not published;
-  see .github/CONTRIBUTING.md before relying on it.
+For each target it writes
+  dist/ps-store-enhancer-vX.Y.Z-<target>.zip   ready to upload: manifest.json is at the root of the zip
+  dist/<target>/                               the same files unpacked, for "Load unpacked" testing
 
-Run from the repo root: python scripts/build.py
+and then opens the zip again and checks it: the version, that every file the manifest and the pages name is inside,
+that nothing that does not belong there is, and that the permissions are exactly the approved ones below.
+
+The code is the same everywhere. Firefox differs only in the manifest (event page instead of a service worker, an
+add-on id, the data-collection declaration) and in the URL scheme the content-script font CSS needs.
 """
 import argparse
+import hashlib
 import json
+import re
 import shutil
 import sys
 import zipfile
@@ -22,49 +26,36 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EXT_SRC = ROOT / "extension"
 DIST = ROOT / "dist"
+TARGETS = ("chrome", "firefox", "edge")
+MAX_ZIP_BYTES = 600 * 1024
 
-EXT_README = """# PS Store Enhancer - Extension v{version}
-
-## Load in Chrome (Developer Mode)
-
-1. Open `chrome://extensions`
-2. Enable Developer mode (top right)
-3. Click Load unpacked
-4. Select this folder
-5. Go to store.playstation.com
-
-## Disclaimer
-
-This extension is not affiliated with Sony Interactive Entertainment or PlayStation.
-"""
+# Adding one here is a decision for the owner: the stores show it to every user as a new warning.
+APPROVED_PERMISSIONS = {"storage", "alarms", "cookies", "notifications", "contextMenus", "declarativeNetRequestWithHostAccess"}
+APPROVED_OPTIONAL = {"webRequest"}
+APPROVED_HOSTS = {
+    "https://store.playstation.com/*", "https://ca.account.sony.com/*", "https://m.np.playstation.com/*",
+    "https://www.cheapshark.com/*", "https://api.frankfurter.dev/*",
+}
+DEV_ONLY = {"types.d.ts"}
 
 
-def read_version() -> str:
-    manifest = json.loads((EXT_SRC / "manifest.json").read_text(encoding="utf-8"))
-    return manifest["version"]
+def source_manifest() -> dict:
+    return json.loads((EXT_SRC / "manifest.json").read_text(encoding="utf-8"))
 
 
-def zip_dir(src_dir: Path, dest_zip: Path, root_name: str) -> int:
-    count = 0
-    with zipfile.ZipFile(dest_zip, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
-        for path in src_dir.rglob("*"):
-            if path.is_file():
-                rel = path.relative_to(src_dir)
-                zf.write(path, f"{root_name}/{rel.as_posix()}")
-                count += 1
-    return count
-
-
-BACKGROUND_SCRIPTS = [
-    "match.js", "helpers.js", "store-adapter.js", "cache.js", "diag.js", "net.js",
-    "cheapshark.js", "psn.js", "background.js",
-]
+def worker_scripts() -> list:
+    """The files background.js imports, in order, then background.js itself."""
+    src = (EXT_SRC / "background.js").read_text(encoding="utf-8")
+    call = re.search(r"importScripts\(([^)]*)\)", src)
+    if not call:
+        raise SystemExit("background.js has no importScripts(...) call")
+    return re.findall(r'"([^"]+)"', call.group(1)) + ["background.js"]
 
 
 def firefox_manifest(manifest: dict) -> dict:
-    """Same extension, Firefox flavoured: event-page background + a gecko id. No code changes."""
     m = json.loads(json.dumps(manifest))
-    m["background"] = {"scripts": BACKGROUND_SCRIPTS}
+    m.pop("minimum_chrome_version", None)
+    m["background"] = {"scripts": worker_scripts()}
     # data_collection_permissions needs Firefox 140. CheapShark gets a game name or the search text
     # (browsingActivity, searchTerms); Sony gets the PSN token only on a user-started action (optional).
     m["browser_specific_settings"] = {
@@ -80,74 +71,94 @@ def firefox_manifest(manifest: dict) -> dict:
     return m
 
 
-def build_firefox() -> int:
-    version = read_version()
-    zip_name = f"ps-store-enhancer-firefox-v{version}.zip"
-    zip_path = DIST / zip_name
-    unpacked_path = DIST / "firefox"
+def referenced_files(folder: Path, manifest: dict) -> set:
+    """Every packaged file named by the manifest, the pages, the worker and the style sheets."""
+    out = {"manifest.json"}
+    for icons in (manifest["icons"], manifest["action"]["default_icon"]):
+        out |= set(icons.values())
+    out.add(manifest["action"]["default_popup"])
+    out.add(manifest["options_ui"]["page"])
+    bg = manifest["background"]
+    out |= set(bg.get("scripts", [])) | ({bg["service_worker"]} if "service_worker" in bg else set()) | set(worker_scripts())
+    for cs in manifest["content_scripts"]:
+        out |= set(cs["js"]) | set(cs.get("css", []))
+    for page in folder.glob("*.html"):
+        out.add(page.name)
+        for ref in re.findall(r'(?:src|href)="([^"#?]+)', page.read_text(encoding="utf-8")):
+            if not re.match(r"[a-z-]+:|//", ref):
+                out.add(ref)
+    for css in folder.glob("*.css"):
+        for ref in re.findall(r"url\([\"']?([^\"')]+)", css.read_text(encoding="utf-8")):
+            ref = ref.replace("chrome-extension://__MSG_@@extension_id__/", "").replace("moz-extension://__MSG_@@extension_id__/", "")
+            if not re.match(r"[a-z-]+:|#", ref):
+                out.add(ref)
+    out.add(f"_locales/{manifest['default_locale']}/messages.json")
+    return out
 
-    DIST.mkdir(parents=True, exist_ok=True)
-    for old_zip in DIST.glob("ps-store-enhancer-firefox-v*.zip"):
-        old_zip.unlink()
-    if unpacked_path.exists():
-        shutil.rmtree(unpacked_path)
-    shutil.copytree(EXT_SRC, unpacked_path)
-    manifest = json.loads((EXT_SRC / "manifest.json").read_text(encoding="utf-8"))
-    (unpacked_path / "manifest.json").write_text(
-        json.dumps(firefox_manifest(manifest), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    (unpacked_path / "types.d.ts").unlink(missing_ok=True)
-    # content-script CSS names the extension by its own URL scheme
-    fonts_css = unpacked_path / "fonts-content.css"
-    fonts_css.write_text(fonts_css.read_text(encoding="utf-8").replace("chrome-extension://", "moz-extension://"), encoding="utf-8")
 
-    n = zip_dir(unpacked_path, zip_path, "ps-store-enhancer-firefox")
-    print(f"{zip_name}: {n} files, {zip_path.stat().st_size} bytes")
+def verify(zip_path: Path, target: str, version: str) -> None:
+    def check(ok, message):
+        if not ok:
+            raise SystemExit(f"{zip_path.name}: {message}")
+
     with zipfile.ZipFile(zip_path) as zf:
-        m = json.loads(zf.read("ps-store-enhancer-firefox/manifest.json"))
-        assert "service_worker" not in m["background"], "firefox manifest still has a service worker"
-        assert m["background"]["scripts"][-1] == "background.js"
-        assert m["version"] == version
-    print("EXPERIMENTAL: this build has not been tested in Firefox and is not published.")
-    return 0
+        check(zf.testzip() is None, "damaged zip")
+        names = set(zf.namelist())
+        check("manifest.json" in names, "manifest.json is not at the root of the zip")
+        m = json.loads(zf.read("manifest.json"))
+        check(m["version"] == version, f"manifest version {m['version']} is not {version}")
+        missing = sorted(referenced_files(DIST / target, m) - names)
+        check(not missing, f"missing files: {missing}")
+        strays = sorted(n for n in names if n in DEV_ONLY or n.startswith(".") or n.endswith((".md", ".map", ".ts")))
+        check(not strays, f"files that do not belong in a package: {strays}")
+        check(set(m["permissions"]) <= APPROVED_PERMISSIONS, "a permission that was not approved")
+        check(set(m.get("optional_permissions", [])) <= APPROVED_OPTIONAL, "an optional permission that was not approved")
+        check(set(m["host_permissions"]) <= APPROVED_HOSTS, "a host permission that was not approved")
+        check(("service_worker" in m["background"]) == (target != "firefox"), "wrong kind of background for this browser")
+        for n in names:
+            if n.endswith((".js", ".html", ".css", ".json")):
+                check(not re.search(rb"[A-Za-z]:[\\/]Users[\\/]|/home/[a-z]+/", zf.read(n)), f"a local path in {n}")
+    size = zip_path.stat().st_size
+    check(size <= MAX_ZIP_BYTES, f"{size} bytes is more than the {MAX_ZIP_BYTES} limit")
+
+
+def build(target: str) -> Path:
+    manifest = source_manifest()
+    version = manifest["version"]
+    folder = DIST / target
+    DIST.mkdir(parents=True, exist_ok=True)
+    if folder.exists():
+        shutil.rmtree(folder)
+    shutil.copytree(EXT_SRC, folder, ignore=shutil.ignore_patterns(*DEV_ONLY))
+    if target == "firefox":
+        (folder / "manifest.json").write_text(
+            json.dumps(firefox_manifest(manifest), indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+        )
+        # content-script CSS names the extension by its own URL scheme
+        fonts_css = folder / "fonts-content.css"
+        fonts_css.write_text(fonts_css.read_text(encoding="utf-8").replace("chrome-extension://", "moz-extension://"), encoding="utf-8", newline="\n")
+
+    zip_path = DIST / f"ps-store-enhancer-v{version}-{target}.zip"
+    zip_path.unlink(missing_ok=True)
+    files = sorted(p for p in folder.rglob("*") if p.is_file())
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for path in files:
+            # a fixed date, so the same source always gives the same zip
+            info = zipfile.ZipInfo(path.relative_to(folder).as_posix(), (2020, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            zf.writestr(info, path.read_bytes())
+    verify(zip_path, target, version)
+    digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+    print(f"OK  {zip_path.name}: {len(files)} files, {zip_path.stat().st_size} bytes, sha256 {digest}")
+    return zip_path
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build dist/ from extension/")
-    parser.add_argument("--target", choices=["chrome", "firefox"], default="chrome")
+    parser = argparse.ArgumentParser(description="Build the store packages into dist/")
+    parser.add_argument("--target", choices=[*TARGETS, "all"], default="all")
     args = parser.parse_args()
-    if args.target == "firefox":
-        return build_firefox()
-
-    version = read_version()
-    zip_name = f"ps-store-enhancer-v{version}.zip"
-    zip_path = DIST / zip_name
-    unpacked_path = DIST / "extension"
-
-    # Only clear what this script owns -- dist/ may also hold dist/asset-drafts/ from
-    # scripts/generate-assets/, which must survive a rebuild.
-    DIST.mkdir(parents=True, exist_ok=True)
-    for old_zip in DIST.glob("ps-store-enhancer-v*.zip"):
-        old_zip.unlink()
-    if unpacked_path.exists():
-        shutil.rmtree(unpacked_path)
-
-    # Unpacked copy, with a standalone README dropped in.
-    shutil.copytree(EXT_SRC, unpacked_path)
-    (unpacked_path / "README.md").write_text(EXT_README.format(version=version), encoding="utf-8")
-    (unpacked_path / "types.d.ts").unlink(missing_ok=True)  # dev-only ambient types
-
-    n = zip_dir(unpacked_path, zip_path, "ps-store-enhancer")
-    print(f"{zip_name}: {n} files, {zip_path.stat().st_size} bytes")
-    print(f"dist/extension/: unpacked copy for quick Load-unpacked testing")
-
-    # Sanity check: manifest is present and version matches.
-    with zipfile.ZipFile(zip_path) as zf:
-        names = zf.namelist()
-        assert "ps-store-enhancer/manifest.json" in names, "missing manifest.json in zip"
-        m = json.loads(zf.read("ps-store-enhancer/manifest.json"))
-        assert m["version"] == version, f"zip manifest version {m['version']} != {version}"
-    print(f"OK — verified manifest version {version}")
+    for target in TARGETS if args.target == "all" else [args.target]:
+        build(target)
     return 0
 
 

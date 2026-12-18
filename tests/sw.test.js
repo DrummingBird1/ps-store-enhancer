@@ -1,6 +1,6 @@
 const fs = require("fs");
 const path = require("path");
-const { createEnv, fixture, jsonResponse } = require("./support/sw-env");
+const { createEnv, fixture, jsonResponse, hostOf } = require("./support/sw-env");
 
 const SONY = "https://ca.account.sony.com";
 // What Sony's own PlayStation app sends (reference: the open-source psn-api project). The fake Sony
@@ -199,11 +199,8 @@ describe("message handlers: scores, cross-platform, price insight", () => {
     const env = createEnv().loadServiceWorker();
     await env.send({ type: "FETCH_PRICE_INSIGHT", gameName: "Elden Ring" });
     // pretend 10 days ago the price was higher
-    const snaps = env.stores.local.pse_snapshots;
-    const key = Object.keys(snaps)[0];
-    const today = snaps[key].p[0][0];
-    snaps[key].p.unshift([today - 10, 70]);
-    await env.chrome.storage.local.set({ pse_snapshots: snaps });
+    const [row] = await self.PSEDb.rowsOf("pc|elden-ring");
+    await self.PSEDb.record([{ ...row, day: row.day - 10, price: 70 }]);
     const pi = await env.send({ type: "FETCH_PRICE_INSIGHT", gameName: "Elden Ring" });
     expect(pi.data.trend.direction).toBe("down");
     expect(pi.data.trend.spanDays).toBe(10);
@@ -236,8 +233,8 @@ describe("wishlist", () => {
 
     const t = await env.send({ type: "SET_WISHLIST_TARGET", gameName: "Elden Ring", targetPercent: 25, note: "x".repeat(500) });
     const item = t.list[0];
-    expect(item.targetPercent).toBe(25);
-    expect(item.targetPrice).toBe(40); // untouched: only keys present in the message change
+    // the price target is untouched: only keys present in the message change
+    expect(item.targets.map((x) => [x.platform, x.kind, x.value])).toEqual([["pc", "price", 40], ["pc", "percent", 25]]);
     expect(item.note.length).toBe(200);
     expect((await env.send({ type: "IS_IN_WISHLIST", gameName: "elden ring" })).inWishlist).toBe(true);
     await env.send({ type: "REMOVE_WISHLIST", gameName: "Elden Ring" });
@@ -249,7 +246,7 @@ describe("wishlist", () => {
     await env.send({ type: "ADD_WISHLIST", gameName: "Elden Ring", storeUrl: "https://store.playstation.com/en-us/concept/1", targetPrice: 999 });
     await env.send({ type: "CHECK_WISHLIST_NOW" });
     expect(env.calls.notifications.length).toBe(1);
-    expect(env.calls.notifications[0].message).toContain("wishlistPriceDropBody");
+    expect(env.calls.notifications[0].message).toContain("alertPcPrice");
     expect(env.calls.badge.at(-1)).toBe("1");
     await env.send({ type: "CHECK_WISHLIST_NOW" });
     expect(env.calls.notifications.length).toBe(1); // not re-notified
@@ -343,8 +340,8 @@ describe("PSN", () => {
     const env = firefoxEnv([]);
     fakeSony(env);
     expect(await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD })).toEqual({ success: false, error: "psnAccessDenied" });
-    env.stores.local.psn_access_token = "acc-1";
-    env.stores.local.psn_token_expiry = Date.now() + 3600000;
+    env.stores.session.psn_access_token = "acc-1";
+    env.stores.session.psn_token_expiry = Date.now() + 3600000;
     expect(await env.send({ type: "PSN_FETCH_LIBRARY" })).toEqual({ success: false, error: "psnAccessDenied" });
     expect(env.fetchLog.filter((u) => /sony\.com|playstation\.com\/api/.test(u))).toEqual([]);
   });
@@ -363,7 +360,7 @@ describe("PSN", () => {
     expect(r.success).toBe(true);
     expect(r.profile.onlineId).toBe("Tester");
     expect(env.getCookie(SONY, "npsso").value).toBe("REAL-USER-COOKIE"); // user's own cookie survived
-    expect(env.stores.local.psn_access_token).toBe("acc-1");
+    expect(env.stores.session.psn_access_token).toBe("acc-1");
   });
 
   test("identifies as Sony's PlayStation app at every step (client id, Basic auth, JWT tokens)", async () => {
@@ -382,7 +379,7 @@ describe("PSN", () => {
     expect(body.get("redirect_uri")).toBe(REF_REDIRECT);
     expect(body.get("code")).toBe("v3.TESTCODE");
     // refresh exchange (expire the token so the next call refreshes)
-    await env.chrome.storage.local.set({ psn_token_expiry: 0 });
+    await env.chrome.storage.session.set({ psn_token_expiry: 0 });
     await self.PSN.getAccessToken();
     expect(init.refresh_token.headers.Authorization).toBe(REF_BASIC);
     expect(new URLSearchParams(init.refresh_token.body).get("token_format")).toBe("jwt");
@@ -607,7 +604,7 @@ describe("PSN", () => {
     const env = createEnv().loadServiceWorker();
     fakeSony(env);
     await env.send({ type: "PSN_AUTHENTICATE", npsso: GOOD });
-    env.route((url) => (url.includes("m.np.playstation.com") ? jsonResponse({}, 401) : undefined));
+    env.route((url) => (hostOf(url) === "m.np.playstation.com" ? jsonResponse({}, 401) : undefined));
     const lib = await env.send({ type: "PSN_FETCH_LIBRARY" });
     expect(lib).toEqual({ success: false, error: "psnErrAuthExpired" });
   });
@@ -704,7 +701,8 @@ describe("privacy: erase everything", () => {
     await env.send({ type: "ADD_MANUAL_OWNED", gameName: "Something" });
     await self.PSEDiag.log("t", "e", {});
     expect(await env.send({ type: "WIPE_ALL_DATA" })).toEqual({ ok: true });
-    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [] });
+    expect(env.stores.local).toEqual({ manual_owned: [], psn_owned: [], wishlist: [], pse_schema: 4 });
+    expect(await self.PSEDb.counts()).toEqual({ games: 0, points: 0 });
     expect(env.calls.badge.at(-1)).toBe("");
   });
 });
@@ -713,6 +711,7 @@ describe("lifecycle", () => {
   test("fresh install seeds defaults and opens the welcome page; update marks the changelog unseen", async () => {
     const env = createEnv().loadServiceWorker();
     await env.fireInstalled({ reason: "install" });
+    await env.settle();
     expect(env.stores.sync.enableMetacritic).toBe(true);
     expect(env.stores.sync.digestMode).toBe("instant");
     expect(env.stores.local.pse_tour_pending).toBe(true);
@@ -721,8 +720,18 @@ describe("lifecycle", () => {
 
     await env.fireInstalled({ reason: "update", previousVersion: "2.6.0" });
     expect(env.stores.local.pse_changelog_unseen).toBe("9.9.9");
-    expect(env.calls.tabs).toContain("chrome-extension://test/changelog.html");
+    // Every update opens the what's-new page at the new version (rule: one tab per update, patches too)
+    expect(env.calls.tabs).toEqual(["chrome-extension://test/welcome.html", "chrome-extension://test/changelog.html?v=9.9.9#whats-new"]);
     expect(env.calls.badge.at(-1)).toBe("●");
+  });
+
+  test("an install never overwrites what is already there (settings synced from another computer, lists)", async () => {
+    const env = createEnv({ local: { wishlist: [{ name: "Hades" }], manual_owned: ["Journey"] }, sync: { theme: "dark", displayCurrency: "ILS" } }).loadServiceWorker();
+    await env.fireInstalled({ reason: "install" });
+    await env.settle();
+    expect(env.stores.sync).toMatchObject({ theme: "dark", displayCurrency: "ILS", digestMode: "instant" });
+    expect(env.stores.local.wishlist).toHaveLength(1);
+    expect(env.stores.local.manual_owned).toEqual(["Journey"]);
   });
 });
 

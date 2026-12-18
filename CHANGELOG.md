@@ -7,6 +7,73 @@ the popup/options pages.
 
 ---
 
+<a id="v4-0-0"></a>
+<img src="assets/badges/v4-0-0.png" width="120" align="right" alt="v4.0.0 — Bullseye">
+
+## v4.0.0 — Bullseye
+
+Price targets now follow the price you actually pay: the one on the PlayStation Store, in your store's
+own currency.
+
+**Changed**
+- **A new icon**: a price tag with a target. It has no letters and nothing taken from PlayStation, and
+  stays readable at the toolbar's 16 px.
+- **Targets are on the PlayStation price.** A target can be an amount, a "% off", the lowest price
+  recorded here, or any sale. If you say you have PlayStation Plus, Plus prices count too. Until now the
+  alerts followed the cheapest PC price. The targets you already set stay as they are, marked as PC targets,
+  and one click turns a game over to a PlayStation target.
+- **Every price your browser reads is checked against your targets**: on a game's page, in lists and in the
+  daily check. You get one alert per sale, not one per visit.
+- **The daily check of wishlist pages is off until you say yes.** Then it reads up to 20 PlayStation Store
+  pages a day while the browser is open, without cookies, and stops after three refusals. You
+  are asked once, when you set a PlayStation target, and can change it in Settings.
+- PC prices are looked up in the background only for games with a PC target. "Check prices now" still checks
+  the whole list.
+- The PlayStation connection ends when the browser closes, unless you turn on "Keep me connected after the
+  browser closes".
+- The review scores have their own row under the buy button, and the page no longer moves when the cards
+  arrive.
+
+**Added**
+- **Buy now or wait**: one short answer on the game's page, with a "Why?" that lists the recorded prices and
+  sales behind it. It never predicts a sale, and says "Not enough data yet" when that is the case.
+- **A full page for your lists**: wishlist, owned games and price history, with sorting, filters, totals per
+  currency, a price graph, and bulk removal with undo.
+- **Add many games at once** from pasted store links or names, a CSV or JSON file, or the store page that is
+  open.
+- A price history for every edition on a game's page, and one small badge per game in the store's lists.
+- **Purchases and savings**: mark a wishlist game as bought, or add a purchase by hand. The full page shows
+  what you spent, what you saved against full prices, the average discount when you bought on sale, and your
+  spending month by month. Each currency is counted on its own.
+- **Must-haves, groups and a monthly budget**: give a wishlist game a priority and your own groups, then
+  filter and sort by them. A monthly budget shows what is left this month, what the list costs today and at
+  your targets, and which games fit, must-haves first.
+- **Release dates and pre-orders**: the game's own store page says when it comes out and whether it is a
+  pre-order. The list shows it, and you get an alert on release day and when a pre-order's price drops.
+- The popup shows which wishlist games reached their target or are on sale, and has a search.
+- First-run choices: store region, PlayStation Plus, the daily check, and what is sent to CheapShark.
+- A "Compare with PC prices" switch. When it is off, nothing is sent to CheapShark.
+
+**Fixed**
+- The price history is no longer trimmed after 400 days, and two games with the same name, two editions or
+  two countries are no longer mixed. What 3.0 recorded is moved over and checked before the old copy goes.
+- Prices are read in the currency of the store's country, and PC prices are looked up by the game's English
+  name on stores in other languages.
+- The add-on and DLC filters know the labels of every store language. A label they do not know hides nothing.
+- Buttons that the store removed while the page was still loading come back.
+- Installing on a second computer no longer overwrites settings that were already synced.
+- The update banner's link opens the changelog. Every update, a small fix too, opens the "What's new" page in a new tab and shows a short summary in the popup, with the support links and the Solvaris page.
+- The backup file holds the settings, wishlist, owned games, purchases, budget and recorded prices, shows what is inside before
+  anything is added, and never holds your PlayStation sign-in.
+
+**Maintenance**
+- Store pictures for all 16 languages: five screenshots and both promo tiles each, taken with the extension and the
+  store in that language (Arabic and Hebrew right to left). The sample text in them is machine translated except in
+  English and Hebrew. A test now fails if a language has no full set.
+- Older versions' packages and pictures moved out of the repository: `archive/` is now ignored by git and kept on
+  the maintainer's machine, one folder per version. Past commits are unchanged.
+- The Ko-fi link (extension pages, website, READMEs) now goes to ko-fi.com/solvaris1, like the Solvaris site.
+
 ## v3.0.1 — More from Solvaris, and Firefox fixes
 
 **Added**

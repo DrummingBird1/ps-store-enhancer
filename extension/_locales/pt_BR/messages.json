@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "Menores preços, comparação multiplataforma, notas, troféus e filtros para a PlayStation Store. Sincronização PSN opcional."
+    "message": "Metas sobre o preço da PlayStation Store, seu histórico de preços, dica de comprar ou esperar, comparação com PC e filtros."
   },
   "psnAccount": {
     "message": "Conta PSN"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "Acompanhe jogos e receba notificação quando o preço cair abaixo do seu alvo."
   },
-  "wishlistPcOnlyNote": {
-    "message": "Nota: os alertas usam o menor preço de PC do CheapShark (Steam/Epic/GOG, em USD). Os preços da PS Store só aparecem na página do jogo."
-  },
   "hltbLink": {
     "message": "Tempos de história / conclusão no HowLongToBeat →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 Alerta de queda de preço!"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ agora custa $NEW$ no PC (antes $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "Última verificação:"
@@ -466,7 +449,7 @@
     "message": "Backup & Restauração"
   },
   "exportImportDesc": {
-    "message": "Exporte seus jogos marcados manualmente para JSON ou restaure de um backup anterior."
+    "message": "O arquivo contém suas configurações, lista de desejos, jogos que você tem e preços registrados. Nunca contém seu login do PlayStation."
   },
   "exportBtn": {
     "message": "Exportar JSON"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ costuma acontecer por volta desta época",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "Em anos anteriores, $1 acontecia mais ou menos nesta época"
   },
   "saleSoon": {
-    "message": "$SALE$ costuma começar por volta de $DATE$ (em $DAYS$ dias)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "Em anos anteriores, $1 começou por volta de $2"
   },
   "shareDealBtn": {
     "message": "Compartilhar esta oferta como imagem"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "Na loja agora"
   },
-  "psAtLow": {
-    "message": "No menor preço que você já viu"
-  },
   "psSaleLine": {
     "message": "Era $ORIGINAL$ · $PCT$% de desconto",
     "placeholders": {
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "Sua conexão com a PlayStation precisa ser renovada. Conecte-se de novo abaixo. Os jogos já sincronizados continuam aqui."
+  },
+  "psnSessionOnly": {
+    "message": "Este navegador não consegue bloquear o local onde o login é salvo, então ele é mantido só até você fechar o navegador."
+  },
+  "backupPreview": {
+    "message": "Este arquivo adiciona: lista de desejos $1, jogos que você tem $2, preços registrados $3. Nada do que você tem agora é removido."
+  },
+  "backupSettings": {
+    "message": "Também substituir minhas configurações pelas do arquivo"
+  },
+  "backupMerge": {
+    "message": "Adicionar aos meus dados"
+  },
+  "backupCancel": {
+    "message": "Cancelar"
+  },
+  "historyOffline": {
+    "message": "O navegador não conseguiu abrir o histórico de preços, então o preço de hoje não está sendo registrado. Reiniciar o navegador geralmente resolve."
+  },
+  "targetTitle": {
+    "message": "Avise-me quando"
+  },
+  "targetKindPrice": {
+    "message": "o preço chegar a"
+  },
+  "targetKindPercent": {
+    "message": "o desconto for de pelo menos"
+  },
+  "targetKindLow": {
+    "message": "estiver no menor preço registrado aqui"
+  },
+  "targetKindSale": {
+    "message": "entrar em promoção, por qualquer preço"
+  },
+  "targetHasPlus": {
+    "message": "Tenho PlayStation Plus: contar também os preços Plus"
+  },
+  "targetSave": {
+    "message": "Salvar meta"
+  },
+  "targetRemove": {
+    "message": "Remover meta"
+  },
+  "targetInvalid": {
+    "message": "Digite um número maior que zero. O desconto pode ser de no máximo 100%."
+  },
+  "targetSet": {
+    "message": "Definir preço-alvo"
+  },
+  "targetIsPrice": {
+    "message": "Meta: $1 ou menos"
+  },
+  "targetIsPercent": {
+    "message": "Meta: $1 de desconto ou mais"
+  },
+  "targetIsLow": {
+    "message": "Meta: menor preço registrado"
+  },
+  "targetIsSale": {
+    "message": "Meta: qualquer promoção"
+  },
+  "targetWithPlus": {
+    "message": "com preços Plus"
+  },
+  "targetAlreadyMet": {
+    "message": "Já atingida: $1 agora. Você será avisado se cair mais."
+  },
+  "dailyAskTitle": {
+    "message": "Verificar as páginas da sua lista de desejos uma vez por dia?"
+  },
+  "dailyAskBody": {
+    "message": "Com o navegador aberto, a extensão lê até 20 páginas da PlayStation Store da sua lista por dia, sem seus cookies nem sua conta. Sem isso, você só é avisado quando vê um preço ao navegar. Dá para mudar nas configurações."
+  },
+  "dailyAskYes": {
+    "message": "Sim, uma vez por dia"
+  },
+  "dailyAskNo": {
+    "message": "Não, só enquanto navego"
+  },
+  "dailyToggle": {
+    "message": "Verificar as páginas da lista uma vez por dia"
+  },
+  "alertTitle": {
+    "message": "Preço-alvo atingido"
+  },
+  "alertPrice": {
+    "message": "$1 está por $2 na PlayStation Store. Sua meta: $3."
+  },
+  "alertLow": {
+    "message": "$1 está por $2 na PlayStation Store, o menor preço registrado aqui."
+  },
+  "alertSale": {
+    "message": "$1 está em promoção na PlayStation Store: $2."
+  },
+  "checkToday": {
+    "message": "Preço do PlayStation lido hoje"
+  },
+  "checkDays": {
+    "message": "Preço do PlayStation lido pela última vez: $1"
+  },
+  "checkNever": {
+    "message": "Preço do PlayStation ainda não lido. Abra a página do jogo uma vez."
+  },
+  "checkFailed": {
+    "message": "Não foi possível ler a página da loja na última verificação"
+  },
+  "alertPcPrice": {
+    "message": "$1 está por $2 no PC. Sua meta: $3."
+  },
+  "verdictTarget": {
+    "message": "Sua meta foi atingida"
+  },
+  "verdictLow": {
+    "message": "O menor preço registrado aqui"
+  },
+  "verdictNear": {
+    "message": "Perto do menor preço registrado aqui"
+  },
+  "verdictSale": {
+    "message": "Em promoção, mas já esteve mais barato"
+  },
+  "verdictWait": {
+    "message": "Preço cheio. Dá para esperar: já esteve em promoção"
+  },
+  "verdictUnknown": {
+    "message": "Ainda não há dados suficientes"
+  },
+  "verdictNoSale": {
+    "message": "Preço cheio. Nenhuma promoção registrada aqui até agora"
+  },
+  "verdictWhy": {
+    "message": "Por quê?"
+  },
+  "whyNow": {
+    "message": "Preço agora: $1"
+  },
+  "whyLow": {
+    "message": "Menor registrado aqui: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "Dias com preço registrado: $1, ao longo de $2 dias. São necessários pelo menos 30 dias em 90 para chamar um preço de menor."
+  },
+  "whySales": {
+    "message": "Promoções registradas nos últimos 12 meses: $1"
+  },
+  "whyNote": {
+    "message": "Baseado apenas nos preços registrados por este navegador. Não prevê a próxima promoção."
+  },
+  "editionsTitle": {
+    "message": "Edições nesta página"
+  },
+  "editionLow": {
+    "message": "menor registrado $1"
+  },
+  "badgeTarget": {
+    "message": "Meta atingida"
+  },
+  "badgeLow": {
+    "message": "Menor registrado"
+  },
+  "badgesToggle": {
+    "message": "Selos nas listas de jogos"
+  },
+  "badgesDesc": {
+    "message": "Um selo pequeno por jogo: meta atingida, você possui, menor registrado, na sua lista"
+  },
+  "chk_owned": {
+    "message": "Indicação de \"você possui\" da loja"
+  },
+  "psnRemember": {
+    "message": "Continuar conectado após fechar o navegador"
+  },
+  "psnRememberDesc": {
+    "message": "A chave de renovação fica então salva neste dispositivo. Sem isso, a conexão termina ao fechar o navegador. Esta conexão não é oficial e os termos da Sony podem não permiti-la."
+  },
+  "dashTitle": {
+    "message": "Meus jogos e preços"
+  },
+  "dashOpen": {
+    "message": "Abrir a lista completa"
+  },
+  "dashTabOwned": {
+    "message": "Que possuo"
+  },
+  "dashTabHistory": {
+    "message": "Histórico de preços"
+  },
+  "dashTotal": {
+    "message": "Total da lista: $1"
+  },
+  "dashNoPrice": {
+    "message": "Jogos ainda sem preço PlayStation: $1"
+  },
+  "dashSelected": {
+    "message": "Selecionados: $1"
+  },
+  "dashSelectAll": {
+    "message": "Selecionar todos os exibidos"
+  },
+  "dashRemoved": {
+    "message": "Removidos: $1"
+  },
+  "dashUndo": {
+    "message": "Desfazer"
+  },
+  "dashGraph": {
+    "message": "Mostrar o gráfico de preços"
+  },
+  "dashPcTarget": {
+    "message": "A meta definida antes é para o preço no PC."
+  },
+  "dashMakePs": {
+    "message": "Definir uma meta PlayStation no lugar"
+  },
+  "dashFilterAll": {
+    "message": "Todos"
+  },
+  "dashFilterSale": {
+    "message": "Em promoção"
+  },
+  "dashEmptyHistory": {
+    "message": "Nenhum preço registrado ainda. Um preço é registrado a cada dia em que você abre a página de um jogo."
+  },
+  "addTitle": {
+    "message": "Adicionar jogos"
+  },
+  "addHelp": {
+    "message": "Cole links da PlayStation Store ou nomes de jogos, um por linha, ou escolha um arquivo CSV ou JSON."
+  },
+  "addFile": {
+    "message": "Escolher arquivo"
+  },
+  "addRead": {
+    "message": "Mostrar o que foi encontrado"
+  },
+  "addFound": {
+    "message": "Jogos encontrados: $1. Escolha quais adicionar."
+  },
+  "addNone": {
+    "message": "Nenhum jogo encontrado"
+  },
+  "addToWishlist": {
+    "message": "Adicionar à lista de desejos"
+  },
+  "addToOwned": {
+    "message": "Adicionar como meus"
+  },
+  "addDone": {
+    "message": "Adicionados: $1. Já estavam: $2."
+  },
+  "addFromPage": {
+    "message": "Adicionar jogos desta página"
+  },
+  "popNothing": {
+    "message": "Pela última verificação, nada na sua lista está em promoção ou na meta."
+  },
+  "setupTitle": {
+    "message": "Três escolhas rápidas"
+  },
+  "setupRegion": {
+    "message": "Segue a página da loja que você abre. Mude aqui se estiver errado."
+  },
+  "setupPrivacyTitle": {
+    "message": "O que sai deste dispositivo"
+  },
+  "setupPrivacyBody": {
+    "message": "O nome de cada jogo que você abre e o que digita na busca da loja são enviados ao CheapShark.com para encontrar preços de PC e notas. “Verificar preços agora” também envia os nomes dos jogos da sua lista de desejos. Não há análise de uso. Desative abaixo se não quiser."
+  },
+  "pcToggle": {
+    "message": "Comparar com preços de PC"
+  },
+  "pcToggleDesc": {
+    "message": "Desativado, nada é enviado ao CheapShark. Preços de PC, notas e sugestões de busca não aparecem."
+  },
+  "setupStart": {
+    "message": "Abrir a PlayStation Store"
+  },
+  "noAccess": {
+    "message": "O navegador não deu a esta extensão acesso à PlayStation Store, por isso nada aparece lá."
+  },
+  "allowAccess": {
+    "message": "Permitir acesso"
+  },
+  "addUnnamed": {
+    "message": "Links cujo nome do jogo não pôde ser lido: $1. No máximo 20 links sem nome são lidos por vez."
+  },
+  "chl_4_0_1": {
+    "message": "As metas de preço agora seguem o preço da PlayStation Store, na moeda da sua loja"
+  },
+  "chl_4_0_2": {
+    "message": "Comprar agora ou esperar: uma resposta clara com os motivos, a partir dos preços que seu navegador registrou"
+  },
+  "chl_4_0_3": {
+    "message": "Uma página completa para lista de desejos, jogos que você tem e histórico de preços, e adição de muitos jogos de uma vez"
+  },
+  "chl_4_0_4": {
+    "message": "O histórico de preços não é mais cortado após 400 dias, e jogos com o mesmo nome ficam separados"
+  },
+  "whatsNewOpen": {
+    "message": "Ver todas as novidades"
+  },
+  "wnHistory": {
+    "message": "Histórico completo de versões"
+  },
+  "wnAdded": {
+    "message": "Novo"
+  },
+  "wnChanged": {
+    "message": "Alterado"
+  },
+  "wnFixed": {
+    "message": "Corrigido"
+  },
+  "dashTabPurchases": {
+    "message": "Compras"
+  },
+  "filterMust": {
+    "message": "Indispensáveis"
+  },
+  "filterUpcoming": {
+    "message": "Lançamentos"
+  },
+  "groupAll": {
+    "message": "Todos os grupos"
+  },
+  "groupsLabel": {
+    "message": "Grupos"
+  },
+  "sortPriority": {
+    "message": "Prioridade"
+  },
+  "sortRelease": {
+    "message": "Data de lançamento"
+  },
+  "budgetTitle": {
+    "message": "Orçamento mensal"
+  },
+  "budgetAmount": {
+    "message": "Valor por mês"
+  },
+  "budgetCurrency": {
+    "message": "Moeda"
+  },
+  "budgetHelp": {
+    "message": "Só contam jogos com preço nesta moeda. Compras que você salvar aqui contam como gasto."
+  },
+  "metaSave": {
+    "message": "Salvar"
+  },
+  "budgetRemove": {
+    "message": "Remover o orçamento"
+  },
+  "purchSummary": {
+    "message": "Gastos e economia"
+  },
+  "purchAdd": {
+    "message": "Adicionar uma compra"
+  },
+  "purchEmpty": {
+    "message": "Ainda não há compras. Marque um jogo da lista de desejos como comprado ou adicione uma compra aqui."
+  },
+  "actBought": {
+    "message": "Comprado"
+  },
+  "boughtTitle": {
+    "message": "Marcar como comprado"
+  },
+  "metaEdit": {
+    "message": "Prioridade e grupos"
+  },
+  "purchSavedRow": {
+    "message": "economizou $1 ($2)"
+  },
+  "purchNoFull": {
+    "message": "preço cheio não informado"
+  },
+  "purchFree": {
+    "message": "Grátis"
+  },
+  "prioMust": {
+    "message": "Indispensável"
+  },
+  "prioMaybe": {
+    "message": "Talvez"
+  },
+  "prioNone": {
+    "message": "Nenhuma"
+  },
+  "prioLabel": {
+    "message": "Prioridade"
+  },
+  "relPreOrder": {
+    "message": "Pré-venda"
+  },
+  "relOn": {
+    "message": "Sai em $1"
+  },
+  "relToday": {
+    "message": "Sai hoje"
+  },
+  "relOut": {
+    "message": "Saiu em $1"
+  },
+  "purchName": {
+    "message": "Jogo"
+  },
+  "boughtPaid": {
+    "message": "Preço pago"
+  },
+  "boughtFull": {
+    "message": "Preço cheio (sem promoção)"
+  },
+  "boughtDate": {
+    "message": "Data"
+  },
+  "boughtOwned": {
+    "message": "Adicionar também aos meus jogos"
+  },
+  "boughtSave": {
+    "message": "Salvar a compra"
+  },
+  "boughtInvalid": {
+    "message": "Confira o nome, os preços, a moeda e a data: o preço pago é necessário, e o preço cheio não pode ser menor que ele."
+  },
+  "boughtDone": {
+    "message": "Compra salva. O jogo saiu da lista de desejos."
+  },
+  "groupsHelp": {
+    "message": "Separe os grupos com vírgulas, por exemplo: RPG, Com amigos"
+  },
+  "budgetEdit": {
+    "message": "Alterar"
+  },
+  "budgetSet": {
+    "message": "Definir um orçamento"
+  },
+  "budgetNone": {
+    "message": "Defina um orçamento mensal para ver quanto custa sua lista de desejos e quais jogos cabem nele."
+  },
+  "budgetLine": {
+    "message": "$1: $2 gastos, restam $3"
+  },
+  "budgetFits": {
+    "message": "Cabe no que resta agora: $1"
+  },
+  "budgetFitsNone": {
+    "message": "Nada da lista de desejos cabe no que resta este mês."
+  },
+  "budgetList": {
+    "message": "Sua lista de desejos custa $1 hoje e $2 nas suas metas."
+  },
+  "budgetOther": {
+    "message": "Não contados: $1 (ainda sem preço ou em outra moeda)."
+  },
+  "budgetInvalid": {
+    "message": "Informe um valor maior que zero e um código de moeda de três letras, como BRL."
+  },
+  "purchSpent": {
+    "message": "Gasto (compras: $1)"
+  },
+  "purchSaved": {
+    "message": "Economizado em relação ao preço cheio ($1)"
+  },
+  "purchAvgOff": {
+    "message": "Desconto médio em promoção (compras: $1)"
+  },
+  "purchMonths": {
+    "message": "Gastos por mês (últimos 12 meses)"
+  },
+  "preOrderDropTitle": {
+    "message": "Preço da pré-venda caiu"
+  },
+  "preOrderDropText": {
+    "message": "$1: agora $3 na pré-venda (antes $2)"
+  },
+  "releaseOutTitle": {
+    "message": "Já disponível no PlayStation"
+  },
+  "releaseOutText": {
+    "message": "$1, da sua lista de desejos, foi lançado."
+  },
+  "backupPreviewPurchases": {
+    "message": "Compras: $1."
+  },
+  "chl_4_0_5": {
+    "message": "Planeje suas compras: marque jogos como comprados para ver quanto economizou, defina indispensáveis, grupos e um orçamento mensal, e receba um aviso no lançamento e quando uma pré-venda baixar"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 gastos, $3 acima do orçamento"
   }
 }

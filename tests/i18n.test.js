@@ -7,7 +7,8 @@ const LOCALES = fs.readdirSync(path.join(EXT, "_locales")).filter((d) => fs.stat
 const load = (l) => JSON.parse(fs.readFileSync(path.join(EXT, "_locales", l, "messages.json"), "utf8"));
 const en = load("en");
 const sources = fs
-  .readdirSync(EXT)
+  .readdirSync(EXT, { recursive: true })
+  .map((f) => String(f))
   .filter((f) => /\.(js|html)$/.test(f))
   .map((f) => [f, fs.readFileSync(path.join(EXT, f), "utf8")]);
 const allSource = sources.map(([, s]) => s).join("\n");
@@ -86,7 +87,7 @@ describe("i18n keys used by the code", () => {
     const dynamicPrefix = /^(psnErr|psnWait|chl_|tier_)/;
     const unused = Object.keys(en).filter((k) => {
       if (used.has(k) || dynamicPrefix.test(k)) return false;
-      if (["extName", "extDesc", "ctxMenuFind", "genericError", "wishlistPriceDropTitle", "wishlistPriceDropBody", "wishlistPercentDropBody", "wishlistDigestTitle", "wishlistDigestBody"].includes(k)) return false;
+      if (["extName", "extDesc", "ctxMenuFind", "genericError", "wishlistPriceDropTitle", "wishlistPercentDropBody", "wishlistDigestTitle", "wishlistDigestBody"].includes(k)) return false;
       return !allSource.includes(`"${k}"`);
     });
     expect(unused).toEqual([]);
@@ -132,7 +133,7 @@ describe("i18n.js in a manually chosen language", () => {
     const t = await start("en");
     expect(t("psSaleLine", "$29.99", "20")).toBe("Was $29.99 · 20% off");
     expect(t("psSaleLine", "$19.99", "50")).toBe("Was $19.99 · 50% off");
-    expect(t("saleSoon", "Steam Autumn Sale", "$2 Nov", "19")).toBe("Steam Autumn Sale usually starts around $2 Nov (in 19 days)");
+    expect(t("saleSoon", "Steam Autumn Sale", "$2 Nov")).toBe("In previous years, Steam Autumn Sale started around $2 Nov");
   });
 
   test("values with replacement patterns ($&, $1) arrive as they are, and unknown tokens stay", async () => {

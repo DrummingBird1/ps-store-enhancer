@@ -128,3 +128,8 @@ describe("right-to-left", () => {
     expect(declaration(ruleBody(selector), "direction")).toBeNull();
   });
 });
+
+test("the store's limit on the height of the buy column is lifted, so the cards push the page down instead of covering it", () => {
+  // <html> itself is .psw-root on the store, so a rule that needs an element inside .psw-root inside <html> would match nothing
+  expect(css).toMatch(/html:not\(\.pse-plain\) \.psw-pdp-card-anchor\.psw-pdp-card-anchor\s*\{\s*max-height:\s*none;?\s*\}/);
+});

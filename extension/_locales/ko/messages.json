@@ -3,7 +3,7 @@
     "message": "PS Store Enhancer"
   },
   "extDesc": {
-    "message": "PlayStation Store용 역대 최저가, 플랫폼 가격 비교, 리뷰 점수, 트로피 정보, 스마트 필터. PSN 동기화는 선택 사항."
+    "message": "PlayStation Store 가격 목표 설정, 나만의 가격 기록, 구매 또는 대기 안내, PC 가격 비교, 평점, 필터."
   },
   "psnAccount": {
     "message": "PSN 계정"
@@ -376,9 +376,6 @@
   "wishlistDesc": {
     "message": "게임을 추적하고 가격이 목표 이하로 떨어지면 알림을 받으세요."
   },
-  "wishlistPcOnlyNote": {
-    "message": "참고: 알림은 CheapShark의 PC 최저가(Steam/Epic/GOG, USD)를 기준으로 합니다. PS Store 가격은 게임 페이지를 방문할 때만 표시됩니다."
-  },
   "hltbLink": {
     "message": "HowLongToBeat에서 플레이 시간 보기 →"
   },
@@ -396,20 +393,6 @@
   },
   "wishlistPriceDropTitle": {
     "message": "🎯 가격 인하 알림!"
-  },
-  "wishlistPriceDropBody": {
-    "message": "$NAME$ PC 가격이 $NEW$(으)로 내려갔습니다 (이전 $OLD$)",
-    "placeholders": {
-      "name": {
-        "content": "$1"
-      },
-      "new": {
-        "content": "$2"
-      },
-      "old": {
-        "content": "$3"
-      }
-    }
   },
   "wishlistLastChecked": {
     "message": "마지막 확인:"
@@ -466,7 +449,7 @@
     "message": "백업 및 복원"
   },
   "exportImportDesc": {
-    "message": "수동으로 표시한 게임을 JSON으로 내보내거나 이전 백업에서 복원하세요."
+    "message": "파일에는 설정, 위시리스트, 보유 게임, 기록된 가격이 들어 있습니다. PlayStation 로그인 정보는 절대 포함되지 않습니다."
   },
   "exportBtn": {
     "message": "JSON 내보내기"
@@ -678,26 +661,10 @@
     }
   },
   "saleNow": {
-    "message": "$SALE$ 은(는) 보통 이 시기에 열립니다",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      }
-    }
+    "message": "지난 몇 년간 $1은(는) 이맘때 열렸습니다"
   },
   "saleSoon": {
-    "message": "$SALE$ 은(는) 보통 $DATE$ 무렵 시작 ($DAYS$일 후)",
-    "placeholders": {
-      "sale": {
-        "content": "$1"
-      },
-      "date": {
-        "content": "$2"
-      },
-      "days": {
-        "content": "$3"
-      }
-    }
+    "message": "지난 몇 년간 $1은(는) $2쯤 시작했습니다"
   },
   "shareDealBtn": {
     "message": "이 할인 정보를 이미지로 공유"
@@ -1017,9 +984,6 @@
   "psNow": {
     "message": "현재 스토어 가격"
   },
-  "psAtLow": {
-    "message": "지금까지 본 최저가와 동일"
-  },
   "psSaleLine": {
     "message": "이전 $ORIGINAL$ · $PCT$% 할인",
     "placeholders": {
@@ -1184,5 +1148,497 @@
   },
   "moreFromSolvarisUrl": {
     "message": "https://solvaris-website.pages.dev/projects/ps-store-enhancer/"
+  },
+  "psnReconnect": {
+    "message": "PlayStation 연결을 갱신해야 합니다. 아래에서 다시 연결하세요. 이미 동기화된 게임은 그대로 있습니다."
+  },
+  "psnSessionOnly": {
+    "message": "이 브라우저는 로그인 정보가 저장되는 위치를 잠글 수 없어서 브라우저를 닫을 때까지만 유지됩니다."
+  },
+  "backupPreview": {
+    "message": "이 파일로 추가되는 항목: 위시리스트 $1, 보유 게임 $2, 기록된 가격 $3. 현재 데이터는 삭제되지 않습니다."
+  },
+  "backupSettings": {
+    "message": "내 설정도 파일의 설정으로 바꾸기"
+  },
+  "backupMerge": {
+    "message": "내 데이터에 추가"
+  },
+  "backupCancel": {
+    "message": "취소"
+  },
+  "historyOffline": {
+    "message": "브라우저가 가격 기록을 열지 못해 오늘 가격이 기록되지 않습니다. 보통 브라우저를 다시 시작하면 해결됩니다."
+  },
+  "targetTitle": {
+    "message": "알림 조건"
+  },
+  "targetKindPrice": {
+    "message": "가격이 다음에 도달하면"
+  },
+  "targetKindPercent": {
+    "message": "할인율이 다음 이상이면"
+  },
+  "targetKindLow": {
+    "message": "여기에 기록된 최저가일 때"
+  },
+  "targetKindSale": {
+    "message": "가격과 관계없이 할인을 시작하면"
+  },
+  "targetHasPlus": {
+    "message": "PlayStation Plus 이용 중: Plus 가격도 포함"
+  },
+  "targetSave": {
+    "message": "목표 저장"
+  },
+  "targetRemove": {
+    "message": "목표 삭제"
+  },
+  "targetInvalid": {
+    "message": "0보다 큰 숫자를 입력하세요. 할인율은 최대 100%입니다."
+  },
+  "targetSet": {
+    "message": "목표 가격 설정"
+  },
+  "targetIsPrice": {
+    "message": "목표: $1 이하"
+  },
+  "targetIsPercent": {
+    "message": "목표: $1 이상 할인"
+  },
+  "targetIsLow": {
+    "message": "목표: 기록된 최저가"
+  },
+  "targetIsSale": {
+    "message": "목표: 모든 할인"
+  },
+  "targetWithPlus": {
+    "message": "Plus 가격 포함"
+  },
+  "targetAlreadyMet": {
+    "message": "이미 달성: 현재 $1. 더 내려가면 알려 드립니다."
+  },
+  "dailyAskTitle": {
+    "message": "위시리스트 페이지를 하루에 한 번 확인할까요?"
+  },
+  "dailyAskBody": {
+    "message": "브라우저가 열려 있는 동안 위시리스트의 PlayStation Store 페이지를 하루 최대 20개까지 읽습니다. 쿠키나 계정은 사용하지 않습니다. 끄면 둘러보는 중에 가격을 볼 때만 알려 드립니다. 설정에서 바꿀 수 있습니다."
+  },
+  "dailyAskYes": {
+    "message": "예, 하루에 한 번"
+  },
+  "dailyAskNo": {
+    "message": "아니요, 둘러볼 때만"
+  },
+  "dailyToggle": {
+    "message": "위시리스트 페이지를 하루에 한 번 확인"
+  },
+  "alertTitle": {
+    "message": "목표 가격 도달"
+  },
+  "alertPrice": {
+    "message": "$1의 PlayStation Store 가격이 $2입니다. 목표: $3."
+  },
+  "alertLow": {
+    "message": "$1의 PlayStation Store 가격이 $2로, 여기에 기록된 최저가입니다."
+  },
+  "alertSale": {
+    "message": "$1이(가) PlayStation Store에서 할인 중입니다: $2."
+  },
+  "checkToday": {
+    "message": "PlayStation 가격을 오늘 확인함"
+  },
+  "checkDays": {
+    "message": "PlayStation 가격 마지막 확인: $1"
+  },
+  "checkNever": {
+    "message": "PlayStation 가격을 아직 확인하지 않았습니다. 게임 페이지를 한 번 여세요."
+  },
+  "checkFailed": {
+    "message": "마지막 확인에서 스토어 페이지를 읽지 못했습니다"
+  },
+  "alertPcPrice": {
+    "message": "$1의 PC 가격이 $2입니다. 목표: $3."
+  },
+  "verdictTarget": {
+    "message": "목표에 도달했습니다"
+  },
+  "verdictLow": {
+    "message": "여기에 기록된 최저가입니다"
+  },
+  "verdictNear": {
+    "message": "여기에 기록된 최저가에 가깝습니다"
+  },
+  "verdictSale": {
+    "message": "할인 중이지만 더 저렴했던 적이 있습니다"
+  },
+  "verdictWait": {
+    "message": "정가입니다. 할인한 적이 있으니 기다려도 됩니다"
+  },
+  "verdictUnknown": {
+    "message": "아직 데이터가 부족합니다"
+  },
+  "verdictNoSale": {
+    "message": "정가입니다. 아직 여기에 기록된 할인이 없습니다"
+  },
+  "verdictWhy": {
+    "message": "이유"
+  },
+  "whyNow": {
+    "message": "현재 가격: $1"
+  },
+  "whyLow": {
+    "message": "여기에 기록된 최저가: $1 ($2)"
+  },
+  "whyDays": {
+    "message": "가격이 기록된 날: $1일($2일 동안). 최저가라고 하려면 90일 동안 최소 30일의 기록이 필요합니다."
+  },
+  "whySales": {
+    "message": "최근 12개월간 기록된 할인: $1"
+  },
+  "whyNote": {
+    "message": "이 브라우저가 기록한 가격만을 근거로 합니다. 다음 할인을 예측하지 않습니다."
+  },
+  "editionsTitle": {
+    "message": "이 페이지의 에디션"
+  },
+  "editionLow": {
+    "message": "기록된 최저가 $1"
+  },
+  "badgeTarget": {
+    "message": "목표 도달"
+  },
+  "badgeLow": {
+    "message": "기록된 최저가"
+  },
+  "badgesToggle": {
+    "message": "게임 목록의 배지"
+  },
+  "badgesDesc": {
+    "message": "게임당 작은 배지 하나: 목표 도달, 보유 중, 기록된 최저가, 위시리스트"
+  },
+  "chk_owned": {
+    "message": "스토어의 보유 표시"
+  },
+  "psnRemember": {
+    "message": "브라우저를 닫아도 연결 유지"
+  },
+  "psnRememberDesc": {
+    "message": "갱신 키가 이 기기에 저장됩니다. 선택하지 않으면 브라우저를 닫을 때 연결이 끝납니다. 이 연결은 비공식이며 Sony 약관에서 허용하지 않을 수 있습니다."
+  },
+  "dashTitle": {
+    "message": "내 게임과 가격"
+  },
+  "dashOpen": {
+    "message": "전체 목록 열기"
+  },
+  "dashTabOwned": {
+    "message": "보유 중"
+  },
+  "dashTabHistory": {
+    "message": "가격 기록"
+  },
+  "dashTotal": {
+    "message": "목록 합계: $1"
+  },
+  "dashNoPrice": {
+    "message": "아직 PlayStation 가격이 없는 게임: $1"
+  },
+  "dashSelected": {
+    "message": "선택됨: $1"
+  },
+  "dashSelectAll": {
+    "message": "표시된 항목 모두 선택"
+  },
+  "dashRemoved": {
+    "message": "삭제됨: $1"
+  },
+  "dashUndo": {
+    "message": "실행 취소"
+  },
+  "dashGraph": {
+    "message": "가격 그래프 보기"
+  },
+  "dashPcTarget": {
+    "message": "이전에 설정한 목표는 PC 가격 기준입니다."
+  },
+  "dashMakePs": {
+    "message": "대신 PlayStation 목표 설정"
+  },
+  "dashFilterAll": {
+    "message": "전체"
+  },
+  "dashFilterSale": {
+    "message": "할인 중"
+  },
+  "dashEmptyHistory": {
+    "message": "아직 기록된 가격이 없습니다. 게임 페이지를 여는 날마다 가격이 기록됩니다."
+  },
+  "addTitle": {
+    "message": "게임 추가"
+  },
+  "addHelp": {
+    "message": "PlayStation Store 링크나 게임 이름을 한 줄에 하나씩 붙여 넣거나 CSV 또는 JSON 파일을 선택하세요."
+  },
+  "addFile": {
+    "message": "파일 선택"
+  },
+  "addRead": {
+    "message": "찾은 항목 보기"
+  },
+  "addFound": {
+    "message": "찾은 게임: $1. 추가할 항목을 선택하세요."
+  },
+  "addNone": {
+    "message": "게임을 찾지 못했습니다"
+  },
+  "addToWishlist": {
+    "message": "위시리스트에 추가"
+  },
+  "addToOwned": {
+    "message": "보유 중으로 추가"
+  },
+  "addDone": {
+    "message": "추가됨: $1. 이미 있음: $2."
+  },
+  "addFromPage": {
+    "message": "이 페이지의 게임 추가"
+  },
+  "popNothing": {
+    "message": "마지막 확인 기준으로 위시리스트에 할인 중이거나 목표에 도달한 게임이 없습니다."
+  },
+  "setupTitle": {
+    "message": "간단한 선택 세 가지"
+  },
+  "setupRegion": {
+    "message": "여는 스토어 페이지를 따릅니다. 잘못된 경우 여기서 바꾸세요."
+  },
+  "setupPrivacyTitle": {
+    "message": "이 기기에서 전송되는 것"
+  },
+  "setupPrivacyBody": {
+    "message": "여는 게임의 이름과 스토어 검색창에 입력한 내용은 PC 가격과 리뷰 점수를 찾기 위해 CheapShark.com으로 전송됩니다. “지금 가격 확인”을 누르면 위시리스트에 있는 게임의 이름도 전송됩니다. 분석 도구는 없습니다. 원하지 않으면 아래에서 끄세요."
+  },
+  "pcToggle": {
+    "message": "PC 가격과 비교"
+  },
+  "pcToggleDesc": {
+    "message": "끄면 CheapShark로 아무것도 전송되지 않습니다. PC 가격, 리뷰 점수, 검색 제안이 표시되지 않습니다."
+  },
+  "setupStart": {
+    "message": "PlayStation Store 열기"
+  },
+  "noAccess": {
+    "message": "브라우저가 이 확장 프로그램에 PlayStation Store 접근 권한을 주지 않아 아무것도 표시되지 않습니다."
+  },
+  "allowAccess": {
+    "message": "접근 허용"
+  },
+  "addUnnamed": {
+    "message": "게임 이름을 읽지 못한 링크: $1. 이름 없는 링크는 한 번에 최대 20개까지 읽습니다."
+  },
+  "chl_4_0_1": {
+    "message": "가격 목표가 이제 스토어 통화로 PlayStation Store 가격을 따라갑니다"
+  },
+  "chl_4_0_2": {
+    "message": "지금 구매할지 기다릴지: 브라우저가 기록한 가격을 바탕으로 이유와 함께 명확하게 알려줍니다"
+  },
+  "chl_4_0_3": {
+    "message": "위시리스트, 보유 게임, 가격 기록을 위한 전체 페이지와 여러 게임 한 번에 추가"
+  },
+  "chl_4_0_4": {
+    "message": "가격 기록이 더 이상 400일 후에 잘리지 않으며, 이름이 같은 게임은 따로 저장됩니다"
+  },
+  "whatsNewOpen": {
+    "message": "새로운 기능 모두 보기"
+  },
+  "wnHistory": {
+    "message": "전체 버전 기록"
+  },
+  "wnAdded": {
+    "message": "새 기능"
+  },
+  "wnChanged": {
+    "message": "변경 사항"
+  },
+  "wnFixed": {
+    "message": "수정 사항"
+  },
+  "dashTabPurchases": {
+    "message": "구매"
+  },
+  "filterMust": {
+    "message": "필수"
+  },
+  "filterUpcoming": {
+    "message": "출시 예정"
+  },
+  "groupAll": {
+    "message": "모든 그룹"
+  },
+  "groupsLabel": {
+    "message": "그룹"
+  },
+  "sortPriority": {
+    "message": "우선순위"
+  },
+  "sortRelease": {
+    "message": "출시일"
+  },
+  "budgetTitle": {
+    "message": "월 예산"
+  },
+  "budgetAmount": {
+    "message": "월 금액"
+  },
+  "budgetCurrency": {
+    "message": "통화"
+  },
+  "budgetHelp": {
+    "message": "이 통화로 가격이 표시된 게임만 계산합니다. 여기에 저장한 구매는 지출로 계산됩니다."
+  },
+  "metaSave": {
+    "message": "저장"
+  },
+  "budgetRemove": {
+    "message": "예산 삭제"
+  },
+  "purchSummary": {
+    "message": "지출과 절약"
+  },
+  "purchAdd": {
+    "message": "구매 추가"
+  },
+  "purchEmpty": {
+    "message": "아직 구매가 없습니다. 위시리스트 게임을 구매함으로 표시하거나 여기에서 구매를 추가하세요."
+  },
+  "actBought": {
+    "message": "구매함"
+  },
+  "boughtTitle": {
+    "message": "구매함으로 표시"
+  },
+  "metaEdit": {
+    "message": "우선순위와 그룹"
+  },
+  "purchSavedRow": {
+    "message": "$1 절약 ($2)"
+  },
+  "purchNoFull": {
+    "message": "정가 미입력"
+  },
+  "purchFree": {
+    "message": "무료"
+  },
+  "prioMust": {
+    "message": "필수"
+  },
+  "prioMaybe": {
+    "message": "고려 중"
+  },
+  "prioNone": {
+    "message": "없음"
+  },
+  "prioLabel": {
+    "message": "우선순위"
+  },
+  "relPreOrder": {
+    "message": "예약 구매"
+  },
+  "relOn": {
+    "message": "$1 출시"
+  },
+  "relToday": {
+    "message": "오늘 출시"
+  },
+  "relOut": {
+    "message": "$1 출시됨"
+  },
+  "purchName": {
+    "message": "게임"
+  },
+  "boughtPaid": {
+    "message": "지불한 가격"
+  },
+  "boughtFull": {
+    "message": "정가 (할인 없음)"
+  },
+  "boughtDate": {
+    "message": "날짜"
+  },
+  "boughtOwned": {
+    "message": "내 게임에도 추가"
+  },
+  "boughtSave": {
+    "message": "구매 저장"
+  },
+  "boughtInvalid": {
+    "message": "이름, 가격, 통화, 날짜를 확인하세요. 지불한 가격이 필요하며 정가는 그보다 낮을 수 없습니다."
+  },
+  "boughtDone": {
+    "message": "구매를 저장했습니다. 게임이 위시리스트에서 빠졌습니다."
+  },
+  "groupsHelp": {
+    "message": "그룹은 쉼표로 구분하세요. 예: RPG, 친구와 함께"
+  },
+  "budgetEdit": {
+    "message": "변경"
+  },
+  "budgetSet": {
+    "message": "예산 설정"
+  },
+  "budgetNone": {
+    "message": "월 예산을 설정하면 위시리스트 비용과 예산에 맞는 게임을 볼 수 있습니다."
+  },
+  "budgetLine": {
+    "message": "$1: $2 지출, $3 남음"
+  },
+  "budgetFits": {
+    "message": "남은 예산에 맞는 게임: $1"
+  },
+  "budgetFitsNone": {
+    "message": "이번 달 남은 예산에 맞는 위시리스트 게임이 없습니다."
+  },
+  "budgetList": {
+    "message": "위시리스트는 현재 $1, 목표 가격으로는 $2입니다."
+  },
+  "budgetOther": {
+    "message": "계산하지 않음: $1 (아직 가격이 없거나 다른 통화)."
+  },
+  "budgetInvalid": {
+    "message": "0보다 큰 금액과 KRW 같은 세 글자 통화 코드를 입력하세요."
+  },
+  "purchSpent": {
+    "message": "지출 (구매: $1)"
+  },
+  "purchSaved": {
+    "message": "정가 대비 절약 ($1)"
+  },
+  "purchAvgOff": {
+    "message": "할인 구매 평균 할인율 (구매: $1)"
+  },
+  "purchMonths": {
+    "message": "월별 지출 (최근 12개월)"
+  },
+  "preOrderDropTitle": {
+    "message": "예약 구매 가격 인하"
+  },
+  "preOrderDropText": {
+    "message": "$1: 이제 예약 구매 $3 (이전 $2)"
+  },
+  "releaseOutTitle": {
+    "message": "지금 PlayStation에서 출시"
+  },
+  "releaseOutText": {
+    "message": "위시리스트의 $1이(가) 출시되었습니다."
+  },
+  "backupPreviewPurchases": {
+    "message": "구매: $1."
+  },
+  "chl_4_0_5": {
+    "message": "구매 계획: 게임을 구매함으로 표시해 절약한 금액을 보고, 필수 게임·그룹·월 예산을 정하고, 출시일과 예약 구매 가격이 내려갈 때 알림을 받으세요"
+  },
+  "budgetOverLine": {
+    "message": "$1: $2 지출, 예산보다 $3 초과"
   }
 }

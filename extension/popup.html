@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<title>PS Store Enhancer</title>
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* "Midnight Glass" popup. Tokens first; themes are body classes set by popup.js (theme-light, theme-contrast). */
@@ -14,11 +15,12 @@ body{
   --good:#5fd6a2; --good-soft:rgba(95,214,162,.14); --warn:#f3c65a; --bad:#ff6b6b; --pink:#f27ab0;
   --head:linear-gradient(135deg,rgba(61,125,255,.40),rgba(61,125,255,.06));
   --r:18px; --r-sm:12px;
-  width:330px; background:var(--bg); background-image:var(--glow); color:var(--text);
+  color-scheme:dark; width:330px; background:var(--bg); background-image:var(--glow); color:var(--text);
   font-family:"Rubik","SST","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Noto Sans Hebrew","Arial Hebrew",sans-serif;
   transition:background .25s,color .25s;
 }
 body.theme-light{
+  color-scheme:light;
   --bg:#eef2fa; --glow:radial-gradient(80% 60% at 15% 0%,rgba(61,125,255,.20),transparent 70%);
   --panel:rgba(255,255,255,.8); --panel2:rgba(15,30,70,.07); --line:rgba(15,30,70,.12);
   --text:#0d1630; --dim:#4b5878; --faint:#5b6784;
@@ -127,6 +129,7 @@ body.theme-contrast .wn-card{background:#000;border:2px solid #fff}
 .wn-card li{display:flex;gap:8px;align-items:flex-start}
 .wn-card li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:6px;flex:none}
 body.theme-contrast .wn-card ul{color:#fff}
+.wn-card .wn-more{margin-top:8px;font-size:12px;padding:0}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 /* Windows contrast themes drop background colours and shadows: draw the switch with a border and system colours instead
    (!important so that the extension's own theme classes above cannot out-rank them) */
@@ -140,6 +143,17 @@ body.theme-contrast .wn-card ul{color:#fff}
   .theme-seg button{border:1px solid transparent;color:ButtonText !important}
   .theme-seg button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight !important;color:HighlightText !important;border-color:HighlightText}
 }
+[hidden]{display:none !important}
+.quick-find{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;font-family:inherit;margin-bottom:8px}
+.quick{list-style:none;display:grid;gap:4px;max-height:180px;overflow:auto}
+.quick a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-radius:var(--r-sm);background:var(--panel);color:var(--text);text-decoration:none;font-size:13px}
+.quick a:hover{background:var(--panel2)}
+.quick a:focus-visible,.quick-find:focus-visible{outline:3px solid var(--accent);outline-offset:-2px}
+.quick .qn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.quick .qp{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
+.quick .qp.good{color:var(--good)}
+.quick small{display:block;color:var(--dim);font-size:11px;font-weight:400}
+.quick-acts{display:flex;justify-content:space-between;gap:10px;margin-top:8px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -156,7 +170,7 @@ body.theme-contrast .wn-card ul{color:#fff}
 
 <div class="hdr">
   <span class="logo"><svg class="i"><use href="#i-check"/></svg></span>
-  <div><h1>PS Store Enhancer</h1><p>v3.0.0</p></div>
+  <div><h1>PS Store Enhancer</h1><p>v4.0.0</p></div>
   <div class="theme-seg" id="themeSeg" role="group" data-i18n-aria="themeLabel" aria-label="Color theme">
     <button type="button" data-theme="auto" aria-pressed="false" data-i18n-title="themeAuto" data-i18n-aria="themeAuto" title="Auto (match system)" aria-label="Auto (match system)"><svg class="i"><use href="#i-auto"/></svg></button>
     <button type="button" data-theme="dark" aria-pressed="false" data-i18n-title="themeDark" data-i18n-aria="themeDark" title="Dark" aria-label="Dark"><svg class="i"><use href="#i-moon"/></svg></button>
@@ -167,6 +181,23 @@ body.theme-contrast .wn-card ul{color:#fff}
 <div class="wn-card" id="whatsNewCard" style="display:none">
   <div class="wn-top"><span id="whatsNewTitleText"></span><button type="button" id="whatsNewClose" data-i18n-aria="whatsNewDismiss" aria-label="Dismiss">✕</button></div>
   <ul id="whatsNewList"></ul>
+  <button type="button" class="opt opt-btn wn-more" id="whatsNewOpen" data-i18n="whatsNewOpen">See everything that's new</button>
+</div>
+
+<div class="sec" id="accessCard" hidden>
+  <p class="check-msg" data-i18n="noAccess">The browser has not given this extension access to the PlayStation Store, so nothing is shown there.</p>
+  <button type="button" class="btn btn-solid" id="accessBtn" data-i18n="allowAccess">Allow access</button>
+</div>
+
+<div class="sec">
+  <div class="sec-t" data-i18n="wishlistTitle">Wishlist</div>
+  <input type="search" class="quick-find" id="quickFind" data-i18n-placeholder="wishlistFilterPlaceholder" data-i18n-aria="wishlistFilterPlaceholder" placeholder="Filter…" autocomplete="off">
+  <ul class="quick" id="quickList"></ul>
+  <div class="check-msg" id="quickNone" role="status" hidden></div>
+  <div class="quick-acts">
+    <button type="button" class="opt opt-btn" id="openDash" data-i18n="dashOpen">Open the full list</button>
+    <button type="button" class="opt opt-btn" id="addPage" hidden data-i18n="addFromPage">Add games from this page</button>
+  </div>
 </div>
 
 <div class="sec">
@@ -197,16 +228,18 @@ body.theme-contrast .wn-card ul{color:#fff}
 </div>
 <div class="status"><span class="dot"></span><span data-i18n="activeOnStore">Active on store.playstation.com</span></div>
 <div class="support-row">
-  <a class="support-link" href="https://ko-fi.com/idanlights" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+  <a class="support-link" href="https://ko-fi.com/solvaris1" target="_blank" rel="noopener noreferrer">Ko-fi</a>
   <a class="support-link" href="https://buymeacoffee.com/solvaris" target="_blank" rel="noopener noreferrer" data-i18n="supportCoffee">Coffee</a>
   <a class="support-link" href="https://www.patreon.com/c/Solvaris" target="_blank" rel="noopener noreferrer">Patreon</a>
 </div>
 <div class="ft" style="border-top:0;padding-top:0"><button type="button" class="wipe" id="wipeBtn" data-i18n="popupWipe">Erase all my data</button><button type="button" class="opt opt-btn" id="reportBtn" data-i18n="reportProblem" data-i18n-title="reportProblemHint" title="Copies your diagnostics to the clipboard, then opens the report form. Paste them into the form.">Report a problem</button></div>
-<div class="ft"><span>v3.0.0 · <button type="button" id="openChangelog" class="opt opt-btn" data-i18n="viewChangelog">What's new</button></span><button type="button" id="openOptions" class="opt opt-btn" data-i18n="advancedSettings">Advanced settings</button></div>
+<div class="ft"><span>v4.0.0 · <button type="button" id="openChangelog" class="opt opt-btn" data-i18n="viewChangelog">What's new</button></span><button type="button" id="openOptions" class="opt opt-btn" data-i18n="advancedSettings">Advanced settings</button></div>
 <div class="ft" style="border-top:0;padding-top:0;justify-content:center"><a class="opt" href="https://solvaris-website.pages.dev/projects/ps-store-enhancer/" target="_blank" rel="noopener noreferrer" data-i18n="moreFromSolvaris" data-solvaris-link>More from Solvaris</a></div>
 
 <script src="i18n.js"></script>
 <script src="diag.js"></script>
+<script src="helpers.js"></script>
+<script src="alerts/engine.js"></script>
 <script src="changelog-data.js"></script>
 <script src="popup.js"></script>
 </body>

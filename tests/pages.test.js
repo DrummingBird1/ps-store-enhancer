@@ -132,7 +132,7 @@ describe("popup: Report a problem and the page links", () => {
     expect(page.calls.openOptions).toBe(1);
     page.$("openChangelog").click();
     await until(() => page.calls.tabs.length > 0, "the changelog to open");
-    expect(page.calls.tabs).toEqual([{ url: "chrome-extension://testextensionid/changelog.html" }]);
+    expect(page.calls.tabs).toEqual([{ url: "chrome-extension://testextensionid/changelog.html#whats-new" }]);
   });
 
   test("the PSN row works from the keyboard too (Enter and Space)", async () => {
@@ -218,7 +218,7 @@ describe("Settings: side navigation", () => {
 });
 
 describe("page scripts and their markup agree", () => {
-  test.each([["popup.html", "popup.js"], ["options.html", "options.js"], ["welcome.html", "welcome.js"]])("%s has every id that %s looks up by name", (html, js) => {
+  test.each([["popup.html", "popup.js"], ["options.html", "options.js"], ["welcome.html", "welcome.js"], ["dashboard.html", "dashboard.js"]])("%s has every id that %s looks up by name", (html, js) => {
     const markup = fs.readFileSync(path.join(EXT, html), "utf8");
     const ids = new Set([...markup.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
     const code = fs.readFileSync(path.join(EXT, js), "utf8");
