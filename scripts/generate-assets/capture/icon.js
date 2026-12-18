@@ -1,6 +1,6 @@
-// The extension's icon, "price hits target" (chosen 2026-12-18): a price line that falls onto a dashed target line.
+// The extension's icon, "target tag" (chosen by the owner 2026-12-18): a price tag with a bullseye, on midnight blue.
 // No letters and no PlayStation logo, shapes or colours. Drawn as SVG and rendered in Chromium at each size; 24 px and
-// below use a simpler drawing with thicker lines so it stays readable in the toolbar.
+// below drop the bullseye and draw a bigger tag so it stays readable in the toolbar.
 //   node scripts/generate-assets/capture/icon.js <repo root>
 const { launch } = require("./cdp.js"); const fs = require("fs"); const path = require("path");
 const repo = path.resolve(process.argv[2] || ".");
@@ -8,13 +8,13 @@ const repo = path.resolve(process.argv[2] || ".");
 function svg(px) {
   const small = px <= 24;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="${px}" height="${px}">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1650"/><stop offset="1" stop-color="#4a2393"/></linearGradient></defs>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132457"/><stop offset="1" stop-color="#2c3f8f"/></linearGradient>
+  <linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fe3b0"/><stop offset="1" stop-color="#2fb6d6"/></linearGradient></defs>
   <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#g)"/>
   <rect x="5.5" y="5.5" width="117" height="117" rx="26.5" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
-  ${small ? `<line x1="18" y1="92" x2="110" y2="92" stroke="#f3c65a" stroke-width="10" stroke-linecap="round"/>`
-          : `<line x1="20" y1="92" x2="108" y2="92" stroke="#f3c65a" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round"/>`}
-  <polyline points="${small ? "22,28 50,60 64,48 92,88" : "22,32 46,56 64,46 96,88"}" fill="none" stroke="#fff" stroke-width="${small ? 14 : 8}" stroke-linecap="round" stroke-linejoin="round"/>
-  ${small ? `<circle cx="96" cy="90" r="14" fill="#5fd6a2"/>` : `<circle cx="96" cy="90" r="12" fill="#5fd6a2" stroke="#1b1650" stroke-width="4"/>`}
+  <g transform="rotate(-45 64 64)"><path d="M${small ? 26 : 30} 64 L${small ? 44 : 46} ${small ? 38 : 42} H${small ? 104 : 100} a8 8 0 0 1 8 8 V${small ? 82 : 78} a8 8 0 0 1 -8 8 H${small ? 44 : 46} Z" fill="url(#t)"/>
+  <circle cx="${small ? 48 : 50}" cy="64" r="${small ? 7 : 6}" fill="#132457"/></g>
+  ${small ? "" : `<circle cx="94" cy="94" r="20" fill="#132457"/><circle cx="94" cy="94" r="15" fill="none" stroke="#fff" stroke-width="4"/><circle cx="94" cy="94" r="5.5" fill="#f3c65a"/>`}
 </svg>`;
 }
 

@@ -14,7 +14,7 @@ body{font-family:Rubik,"Segoe UI","Yu Gothic UI","Malgun Gothic","Microsoft YaHe
 .glow{position:absolute;inset-block-start:-70%;inset-inline-start:52%;width:73%;height:145%;border-radius:50%;background:#1b3f8f;filter:blur(90px);opacity:.85}
 .pic{position:absolute;overflow:hidden;border-radius:22px;box-shadow:0 14px 44px rgba(0,0,0,.75)}
 .pic img{position:absolute;display:block}
-.icon{position:absolute;border-radius:24%;box-shadow:0 10px 30px rgba(74,35,147,.65)}
+.icon{position:absolute;border-radius:24%;box-shadow:0 10px 30px rgba(44,63,143,.65)}
 .txt{position:absolute}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chip{border:1px solid rgba(90,163,255,.45);background:rgba(23,64,140,.35);color:#8fc4ff;border-radius:999px;font-weight:600;white-space:nowrap}

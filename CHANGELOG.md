@@ -16,8 +16,8 @@ Price targets now follow the price you actually pay: the one on the PlayStation 
 own currency.
 
 **Changed**
-- **A new icon**: a price line that falls onto a target line. It has no letters and nothing taken from
-  PlayStation, and stays readable at the toolbar's 16 px.
+- **A new icon**: a price tag with a target. It has no letters and nothing taken from PlayStation, and
+  stays readable at the toolbar's 16 px.
 - **Targets are on the PlayStation price.** A target can be an amount, a "% off", the lowest price
   recorded here, or any sale. If you say you have PlayStation Plus, Plus prices count too. Until now the
   alerts followed the cheapest PC price. The targets you already set stay as they are, marked as PC targets,
