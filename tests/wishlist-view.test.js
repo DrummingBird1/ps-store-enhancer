@@ -1,9 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 const helpers = require("../extension/helpers.js");
-const viewer = require("../assets/docs/wishlist-view.js");
+const viewer = require("../site/wishlist-view.js");
 
-describe("shared-wishlist viewer (assets/docs/wishlist-view.js)", () => {
+describe("shared-wishlist viewer (site/wishlist-view.js)", () => {
   const sample = [
     { name: "Elden Ring", lastCheckedPrice: 52.89, targetPrice: 10, note: "private" },
     { name: "Hades II", lastCheckedPrice: null },
@@ -33,7 +33,7 @@ describe("shared-wishlist viewer (assets/docs/wishlist-view.js)", () => {
   test("renders with textContent only — a crafted link can't inject markup", () => {
     const code = (f) =>
       fs
-        .readFileSync(path.join(__dirname, "..", "assets", "docs", f), "utf8")
+        .readFileSync(path.join(__dirname, "..", "site", f), "utf8")
         .replace(/\/\*[\s\S]*?\*\//g, "")
         .replace(/\/\/.*$/gm, "");
     const unsafe = /innerHTML|outerHTML|insertAdjacentHTML|document\.write/;

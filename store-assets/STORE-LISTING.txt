@@ -2,8 +2,8 @@ CHROME WEB STORE LISTING — COPY-PASTE GUIDE
 ==============================================
 
 Updated for v4.0.0. The detailed description exists in 16 languages: one plain-text file per
-language in assets/store-listing/ (named like the folders in extension/_locales), each meant to be
-pasted as is. The English text below is identical to assets/store-listing/en.txt.
+language in store-assets/store-listing/ (named like the folders in extension/_locales), each meant to be
+pasted as is. The English text below is identical to store-assets/store-listing/en.txt.
 
 EXTENSION NAME:
 PS Store Enhancer

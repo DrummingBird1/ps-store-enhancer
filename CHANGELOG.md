@@ -8,7 +8,7 @@ the popup/options pages.
 ---
 
 <a id="v4-0-0"></a>
-<img src="assets/badges/v4-0-0.png" width="120" align="right" alt="v4.0.0 — Bullseye">
+<img src="store-assets/badges/v4-0-0.png" width="120" align="right" alt="v4.0.0 — Bullseye">
 
 ## v4.0.0 — Bullseye
 
@@ -86,7 +86,7 @@ own currency.
   sent to Sony without it.
 
 <a id="v3-0-0"></a>
-<img src="assets/badges/v3-0-0.png" width="120" align="right" alt="v3.0.0 — checked against the real store">
+<img src="store-assets/badges/v3-0-0.png" width="120" align="right" alt="v3.0.0 — checked against the real store">
 
 ## v3.0.0 — Checked against the real store
 
@@ -196,7 +196,7 @@ real page structure and by eye in Chrome with the extension loaded.
 ---
 
 <a id="v2-7-1"></a>
-<img src="assets/badges/v2-7-1.png" width="120" align="right" alt="v2.7.1 — PSN fix">
+<img src="store-assets/badges/v2-7-1.png" width="120" align="right" alt="v2.7.1 — PSN fix">
 
 ## v2.7.1 — PSN connection fix
 
@@ -240,7 +240,7 @@ Diagnostics into a [bug report](https://github.com/DrummingBird1/ps-store-enhanc
 ---
 
 <a id="v2-7-0"></a>
-<img src="assets/badges/v2-7-0.png" width="120" align="right" alt="v2.7.0 — Accuracy">
+<img src="store-assets/badges/v2-7-0.png" width="120" align="right" alt="v2.7.0 — Accuracy">
 
 ## v2.7.0 — Accuracy & trust
 
@@ -301,7 +301,7 @@ needs a bundle feed. They stay on the roadmap rather than shipping unverified.
 ---
 
 <a id="v2-6-0"></a>
-<img src="assets/badges/v2-6-0.png" width="120" align="right" alt="v2.6.0 — Renamed">
+<img src="store-assets/badges/v2-6-0.png" width="120" align="right" alt="v2.6.0 — Renamed">
 
 ## v2.6.0 — Renamed, again (hopefully for the last time)
 
@@ -337,7 +337,7 @@ No functional changes to the extension's PS Store features in this release.
 ---
 
 <a id="v2-5-0"></a>
-<img src="assets/badges/v2-5-0.png" width="120" align="right" alt="v2.5.0 — Renamed">
+<img src="store-assets/badges/v2-5-0.png" width="120" align="right" alt="v2.5.0 — Renamed">
 
 ## v2.5.0 — Renamed, and a real feature drop
 
@@ -372,7 +372,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-4-0"></a>
-<img src="assets/badges/v2-4-0.png" width="120" align="right" alt="v2.4.0 — Feature">
+<img src="store-assets/badges/v2-4-0.png" width="120" align="right" alt="v2.4.0 — Feature">
 
 ## v2.4.0
 
@@ -388,7 +388,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-3-2"></a>
-<img src="assets/badges/v2-3-2.png" width="120" align="right" alt="v2.3.2 — Security">
+<img src="store-assets/badges/v2-3-2.png" width="120" align="right" alt="v2.3.2 — Security">
 
 ## v2.3.2 — Security & compliance
 
@@ -405,7 +405,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-3-1"></a>
-<img src="assets/badges/v2-3-1.png" width="120" align="right" alt="v2.3.1 — Polish">
+<img src="store-assets/badges/v2-3-1.png" width="120" align="right" alt="v2.3.1 — Polish">
 
 ## v2.3.1 — UX honesty & dev infrastructure
 
@@ -430,7 +430,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-3-0"></a>
-<img src="assets/badges/v2-3-0.png" width="120" align="right" alt="v2.3.0 — Major">
+<img src="store-assets/badges/v2-3-0.png" width="120" align="right" alt="v2.3.0 — Major">
 
 ## v2.3.0
 
@@ -457,7 +457,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-2-3"></a>
-<img src="assets/badges/v2-2-3.png" width="120" align="right" alt="v2.2.3 — Compliance">
+<img src="store-assets/badges/v2-2-3.png" width="120" align="right" alt="v2.2.3 — Compliance">
 
 ## v2.2.3 — Compliance & review-friction fixes
 
@@ -472,7 +472,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-2-2"></a>
-<img src="assets/badges/v2-2-2.png" width="120" align="right" alt="v2.2.2 — Compliance">
+<img src="store-assets/badges/v2-2-2.png" width="120" align="right" alt="v2.2.2 — Compliance">
 
 ## v2.2.2
 
@@ -484,7 +484,7 @@ A Firefox port is parked for the same reason. Edge already works today since it'
 ---
 
 <a id="v2-2-1"></a>
-<img src="assets/badges/v2-2-1.png" width="120" align="right" alt="v2.2.1 — Fixes">
+<img src="store-assets/badges/v2-2-1.png" width="120" align="right" alt="v2.2.1 — Fixes">
 
 ## v2.2.1
 

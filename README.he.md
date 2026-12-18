@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-<p align="center"><img src="assets/icon.png" width="96" height="96" alt="לוגו PS Store Enhancer"></p>
+<p align="center"><img src="store-assets/icon.png" width="96" height="96" alt="לוגו PS Store Enhancer"></p>
 
 # 🎮 PS Store Enhancer
 
@@ -137,7 +137,7 @@ pnpm run lint && pnpm run typecheck && pnpm run check:csp
 # בדיקה חיה ש-CheapShark / Frankfurter עדיין עונים כמצופה
 pnpm run check:apis
 
-# בניית החבילות ל-Chrome, ל-Firefox ול-Edge בתוך dist/
+# בניית החבילות ל-Chrome, ל-Firefox ול-Edge בתוך dist/<browser>/ (עותק לא ארוז ב-build/)
 python scripts/build.py
 
 # לראות את הממשק בלי להתקין: דפים אמיתיים + chrome.* מדומה בכל לשונית

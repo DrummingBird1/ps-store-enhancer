@@ -51,7 +51,7 @@ jobs:
           else:
               section = "See [CHANGELOG.md](https://github.com/DrummingBird1/ps-store-enhancer/blob/main/CHANGELOG.md)."
 
-          badge_url = f"https://raw.githubusercontent.com/DrummingBird1/ps-store-enhancer/main/assets/badges/{anchor}.png"
+          badge_url = f"https://raw.githubusercontent.com/DrummingBird1/ps-store-enhancer/main/store-assets/badges/{anchor}.png"
 
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
               out.write(f"version={version}\n")
@@ -64,7 +64,7 @@ jobs:
           print(f"Building {product_name} {tag}")
           PY
 
-      - name: Build the three store packages (dist/)
+      - name: Build the three store packages (dist/<browser>/)
         run: python scripts/build.py
 
       - name: Create GitHub Release
@@ -81,9 +81,9 @@ jobs:
 
             **Download:** one package per browser: `-chrome`, `-firefox` and `-edge`. To try it by hand, unzip the Chrome or Edge one into a folder and choose that folder under "Load unpacked" on the browser's extensions page.
           files: |
-            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-chrome.zip
-            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-firefox.zip
-            dist/ps-store-enhancer-${{ steps.meta.outputs.tag }}-edge.zip
+            dist/chrome/ps-store-enhancer-${{ steps.meta.outputs.tag }}-chrome.zip
+            dist/firefox/ps-store-enhancer-${{ steps.meta.outputs.tag }}-firefox.zip
+            dist/edge/ps-store-enhancer-${{ steps.meta.outputs.tag }}-edge.zip
           draft: false
           prerelease: false
           generate_release_notes: true

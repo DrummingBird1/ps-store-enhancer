@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - 'assets/docs/**'
+      - 'site/**'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -30,10 +30,10 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload site (assets/docs/)
+      - name: Upload site (site/)
         uses: actions/upload-pages-artifact@v3
         with:
-          path: 'assets/docs'
+          path: 'site'
 
       - name: Deploy to GitHub Pages
         id: deployment

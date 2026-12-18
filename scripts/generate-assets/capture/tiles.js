@@ -33,7 +33,7 @@ function marqueeHtml(L) {
   return page(L, `<div class="tile" style="width:1400px;height:560px"><div class="glow"></div>
     ${pic(P.card, 480, `top:40px;${far}:${popAt + pw + 24}px`)}${pic(P.pop, 480, `top:40px;${far}:${popAt}px`)}
     <div class="txt" style="top:0;bottom:0;${near}:84px;width:580px;display:flex;flex-direction:column;justify-content:center">
-      <img class="icon" src="${url(path.join(repo, "dist/asset-drafts/icons/icon-master-512.png"))}" style="position:static;width:96px;height:96px;margin-bottom:20px">
+      <img class="icon" src="${url(path.join(repo, "build/asset-drafts/icons/icon-master-512.png"))}" style="position:static;width:96px;height:96px;margin-bottom:20px">
       <div style="font-size:56px;font-weight:700;line-height:1.05;white-space:nowrap" dir="ltr">PS Store Enhancer</div>
       <div style="font-size:23px;font-weight:700;color:#c8d4e8;margin-top:12px;line-height:1.3">${t.tag}</div>
       <div class="dim" style="font-size:17px;margin-top:8px;line-height:1.55">${t.desc}</div>
@@ -45,7 +45,7 @@ function smallHtml(L) {
   const s = 300 / 520;
   return page(L, `<div class="tile" style="width:440px;height:280px"><div class="glow"></div>
     <div class="pic" style="top:56px;${far}:-12px;width:${330 * s}px;height:214px;border-radius:18px"><img src="${P.pop.src}" style="width:${380 * s}px;left:${-P.pop.x * s}px;top:0"></div>
-    <img class="icon" src="${url(path.join(repo, "dist/asset-drafts/icons/icon-master-512.png"))}" style="top:26px;${near}:26px;width:64px;height:64px">
+    <img class="icon" src="${url(path.join(repo, "build/asset-drafts/icons/icon-master-512.png"))}" style="top:26px;${near}:26px;width:64px;height:64px">
     <div class="txt" style="top:100px;${near}:26px;width:230px">
       <div dir="ltr" style="font-size:30px;font-weight:700;line-height:1.1;text-align:${near}">PS Store<br><span class="blue">Enhancer</span></div>
       <div class="dim" style="font-size:14px;margin-top:10px;line-height:1.45">${t.q}<br>${t.t}</div></div>

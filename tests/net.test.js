@@ -27,8 +27,8 @@ describe("network layer: allow-list", () => {
     const hosts = manifest.host_permissions.map((h) => new URL(h.replace("/*", "/")).hostname).sort();
     const env = createEnv().loadServiceWorker();
     expect(Object.keys(self.PSENet.ALLOWED_HOSTS).sort()).toEqual(hosts);
-    const notes = read("assets", "REVIEWER-NOTES.md");
-    const policy = read("assets", "docs", "privacy-policy.html");
+    const notes = read("store-assets", "REVIEWER-NOTES.md");
+    const policy = read("site", "privacy-policy.html");
     const missing = [];
     for (const h of hosts) {
       // CheapShark is documented without the "www." prefix
@@ -45,9 +45,9 @@ describe("network layer: allow-list", () => {
     const names = [...(manifest.permissions || []), ...(manifest.optional_permissions || [])];
     expect(names).toEqual(expect.arrayContaining(["webRequest", "declarativeNetRequestWithHostAccess"]));
     const docs = {
-      "REVIEWER-NOTES.md": read("assets", "REVIEWER-NOTES.md"),
-      "privacy-policy.html": read("assets", "docs", "privacy-policy.html"),
-      "STORE-LISTING.txt": read("assets", "STORE-LISTING.txt")
+      "REVIEWER-NOTES.md": read("store-assets", "REVIEWER-NOTES.md"),
+      "privacy-policy.html": read("site", "privacy-policy.html"),
+      "STORE-LISTING.txt": read("store-assets", "STORE-LISTING.txt")
     };
     const missing = [];
     for (const name of names) {

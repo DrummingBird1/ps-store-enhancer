@@ -9,8 +9,9 @@ desktop.ini
 *.swp
 *.swo
 
-# Build
+# Build: dist/<browser>/ holds only the packages to upload; build/ is scratch (unpacked builds, asset drafts)
 dist/
+build/
 *.zip
 # Older versions' packages and pictures, kept on the maintainer's machine only (archive/<version>/)
 archive/

@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const root = path.join(__dirname, "..");
 const LOCALES = fs.readdirSync(path.join(root, "extension", "_locales")).sort();
-const DIR = path.join(root, "assets", "store-listing");
+const DIR = path.join(root, "store-assets", "store-listing");
 const version = JSON.parse(fs.readFileSync(path.join(root, "extension", "manifest.json"), "utf8")).version;
 const LINKS = [
   "https://solvaris-website.pages.dev/",
@@ -37,5 +37,5 @@ test.each(LOCALES)("%s: every link, a New-in section for this version, privacy, 
 
 test("the English copy in STORE-LISTING.txt is the same text as en.txt", () => {
   const norm = (x) => x.replace(/\r\n/g, "\n");
-  expect(norm(fs.readFileSync(path.join(root, "assets", "STORE-LISTING.txt"), "utf8"))).toContain(norm(read("en")).trim());
+  expect(norm(fs.readFileSync(path.join(root, "store-assets", "STORE-LISTING.txt"), "utf8"))).toContain(norm(read("en")).trim());
 });

@@ -22,11 +22,11 @@ const OUT = [
   [16, ["extension/icons/icon16.png"]],
   [32, ["extension/icons/icon32.png"]],
   [48, ["extension/icons/icon48.png"]],
-  [128, ["extension/icons/icon128.png", "assets/icon.png", "assets/docs/assets/icon.png"]],
+  [128, ["extension/icons/icon128.png", "store-assets/icon.png", "site/assets/icon.png"]],
   // Chrome Web Store: 96 px of art inside a 128 px image, 16 px of clear space around it
-  [96, ["assets/store-icon-128.png"], 128],
-  [300, ["assets/edge-logo-300.png"]],
-  [512, ["dist/asset-drafts/icons/icon-master-512.png"]]
+  [96, ["store-assets/store-icon-128.png"], 128],
+  [300, ["store-assets/edge-logo-300.png"]],
+  [512, ["build/asset-drafts/icons/icon-master-512.png"]]
 ];
 
 (async () => {
@@ -38,7 +38,7 @@ const OUT = [
     await p.S("Emulation.setDeviceMetricsOverride", { width: canvas, height: canvas, deviceScaleFactor: 1, mobile: false });
     const html = `<html><body style="margin:0;padding:${pad}px;background:transparent">${svg(px)}</body></html>`;
     await p.goto("data:text/html;base64," + Buffer.from(html).toString("base64"), 300);
-    const tmp = path.join(repo, "dist", `icon-${px}-${canvas}.png`);
+    const tmp = path.join(repo, "build", `icon-${px}-${canvas}.png`);
     fs.mkdirSync(path.dirname(tmp), { recursive: true });
     await p.shot(tmp, { clip: { x: 0, y: 0, width: canvas, height: canvas, scale: 1 } });
     for (const f of files) { fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true }); fs.copyFileSync(tmp, path.join(repo, f)); }

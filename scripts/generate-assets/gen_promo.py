@@ -1,6 +1,6 @@
 """Promo tiles and the website's og-image in the "Midnight Glass" look.
 
-The two pictures on the right are real captures of the extension (assets/promo/src/card-en.png: the Price
+The two pictures on the right are real captures of the extension (store-assets/promo/src/card-en.png: the Price
 Insight card on a store page; popup-en.png: the toolbar popup), so retake those two when the UI changes.
 Run from the repo root:  python scripts/generate-assets/gen_promo.py
 """
@@ -11,10 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mockkit import *
 from PIL import ImageDraw, ImageFilter
 
-OUT = os.path.join(ROOT, "dist", "asset-drafts", "promo")
+OUT = os.path.join(ROOT, "build", "asset-drafts", "promo")
 os.makedirs(OUT, exist_ok=True)
 ICON_PATH = os.path.join(ROOT, "extension", "icons", "icon128.png")
-SRC = os.path.join(ROOT, "assets", "promo", "src")
+SRC = os.path.join(ROOT, "store-assets", "promo", "src")
 
 NAVY_BG = (7, 11, 22)       # the popup's deep navy
 GLOW = (36, 78, 168)

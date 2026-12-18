@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mockkit import *
 from PIL import ImageDraw
 
-OUT = os.path.join(ROOT, "dist", "asset-drafts", "screenshots")
+OUT = os.path.join(ROOT, "build", "asset-drafts", "screenshots")
 os.makedirs(OUT, exist_ok=True)
 
 W, H = 1280, 800

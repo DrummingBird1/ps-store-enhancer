@@ -1,6 +1,6 @@
-# Assets
+# Store assets
 
-Everything used for the Chrome Web Store listing and social/community posts. The five screenshots per
+Everything used for the store listings (Chrome Web Store, Firefox Add-ons, Edge Add-ons) and social/community posts. The five screenshots per
 language (and the website's copies) are real captures of the extension running in Chrome on the real
 PlayStation Store (taken from the "Midnight Glass" build, scaled to 1280×800; the wishlist and the price
 history in them are sample data). There is a full set for each of the 16 languages the extension speaks, each
@@ -31,12 +31,14 @@ promo/src/                      The older English-only captures used by the lega
 screenshots/<lang>/             One folder per language code, the same 16 as `extension/_locales/`.
                                  Upload en/ as the default set and each other folder under its
                                  language in the dashboard (Store Listing → language dropdown)
-docs/                           The GitHub Pages website (index.html, privacy-policy.html, wishlist.html,
-                                 site.css, site.js, fonts/) — self-contained, see below
 STORE-LISTING.txt               English description + permission justifications, copy-paste ready
 store-listing/                  The detailed description in all 16 languages, one .txt per language
 REVIEWER-NOTES.md               Notes for the Chrome Web Store review team
 ```
+
+Only store material lives here. The website is `site/` at the top of the repo (see below), the packages to upload are
+`dist/<browser>/` (made by `scripts/build.py`), and pictures a newer version replaced go to `archive/<version>/`
+(kept on the maintainer's machine, not in git).
 
 Each screenshot language folder has the same five shots, same order:
 
@@ -54,21 +56,21 @@ To retake them, use `scripts/generate-assets/capture/` (see its README): it load
 Chromium profile, sets the language, opens the store in the matching region, adds the sample data and takes every
 picture at 1.5×, then scales them to 1280×800. It never signs in and never connects a PSN account.
 
-## Why `docs/assets/` has its own copies of a few images
+## Why the website (`site/`) has its own copies of a few images
 
-`docs/` (the website, deployed by `.github/workflows/pages.yml`) is kept self-contained — its
+`site/` (the website at the top of the repo, deployed by `.github/workflows/pages.yml`) is kept self-contained — its
 icon, og-image, the feature screenshots (the four English ones and a Hebrew product page) and the bundled Rubik
-font (`docs/fonts/`, with its licence) live inside it rather than reaching up into
+font (`site/fonts/`, with its licence) live inside it rather than reaching up into
 the folders above. That's a deliberate simplicity choice, not a hard constraint (the Pages deploy
-uploads `assets/docs/` as its own artifact, so it could reference sibling folders): keeping the
+uploads `site/` as its own artifact, so it could reference sibling folders): keeping the
 site's asset set small and separate means a change to the store-listing screenshots doesn't
 silently change what the website shows, and vice versa. If you update one of those images here,
-copy the update into `docs/assets/` too.
+copy the update into `site/assets/` too.
 
 ## Regenerating
 
 Only the promo tiles (`capture/tiles.js`, from each language's captures), the version badges (`gen_badges.py`) and the icon
-(`gen_icon.py`) are generated: see `scripts/generate-assets/README.md`. Output lands in `dist/asset-drafts/`
+(`gen_icon.py`) are generated: see `scripts/generate-assets/README.md`. Output lands in `build/asset-drafts/`
 (git-ignored) for review before you copy anything into this folder.
 
 The screenshots are **not** generated. `gen_screenshots*.py` and `gen_popup.py` are legacy mockup tools (old
