@@ -1,0 +1,8 @@
+#!/bin/sh
+# Mirrors the fast CI checks so a broken commit is caught before it is pushed.
+# Enable once per clone:  git config core.hooksPath scripts/githooks   (or: npm run hooks:install)
+set -e
+echo "pre-commit: lint"        && npm run --silent lint
+echo "pre-commit: typecheck"   && npm run --silent typecheck
+echo "pre-commit: CSP guard"   && python scripts/check-csp.py
+echo "pre-commit: tests"       && npm run --silent test

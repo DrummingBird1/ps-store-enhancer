@@ -13,7 +13,7 @@ python scripts/check-csp.py    # no inline scripts / handlers / eval in extensio
 python scripts/check-apis.py   # live: CheapShark + Frankfurter still answer in the shape the code expects
 ```
 
-Optional: `git config core.hooksPath .githooks` runs lint + typecheck + CSP guard + tests on every commit.
+Optional: `git config core.hooksPath scripts/githooks` runs lint + typecheck + CSP guard + tests on every commit.
 
 ## 2. Browser harness (UI without installing the extension)
 
