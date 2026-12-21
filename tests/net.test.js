@@ -28,13 +28,13 @@ describe("network layer: allow-list", () => {
     const env = createEnv().loadServiceWorker();
     expect(Object.keys(self.PSENet.ALLOWED_HOSTS).sort()).toEqual(hosts);
     const notes = read("store-assets", "REVIEWER-NOTES.md");
-    const policy = read("site", "privacy-policy.html");
+    const policy = read("docs", "PRIVACY.md");
     const missing = [];
     for (const h of hosts) {
       // CheapShark is documented without the "www." prefix
       const short = h.replace(/^www\./, "");
       if (!notes.includes(short)) missing.push(`REVIEWER-NOTES.md: ${h}`);
-      if (!policy.includes(short)) missing.push(`privacy-policy.html: ${h}`);
+      if (!policy.includes(short)) missing.push(`docs/PRIVACY.md: ${h}`);
     }
     expect(missing).toEqual([]);
     expect(env).toBeTruthy();
@@ -46,7 +46,7 @@ describe("network layer: allow-list", () => {
     expect(names).toEqual(expect.arrayContaining(["webRequest", "declarativeNetRequestWithHostAccess"]));
     const docs = {
       "REVIEWER-NOTES.md": read("store-assets", "REVIEWER-NOTES.md"),
-      "privacy-policy.html": read("site", "privacy-policy.html"),
+      "docs/PRIVACY.md": read("docs", "PRIVACY.md"),
       "STORE-LISTING.txt": read("store-assets", "STORE-LISTING.txt")
     };
     const missing = [];

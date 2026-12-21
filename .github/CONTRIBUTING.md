@@ -49,8 +49,8 @@ ps-store-enhancer/
 │   └── _locales/           Per-language messages.json (16 languages)
 ├── store-assets/           Everything for the store listings: screenshots, promo tiles, icons, listing
 │                           texts, reviewer notes, version badges (see store-assets/README.md)
-├── site/                   GitHub Pages site (landing + privacy policy) — deployed via
-│                           .github/workflows/pages.yml, self-contained (own assets/ inside)
+├── site/                   GitHub Pages site source (English, Hebrew in he/); `npm run build:site` builds it
+│                           with docs/PRIVACY*.md, CHANGELOG.md and store-assets/ pictures; pages.yml deploys it
 ├── dist/<browser>/         Only the packages to upload (chrome/, edge/, firefox/) — git-ignored, made by scripts/build.py
 ├── build/                  Unpacked builds and asset drafts — git-ignored scratch output
 ├── archive/                Older versions (archive/<version>/), kept locally and ignored by git

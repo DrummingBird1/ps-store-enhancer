@@ -1,0 +1,109 @@
+/* ===== The pages built from Markdown: the privacy policy and the changelog (scripts/build-site.js).
+   Everything shared (tokens, header, footer, glass, tables, callout, focus) is in site.css. ===== */
+
+.policy-page { padding-block: clamp(12px, 3vw, 28px) clamp(40px, 7vw, 80px); }
+.policy { max-width: 70ch; margin-inline: auto; }
+
+.back-link {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 44px;
+  color: var(--dim); font-size: .92rem; font-weight: 500; text-decoration: none;
+}
+.back-link:hover { color: var(--accent); text-decoration: underline; }
+.back-link svg.i { width: 1.2em; height: 1.2em; }
+
+.policy-head { padding-block: 4px clamp(20px, 3.5vw, 32px); }
+.policy-head .icon-tile { width: 52px; height: 52px; margin-top: 12px; border-radius: 16px; font-size: 26px; }
+.policy h1 {
+  margin-top: 18px;
+  font-size: clamp(2rem, 1.3rem + 3.2vw, 3rem);
+  font-weight: 700; letter-spacing: -.025em; line-height: 1.1;
+}
+.policy h1 .nb { white-space: nowrap; }
+.subtitle { margin-top: 14px; color: var(--dim); font-size: .95rem; }
+
+/* contents: small link pills */
+.toc { padding: 16px 18px 18px; }
+.toc-title { margin-bottom: 12px; color: var(--dim); font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+.toc .chips { justify-content: flex-start; gap: 8px; }
+.toc a.chip { min-height: 36px; padding: .3em .9em; align-items: center; font-size: .88rem; text-decoration: none; transition: border-color .2s, color .2s, background .2s; }
+.toc a.chip:hover { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+
+/* sections */
+.policy-body > section { margin-top: clamp(34px, 5.5vw, 52px); }
+.policy h2 { font-size: clamp(1.4rem, 1.15rem + 1vw, 1.75rem); font-weight: 600; }
+.policy section > * + * { margin-top: 1em; }
+.policy section > h2 + * { margin-top: .8em; }
+.policy section p, .policy section li { color: var(--dim); }
+.policy strong { color: var(--text); font-weight: 600; }
+.policy em { color: var(--text); font-style: italic; }
+.policy section ul { display: grid; gap: .6em; padding-inline-start: 1.3em; }
+.policy section li::marker { color: var(--accent); }
+.policy .fine { font-size: .88rem; }
+
+/* "does not collect": a check in front of every line */
+.policy section ul.no-list { list-style: none; padding: 0; gap: 12px; }
+.policy section ul.no-list li { display: flex; gap: 14px; align-items: flex-start; }
+.policy section ul.no-list .icon-tile { width: 32px; height: 32px; margin-top: 1px; border-radius: 10px; font-size: 17px; }
+
+/* tables: a glass panel that scrolls sideways by itself on narrow screens */
+.policy .table-wrap {
+  border-radius: var(--r);
+  /* edge shadows that show only on the side that still has more to scroll (the "local" layers cover them at the ends) */
+  background-image:
+    linear-gradient(to right, var(--glass-solid) 25%, transparent),
+    linear-gradient(to left, var(--glass-solid) 25%, transparent),
+    linear-gradient(to right, var(--accent-soft), transparent),
+    linear-gradient(to left, var(--accent-soft), transparent),
+    var(--glass);
+  background-position: left center, right center, left center, right center, 0 0;
+  background-size: 40px 100%, 40px 100%, 28px 100%, 28px 100%, auto;
+  background-repeat: no-repeat;
+  background-attachment: local, local, scroll, scroll, scroll;
+}
+.policy .table-wrap table { min-width: 36rem; font-size: .9rem; line-height: 1.5; }
+.policy .table-wrap th, .policy .table-wrap td { padding: .8em 1.05em; }
+.policy .table-wrap thead th { color: var(--dim); font-size: .74rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.policy .table-wrap tbody th { color: var(--text); font-weight: 600; background: none; }
+.policy .table-wrap tbody tr:last-child th { border-block-end: 0; }
+.policy .table-wrap table.perm { min-width: 32rem; }
+.policy .table-wrap table.perm tbody th { width: 38%; }
+/* the long permission name stays in one piece: break-word (unlike anywhere) makes the cell as wide as the name, and the table scrolls inside its panel on narrow screens */
+.policy .table-wrap table.perm .badge { overflow-wrap: break-word; }
+.policy .table-wrap .badge { white-space: normal; overflow-wrap: anywhere; border-radius: 10px; font-size: .78rem; font-family: var(--mono); font-weight: 500; }
+.policy code { padding: .1em .38em; }
+
+.policy .callout { color: var(--dim); }
+.policy .callout strong { color: var(--text); }
+
+.policy-end {
+  margin-top: clamp(40px, 6vw, 60px); padding-top: 22px;
+  border-top: 1px solid var(--line);
+  color: var(--dim); font-size: .85rem;
+}
+.policy-end .back-link { margin-top: 8px; }
+
+.site-footer .footer-links a[aria-current="page"] { color: var(--text); text-decoration: underline; }
+
+/* Printed on paper: dark tokens would give white-on-white, so print with a plain light set */
+@media print {
+  :root { --bg: #fff; --glow: none; --glass: none; --glass-solid: #fff; --panel: #fff; --panel2: #eee; --line: #bbb; --line-strong: #888; --text: #000; --dim: #222; --faint: #333; --accent: #0b3d91; --accent-soft: #eef2fa; --accent-line: #0b3d91; --good: #0a5a38; --good-soft: #eaf6f0; --shadow: none; }
+  body { background: #fff; }
+  .site-header, .skip-link, .toc, .back-link, .site-footer .footer-links { display: none !important; }
+  .glass, .table-wrap { box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .table-wrap { overflow: visible; }
+  .policy .table-wrap table { min-width: 0; }
+  .policy-body > section, .table-wrap tr { break-inside: avoid; }
+}
+
+/* right-to-left pages: the back arrow points the way the page reads */
+[dir="rtl"] .back-link svg.i { transform: scaleX(-1); }
+
+/* the changelog: one block per version, its badge picture beside the heading on wide screens */
+.changelog-body h2 { margin-top: clamp(34px, 5.5vw, 52px); font-size: clamp(1.4rem, 1.15rem + 1vw, 1.75rem); font-weight: 600; }
+.changelog-body > * + *, .changelog-body > div > * + * { margin-top: 1em; }
+.changelog-body p, .changelog-body li { color: var(--dim); }
+.changelog-body ul { display: grid; gap: .5em; padding-inline-start: 1.3em; }
+.changelog-body li::marker { color: var(--accent); }
+.changelog-body img[align] { float: inline-end; width: 96px; height: auto; margin-inline-start: 16px; margin-top: 8px; border-radius: 14px; }
+.changelog-body hr { clear: both; margin-block: clamp(28px, 5vw, 44px) 0; border: 0; border-top: 1px solid var(--line); }
+@media (max-width: 520px) { .changelog-body img[align] { float: none; display: block; margin: 12px 0 0; } }

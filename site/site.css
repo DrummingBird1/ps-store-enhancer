@@ -207,6 +207,12 @@ svg.i {
   .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 .nav { margin-inline-start: auto; }
+/* English <-> Hebrew: a small pill between the menu and the Install button */
+.lang-switch {
+  display: inline-flex; align-items: center; min-height: 40px; padding: .4em .9em; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--dim); font-size: .88rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+}
+.lang-switch:hover { border-color: var(--accent-line); color: var(--accent); }
 
 /* The menu is a <details>: a dropdown on narrow screens, an inline row on wide ones (no JavaScript needed).
    Browsers without ::details-content keep the dropdown at every width. */
