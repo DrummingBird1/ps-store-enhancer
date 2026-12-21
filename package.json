@@ -5,6 +5,7 @@
   "description": "Chrome extension that enhances the PlayStation Store with real lowest-ever prices, cross-platform comparison, review scores, trophy info, wishlist alerts, and smart filters.",
   "scripts": {
     "build": "python scripts/build.py",
+    "build:site": "node scripts/build-site.js",
     "test": "jest",
     "lint": "eslint extension --ext .js",
     "lint:fix": "eslint extension --ext .js --fix",
@@ -149,6 +150,7 @@
     "arrowParens": "always",
     "endOfLine": "lf"
   },
+  "homepage": "https://drummingbird1.github.io/ps-store-enhancer/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DrummingBird1/ps-store-enhancer.git"

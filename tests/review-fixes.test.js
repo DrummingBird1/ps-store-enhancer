@@ -198,7 +198,7 @@ describe("network layer: redirects", () => {
 
   test("the privacy texts really describe the daily page read, not just mention the host", () => {
     const root = path.join(__dirname, "..");
-    const policy = fs.readFileSync(path.join(root, "site", "privacy-policy.html"), "utf8");
+    const policy = fs.readFileSync(path.join(root, "docs", "PRIVACY.md"), "utf8"); // the source of the site's privacy-policy.html
     const notes = fs.readFileSync(path.join(root, "store-assets", "REVIEWER-NOTES.md"), "utf8");
     const listing = fs.readFileSync(path.join(root, "store-assets", "STORE-LISTING.txt"), "utf8");
     expect(policy).toMatch(/store\.playstation\.com\)[\s\S]{0,400}wishlist/i);

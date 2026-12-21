@@ -91,7 +91,7 @@ gamedeals-plus/
 │   └── _locales/               16 language translations (the same keys in every language, checked by the `validate-locales` script)
 │
 ├── store-assets/               ← Everything for the store listings (Chrome, Firefox, Edge) and social media
-│   ├── README.md               What's here and why (incl. why site/assets/ duplicates a few files)
+│   ├── README.md               What's here and why
 │   ├── EDGE-LISTING.md         How to publish the same build to Microsoft Edge Add-ons
 │   ├── STORE-LISTING.txt       Full description, privacy justifications
 │   ├── store-listing/          The detailed store description in all 16 languages (one .txt each)
@@ -101,11 +101,12 @@ gamedeals-plus/
 │   ├── promo/<lang>/           Promotional tiles (440×280 small, 1400×560 marquee), one folder per language
 │   └── screenshots/<lang>/     Five store screenshots (real 1280×800 captures) in each of the 16 languages
 │
-├── site/                       ← GitHub Pages site — self-contained (own assets/ subfolder)
-│   ├── index.html              Landing page (feature tour + screenshots)
+├── site/                       ← GitHub Pages site source; `npm run build:site` builds it into build/site
+│   ├── index.html, he/         Landing page in English and Hebrew (feature tour + screenshots)
 │   ├── wishlist.html           Read-only viewer for shared wishlist links (list lives in the URL #fragment)
-│   ├── privacy-policy.html     Privacy policy
-│   └── assets/                 Website-only image copies (kept separate on purpose, see store-assets/README.md)
+│   ├── partials/, templates/   Shared header and footer per language; the privacy and changelog page template
+│   └── (built in)              privacy-policy.html from docs/PRIVACY*.md, changelog.html from CHANGELOG.md,
+│                               pictures from store-assets/ and fonts from extension/fonts/
 │
 ├── dist/                       ← Only the packages to upload (git-ignored, regenerate with scripts/build.py)
 │   └── <target>/ps-store-enhancer-vX.Y.Z-<target>.zip   One folder per store: chrome/, edge/, firefox/
@@ -213,7 +214,7 @@ Pictures are the one thing the browser loads straight from other servers: the li
 ## 📦 Publishing to Chrome Web Store
 
 1. Register at [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) ($5 one-time)
-2. `site/privacy-policy.html` is already hosted via GitHub Pages
+2. The privacy policy (`docs/PRIVACY.md`) is already hosted via GitHub Pages as `privacy-policy.html`
 3. Run `python scripts/build.py` → upload `dist/chrome/ps-store-enhancer-vX.Y.Z-chrome.zip`
 4. Fill listing using `store-assets/STORE-LISTING.txt`
 5. Upload screenshots from `store-assets/screenshots/<lang>/` (en is the default set; add each other language under it)

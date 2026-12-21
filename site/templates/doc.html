@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#070b16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#eef2fa" media="(prefers-color-scheme: light)">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="{{og}}">
+<meta property="og:url" content="{{canonical}}">
+<meta name="twitter:card" content="summary_large_image">
+<!-- include: alternates -->
+<link rel="icon" type="image/png" href="{{base}}assets/icon.png">
+<link rel="apple-touch-icon" href="{{base}}assets/icon.png">
+<link rel="preload" href="{{base}}fonts/rubik-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{base}}site.css">
+<link rel="stylesheet" href="{{base}}doc.css">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main">{{t.skip}}</a>
+
+<!-- include: header -->
+
+<main id="main" tabindex="-1" class="wrap policy-page">
+<article class="policy">
+
+<header class="policy-head">
+<a class="back-link" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>{{t.back}}</a>
+<div class="icon-tile"><svg class="i" aria-hidden="true"><use href="#{{icon}}"/></svg></div>
+<h1>{{heading}}</h1>
+<p class="subtitle">{{subtitle}}</p>
+</header>
+
+{{toc-block}}
+{{note-block}}
+
+<div class="{{bodyClass}}">
+
+{{body}}
+
+</div>
+
+<footer class="policy-end">
+  {{end}}
+  <br><a class="back-link" href="index.html"><svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>{{t.back}}</a>
+</footer>
+
+</article>
+</main>
+
+<!-- include: footer -->
+
+<script src="{{base}}site.js"></script>
+</body>
+</html>

@@ -1,10 +1,12 @@
 /**
- * The website: everything in site/, which .github/workflows/pages.yml deploys as is to
+ * The website as it is deployed: scripts/build-site.js builds site/ (with the policy from docs/PRIVACY.md, the changelog
+ * from CHANGELOG.md and the pictures from store-assets/) into a scratch folder, which these tests read; the Pages workflow
+ * deploys the same build to
  * https://drummingbird1.github.io/ps-store-enhancer/ ("Midnight Glass": site.css, three pages, the bundled Rubik).
  *
  * Every guard is a function of one page (or of site.css) that returns a list of problems, so each one is tried twice:
  * on the real files (no problems) and on an in-memory copy broken in the one way the guard exists for (a problem,
- * named). Nothing in site/ is ever written. Run the suite against a scratch copy of the site with
+ * named). The built folder is never written. Run the suite against a scratch copy of the built site with
  * SITE_DOCS_DIR=<folder> to watch a real file fail.
  *
  *  - links: every local href / src / srcset / url() / fetch() / <use> points at a file that exists inside site/
@@ -28,7 +30,7 @@ const { parseRules, declarations, declaration, declared, layered, ratio, flatten
 
 /* ── the site as files ── */
 const REPO = path.join(__dirname, "..");
-const DOCS = process.env.SITE_DOCS_DIR ? path.resolve(process.env.SITE_DOCS_DIR) : path.join(REPO, "site");
+const DOCS = process.env.SITE_DOCS_DIR ? path.resolve(process.env.SITE_DOCS_DIR) : require("./support/built-site")();
 const EXT_FONTS = path.join(REPO, "extension", "fonts");
 const SITE = "https://drummingbird1.github.io/ps-store-enhancer/";
 const OG_IMAGE = SITE + "assets/og-image.png";
@@ -1147,8 +1149,8 @@ describe("site.js runs on every page that loads it", () => {
   const SITE_JS = readDocs("site.js");
   const LOADS_SITE_JS = PAGES.filter((p) => p.doc.querySelector('script[src="site.js"]')).map((p) => [p.file]);
 
-  test("all three pages load it", () => {
-    expect(LOADS_SITE_JS.map(([f]) => f).sort()).toEqual(["index.html", "privacy-policy.html", "wishlist.html"]);
+  test("every page loads it", () => {
+    expect(LOADS_SITE_JS.map(([f]) => f).sort()).toEqual(["changelog.html", "index.html", "privacy-policy.html", "wishlist.html"]);
   });
   test.each(LOADS_SITE_JS)("%s: loading, scrolling to the bottom and pressing Escape throw nothing", async (file) => {
     const page = boot(file);

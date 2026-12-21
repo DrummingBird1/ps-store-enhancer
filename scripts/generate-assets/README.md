@@ -7,7 +7,7 @@ tiles are made by `capture/` (below), in every language.
 | Script | Writes (into `build/asset-drafts/`) | Ships as |
 |--------|-----------------------------------|----------|
 | `gen_badges.py` | `badges/vX-Y-Z.png`, one per version | `store-assets/badges/` |
-| `capture/icon.js` (Node, Chromium) | the icon at 16, 32, 48, 128, 300 and 512 px, and the 128 px store icon with 96 px of art | `extension/icons/`, `store-assets/icon.png`, `store-assets/store-icon-128.png`, `store-assets/edge-logo-300.png`, `site/assets/icon.png`; the 512 master to `build/asset-drafts/icons/` for the tiles |
+| `capture/icon.js` (Node, Chromium) | the icon at 16, 32, 48, 128, 300 and 512 px, and the 128 px store icon with 96 px of art | `extension/icons/`, `store-assets/icon.png`, `store-assets/store-icon-128.png`, `store-assets/edge-logo-300.png` (the website copies `store-assets/icon.png` when it is built); the 512 master to `build/asset-drafts/icons/` for the tiles |
 
 Run any of them from the **repo root**:
 
@@ -22,13 +22,11 @@ Pillow version of the promo tiles (it cannot lay out Arabic or CJK text); kept f
 
 Everything is written to `build/asset-drafts/` (git-ignored, safe to regenerate anytime) — review
 the output, then copy whatever you're keeping into `store-assets/` (and `extension/icons/` for a new
-icon, and `site/assets/` for anything the website embeds — see `store-assets/README.md` for why
-that's a separate copy). Move whatever you're replacing into `archive/` instead of deleting it.
+icon; the website copies its pictures from `store-assets/` when it is built). Move whatever you're replacing into `archive/` instead of deleting it.
 
 ## The store screenshots are real captures, not generator output
 
-The five screenshots per language in `store-assets/screenshots/<lang>/` (and the website's copies of the
-English set in `site/assets/screenshot-*.png`) are **real 1280×800 captures** of the extension
+The five screenshots per language in `store-assets/screenshots/<lang>/` (the website uses screenshots 1–4 of the English and Hebrew sets) are **real 1280×800 captures** of the extension
 running in Chrome on the real PlayStation Store, with sample data. The scripts below are **legacy
 mockup tools** from before that: they draw the old, pre-"Midnight Glass" look with `mockkit.py`
 (`gen_popup.py` even at 640×400) and write to `build/asset-drafts/screenshots/`. Kept for reference
@@ -63,8 +61,7 @@ with priorities and groups, a pre-order, a budget, two purchases, an owned game 
 five pictures plus the card and popup for the tiles, at 1.5×. Pass the game's title as that store spells it when it
 differs (Japan lists Stray as ストレイ). `tiles.js` lays out both tiles in HTML, in the language's own direction and
 wording (`strings.json`), and `place.py` scales everything into `store-assets/screenshots/<lang>/` and
-`store-assets/promo/<lang>/`. Copy the website's pictures over `site/assets/` afterwards (English, plus the Hebrew
-product page and the English marquee tile as `og-image.png`).
+`store-assets/promo/<lang>/`. The website picks them up from there at its next build.
 
 If a run stops before the popup (it happens on slow store pages), set `ONLY_POPUP=1` and run `shots.js` again: it
 skips the store pages and takes only the list page and the popup.

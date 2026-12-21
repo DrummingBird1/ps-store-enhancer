@@ -22,7 +22,7 @@ const OUT = [
   [16, ["extension/icons/icon16.png"]],
   [32, ["extension/icons/icon32.png"]],
   [48, ["extension/icons/icon48.png"]],
-  [128, ["extension/icons/icon128.png", "store-assets/icon.png", "site/assets/icon.png"]],
+  [128, ["extension/icons/icon128.png", "store-assets/icon.png"]],
   // Chrome Web Store: 96 px of art inside a 128 px image, 16 px of clear space around it
   [96, ["store-assets/store-icon-128.png"], 128],
   [300, ["store-assets/edge-logo-300.png"]],

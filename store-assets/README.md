@@ -56,16 +56,13 @@ To retake them, use `scripts/generate-assets/capture/` (see its README): it load
 Chromium profile, sets the language, opens the store in the matching region, adds the sample data and takes every
 picture at 1.5×, then scales them to 1280×800. It never signs in and never connects a PSN account.
 
-## Why the website (`site/`) has its own copies of a few images
+## The website uses these pictures
 
-`site/` (the website at the top of the repo, deployed by `.github/workflows/pages.yml`) is kept self-contained — its
-icon, og-image, the feature screenshots (the four English ones and a Hebrew product page) and the bundled Rubik
-font (`site/fonts/`, with its licence) live inside it rather than reaching up into
-the folders above. That's a deliberate simplicity choice, not a hard constraint (the Pages deploy
-uploads `site/` as its own artifact, so it could reference sibling folders): keeping the
-site's asset set small and separate means a change to the store-listing screenshots doesn't
-silently change what the website shows, and vice versa. If you update one of those images here,
-copy the update into `site/assets/` too.
+The website (`site/`, deployed by `.github/workflows/pages.yml`) keeps no pictures of its own. `scripts/build-site.js`
+copies them in when the site is built: the icon, the marquee tiles as `og-image.png` (English) and `og-image-he.png`
+(Hebrew), screenshots 1–4 in English and Hebrew, the version badges, and the bundled Rubik font from
+`extension/fonts/`. Its `COPIES` table says which file goes where. A change to one of those pictures here changes the
+website at the next deploy.
 
 ## Regenerating
 

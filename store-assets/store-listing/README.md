@@ -45,7 +45,7 @@ appears.
 
 | Field | URL |
 |---|---|
-| Website / homepage | https://solvaris-website.pages.dev/projects/ps-store-enhancer/ |
+| Website / homepage | https://drummingbird1.github.io/ps-store-enhancer/ (Hebrew listing: https://drummingbird1.github.io/ps-store-enhancer/he/) |
 | Support | https://github.com/DrummingBird1/ps-store-enhancer/issues |
 | Privacy policy | https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html |
 
@@ -73,7 +73,7 @@ Only claim what the extension does; if a feature depends on something that has n
 
 The "No servers of our own" bullet names every host the extension contacts and the pictures the browser
 loads on its own (live-search thumbnails, the PSN avatar). Keep it equal to the third-party table and the
-"Pictures" section of `../docs/privacy-policy.html`: when a host or a picture source is added, change it
+"Pictures" section of `docs/PRIVACY.md`: when a host or a picture source is added, change it
 in all 16 files and recount the characters.
 
 ## Status
