@@ -73,7 +73,7 @@ Only claim what the extension does; if a feature depends on something that has n
 
 The "No servers of our own" bullet names every host the extension contacts and the pictures the browser
 loads on its own (live-search thumbnails, the PSN avatar). Keep it equal to the third-party table and the
-"Pictures" section of `../docs/privacy-policy.html`: when a host or a picture source is added, change it
+"Pictures" section of `docs/PRIVACY.md`: when a host or a picture source is added, change it
 in all 16 files and recount the characters.
 
 ## Status

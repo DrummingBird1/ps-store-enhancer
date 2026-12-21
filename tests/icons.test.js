@@ -14,6 +14,6 @@ test("store and site pictures of the icon", () => {
   expect(size("store-assets/store-icon-128.png")).toEqual([128, 128]);
   expect(size("store-assets/icon.png")).toEqual([128, 128]);
   expect(size("store-assets/edge-logo-300.png")).toEqual([300, 300]);
-  // the site uses the same picture as the READMEs
-  expect(fs.readFileSync(path.join(root, "site/assets/icon.png")).equals(fs.readFileSync(path.join(root, "store-assets/icon.png")))).toBe(true);
+  // the site uses the same picture as the READMEs: the site build copies it from store-assets/
+  expect(require("../scripts/build-site.js").COPIES["assets/icon.png"]).toBe("store-assets/icon.png");
 });
