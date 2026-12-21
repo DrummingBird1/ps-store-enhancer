@@ -17,7 +17,8 @@ CATEGORY:
 Shopping
 
 STORE FORM FIELDS (Chrome Web Store, Microsoft Edge Add-ons and Firefox AMO alike):
-Homepage / website URL: https://solvaris-website.pages.dev/projects/ps-store-enhancer/
+Homepage / website URL: https://drummingbird1.github.io/ps-store-enhancer/
+                        (in the Hebrew listing: https://drummingbird1.github.io/ps-store-enhancer/he/)
 Support URL:            https://github.com/DrummingBird1/ps-store-enhancer/issues
 Privacy policy URL:     https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html
 (AMO also has "Support email": leave it empty; the support URL is enough.)
