@@ -43,15 +43,20 @@ const COPIES = {
 };
 const COPY_DIRS = { fonts: "extension/fonts", "assets/badges": "store-assets/badges" };
 
-/* ── a small Markdown renderer: just what docs/PRIVACY*.md and CHANGELOG.md use ── */
-const RAW_INLINE = /<\/?(?:span|em|strong|code|a|br|kbd|sup|sub)(?:\s[^<>]*)?\/?>/g;
-
+/* ── a small Markdown renderer: just what docs/PRIVACY*.md and CHANGELOG.md use ──
+ * Everything taken from a source is escaped first (& < > " '), and only then is markup added. The sources' own HTML is
+ * not filtered: the few shapes they use are recognised in the escaped text (inline) or matched whole (blocks) and
+ * rebuilt from their parts, and anything else is shown as text (inline) or stops the build (blocks). */
 function escapeHtml(s) {
-  return s.replace(/&(?![a-zA-Z]+;|#\d+;|#x[0-9a-fA-F]+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
-function escapeText(s) {
-  return s.replace(/&(?![a-zA-Z]+;|#\d+;|#x[0-9a-fA-F]+;)/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
+const escapeText = escapeHtml;
+
+/** The inline tags the sources may use, as they read once escaped, and the markup each one becomes. */
+const INLINE_TAGS = [
+  [escapeHtml('<span class="badge">'), '<span class="badge">'],
+  [escapeHtml("</span>"), "</span>"]
+];
 
 /** Repository-relative links (README.md, extension/changelog.html) point at the file on GitHub. */
 function linkTarget(url) {
@@ -63,11 +68,11 @@ function inline(src) {
   const kept = [];
   const keep = (html) => `\u0000${kept.push(html) - 1}\u0000`;
   let s = src.replace(/`([^`]+)`/g, (_m, code) => keep(`<code>${escapeText(code)}</code>`));
-  s = s.replace(RAW_INLINE, (tag) => keep(tag));
   s = s.replace(/\\([\\`*_{}[\]()#+\-.!|])/g, (_m, c) => keep(escapeText(c)));
   s = escapeText(s);
+  for (const [escaped, tag] of INLINE_TAGS) s = s.split(escaped).join(keep(tag));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_m, label, url) => {
-    const href = linkTarget(url.replace(/&amp;/g, "&"));
+    const href = linkTarget(unescapeHtml(url));
     const external = /^https?:/i.test(href);
     return `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`;
   });
@@ -93,7 +98,7 @@ function parseBlocks(md) {
     if (!line.trim()) { i++; continue; }
     let m;
     if ((m = /^<!--\s*(table|list|p):\s*(.*?)\s*-->$/.exec(line.trim()))) { directive = { kind: m[1], value: m[2] }; i++; continue; }
-    if (/^<!--.*-->$/.test(line.trim())) { i++; continue; }
+    if (line.trim().startsWith("<!--") && line.trim().endsWith("-->")) { i++; continue; } // a comment: not shown
     if ((m = /^(#{1,3})\s+(.*?)(?:\s+\{#([\w-]+)\})?\s*$/.exec(line))) { push({ type: "heading", level: m[1].length, text: m[2], id: m[3] || null }); i++; continue; }
     if (/^-{3,}\s*$/.test(line)) { push({ type: "hr" }); i++; continue; }
     if (line.startsWith("|")) {
@@ -148,7 +153,7 @@ function renderBlock(b, opts = {}) {
       const rows = b.rows.map((r) => `  <tr>${r.map((c, j) => (j === 0 ? `<th scope="row">${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join("")}</tr>`);
       return `<div class="table-wrap glass" role="region" aria-label="${escapeHtml(label)}" tabindex="0">\n<table${cls ? ` class="${escapeHtml(cls)}"` : ""}>\n${head}\n  <tbody>\n${rows.join("\n")}\n  </tbody>\n</table>\n</div>`;
     }
-    case "html": return opts.rewriteHtml ? opts.rewriteHtml(b.html) : b.html;
+    case "html": return b.html.split("\n").map(htmlLine).join("\n");
     default: throw new Error(`unknown block ${b.type}`);
   }
 }
@@ -161,7 +166,28 @@ function pngSize(file) {
 }
 
 function slug(text) {
-  return text.toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+}
+
+function unescapeHtml(s) {
+  return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+}
+
+/**
+ * The HTML lines CHANGELOG.md uses, each matched whole and rebuilt with its values escaped: a version anchor, a version
+ * badge (copied to assets/badges/, given its real height so the page does not jump, loaded lazily) and the line break
+ * that ends a version. Any other HTML in a source stops the build, so nothing is passed through unchecked.
+ */
+function htmlLine(line) {
+  let m;
+  if ((m = /^<a id="(v[\d-]+)"><\/a>$/.exec(line))) return `<a id="${escapeHtml(m[1])}"></a>`;
+  if ((m = /^<img src="store-assets\/badges\/(v[\d-]+\.png)" width="(\d+)" align="right" alt="([^"<>]*)">$/.exec(line))) {
+    const [file, width, alt] = [m[1], Number(m[2]), m[3]];
+    const [w, h] = pngSize(path.join(ROOT, "store-assets", "badges", file));
+    return `<img src="{{base}}assets/badges/${escapeHtml(file)}" width="${width}" height="${Math.round((h * width) / w)}" loading="lazy" decoding="async" align="right" alt="${escapeHtml(alt)}">`;
+  }
+  if (line === '<br clear="right">') return line;
+  throw new Error(`HTML the site build does not know, in a Markdown source: ${line}`);
 }
 
 /** The privacy policy: a title, a "Last updated" line, then one <section> per ## heading. */
@@ -192,11 +218,6 @@ function renderChangelog(md) {
   const text = md.replace(/\r\n?/g, "\n");
   const cut = text.indexOf("\n---\n");
   const blocks = parseBlocks(cut >= 0 ? text.slice(cut + 5) : text);
-  // the version badges: copied to assets/badges/, with their real height so the page does not jump, loaded lazily
-  const rewriteHtml = (html) => html.replace(/<img src="store-assets\/badges\/([\w.-]+\.png)" width="(\d+)"([^>]*)>/g, (_m, file, width, rest) => {
-    const [w, h] = pngSize(path.join(ROOT, "store-assets", "badges", file));
-    return `<img src="{{base}}assets/badges/${file}" width="${width}" height="${Math.round((h * Number(width)) / w)}" loading="lazy" decoding="async"${rest}>`;
-  });
   // a version heading takes the id of its version (v2-4-0), unless an <a id> just above it already has that id
   const ids = new Set();
   for (const b of blocks) if (b.type === "html") for (const m of b.html.matchAll(/\bid="([^"]+)"/g)) ids.add(m[1]);
@@ -207,7 +228,7 @@ function renderChangelog(md) {
     if (!ids.has(id)) { b.id = id; ids.add(id); } else b.id = "";
   }
   const versions = blocks.filter((b) => b.type === "heading" && b.level === 2).length;
-  return { versions, body: blocks.map((b) => renderBlock(b, { rewriteHtml })).join("\n") };
+  return { versions, body: blocks.map((b) => renderBlock(b)).join("\n") };
 }
 
 /**

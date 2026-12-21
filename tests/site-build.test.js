@@ -181,8 +181,17 @@ describe("the Markdown renderer", () => {
   test("escapes text, keeps code and the few inline tags the sources use", () => {
     expect(inline("a < b & `x<y>` **bold** *em* <span class=\"badge\">storage</span>")).toBe('a &lt; b &amp; <code>x&lt;y&gt;</code> <strong>bold</strong> <em>em</em> <span class="badge">storage</span>');
   });
-  test("drops a script tag into plain text", () => {
+  test("shows any other tag as text, quotes and all", () => {
     expect(inline("<script>alert(1)</script>")).toBe("&lt;script&gt;alert(1)&lt;/script&gt;");
+    expect(inline('<span class="x" onclick="y">a</span>')).toBe("&lt;span class=&quot;x&quot; onclick=&quot;y&quot;&gt;a</span>");
+    expect(inline("<scr<script>ipt>")).not.toMatch(/<script/);
+    expect(inline("it's \"quoted\"")).toBe("it&#39;s &quot;quoted&quot;");
+  });
+  test("a link's address is escaped, and only the HTML lines it knows pass in a block", () => {
+    expect(inline('[x](https://e.com/?a=1&b="2")')).toBe('<a href="https://e.com/?a=1&amp;b=&quot;2&quot;" target="_blank" rel="noopener">x</a>');
+    expect(() => renderChangelog("intro\n---\n<img src=x onerror=alert(1)>\n")).toThrow(/does not know/);
+    expect(() => renderChangelog('intro\n---\n<a id="v1-0-0" onclick="x"></a>\n')).toThrow(/does not know/);
+    expect(renderChangelog('intro\n---\n<a id="v1-0-0"></a>\n<br clear="right">\n').body).toBe('<a id="v1-0-0"></a>\n<br clear="right">');
   });
   test("links a repository file to GitHub and opens other sites in a new tab", () => {
     expect(inline("[log](extension/changelog.html)")).toBe('<a href="https://github.com/DrummingBird1/ps-store-enhancer/blob/main/extension/changelog.html" target="_blank" rel="noopener">log</a>');
