@@ -11,7 +11,7 @@ differences are needed. This is a manual, parallel store submission.
 3. **Availability**: all markets, public.
 4. **Properties**: category *Shopping*; the privacy policy URL is
    `https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html`; website
-   `https://github.com/DrummingBird1/ps-store-enhancer`; support URL `…/issues`.
+   `https://drummingbird1.github.io/ps-store-enhancer/` (Hebrew listing: `…/he/`); support URL `…/issues`.
 5. **Store listings**: reuse `store-assets/STORE-LISTING.txt` (description, ≤132-char short description,
    permission justifications), the logo `store-assets/edge-logo-300.png`, the screenshots in `store-assets/screenshots/<lang>/` and the tiles in
    `store-assets/promo/<lang>/`. One listing per language is optional — the 16 UI languages are built in.
