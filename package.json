@@ -9,13 +9,13 @@
     "test": "jest",
     "lint": "eslint extension --ext .js",
     "lint:fix": "eslint extension --ext .js --fix",
-    "format": "prettier --write \"extension/**/*.{js,html,css,json}\" \"site/**/*.html\"",
-    "format:check": "prettier --check \"extension/**/*.{js,html,css,json}\" \"site/**/*.html\"",
+    "format": "prettier --write \"extension/**/*.{js,html,css,json}\" \"site/**/*.html\" \"!extension/_locales/**\"",
+    "format:check": "prettier --check \"extension/**/*.{js,html,css,json}\" \"site/**/*.html\" \"!extension/_locales/**\"",
     "validate-locales": "node -e \"const fs=require('fs'),p=require('path');const base='extension/_locales';const en=Object.keys(JSON.parse(fs.readFileSync(p.join(base,'en','messages.json'))));let ok=true;fs.readdirSync(base).forEach(l=>{const k=Object.keys(JSON.parse(fs.readFileSync(p.join(base,l,'messages.json'))));const missing=en.filter(x=>!k.includes(x));const extra=k.filter(x=>!en.includes(x));console.log(l+':',k.length,'keys, missing',missing.length,'extra',extra.length);if(missing.length||extra.length)ok=false;});process.exit(ok?0:1);\"",
     "typecheck": "tsc -p tsconfig.json",
     "check:csp": "python scripts/check-csp.py",
     "check:apis": "python scripts/check-apis.py",
-    "hooks:install": "git config core.hooksPath .githooks"
+    "hooks:install": "git config core.hooksPath scripts/githooks"
   },
   "devDependencies": {
     "eslint": "^8.57.0",
@@ -29,6 +29,126 @@
       "<rootDir>/tests/**/*.test.js"
     ],
     "testEnvironment": "node"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "browser": true,
+      "es2022": true,
+      "serviceworker": true,
+      "webextensions": true
+    },
+    "parserOptions": {
+      "ecmaVersion": 2022,
+      "sourceType": "script"
+    },
+    "globals": {
+      "chrome": "readonly",
+      "PSECache": "readonly",
+      "PSEMatch": "readonly",
+      "PSN": "readonly",
+      "PSEi18n": "readonly",
+      "initI18n": "readonly",
+      "t": "readonly",
+      "localizePage": "readonly",
+      "PSEHelpers": "readonly",
+      "PSEDiag": "readonly",
+      "PSEExtras": "readonly",
+      "PSEStore": "readonly",
+      "PSEPageData": "readonly",
+      "PSEDb": "readonly",
+      "PSEMigrations": "readonly",
+      "PSEHistory": "readonly",
+      "PSETypes": "readonly",
+      "PSEAlerts": "readonly",
+      "PSEVerdict": "readonly",
+      "PSELibrary": "readonly",
+      "PSEPlans": "readonly",
+      "PSEPriceGraph": "readonly",
+      "PSETargetEditor": "readonly",
+      "PSEBackup": "readonly",
+      "PSENet": "readonly",
+      "CheapShark": "readonly",
+      "importScripts": "readonly"
+    },
+    "rules": {
+      "no-unused-vars": [
+        "warn",
+        {
+          "argsIgnorePattern": "^_",
+          "varsIgnorePattern": "^_"
+        }
+      ],
+      "no-undef": "error",
+      "no-console": "off",
+      "prefer-const": "warn",
+      "no-var": "warn",
+      "eqeqeq": [
+        "warn",
+        "smart"
+      ],
+      "no-empty": [
+        "warn",
+        {
+          "allowEmptyCatch": true
+        }
+      ]
+    },
+    "overrides": [
+      {
+        "files": [
+          "tests/**/*.js"
+        ],
+        "env": {
+          "node": true,
+          "jest": true
+        }
+      },
+      {
+        "files": [
+          "extension/match.js",
+          "extension/helpers.js",
+          "extension/store-adapter.js",
+          "extension/changelog-data.js",
+          "extension/store/*.js",
+          "extension/data/*.js",
+          "extension/alerts/*.js",
+          "extension/ui/*.js"
+        ],
+        "env": {
+          "node": true,
+          "browser": true,
+          "serviceworker": true
+        }
+      },
+      {
+        "files": [
+          "*.config.js"
+        ],
+        "env": {
+          "node": true
+        }
+      }
+    ]
+  },
+  "eslintIgnore": [
+    "node_modules",
+    "dist",
+    "build",
+    "archive",
+    "extension/_locales",
+    "*.zip"
+  ],
+  "prettier": {
+    "printWidth": 100,
+    "tabWidth": 2,
+    "useTabs": false,
+    "semi": true,
+    "singleQuote": false,
+    "trailingComma": "es5",
+    "bracketSpacing": true,
+    "arrowParens": "always",
+    "endOfLine": "lf"
   },
   "homepage": "https://drummingbird1.github.io/ps-store-enhancer/",
   "repository": {
