@@ -30,6 +30,7 @@
     ],
     "testEnvironment": "node"
   },
+  "homepage": "https://drummingbird1.github.io/ps-store-enhancer/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/DrummingBird1/ps-store-enhancer.git"
