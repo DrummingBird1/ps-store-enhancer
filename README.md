@@ -1,35 +1,49 @@
 <p align="center"><img src="store-assets/icon.png" width="96" height="96" alt="PS Store Enhancer icon"></p>
 
-<h1 align="center">🎮 PS Store Enhancer</h1>
+<h1 align="center">PS Store Enhancer</h1>
 
-<p align="center">Formerly GameDeals+, then PS Store Insight. Price targets on the PlayStation™ Store price, your own price history, a buy-or-wait answer with its reasons, PC price comparison, scores, trophy info and smart filters — no invented data.</p>
+<p align="center"><b>Buy now or wait? Price history, price targets and PC prices, right on the PlayStation™ Store.</b></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-4.0.0-blue" alt="Version">
-<img src="https://img.shields.io/badge/manifest-v3-green" alt="Manifest V3">
-<img src="https://img.shields.io/badge/languages-16-orange" alt="16 languages">
-<img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT License">
-<a href="https://github.com/DrummingBird1/ps-store-enhancer/actions/workflows/ci.yml"><img src="https://github.com/DrummingBird1/ps-store-enhancer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://chromewebstore.google.com/detail/ps-store-enhancer/ndlfmepkjifjbhdchbmhcifjnanhgfjk"><img src="https://img.shields.io/badge/Add_to_Chrome-Chrome_Web_Store-0070D1?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Add to Chrome"></a>
+  <a href="https://addons.mozilla.org/firefox/addon/ps-store-enhancer/"><img src="https://img.shields.io/badge/Add_to_Firefox-Firefox_Add--ons-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white" alt="Add to Firefox"></a>
+  <a href="https://drummingbird1.github.io/ps-store-enhancer/"><img src="https://img.shields.io/badge/Website-ps--store--enhancer-0B1C33?style=for-the-badge" alt="Website"></a>
 </p>
 
 <p align="center">
-🌐 <a href="https://drummingbird1.github.io/ps-store-enhancer/"><b>Landing page</b></a> ·
-📝 <a href="CHANGELOG.md">Changelog</a> ·
-🔒 <a href="https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html">Privacy policy</a> ·
-📖 <a href="docs/readme/README.he.md">README בעברית</a>
+  <a href="https://github.com/DrummingBird1/ps-store-enhancer/actions/workflows/ci.yml"><img src="https://github.com/DrummingBird1/ps-store-enhancer/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDrummingBird1%2Fps-store-enhancer%2Fmain%2Fextension%2Fmanifest.json&query=%24.version&label=version&color=blue" alt="Version">
+  <img src="https://img.shields.io/badge/manifest-v3-green" alt="Manifest V3">
+  <img src="https://img.shields.io/badge/languages-16-orange" alt="16 languages">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-brightgreen" alt="MIT license"></a>
 </p>
 
-<p align="center">🗺️ <a href="docs/ROADMAP.md">Roadmap</a> — what shipped and what is planned</p>
+<p align="center"><b>English</b> · <a href="docs/readme/README.he.md">עברית</a> · <a href="docs/readme/README.ar.md">العربية</a> · <a href="docs/readme/README.ru.md">Русский</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-BR.md">Português (Brasil)</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.nl.md">Nederlands</a> · <a href="docs/readme/README.pl.md">Polski</a> · <a href="docs/readme/README.tr.md">Türkçe</a> · <a href="docs/readme/README.ja.md">日本語</a> · <a href="docs/readme/README.ko.md">한국어</a> · <a href="docs/readme/README.zh-CN.md">简体中文</a> · <a href="docs/readme/README.zh-TW.md">繁體中文</a></p>
 
-<p align="center">🤖 This extension was built with the help of AI and reviewed by the developer.</p>
+<p align="center"><img src="docs/images/demo.webp" width="800" alt="The buy-or-wait answer on a game page"></p>
 
 <p align="center">
-❤️ Support this project — <a href="https://ko-fi.com/solvaris1">Ko-fi</a> · <a href="https://buymeacoffee.com/solvaris">Buy Me a Coffee</a> · <a href="https://www.patreon.com/c/Solvaris">Patreon</a>
+  <img src="store-assets/screenshots/en/1-buy-or-wait.png" width="49%" alt="Buy now or wait, with the reasons">
+  <img src="store-assets/screenshots/en/2-price-target.png" width="49%" alt="A price target on the game page">
+</p>
+<p align="center">
+  <img src="store-assets/screenshots/en/3-full-list.png" width="49%" alt="Wishlist, owned games, history and purchases on one page">
+  <img src="store-assets/screenshots/en/5-pc-comparison.png" width="49%" alt="Prices of the same game on PC">
 </p>
 
----
+## What it does
 
-## ✨ Features
+- **One short answer: buy now, or wait.** With a "Why?" that lists the prices and sales behind it. Never a prediction, and "Not enough data yet" when that is the case.
+- **Price targets** on the PlayStation price in your store's currency: an amount, a percentage off, the lowest recorded, or any sale.
+- **Your own price history**, recorded by your browser, for each edition. No invented charts.
+- **The same game on PC:** Steam, Epic, GOG and Humble, for the exact game and never for a DLC or a sequel.
+- **One page for everything:** wishlist, owned games, purchases, a monthly budget and release dates.
+- **Scores and trophies** on the game page, and filters that hide add-ons, currency packs and games you own.
+- **Private:** no account needed and no analytics. A local log shows every request the extension sends, and one button erases all your data.
+- **16 languages.**
+
+<details>
+<summary><b>Every feature</b></summary>
 
 | Feature | Description |
 |---------|-------------|
@@ -54,9 +68,68 @@
 | 🗣️ **16 Languages** | EN, HE, AR, ES, FR, DE, IT, PT-BR, NL, PL, TR, RU, JA, KO, ZH-CN, ZH-TW + manual selector |
 | 💾 **Smart Cache** | TTL-based caching (4h–7d) with cache management UI |
 
----
+</details>
 
-## 📁 Project Structure
+## Install
+
+- **Chrome, Edge, Brave and Opera:** [Chrome Web Store](https://chromewebstore.google.com/detail/ps-store-enhancer/ndlfmepkjifjbhdchbmhcifjnanhgfjk)
+- **Firefox 140 or later:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ps-store-enhancer/)
+- **From this repository:** clone it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the `extension/` folder. Then open [store.playstation.com](https://store.playstation.com).
+
+## Connecting a PSN account (optional)
+
+Connecting your PSN account is **optional**. When connected:
+- Your game library syncs automatically every 2 hours
+- Games from your PSN played-games list are treated as owned and hidden from search results (Sony does not list DLC there)
+- Trophy progress is shown on product pages
+
+**How to connect:**
+1. Sign in to [store.playstation.com](https://store.playstation.com)
+2. Open extension settings (⚙)
+3. Click "Auto-detect" or enter your NPSSO token manually
+4. [How to get NPSSO token →](https://ca.account.sony.com/api/v1/ssocookie)
+
+## Privacy, and the services it talks to
+
+The [privacy policy](https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html) has the full list. In short:
+
+| API | Purpose | Auth |
+|-----|---------|------|
+| [CheapShark](https://apidocs.cheapshark.com/) | Exact-game lookup, cross-platform prices, all-time low, Metacritic & Steam ratings, live search suggestions | Free, no key (needs a real User-Agent — a browser provides one) |
+| [Frankfurter](https://frankfurter.dev/) | Daily currency exchange rates | Free, no key |
+| [PSN (Sony)](https://ca.account.sony.com/) | Library sync, trophies (optional) | NPSSO OAuth |
+| [PSPrices](https://psprices.com/) | Price history link | Link only |
+| [PSNProfiles](https://psnprofiles.com/) | Trophy guide link | Link only |
+| [HowLongToBeat](https://howlongtobeat.com/) | Completion-time link | Link only |
+
+Pictures are the one thing the browser loads straight from other servers: the live-search thumbnails (mostly Steam's image server) and, if PSN is connected, your PSN avatar in Settings. The extension adds nothing to those requests; see the [privacy policy](https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html).
+
+## Development
+
+```bash
+# Install dependencies
+pnpm install
+
+# Unit tests (Jest) — matching, helpers, service worker with real API fixtures, i18n
+pnpm test
+
+# Lint + JSDoc type check + MV3 CSP guard
+pnpm run lint && pnpm run typecheck && pnpm run check:csp
+
+# Live check that CheapShark / Frankfurter still answer as expected
+pnpm run check:apis
+
+# Build the Chrome, Firefox and Edge packages into dist/<browser>/ (unpacked copies in build/)
+python scripts/build.py
+
+# See the UI without installing: real pages + mocked chrome.* in any browser tab
+python tests/harness/server.py
+```
+
+See [.github/TESTING.md](.github/TESTING.md) for the automated + manual test plan before a release. Optional: `pnpm run hooks:install` runs the fast checks before every commit.
+
+<details>
+<summary><b>Project structure</b></summary>
 
 ```
 gamedeals-plus/
@@ -137,132 +210,43 @@ gamedeals-plus/
 └── README.md                   This file
 ```
 
----
+</details>
 
-## 🚀 Installation
+The [roadmap](docs/ROADMAP.md) shows what shipped and what is planned, and the [changelog](CHANGELOG.md) what changed. Contributions are welcome: see [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
-### For Development / Testing
+PS Store Enhancer was called GameDeals+ and then PS Store Insight. It is built with the help of AI and reviewed by the developer.
 
-1. Clone this repo
-2. Open `chrome://extensions`
-3. Enable **Developer mode**
-4. Click **Load unpacked** → select the `extension/` folder
-5. Navigate to [store.playstation.com](https://store.playstation.com)
-
-### From a store
-
-- Chrome: [Chrome Web Store](https://chromewebstore.google.com/detail/ps-store-enhancer/ndlfmepkjifjbhdchbmhcifjnanhgfjk)
-- Firefox 140 or later: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/ps-store-enhancer/)
-
----
-
-## 🔗 PSN Account Connection
-
-Connecting your PSN account is **optional**. When connected:
-- Your game library syncs automatically every 2 hours
-- Games from your PSN played-games list are treated as owned and hidden from search results (Sony does not list DLC there)
-- Trophy progress is shown on product pages
-
-**How to connect:**
-1. Sign in to [store.playstation.com](https://store.playstation.com)
-2. Open extension settings (⚙)
-3. Click "Auto-detect" or enter your NPSSO token manually
-4. [How to get NPSSO token →](https://ca.account.sony.com/api/v1/ssocookie)
-
----
-
-## 🌍 Supported Languages
-
-| Language | Code | RTL |
-|----------|------|-----|
-| English | `en` | No |
-| עברית (Hebrew) | `he` | Yes |
-| العربية (Arabic) | `ar` | Yes |
-| Español | `es` | No |
-| Français | `fr` | No |
-| Deutsch | `de` | No |
-| Italiano | `it` | No |
-| Português (BR) | `pt_BR` | No |
-| Nederlands | `nl` | No |
-| Polski | `pl` | No |
-| Türkçe | `tr` | No |
-| Русский | `ru` | No |
-| 日本語 | `ja` | No |
-| 한국어 | `ko` | No |
-| 简体中文 | `zh_CN` | No |
-| 繁體中文 | `zh_TW` | No |
-
-Language can be set manually in Settings → Extension Language.
-
----
-
-## 🔌 APIs Used
-
-| API | Purpose | Auth |
-|-----|---------|------|
-| [CheapShark](https://apidocs.cheapshark.com/) | Exact-game lookup, cross-platform prices, all-time low, Metacritic & Steam ratings, live search suggestions | Free, no key (needs a real User-Agent — a browser provides one) |
-| [Frankfurter](https://frankfurter.dev/) | Daily currency exchange rates | Free, no key |
-| [PSN (Sony)](https://ca.account.sony.com/) | Library sync, trophies (optional) | NPSSO OAuth |
-| [PSPrices](https://psprices.com/) | Price history link | Link only |
-| [PSNProfiles](https://psnprofiles.com/) | Trophy guide link | Link only |
-| [HowLongToBeat](https://howlongtobeat.com/) | Completion-time link | Link only |
-
-Pictures are the one thing the browser loads straight from other servers: the live-search thumbnails (mostly Steam's image server) and, if PSN is connected, your PSN avatar in Settings. The extension adds nothing to those requests; see the [privacy policy](https://drummingbird1.github.io/ps-store-enhancer/privacy-policy.html).
-
----
-
-## 📦 Publishing to Chrome Web Store
-
-1. Register at [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole) ($5 one-time)
-2. The privacy policy (`docs/PRIVACY.md`) is already hosted via GitHub Pages as `privacy-policy.html`
-3. Run `python scripts/build.py` → upload `dist/chrome/ps-store-enhancer-vX.Y.Z-chrome.zip`
-4. Fill listing using `store-assets/STORE-LISTING.txt`
-5. Upload screenshots from `store-assets/screenshots/<lang>/` (en is the default set; add each other language under it)
-6. Upload promo images from `store-assets/promo/<lang>/`
-7. Set privacy policy URL → submit for review
-
----
-
-## 🛠 Development
-
-```bash
-# Install dependencies
-pnpm install
-
-# Unit tests (Jest) — matching, helpers, service worker with real API fixtures, i18n
-pnpm test
-
-# Lint + JSDoc type check + MV3 CSP guard
-pnpm run lint && pnpm run typecheck && pnpm run check:csp
-
-# Live check that CheapShark / Frankfurter still answer as expected
-pnpm run check:apis
-
-# Build the Chrome, Firefox and Edge packages into dist/<browser>/ (unpacked copies in build/)
-python scripts/build.py
-
-# See the UI without installing: real pages + mocked chrome.* in any browser tab
-python tests/harness/server.py
-```
-
-See [.github/TESTING.md](.github/TESTING.md) for the automated + manual test plan before a release. Optional: `pnpm run hooks:install` runs the fast checks before every commit.
-
----
-
-## 🤝 Contributing
-
-Contributions welcome! See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
-
----
-
-## ⚠️ Disclaimer
+## Disclaimer
 
 This extension is **not affiliated with, endorsed by, or connected to Sony Interactive Entertainment, PlayStation, or any of their subsidiaries**. PlayStation is a registered trademark of Sony Interactive Entertainment. All product names, logos, and brands are property of their respective owners.
 
+## License
+
+[MIT](LICENSE)
+
+<!-- solvaris-links:start -->
+
 ---
 
-## 📄 License
+<p align="center">
+  <b>Made by Solvaris</b><br>
+  <a href="https://solvaris-website.pages.dev/projects/ps-store-enhancer/">Project page</a> · <a href="https://solvaris-website.pages.dev/">More apps, games and extensions</a>
+</p>
 
-MIT License — see [LICENSE](LICENSE) for details.
+<p align="center">
+  <a href="https://www.youtube.com/@solvaris-studio"><img src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&amp;logoColor=white" alt="YouTube"></a>
+  <a href="https://www.instagram.com/sol.varis/"><img src="https://img.shields.io/badge/Instagram-E4405F?logo=instagram&amp;logoColor=white" alt="Instagram"></a>
+  <a href="https://www.tiktok.com/@solvaris1"><img src="https://img.shields.io/badge/TikTok-000000?logo=tiktok&amp;logoColor=white" alt="TikTok"></a>
+</p>
 
-Made by Solvaris · [More games, extensions and tools](https://solvaris-website.pages.dev)
+<p align="center">
+  This project is free. If it helps you, you can support its development:
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/solvaris1"><img src="https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&amp;logoColor=white" alt="Ko-fi"></a>
+  <a href="https://buymeacoffee.com/solvaris"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&amp;logoColor=black" alt="Buy Me a Coffee"></a>
+  <a href="https://www.patreon.com/c/Solvaris"><img src="https://img.shields.io/badge/Patreon-FF424D?logo=patreon&amp;logoColor=white" alt="Patreon"></a>
+</p>
+
+<!-- solvaris-links:end -->
